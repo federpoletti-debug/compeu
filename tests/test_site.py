@@ -118,3 +118,39 @@ def test_index_days_keep_gaps_and_name_the_quotes():
     # no fixing that day: the date stays, the value stays empty
     assert gap == ["2026-10-21", None, 2.9, 2.9, 1, "index/2", ["ovhcloud"]]
     assert third == ["2026-10-22", 3.4228, 1.89, 4.2, 2, "index/2", ["evroc", "scaleway"]]
+
+
+def test_every_artboard_is_a_published_page():
+    """An artboard in site/design/ without a folder in PAGES would never be published."""
+    design = {p.name for p in (REPO / "site" / "design").glob("*.dc.html")}
+    assert design == {name for name, _, _ in site.PAGES}
+    folders = [folder for _, folder, _ in site.PAGES]
+    assert len(folders) == len(set(folders))
+    for name in ("Service.dc.html", "Partners.dc.html", "FreeCompute.dc.html"):
+        assert name in design
+
+
+def test_provider_labels_are_published_only_with_their_proof():
+    p = {
+        "id": "x",
+        "name": "X Cloud",
+        "status": "sovereign",
+        "provisional": False,
+        "controller": {"name": "X", "country": "FR"},
+        "legal_entity": {"name": "X SAS", "country": "FR", "city": "Paris"},
+        "hq": {},
+        "health": {},
+        "disclosures": [],
+        "criteria": [],
+        "collection": {"method": "api", "status": "ok", "note": "", "source": None},
+        "scope": "europe",
+        "sites": [],
+        "evidence": [],
+        "labels": [
+            {"scheme": "ISO 27001", "service": "GPU cloud", "url": "https://example.org/cert"},
+            {"scheme": "SecNumCloud"},
+        ],
+    }
+    assert site._provider(p, {})["lab"] == [["ISO 27001", "GPU cloud", "https://example.org/cert"]]
+    del p["labels"]
+    assert site._provider(p, {})["lab"] == []

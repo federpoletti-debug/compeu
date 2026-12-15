@@ -4,8 +4,8 @@ Istruzioni per Claude Code, lette all'inizio di ogni sessione.
 
 ## Il progetto
 
-- **CompEU** (fino al 21 ottobre 2026 si chiamava Ceresio Index): indice giornaliero del prezzo del compute GPU sovrano europeo, con sede a Lugano.
-- Il sito è progettato in Claude Design: canvas "CompEU" https://claude.ai/artifact/TmU5uVTA8s9GRMcLzgrKA7 (home, telefono, perché la sovranità, indice, metodo). Il sito esegue proprio quelle tavole: sono copiate in `site/design/` (vedi "Sito e design").
+- **CompEU** (fino al 21 ottobre 2026 si chiamava Ceresio Index): broker di compute AI sovrano (offerte dai cloud che l'Europa controlla, commissione pagata dal fornitore) con un indice giornaliero pubblico del prezzo delle GPU come vetrina. Sede a Lugano.
+- Il sito è progettato in Claude Design: canvas "CompEU" https://claude.ai/artifact/TmU5uVTA8s9GRMcLzgrKA7 (home, telefono, perché la sovranità, indice, metodo, come funziona, partner, calcolo gratuito). Il sito esegue proprio quelle tavole: sono copiate in `site/design/` (vedi "Sito e design").
 - Cartella locale: `Desktop/ceresio-index` (nome vecchio, il repository GitHub è `federpoletti-debug/compeu`).
 - Fase 1 (questo repository): raccolta prezzi, classificazione sovrano/non sovrano, sito statico che si aggiorna da solo.
 - Fase 2 (intermediazione fisica) e fase 3 (derivati cash-settled) sono roadmap: **non costruirle**. I derivati richiedono licenze (FinIA/MiFID) e un amministratore di benchmark autorizzato (BMR). Dati e metodo sono già pensati per non doverli rifare.
@@ -64,6 +64,7 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 - Repository pubblico https://github.com/federpoletti-debug/compeu, CI verde, raccolta giornaliera attiva, Pages su https://federpoletti-debug.github.io/compeu/.
 - Design 3 (scuro, "Europa classica di notte": mappa 3D con colonne di luce, statue a punti di luce, incisioni oro su nero, niente Svizzera nel marchio) online dal 23 ottobre: le pagine del sito sono le tavole del canvas, con i dati di ogni mattina. Design 1 e 2 archiviati (tag `design-v1`, `design-v2`). Primo fixing con index/2: CSX-H100 €3,42, CHX-H100 €7,00. Dalla sera del 23 ottobre design 3.1: titoli in Cormorant Garamond, logo tempio-grafico, Venere Italica di Canova che diventa i prezzi in apertura, mappa nella sezione I, Rotonda e serliana di Palladio, tempio e trifora nel metodo, Augusto che diventa il mercato, Venere di Thorvaldsen nell'indice. Dal 24 ottobre design 3.2: home più corta (apertura, mappa, come funziona, registro nella biblioteca di Boullée in punti di luce, strada, contatti); i grafici di dettaglio stanno nella pagina Indice. Dal 24 ottobre sera la pagina Indice ha il grafico a linea dei fixing (colonne di luce, scala da zero, "Annals" dei cambi di paniere) e il meccanismo di Anticitera per le quotazioni del giorno.
 - Dal 27 ottobre: contatto vero (`poletf@usi.ch`, in `site.yaml`) al posto di [CONTACT EMAIL]; `site.yaml` ha anche `custom_domain` (vuoto), che quando è pieno scrive da solo `dist/CNAME` e cambia ovunque il base URL.
+- Dal 15 dicembre: il sito presenta il broker. Pagine nuove How it works (Mercato di Traiano interattivo: GPU, regione, shortlist, email di richiesta), Partners (Stoà di Attalo, una colonna per fornitore) e Free compute (Pantheon; programmi EuroHPC, HEARTS, IT4LIA). Profili con paesi dei data centre e certificazioni dal campo `labels` del registro (vuoto finché non c'è una prova). Dettagli in `docs/decisioni.md`.
 
 ## Prossimi passi
 
@@ -73,4 +74,5 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 4. Collector: STACKIT e Open Telekom Cloud (da GitHub rispondono), Google Cloud (chiave API gratuita), IONOS, AWS European Sovereign Cloud.
 5. Contatti con Infomaniak, Polarise, Safe Swiss Cloud, Hikube per dati di Livello 2.
 6. Repository GitHub ancora pubblico, con le note del registro sui fornitori: decisione di Massimo se tenerlo così per gli investitori o renderlo privato.
-6. Due regole da decidere (Massimo): GPU venduta a parte dalla VM (Hikube, centron) e capacità rivenduta di un operatore sconosciuto (Sesterce). Con le regole, Hikube porta H100 e H200 sovrane in più.
+7. Certificazioni dei fornitori: riempire `labels` in `registry/providers.yaml` solo con il link alla prova (ISO 27001, C5, SecNumCloud, livelli ACN).
+8. Due regole da decidere (Massimo): GPU venduta a parte dalla VM (Hikube, centron) e capacità rivenduta di un operatore sconosciuto (Sesterce). Con le regole, Hikube porta H100 e H200 sovrane in più.

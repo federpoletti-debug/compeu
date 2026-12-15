@@ -173,6 +173,7 @@ def build_data() -> dict:
                     "catalogue_in_scope": col.get("catalogue_in_scope", False),
                 },
                 "evidence": p.get("evidence", []),
+                "labels": p.get("labels", []),
                 "health": health.get(pid),
             }
         )
@@ -395,6 +396,12 @@ def _provider(p: dict, decided: dict) -> dict:
         "global": p["scope"] == "global",
         "nsites": len(p["sites"]),
         "ev": [[e["claim"], e["url"]] for e in p["evidence"]],
+        # certifications on record, only with the page that proves them
+        "lab": [
+            [lab.get("scheme"), lab.get("service"), lab["url"]]
+            for lab in p.get("labels", [])
+            if lab.get("url")
+        ],
     }
 
 
@@ -529,8 +536,14 @@ PAGES = [
     (
         "Main.dc.html",
         "",
-        "The daily price of AI compute that Europe controls: sovereign European GPU clouds "
-        "against the US hyperscalers, with every source and rule in the open.",
+        "CompEU, the broker for sovereign AI compute: three to five offers from GPU clouds "
+        "that Europe controls, checked and priced against a public daily index.",
+    ),
+    (
+        "Service.dc.html",
+        "how-it-works/",
+        "How CompEU works: pick a GPU, see today's public prices, and get three to five offers "
+        "from sovereign European clouds within 48 working hours. Free for you.",
     ),
     (
         "Why.dc.html",
@@ -549,6 +562,18 @@ PAGES = [
         "methodology/",
         "How CompEU decides who is sovereign and how public prices become one daily fixing: "
         "the rules, the versions and the limits.",
+    ),
+    (
+        "Partners.dc.html",
+        "partners/",
+        "Partner with CompEU: integrators, AI agencies, law and audit firms, and GPU clouds "
+        "that Europe controls.",
+    ),
+    (
+        "FreeCompute.dc.html",
+        "free-compute/",
+        "Free GPU time for AI start-ups and SMEs in Europe and Switzerland: EuroHPC AI "
+        "Factories, HEARTS and IT4LIA, and what to do when the free hours end.",
     ),
 ]
 BLOB = re.compile(r"^/_blob/([0-9a-f]{32})$")

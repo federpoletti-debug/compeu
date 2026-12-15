@@ -12,6 +12,13 @@
 #
 # Sites are the provider's published regions, placed at city level. They draw
 # the map; they are not used to decide sovereignty.
+#
+# `labels` (optional) lists certifications and qualifications on record, each with
+# the public page that proves it, e.g.
+#   labels:
+#     - { scheme: SecNumCloud, service: "Cloud GPU", url: "https://..." }
+# A label without a url is not published. Labels inform buyers; they do not
+# change the sovereignty status.
 
 providers:
 

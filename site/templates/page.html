@@ -44,7 +44,10 @@
 {% endfor %}
 </tbody>
 </table>
-<p><a href="{{ pages['Main.dc.html'] }}">Home</a> · <a href="{{ pages['Index.dc.html'] }}">The index</a> · <a href="{{ pages['Why.dc.html'] }}">Why sovereignty</a> · <a href="{{ pages['Methodology.dc.html'] }}">Method</a> · <a href="{{ prefix }}data/latest.json">Data (JSON)</a> · <a href="{{ prefix }}data/fixings.csv">Fixings (CSV)</a></p>
+<p><a href="{{ pages['Main.dc.html'] }}">Home</a> · <a href="{{ pages['Service.dc.html'] }}">How it works</a> · <a href="{{ pages['Index.dc.html'] }}">The index</a> · <a href="{{ pages['Why.dc.html'] }}">Why sovereignty</a> · <a href="{{ pages['Methodology.dc.html'] }}">Method</a> · <a href="{{ pages['Partners.dc.html'] }}">Partners</a> · <a href="{{ pages['FreeCompute.dc.html'] }}">Free compute</a> · <a href="{{ prefix }}data/latest.json">Data (JSON)</a> · <a href="{{ prefix }}data/fixings.csv">Fixings (CSV)</a></p>
+{% if live.site.contact %}
+<p>To request offers, write to <a href="mailto:{{ live.site.contact }}">{{ live.site.contact }}</a>.</p>
+{% endif %}
 <p>This site draws its pages with JavaScript. The data above is complete without it.</p>
 </div>
 </noscript>

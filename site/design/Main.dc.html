@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CompEU · the price of AI compute Europe controls</title>
+<title>CompEU · the broker for sovereign AI compute</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -54,7 +54,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap">
 <span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Fixing of {{fixDay}}</span>
 </span>
-<a href="{{contactHref}}" style="font-size: 14.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; border: 1px solid #9C7F45; padding: 9px 16px; white-space: nowrap" style-hover="background: #C9A55C; border-color: #C9A55C; color: #07080B">Contact</a>
+<a href="{{contactHref}}" style="font-size: 14.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; border: 1px solid #9C7F45; padding: 9px 16px; white-space: nowrap" style-hover="background: #C9A55C; border-color: #C9A55C; color: #07080B">{{contactLabel}}</a>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu" style="display: {{L.menuBtn}}; align-items: center; justify-content: center; width: 44px; height: 44px; appearance: none; background: transparent; border: 1px solid #2C3140; cursor: pointer; padding: 0">
 <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#EEE8DC" stroke-width="1.5"></path></svg>
 </button>
@@ -73,9 +73,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.heroCols}}; grid-template-areas: {{L.heroAreas}}; column-gap: 64px; align-items: center">
 
 <div style="grid-area: head; align-self: end; display: flex; flex-direction: column; gap: 20px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.24em; color: #C9A55C">The European Sovereign Compute Index</p>
-<h1 id="hero-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 0.98; letter-spacing: -0.01em; color: #EEE8DC; text-wrap: balance">The price of AI compute <em style="font-style: italic; font-weight: 500; color: #8FBCF3">Europe controls.</em></h1>
-<p style="margin: 0; max-width: 29em; font-size: {{L.lede}}; line-height: 1.55; color: #C8C1B3; text-wrap: pretty">A daily index for AI compute: one public price per GPU, fixed every morning from the clouds that Europe controls.</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.24em; color: #C9A55C">The broker for sovereign AI compute</p>
+<h1 id="hero-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 0.98; letter-spacing: -0.01em; color: #EEE8DC; text-wrap: balance">GPUs your compliance <em style="font-style: italic; font-weight: 500; color: #8FBCF3">can say yes to.</em></h1>
+<p style="margin: 0; max-width: 29em; font-size: {{L.lede}}; line-height: 1.55; color: #C8C1B3; text-wrap: pretty">Three to five offers in 48 working hours, from GPU clouds that Europe controls. Each one checked. Free for you: the provider pays our fee.</p>
 </div>
 
 <figure style="grid-area: statue; margin: {{L.statueMargin}}; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -136,8 +136,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 <span style="font-size: 12.5px; color: #8C8678">{{tab.meta}}</span>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
-<a href="Index.dc.html" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 12px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">The full index →</a>
-<a href="#atlas" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 12px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Where to rent ↓</a>
+<a href="Service.dc.html#find" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 12px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">Find your GPUs →</a>
+<a href="#how" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 12px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">How it works ↓</a>
 </div>
 </div>
 
@@ -219,6 +219,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </ul>
 <dl style="margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 14px; font-size: 14px; line-height: 1.45">
 <dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Controlled by</dt><dd style="margin: 0; color: #C8C1B3">{{pf.control}}</dd>
+<sc-if value="{{pf.hasWhere}}" hint-placeholder-val="{{true}}"><dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Data centres</dt><dd style="margin: 0; color: #C8C1B3">{{pf.where}}</dd></sc-if>
+<sc-if value="{{pf.hasLabs}}" hint-placeholder-val="{{false}}"><dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Certified</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px"><sc-for list="{{pf.labs}}" as="lb" hint-placeholder-count="2"><a href="{{lb.href}}" target="_blank" rel="noopener" style="color: #8FBCF3; text-underline-offset: 3px">{{lb.text}} ↗</a></sc-for></dd></sc-if>
+<sc-if value="{{pf.noLabs}}" hint-placeholder-val="{{false}}"><dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Certified</dt><dd style="margin: 0; color: #A39C8E">Checked with every offer</dd></sc-if>
 </dl>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #EEE8DC; border-left: 2px solid {{pf.color}}; padding-left: 14px">{{pf.why}}</p>
 <sc-if value="{{pf.hasDecision}}" hint-placeholder-val="{{false}}">
@@ -282,6 +285,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </ul>
 <dl style="margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 14px; font-size: 14px; line-height: 1.45">
 <dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Controlled by</dt><dd style="margin: 0; color: #C8C1B3">{{pf.control}}</dd>
+<sc-if value="{{pf.hasWhere}}" hint-placeholder-val="{{true}}"><dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Data centres</dt><dd style="margin: 0; color: #C8C1B3">{{pf.where}}</dd></sc-if>
+<sc-if value="{{pf.hasLabs}}" hint-placeholder-val="{{false}}"><dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Certified</dt><dd style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px"><sc-for list="{{pf.labs}}" as="lb" hint-placeholder-count="2"><a href="{{lb.href}}" target="_blank" rel="noopener" style="color: #8FBCF3; text-underline-offset: 3px">{{lb.text}} ↗</a></sc-for></dd></sc-if>
+<sc-if value="{{pf.noLabs}}" hint-placeholder-val="{{false}}"><dt style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #8C8678; padding-top: 2px">Certified</dt><dd style="margin: 0; color: #A39C8E">Checked with every offer</dd></sc-if>
 </dl>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #EEE8DC; border-left: 2px solid {{pf.color}}; padding-left: 14px">{{pf.why}}</p>
 <sc-if value="{{pf.hasDecision}}" hint-placeholder-val="{{false}}">
@@ -336,8 +342,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </figure>
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · How it works</p>
-<h2 id="how-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Four porticos, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">one price.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Palladio gave his villa a portico on every side. The index stands on four steps, repeated every morning.</p>
+<h2 id="how-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Four porticos, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">one contract.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Palladio gave his villa a portico on every side. Your request passes through four.</p>
 <ol style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #2C3140">
 <sc-for list="{{how.steps}}" as="st" hint-placeholder-count="4">
 <li style="border-bottom: 1px solid #20242F">
@@ -349,7 +355,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </ol>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="Methodology.dc.html" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Read the method</a>
+<a href="Service.dc.html#find" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Try a request →</a>
 <a href="Why.dc.html" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Why sovereignty matters</a>
 </div>
 </div>
@@ -402,8 +408,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.roadCols}}; gap: 28px 64px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · The road ahead</p>
-<h2 id="road-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">From a price <em style="font-style: italic; font-weight: 500; color: #8FBCF3">to a market.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Three openings, one after the other. The index comes first; the rest only with the partners and licences each step needs.</p>
+<h2 id="road-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">From one contract <em style="font-style: italic; font-weight: 500; color: #8FBCF3">to a market.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Three openings, one after the other. Each opens only when the one before has proved itself.</p>
 <div role="group" aria-label="Phases" style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{road.phases}}" as="a" hint-placeholder-count="3">
 <button type="button" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}" style="appearance: none; cursor: pointer; font: inherit; color: #EEE8DC; text-align: left; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 16px 14px 12px; margin: 0; background: {{a.bg}}; border: 1px solid {{a.bd}}; transition: background 0.3s, border-color 0.3s" style-hover="border-color: #C9A55C">
@@ -432,15 +438,19 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section id="contact" aria-labelledby="contact-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
 <div style="max-width: 860px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; padding: 56px clamp(22px, 5vw, 64px) 50px; border: 1px solid rgba(201,165,92,0.45)">
 <span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Contact</p>
-<h2 id="contact-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Built in Europe, for Europe.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; max-width: 30em">We are speaking with providers, buyers and investors. If you run GPUs in Europe, or buy them, write to us.</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Request offers</p>
+<h2 id="contact-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Tell us what your AI needs.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; max-width: 30em">GPUs or a private AI platform, for 3 to 36 months. Three to five offers within 48 working hours, free for you.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px">
 <sc-if value="{{contact.has}}" hint-placeholder-val="{{true}}">
-<a href="{{contact.href}}" style="font-size: 15.5px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 14px 24px" style-hover="background: #FFFFFF">{{contact.email}}</a>
+<a href="{{contact.href}}" style="font-size: 15.5px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 14px 24px" style-hover="background: #FFFFFF">Request offers</a>
 </sc-if>
-<a href="https://github.com/federpoletti-debug/compeu" style="font-size: 15.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 14px 24px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">The code and data</a>
+<a href="Service.dc.html#find" style="font-size: 15.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 14px 24px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Find your GPUs</a>
 </div>
+<sc-if value="{{contact.has}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 14.5px; color: #A39C8E">Or write to <a href="{{contact.plain}}" style="color: #8FBCF3">{{contact.email}}</a></p>
+</sc-if>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #A39C8E">Integrators, advisers and providers: <a href="Partners.dc.html" style="color: #8FBCF3">become a partner</a>. Research start-up: <a href="FreeCompute.dc.html" style="color: #8FBCF3">free compute first</a>.</p>
 </div>
 </section>
 
@@ -458,29 +468,32 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <rect x="21.5" y="10.5" width="4" height="15.5" fill="#EEE8DC"></rect>
 <rect x="3" y="27" width="26" height="2.5" fill="#EEE8DC"></rect>
 </svg><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: #EEE8DC">Comp<span style="font-style: italic; color: #8FBCF3">EU</span></span></span>
-<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">The daily price of the AI compute that Europe controls. Open data, open rules, a record that cannot be rewritten.</span>
+<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">The broker for AI compute that Europe controls: checked providers, offers priced against a public daily index.</span>
 </div>
 <nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pages</span>
+<a href="Service.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">How it works</a>
 <a href="Index.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">The index</a>
 <a href="Why.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Why sovereignty</a>
 <a href="Methodology.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Method and rules</a>
+<a href="Partners.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Partners</a>
+<a href="FreeCompute.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Free compute</a>
 <a href="https://github.com/federpoletti-debug/compeu" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Code and data</a>
 </nav>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pictures</span>
-<span>Engravings by Étienne-Louis Boullée and Giovanni Battista Piranesi, public domain (BnF). Statues from public 3D scans: casts of Canova’s Venus Italica and Thorvaldsen’s Venus with the Apple, SMK Copenhagen; Augustus, Musée Saint-Raymond, Toulouse. Buildings drawn in code after Palladio and Serlio. Map: Natural Earth.</span>
+<span>Engravings by Étienne-Louis Boullée and Giovanni Battista Piranesi, public domain (BnF). Statues from public 3D scans: casts of Canova’s Venus Italica and Thorvaldsen’s Venus with the Apple, SMK Copenhagen; Augustus, Musée Saint-Raymond, Toulouse. Buildings drawn in code after Paestum, the Stoa of Attalos, Trajan’s Market, the Pantheon, Palladio, Serlio and Boullée. Map: Natural Earth.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
-<span>Information only. Not investment advice, and not a benchmark for financial instruments. List prices, not transaction prices.</span>
+<span>Index prices are public list prices, not transaction prices. Information only: not investment or legal advice, and not a benchmark for financial instruments.</span>
 </div>
 </div>
 <p style="max-width: 1320px; margin: 44px auto 0; font-size: 13px; color: #8C8678; border-top: 1px solid #20242F; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>© 2026 CompEU</span><span>Method {{method}} · Rule sovereignty/1 · Fixing of {{fixDay}}</span></p>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":6074}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":6335}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -523,7 +536,7 @@ const GPU_TABS = [['h100', 'H100'], ['h200', 'H200'], ['b200', 'B200'], ['a100',
 const PROV = Object.fromEntries(D.providers.map((p) => [p.id, p]));
 const BOARD = Object.fromEntries(D.boards.map((b) => [b.id, b]));
 const FIX_DAY = (D.boards.find((b) => b.d) || {}).d || D.asOf;
-const PAGES = [['The index', 'Index.dc.html'], ['Why sovereignty', 'Why.dc.html'], ['Method', 'Methodology.dc.html']];
+const PAGES = [['How it works', 'Service.dc.html'], ['The index', 'Index.dc.html'], ['Why sovereignty', 'Why.dc.html'], ['Method', 'Methodology.dc.html']];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 const eur = (v, d = 2) => (v == null ? '—' : '€' + Number(v).toFixed(d));
@@ -591,9 +604,9 @@ function baseVals(self, current) {
     gutter: phone ? '20px' : narrow ? '32px' : '56px',
     sec: phone ? '72px' : narrow ? '96px' : '128px',
     secHalf: phone ? '40px' : narrow ? '56px' : '72px',
-    navLinks: phone ? 'none' : 'flex',
-    menuBtn: phone ? 'inline-flex' : 'none',
-    statusDisplay: w < 900 ? 'none' : 'flex',
+    navLinks: w < 900 ? 'none' : 'flex',
+    menuBtn: w < 900 ? 'inline-flex' : 'none',
+    statusDisplay: w < 1240 ? 'none' : 'flex',
     h2: phone ? '38px' : narrow ? '48px' : '60px',
   };
   const nav = PAGES.map(([label, href]) => {
@@ -612,10 +625,22 @@ function baseVals(self, current) {
     L, nav, C,
     tick: tickOne.concat(tickOne).map((t, i) => ({ ...t, key: i })),
     homeHref: current === 'Main.dc.html' ? '#top' : 'Main.dc.html',
-    contactHref: current === 'Main.dc.html' ? '#contact' : 'Main.dc.html#contact',
+    contactHref: current === 'Main.dc.html' ? '#contact' : current === 'Service.dc.html' ? '#request' : 'Service.dc.html#request',
+    contactLabel: w < 640 ? 'Get offers' : 'Request offers',
     fixDay: day(FIX_DAY), method: D.method,
     menuOpen: self.state.menu, toggleMenu: () => self.setState({ menu: !self.state.menu }),
     setRoot: self.setRoot,
+  };
+}
+
+// Where a provider's data centres are, and the certifications on record, each with
+// the link that proves it. A provider without any gets them checked with every offer.
+function sheetOf(p) {
+  const where = [...new Set(D.sites.filter((s) => s.p === p.id).map((s) => CC[s.cc] || s.cc))];
+  const labs = (p.lab || []).filter((l) => l[2]).map((l, i) => ({ key: i, text: l[0] + (l[1] ? ' · ' + l[1] : ''), href: l[2] }));
+  return {
+    where: where.length ? where.join(', ') : 'Not published', hasWhere: !p.global,
+    labs, hasLabs: labs.length > 0, noLabs: !p.global && labs.length === 0,
   };
 }
 
@@ -634,6 +659,7 @@ function profileOf(id, close) {
     status: statusLine(p), color: st.color, ink: st.ink, fill: st.fill, ring: st.ring,
     entity: (p.ent[0] || p.n) + ' · ' + place(p.ent[2], p.ent[1]),
     control: (p.ctl[0] || 'Not disclosed') + (p.ctl[1] ? ' · ' + (CC[p.ctl[1]] || p.ctl[1]) : ''),
+    ...sheetOf(p),
     tests: CRIT.map(([cid, label]) => ({ key: cid, label, ...(RES[p.crit[cid]] || RES.unknown) })),
     why: whyText(p),
     hasDecision: !!p.dec,
@@ -1060,7 +1086,7 @@ function sculptColumns(spec, n) {
 }
 
 // Mount on a <canvas>; returns { stop(), setColumns(spec), setMorph(on), turnTo(yaw), highlight(group),
-// lightGroups(lit, fail) }.
+// lightGroups(lit, fail), setGroups(group), project(x, y, z), hold(on) }.
 // opts: url (scan JSON) or generate() -> {pos, nor, group}, yaw, pitch, zoom, size, alpha, gain,
 // light, spin (radians per second), sway (radians each way around yaw, instead of spin),
 // calm (no motion), scrollTurn (radians per screen of
@@ -1068,7 +1094,7 @@ function sculptColumns(spec, n) {
 // onAspect(width / height), onPoint(x, y) with the pointer in model
 // units of the face-on view (null when it leaves).
 function mountSculpture(canvas, opts) {
-  const noop = { stop() {}, setColumns() {}, setMorph() {}, turnTo() {}, highlight() {}, lightGroups() {}, project() { return [50, 50, 9]; }, hold() {} };
+  const noop = { stop() {}, setColumns() {}, setMorph() {}, turnTo() {}, highlight() {}, lightGroups() {}, setGroups() {}, project() { return [50, 50, 9]; }, hold() {} };
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
   if (!gl) return noop;
   const compile = (type, src) => {
@@ -1122,7 +1148,7 @@ function mountSculpture(canvas, opts) {
     attr('aPos', pos, 3);
     attr('aNor', nor, 3);
     attr('aSeed', seed, 1);
-    attr('aGroup', group || new Float32Array(n).fill(-1), 1);
+    attr('aGroup', st.groups && st.groups.length === n ? st.groups : group || new Float32Array(n).fill(-1), 1);
     applySpec();
     st.t0 = performance.now();
   };
@@ -1297,6 +1323,8 @@ function mountSculpture(canvas, opts) {
       st.glit = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (lit && lit[i]) || 0);
       st.gfail = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (fail && fail[i]) || 0);
     },
+    // a new group for every point, in the order of the points (kept until they load)
+    setGroups(group) { st.groups = group; if (st.n && group && group.length === st.n) attr('aGroup', group, 1); },
   };
 }
 
@@ -2537,7 +2565,7 @@ class Component extends DCLogic {
         bg: s.mapMode === id ? C.ink : 'transparent', fg: s.mapMode === id ? C.bg : C.text,
         pick: () => { this.lastInteract = 0; this.setState({ mapMode: id }); },
       })),
-      lede: 'Every column is a data centre, as tall as its price for the GPU you pick: blue if Europe controls it, orange if not. Drag to turn the map; click a column to open it.',
+      lede: 'Each column is a data centre, as tall as its price for the GPU you pick. Blue: Europe controls it. Orange: it does not. Drag to turn; click to open.',
       caption: s.mapMode === 'control'
         ? (narrow ? 'Each line leads to whoever controls the site.' : 'Each line runs from a data centre to whoever controls it. Every US-owned site leads to the same point.')
         : (narrow ? 'Height: the cheapest public ' + name + ' price there, read on the ruler.' : 'Column height: the cheapest public ' + name + ' price at that site, read on the euro ruler. A plinth alone: no ' + name + ' listed there.'),
@@ -2570,7 +2598,7 @@ class Component extends DCLogic {
       altered: s.altered, intact: !s.altered,
       msg: s.altered
         ? 'One number changed, so its seal changed, and the next fixing now points to a seal that no longer exists. Anyone re-running the check sees it at once.'
-        : 'Each fixing is sealed with a SHA-256 hash that includes the seal before it. Change any past number and the chain breaks from that point on.',
+        : 'Every offer we bring is priced against this record. Each fixing is sealed with a hash of the one before: change any past number and the chain breaks.',
       msgColor: s.altered ? C.usL : C.text,
       fixHead: D.fixHead, nFix: D.nFix, nRuns: D.nRuns, obs: D.obs.toLocaleString('en-GB'),
       aria: 'Boullée’s Royal Library drawn as points of light: a long vaulted hall lined with terraces of books. Six bright books on the right are the last six fixings; they turn blue when their seals check out and orange when the chain is broken. Drag to look around.',
@@ -2578,9 +2606,9 @@ class Component extends DCLogic {
 
     // The road ahead, through the three openings of a serliana.
     const archDefs = [
-      { n: 'I', title: 'The Index', status: 'Live', statusColor: C.sovL, text: 'A daily price for the GPUs Europe needs, with an open and verifiable record.', more: 'Running since 20 October 2026. Every price, rule and decision is public.' },
-      { n: 'II', title: 'The Marketplace', status: 'Next', statusColor: C.goldL, text: 'European buyers matched with sovereign capacity, at prices linked to the index.', more: 'Needs agreements with providers and confirmed transaction data.' },
-      { n: 'III', title: 'The Benchmark', status: 'Later, licensed', statusColor: C.text2, text: 'Compute contracts settled on the index, offered only with the licences they require.', more: 'Requires authorised partners under FinIA, MiFID II and the EU Benchmarks Regulation.' },
+      { n: 'I', title: 'The broker', status: 'Opening', statusColor: C.sovL, text: 'Mid-size contracts, arranged by hand. The index and the registry are our shop window.', more: 'Opens in 2027. Paid by provider fees and sovereignty dossiers; the index has run since 20 October 2026.' },
+      { n: 'II', title: 'Contracts on the index', status: 'Next', statusColor: C.goldL, text: 'Prices linked to the index, group purchases, a second provider for resilience, offers online.', more: 'Opens when enough contracts run through the broker.' },
+      { n: 'III', title: 'Data and finance', status: 'Later, licensed', statusColor: C.text2, text: 'Real contract prices as data, and a euro compute index for futures with a licensed partner.', more: 'Requires two years of real prices and authorised partners under FinIA, MiFID II and the EU Benchmarks Regulation.' },
     ];
     const lit = s.phaseHover != null ? s.phaseHover : s.phase;
     const PS = (x, y) => sculptProject(x, y, s.serAspect || 1.3, 1.14);
@@ -2605,10 +2633,10 @@ class Component extends DCLogic {
 
     // How it works: four steps, four porticos of the Rotonda.
     const stepDefs = [
-      ['I', 'Collect', 'Every morning a robot reads the public price lists of ' + collectors.length + ' clouds: ' + offers.toLocaleString('en-GB') + ' prices on the last run.'],
-      ['II', 'Judge', 'Only clouds with a European seat and European control count. ' + counts.sovereign + ' of ' + D.providers.length + ' pass today.'],
-      ['III', 'Fix', 'For each GPU, the median of those prices is the day’s fixing, in euro at the ECB rate.'],
-      ['IV', 'Seal', 'Each fixing is sealed with a hash chained to the one before, then published with every raw price.'],
+      ['I', 'Ask', 'Tell us the GPUs, the months and the data. Free, with no commitment.'],
+      ['II', 'Check', 'We ask only clouds that Europe controls: ' + counts.sovereign + ' of ' + D.providers.length + ' pass today. Each offer comes with a sovereignty sheet.'],
+      ['III', 'Compare', 'Three to five offers within 48 working hours, priced against the daily index of ' + collectors.length + ' clouds.'],
+      ['IV', 'Sign', 'You sign with the provider, who pays our fee. The fee is written in the offer.'],
     ];
     const how = {
       steps: stepDefs.map(([n, title, text], i) => ({
@@ -2620,9 +2648,14 @@ class Component extends DCLogic {
       tag: 'Portico ' + stepDefs[s.step][0] + ' · ' + stepDefs[s.step][1],
     };
 
-    // The contact button: a real mailto when site.yaml names an address, hidden otherwise.
+    // The request button: a mailto with the five lines we need, when site.yaml names an address.
     const contactEmail = (D.site && D.site.contact) || '';
-    const contact = { has: !!contactEmail, email: contactEmail, href: contactEmail ? 'mailto:' + contactEmail : '#contact' };
+    const askBody = 'Hello CompEU,\n\nGPUs or platform (type and number):\nMonths, and when to start:\nData that will touch the GPUs:\nWhere the data may be processed:\nCompany and contact:\n';
+    const contact = {
+      has: !!contactEmail, email: contactEmail,
+      href: contactEmail ? 'mailto:' + contactEmail + '?subject=' + encodeURIComponent('Request for offers') + '&body=' + encodeURIComponent(askBody) : 'Service.dc.html#request',
+      plain: contactEmail ? 'mailto:' + contactEmail : 'Service.dc.html#request',
+    };
 
     return {
       ...base, L,
