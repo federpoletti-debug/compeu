@@ -237,11 +237,13 @@ providers:
       status: planned
       source: https://hikube.cloud/en/pricing
       note: >-
-        The price page now lists a monthly price per GPU in CHF, excl. VAT (on 24 October
-        2026: L4 165, L40S 760, A100 80 GB 1,495, RTX PRO 6000 1,550, H100 1,999, H200
-        2,499), metered by the hour at the monthly price divided by 730. The GPU is attached
-        to a VM whose vCPUs and memory are billed on top, as with centron, so the index
-        waits for a rule (or a stated smallest VM) before reading it.
+        Checked 16 Dec 2026: the price page still lists GPU SKUs with a monthly price in
+        CHF (excl. VAT), metered by the hour at the monthly price divided by 730, and
+        the GPU table is now drawn by the page's script, not printed in the HTML. The
+        GPU is attached to a VM whose vCPUs and memory are billed on top, as with
+        centron and 3DS Outscale, so the index waits for a rule (or a stated smallest
+        VM) before reading it. Earlier reading (24 Oct 2026): L4 165, L40S 760, A100 80
+        GB 1,495, RTX PRO 6000 1,550, H100 1,999, H200 2,499 CHF a month.
     evidence:
       - { claim: "Operated by Hidora SA; data centres in Geneva, Gland and Lucerne; pay as you go, metered hourly, prices in CHF or EUR excl. VAT", url: "https://hikube.cloud/en/pricing" }
       - { claim: "Six NVIDIA GPUs (L4 to H200) attached to a VM or a Kubernetes node group, from 165 CHF per month", url: "https://hikube.cloud/en/products/gpu" }
@@ -565,9 +567,14 @@ providers:
       status: planned
       source: https://gcore.com/pricing/ai
       note: >-
-        Publishes GPU prices on gcore.com/pricing/ai, but the static page does not say
-        whether the numbers are on-demand or reserved, nor for which region. A collector
-        follows once both are clear (and the control question is settled).
+        Checked 16 Dec 2026: gcore.com/pricing/ai now has a "Virtual GPU" table that is
+        clearly pay-as-you-go ("Pay only while powered on"; 1×H100 €2.82 an hour, 8×H100
+        €18.91, excl. VAT), and an "Everywhere Inference" table priced by the minute.
+        Neither says in which region the price applies, and Gcore runs GPU regions
+        outside Europe too, so a region-less price cannot be placed. The bare-metal
+        table changes with a pricing-model switch whose default the static page does not
+        name. A collector follows once the region is stated (and the control question is
+        settled).
     evidence:
       - { claim: "Gcore is headquartered in Luxembourg", url: "https://en.wikipedia.org/wiki/Gcore" }
 
@@ -590,11 +597,11 @@ providers:
       status: planned
       source: https://cloud.sesterce.com/compute
       note: >-
-        The compute page lists on-demand prices in USD per hour, but for capacity resold
-        from other clouds whose names are hidden behind internal ids, and its machine images
-        carry the name of Shadeform, a US GPU marketplace. Whether resold capacity of an
-        unnamed operator can count as sovereign is a decision for the index; until it is
-        taken, no collector.
+        Checked 16 Dec 2026: the compute page still lists on-demand prices in USD per
+        hour (H100 from $3.08 per GPU, H200 $4.40, B200 and others) with a "Regions"
+        column, for capacity resold from other clouds whose operators are not named.
+        Whether resold capacity of an unnamed operator can count as sovereign is a
+        decision for the index; until it is taken, no collector.
     evidence:
       - { claim: "On-demand VMs and bare-metal servers, no commitment, with prices per hour in USD and the regions of each offer", url: "https://cloud.sesterce.com/compute" }
 
@@ -651,10 +658,13 @@ providers:
       status: planned
       source: https://en.outscale.com/pricing/
       note: >-
-        Its price page lists hourly GPU prices in euro (an A100 80 GB at €3.60 and an L40
-        at €2.00 per hour in eu-west-2, as quoted by search results), but the site was
-        under maintenance on 23 October 2026. A collector follows once the page can be
-        read and checked.
+        Checked 16 Dec 2026: the price page is back and gives an hourly price per GPU in
+        euro, excl. VAT, per region (eu-west-2, France: A100 80 GB €3.60, L40 €2.00,
+        H100 €4.00, H200 €5.20; SecNumCloud region cloudgouv-eu-west-1: €4.32, €2.40,
+        €4.80, €6.24). The GPU is added to a customized VM whose vCores and RAM are
+        billed per unit on top, so the price is not the price of a usable machine. Same
+        open rule as centron and Hikube (GPU sold apart from the VM): the index waits
+        for that rule before reading it.
     evidence:
       - { claim: "3DS Outscale is a single-shareholder SAS of Dassault Systèmes, seated in Saint-Cloud", url: "https://fr.outscale.com/wp-content/uploads/2024/06/SNC-Convention-SNC-ref-3.2-2024-05-13-prise-en-application-des-CGV-formulaire.docx" }
       - { claim: "First cloud qualified SecNumCloud 3.2 by ANSSI, with GPUs", url: "https://www.3ds.com/fr/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32" }
@@ -677,10 +687,10 @@ providers:
       status: planned
       source: https://www.cloudscale.ch/en/pricing
       note: >-
-        GPU servers with one to four NVIDIA RTX PRO 6000 Max-Q, "from less than CHF 4.10
-        per hour". The price of each server is not printed in the page: the pricing page
-        computes it in its script from the memory, cores, GPUs and scratch disk. To read
-        once cloudscale publishes the list, or confirms the formula.
+        Checked 16 Dec 2026: GPU servers with one to four NVIDIA RTX PRO 6000 Max-Q are
+        offered, but the price of each flavour is still computed in the page's script,
+        not printed in the HTML, and no public price list or formula is published. To
+        read once cloudscale publishes the list, or confirms the formula.
     evidence:
       - { claim: "GPU servers with 1 to 4 RTX PRO 6000 Max-Q GPUs, from less than CHF 4.10 per hour", url: "https://www.cloudscale.ch/en/gpu" }
       - { claim: "Data centres in Rümlang and Lupfig", url: "https://www.netzwoche.ch/news/2019-11-07/update-cloudscale-liefert-jetzt-wahlweise-aus-ruemlang-oder-lupfig" }
@@ -702,10 +712,11 @@ providers:
       status: planned
       source: https://elastx.se/en/gpu
       note: >-
-        Publishes GPU flavours (A100, 2x A100, L4, L40S, RTX PRO 6000) with a monthly
-        price in Swedish kronor, excl. VAT. Compute is billed by the hour, but no hourly
-        price is published, and the index does not turn monthly prices into hourly ones
-        without a rule for it.
+        Checked 16 Dec 2026: GPU flavours (A100 80 GB, 2x A100, L4, L40S, RTX PRO 6000)
+        with a monthly price in Swedish kronor, excl. VAT (A100 32,923 SEK, L40S 16,093,
+        RTX PRO 6000 20,305). Compute is billed by the hour, but no hourly price is
+        published (the downloadable cost sheet has no GPU rows), and the index does not
+        turn monthly prices into hourly ones without a rule for it.
     evidence:
       - { claim: "GPU flavours with monthly prices in SEK, all prices excl. VAT", url: "https://elastx.se/en/gpu" }
 
@@ -726,10 +737,11 @@ providers:
       status: planned
       source: https://www.centron.de/en/pricing/gpu
       note: >-
-        Publishes an hourly price per dedicated GPU (A100 40 GB €0.679, A100 80 GB €1.243,
-        RTX 6000 Ada €1.192), but the vCPUs, memory and disk of the VM are billed on top
-        and no smallest VM is stated. A GPU without a VM is not a usable price, so the
-        index waits for a rule (or a stated minimum VM) before reading it.
+        Checked 16 Dec 2026: an hourly price per dedicated GPU (RTX A4000 €0.2069,
+        Quadro RTX 6000 €0.2764, A100 40 GB €0.9583, A100 80 GB €1.7917, RTX 6000 Ada
+        €1.1919), with vCPU (€0.0023), RAM (€0.0026 per GB) and disk billed on top per
+        unit, and no smallest VM stated. A GPU without a VM is not a usable price, so
+        the index waits for a rule (or a stated minimum VM) before reading it.
     evidence:
       - { claim: "Hourly prices per dedicated GPU, with vCPU, RAM and SSD billed separately", url: "https://www.centron.de/en/pricing/gpu" }
       - { claim: "Own data centre in Hallstadt", url: "https://www.centron.de/en/" }
@@ -780,11 +792,12 @@ providers:
       status: planned
       source: https://www.trooper.ai/prices
       note: >-
-        Hourly and monthly prices in euro for servers with refurbished GPUs (A100 40 GB,
-        V100, RTX 3090 up to RTX PRO 6000 Blackwell), with promotional prices printed next
-        to the list prices. The site says 'All prices are final' without saying whether VAT
-        is included, and does not say in which country each server runs. A collector
-        follows once both are clear.
+        Checked 16 Dec 2026: hourly and monthly prices in euro per server template (A100
+        40 GB from €0.67 an hour, RTX PRO 6000 Blackwell from €2.23, also V100 and
+        gaming cards), with lower weekly and monthly rates next to them. The footer
+        still says only 'All prices are final', without saying whether VAT is included,
+        and the template table does not say where each server runs (single offers name
+        DE-FRA or NL-MST). A collector follows once both are clear.
     evidence:
       - { claim: "Trooper.AI is a product of Media Trooper GmbH, Idstein (HRB 22738, District Court Wiesbaden)", url: "https://www.trooper.ai/imprint" }
       - { claim: "Hourly GPU server prices in euro, servers in the EU and Germany", url: "https://www.trooper.ai/prices" }
@@ -808,9 +821,10 @@ providers:
       status: planned
       source: https://www.hostinger.com/gpu-hosting
       note: >-
-        Hourly GPU prices in USD, excl. VAT (B200, A100 80 GB, L40S, RTX PRO 6000), billed
-        by the hour from prepaid credits. The page does not say in which country the GPUs
-        run ('availability varies by region'), so the index cannot place the prices yet.
+        Checked 16 Dec 2026: hourly GPU prices in USD ("From $7.97/hour" for a B200,
+        H200 $3.58, A100 80 GB $1.61, L40S $1, RTX PRO 6000 $0.73), billed by the hour
+        from prepaid credits. The page still does not say in which country the GPUs run
+        ('availability varies by region'), so the index cannot place the prices yet.
     evidence:
       - { claim: "Hostinger International Limited, 61 Lordou Vyronos, Larnaca, Cyprus", url: "https://www.ripe.net/membership/indices/data/cy.hosting.html" }
       - { claim: "Headquarters in Vilnius; ConHostinger, a private equity company, controls around 30%", url: "https://www.hostinger.com/tutorials/hostinger-faq/" }
@@ -833,9 +847,9 @@ providers:
       status: planned
       source: https://hexabyte.se/en/gpu/
       note: >-
-        Hourly prices in euro or kronor, excl. VAT, for NVIDIA L4 GPU instances in Umeå
-        (from €0.36 per hour), still behind a waitlist. A collector follows when the
-        instances can be ordered.
+        Checked 16 Dec 2026: hourly prices in euro and kronor, excl. VAT, for NVIDIA L4
+        instances in Umeå (l4.gpu1 €0.3555 an hour), every one still marked 'Join the
+        waitlist'. A collector follows when the instances can be ordered.
     evidence:
       - { claim: "NVIDIA L4 instances in Umeå with hourly billing, prices excl. VAT; Hexabyte AB, Kaserngatan 2, Umeå", url: "https://hexabyte.se/en/gpu/" }
 
@@ -856,10 +870,11 @@ providers:
       status: planned
       source: https://www.swissgpu.ch/pricing
       note: >-
-        Prices per hour in CHF, billed by the minute, for bare-metal servers and VMs with
-        RTX GPUs (RTX 3090 up to RTX PRO 6000), but electricity is billed on top at CHF
-        0.30 per kWh, so the hourly price is not the whole price. The index waits for a
-        rule on metered power before reading it.
+        Checked 16 Dec 2026: bare-metal servers with RTX PRO 6000 Blackwell Workstation
+        Edition at CHF 1.53 to 1.80 an hour (the lower rates for prepaid terms), but
+        electricity is metered on top at CHF 0.32 per kWh (about CHF 21.40 per server
+        per 30 days on average, says the page), so the hourly price is not the whole
+        price. The index waits for a rule on metered power before reading it.
     evidence:
       - { claim: "Operated by LongLink Sagl, Cureggia (Lugano), UID CHE-150.642.313", url: "https://www.swissgpu.ch/terms" }
       - { claim: "All servers are hosted in Switzerland, on infrastructure SwissGPU owns and runs itself", url: "https://www.swissgpu.ch/" }
