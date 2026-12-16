@@ -191,3 +191,13 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Una palette `DAY` accanto a `C` in ogni pagina, con gli stessi nomi: inchiostro `#17181D`, testo `#3A3934`, bronzo `#7A5B23` al posto dell'oro, lapislazzuli `#1F4E96` al posto dell'azzurro, arancio `#B8461A`. Nelle sezioni chiare i colori in linea sono tradotti uno a uno; i bottoni e le parti calcolate (catena di controllo, tappe, i sette passi del metodo, versioni, servizi, colonnato della domanda) usano `DAY`. | Contrasto almeno AA anche per i testi piccoli; nessun testo chiaro resta su fondo chiaro (controllato con Playwright su tutte le pagine, a 1440 e 390 px). |
 | Il colonnato della domanda diventa marmo su travertino: colonne accese in marmo con capitelli dorati, spente come colonne fantasma. | Sul chiaro le colonne sembrano costruite e non barre di un grafico. |
 | Barra in alto più opaca (95%), spazio sopra il meandro del piè di pagina, didascalia della Biblioteca di Boullée che va a capo dentro lo schermo su telefono. | Sopra le sezioni chiare la barra trasparente diventava grigia; il meandro toccava il bordo della sezione chiara; su telefono la didascalia usciva a sinistra. |
+
+## 16 dicembre 2026: raccolta affidabile
+
+| Decisione | Perché |
+|---|---|
+| Il lavoro quotidiano parte ogni 3 ore dalle 05:20 UTC; un primo passo guarda il ledger e si ferma se la raccolta di oggi c'è già. | GitHub ha avviato le raccolte da 5 a 20 ore in ritardo (ottobre-dicembre 2026). Il 2 e il 15 dicembre sono rimasti senza dati, il 16 ne ha avuti due. |
+| Il lavoro legge sempre la punta di `main` e fa `git pull --rebase` prima del push. | Un avvio in coda vedeva il ledger vecchio e avrebbe raccolto due volte; un nostro commit durante la raccolta faceva fallire il push. |
+| Se la BCE non risponde, la giornata continua con l'ultimo tasso salvato (come nel weekend; la data del tasso resta su ogni conversione, oltre 6 giorni si rifiuta). | Il 15 novembre un 503 della BCE ha fermato tutta la raccolta. |
+| Una sola issue "Sources failing", riscritta ogni giorno e chiusa quando tutto torna a funzionare. | Il bot apriva una issue nuova al giorno: 40 issue uguali in sei settimane. |
+

@@ -47,7 +47,7 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 - Parametri del metodo in `registry/methodology/`, impostazioni del sito in `site/site.yaml`.
 - Prima di ogni commit: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`.
 - Nessun push se Massimo non lo chiede.
-- Il ledger lo scrive GitHub ogni mattina (05:20 UTC, commit di `compeu-bot`): **prima di lavorare, `git pull`**, e non lanciare `compeu daily` in locale sul ramo main (creerebbe righe in conflitto con quelle del bot).
+- Il ledger lo scrive GitHub una volta per giorno UTC (dalle 05:20, con avvii di riserva ogni 3 ore perché GitHub ritarda o salta gli orari; commit di `compeu-bot`): **prima di lavorare, `git pull`**, e non lanciare `compeu daily` in locale sul ramo main (creerebbe righe in conflitto con quelle del bot).
 - `gh` (GitHub CLI) è in `C:\Program Files\GitHub CLI\gh.exe` e funziona solo dallo strumento PowerShell (il login è nel keyring di Windows).
 
 ## Sito e design

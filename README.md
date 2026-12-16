@@ -67,7 +67,7 @@ site/
   design/            the pages: Claude Design artboards (.dc.html), copied from the canvas
   static/            pictures, fonts (self-hosted), Preact and the page runtime dcrun.js
   templates/         the HTML shell around each page
-.github/workflows/   daily.yml (05:20 UTC collection + deploy), site.yml (deploy on design
+.github/workflows/   daily.yml (one collection per UTC day from 05:20 + deploy), site.yml (deploy on design
                      changes), ci.yml
 ```
 

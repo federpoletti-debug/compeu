@@ -1,11 +1,21 @@
 # Daily collection: read every provider, append to the ledger, publish fixings,
-# rebuild the site. The ledger commit happens before the site deploy, so the
+# rebuild the site. Once per UTC day, however late GitHub starts it. The ledger commit happens before the site deploy, so the
 # published page always matches a commit in the repository.
 name: Daily collection
 
 on:
   schedule:
-    - cron: "20 5 * * *"   # 05:20 UTC every day (the site says so: keep both in sync)
+    # GitHub starts scheduled runs late (hours, in Nov-Dec 2026) and sometimes
+    # drops them. So the job is offered every three hours from 05:20 UTC: the
+    # first run that starts on a UTC day collects; later ones find that day's
+    # run in the ledger and stop after a few seconds.
+    - cron: "20 5 * * *"
+    - cron: "20 8 * * *"
+    - cron: "20 11 * * *"
+    - cron: "20 14 * * *"
+    - cron: "20 17 * * *"
+    - cron: "20 20 * * *"
+    - cron: "20 23 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,13 +29,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      # The branch tip, not the commit the schedule fired on: an earlier run
+      # may have pushed today's collection since.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: ledger/runs.jsonl
+          sparse-checkout-cone-mode: false
+      - id: check
+        run: |
+          today=$(date -u +%F)
+          last=$(tail -n 1 ledger/runs.jsonl | python3 -c 'import json, sys; print(json.load(sys.stdin)["started_at"][:10])')
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
+            echo "Today's collection ($today) is already in the ledger: nothing to do."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   collect:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       SCW_BUCKET: ${{ secrets.SCW_BUCKET }}   # empty unless the European mirror is configured
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
@@ -43,16 +81,30 @@ jobs:
           git config user.email "compeu-bot@users.noreply.github.com"
           git add ledger state
           git diff --cached --quiet || git commit -m "Collection $(date -u +%Y-%m-%d)"
+          # Site edits may have landed on main during the run; the ledger lines
+          # are new files or appends, so they replay cleanly on top.
+          git pull --rebase origin "${{ github.event.repository.default_branch }}"
           git push
 
-      - name: Open an issue when a source keeps failing
+      # One open issue lists the sources failing now: its text is rewritten
+      # each day (no new issue, no notification) and it closes once all read.
+      - name: Keep one issue listing failing sources
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! uv run compeu alerts --streak 2 > alerts.md; then
-            title="Collection failing: $(date -u +%Y-%m-%d)"
-            gh issue create --title "$title" --body-file alerts.md --label collection || \
-            gh issue create --title "$title" --body-file alerts.md
+          title="Sources failing"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number,title \
+                --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if uv run compeu alerts --streak 2 > alerts.md; then
+            if [ -n "$num" ]; then gh issue close "$num"; fi
+          else
+            { echo "Updated $(date -u '+%F %H:%M') UTC by the daily collection."; echo; cat alerts.md; } > body.md
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file body.md
+            else
+              gh issue create --title "$title" --body-file body.md --label collection || \
+              gh issue create --title "$title" --body-file body.md
+            fi
           fi
 
       - name: Build the site

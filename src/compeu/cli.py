@@ -15,6 +15,8 @@ from __future__ import annotations
 import argparse
 import sys
 
+import requests
+
 from . import fx, ledger, registry
 from .http import session, use_system_trust_store
 from .util import utc_now
@@ -35,7 +37,12 @@ def _collect(args) -> int:
 
 
 def _fx(_args) -> int:
-    print(f"ECB: {fx.update(session())} new date(s)")
+    try:
+        print(f"ECB: {fx.update(session())} new date(s)")
+    except requests.RequestException as e:
+        # As on a weekend: prices convert at the latest stored ECB rate, whose
+        # date is kept with each conversion (and refused beyond fx.MAX_GAP_DAYS).
+        print(f"ECB unreachable, using the stored rates: {e}")
     return 0
 
 
