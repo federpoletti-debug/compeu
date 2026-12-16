@@ -16,6 +16,8 @@ from compeu import registry
         ("A100 80GB PCIe", "a100", "pcie"),
         ("A10G", "a10", None),
         ("NVIDIA RTX PRO™ 6000 Blackwell Max-Q", "rtx-pro-6000", None),
+        ("RTX6000-Blackwell", "rtx-pro-6000", None),  # Scaleway, 96 GB
+        ("RTX4500-Blackwell", "rtx-pro-4500", None),  # Scaleway, 32 GB
         ("NVIDIA RTX PRO™ 4000 Blackwell SFF Edition", "rtx-pro-4000", None),
         ("NVIDIA RTX 4000 SFF Ada Generation", "rtx-4000-ada", None),
         ("NVIDIA RTX A4000", "rtx-a4000", None),
