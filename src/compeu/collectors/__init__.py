@@ -11,6 +11,7 @@ from .koyeb import Koyeb
 from .leafcloud import Leafcloud
 from .lyceum import Lyceum
 from .nebius import Nebius
+from .opentelekom import OpenTelekomCloud
 from .ovhcloud import OVHcloud
 from .runpod import RunPod
 from .scaleway import Scaleway
@@ -35,6 +36,7 @@ _ORDER = (
     CloudFerro,
     Evroc,
     Stackit,
+    OpenTelekomCloud,
     AWS,
     Azure,
     RunPod,

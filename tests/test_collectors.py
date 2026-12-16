@@ -653,3 +653,56 @@ def test_stackit_skips_a_price_in_another_currency():
     )
     fetched = Fetched("u", rows)
     assert stackit.Stackit().parse(fetched) == [] and "'$'" in fetched.problems[0]
+
+
+# ---- Open Telekom Cloud (added 16 Dec 2026)
+
+from compeu.collectors import opentelekom  # noqa: E402
+
+
+def _otc(flavor: str, gpus: str, price: str, region: str = "eu-de", **kw) -> dict:
+    base = {
+        "id": f"OTC_{flavor}",
+        "opiFlavour": flavor,
+        "osUnit": "Open Linux",
+        "currency": "EUR",
+        "priceAmount": price,
+        "unit": "h",
+        "additionalText": gpus,
+        "productCategory": "GPU accelerated",
+        "region": region,
+    }
+    return base | kw
+
+
+# Reduced from .../open-telekom-price-api/?serviceName=gpu, 16 Dec 2026.
+OTC_GPU = [
+    _otc("p5s.10xlarge.12", "2 x H100", "10.450000 EUR"),
+    _otc("p5s.10xlarge.12", "2 x H100", "10.890000 EUR", osUnit="Windows"),
+    _otc("p5e.20xlarge.12", "4 x H100 NVL", "23.180000 EUR"),
+    _otc("p3.2xlarge.8", "1 x A100 GPU", "3.350000 EUR", region="eu-nl"),
+    _otc("g7v.2xlarge.8", "1/6 x A40 GPU", "0.696000 EUR"),
+    _otc("ultra", "", "0.000137 EUR", productCategory="Elastic Volume Storage", unit="GB"),
+]
+
+
+def test_open_telekom_reads_linux_prices_of_whole_gpus():
+    rows = opentelekom.extract_rows(OTC_GPU)
+    assert len(rows) == 4  # Windows and storage entries are not read
+    fetched = Fetched("u", rows)
+    offers = opentelekom.OpenTelekomCloud().parse(fetched)
+    got = [(o.region, o.sku, o.gpu_count, str(o.per_gpu_hour())) for o in offers]
+    assert got == [
+        ("eu-de", "p5s.10xlarge.12", 2, "5.225000"),
+        ("eu-de", "p5e.20xlarge.12", 4, "5.795000"),
+        ("eu-nl", "p3.2xlarge.8", 1, "3.350000"),
+    ]  # the sixth of an A40 is left out
+    gpus = [registry.normalize_gpu(o.gpu_raw) for o in offers]
+    assert [(g.model, g.variant) for g in gpus] == [("h100", None), ("h100", "nvl"), ("a100", None)]
+    assert [o.country for o in offers] == ["DE", "DE", "NL"] and fetched.problems == []
+
+
+def test_open_telekom_refuses_a_price_without_its_currency():
+    rows = opentelekom.extract_rows([_otc("p5s.5xlarge.12", "1 x H100", "5.22")])
+    fetched = Fetched("u", rows)
+    assert opentelekom.OpenTelekomCloud().parse(fetched) == [] and fetched.problems

@@ -492,18 +492,26 @@ providers:
       - Deutsche Telekom owns a majority of T-Mobile US, a US company.
     hq: { city: Frankfurt, lat: 50.1109, lon: 8.6821 }
     sites:
-      - { id: eu-de-mag, city: Magdeburg, country: DE, lat: 52.1205, lon: 11.6276 }
-      - { id: eu-de-bie, city: Biere, country: DE, lat: 51.9667, lon: 11.6500 }
+      - { id: eu-de, city: Biere, country: DE, lat: 51.9667, lon: 11.6500 }
+      - { id: eu-nl, city: Amsterdam, country: NL, lat: 52.3676, lon: 4.9041 }
+    locations_note: >-
+      Region eu-de is the twin data centre of Magdeburg and Biere (shown at Biere, the
+      larger site); region eu-nl is in the Amsterdam area.
     collection:
-      method: none
-      status: planned
+      method: api
+      collector: open-telekom-cloud
       source: https://calculator.otc-service.com/en/open-telekom-price-api/
       note: >-
-        Renamed T Cloud Public in 2025. H100 GPUs are offered as the p5s flavours in the
-        eu-de region, but the public price API does not list GPU flavours yet. Collector
-        planned when it does.
+        Renamed T Cloud Public in 2025. Public price API, GPU service: on-demand price per
+        VM-hour in euro of each GPU flavour, with the GPUs in words ("4 x H100", "2 x H100
+        NVL", "1 x A100 GPU"), regions eu-de and eu-nl. Only the "Open Linux" prices are
+        read (other systems add a licence); fractions of a card (g7v, 1/6 of an A40) are
+        left out. GPU flavours, among them the H100 (p5s) and H100 NVL (p5e), appeared in
+        the API by 16 Dec 2026.
     evidence:
       - { claim: "Open Telekom Cloud is run by T-Systems, part of Deutsche Telekom", url: "https://en.wikipedia.org/wiki/T-Systems" }
+      - { claim: "GPU flavours with hourly prices in euro per region, e.g. p5s.5xlarge.12 with 1 x H100 at 5.22 EUR per hour in eu-de", url: "https://calculator.otc-service.com/en/open-telekom-price-api/?serviceName=gpu" }
+      - { claim: "The Amsterdam region mirrors the twin-core data centres of Biere and Magdeburg", url: "https://www.telekom.com/en/newsroom/latest-updates/news/2021/6/open-telekom-cloud-grows-new-amsterdam-location" }
 
   - id: swisscom
     name: Swisscom
