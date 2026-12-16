@@ -14,6 +14,18 @@ the EU or Switzerland, out of reach of the US CLOUD Act), and publishes:
 No price is ever estimated, interpolated or carried forward. When there is not enough
 fresh data, the index says so.
 
+## Why now
+
+AI is now part of daily work: in 2026 one EU company in three used it, and seven large
+companies in ten ([Eurostat, 15 December 2026](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2)).
+Every AI task runs on a GPU, and most AI computing now serves models at work rather than
+training ([Deloitte, TMT Predictions 2026](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/compute-power-ai.html),
+a forecast). When the data is about clients, patients or money, that GPU must answer to
+European or Swiss law: among EU companies that held back from AI, 55% cite data protection
+([Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises)).
+CompEU is a broker for that compute: it brings three to five offers from the clouds that
+Europe controls, and the provider pays the fee. The daily index is its public record.
+
 ## The site
 
 The pages are designed in Claude Design and the site runs those designs as they are:
@@ -24,10 +36,13 @@ and push: the Site workflow publishes it.
 
 | Page | Address |
 |---|---|
-| Home: today's index and the 3D map first, then the board, the record, every quote, how it works, the ledger | `/` |
-| Why sovereignty | `/why/` |
+| Home: the offer, why now, where to rent, how it works, the record, the road, request offers | `/` |
+| How it works: the market, the sovereignty dossier, the fee | `/how-it-works/` |
+| Why sovereignty: demand, dependence, reach, control | `/why/` |
 | Every fixing, its history and the raw prices | `/fixings/` |
 | Method and rules | `/methodology/` |
+| Partners | `/partners/` |
+| Free compute: public GPU programmes | `/free-compute/` |
 | Data files (JSON, CSV) | `/data/` |
 
 ## How it works

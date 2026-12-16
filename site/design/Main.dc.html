@@ -157,10 +157,66 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </div>
 
+<section id="demand" aria-labelledby="demand-title" style="padding: {{L.sec}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.demCols}}; gap: 44px 64px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · Why now</p>
+<h2 id="demand-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">AI is now part of daily work. <em style="font-style: italic; font-weight: 500; color: #8FBCF3">Sensitive data needs sovereign compute.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Every AI task runs on a GPU. When the data is about clients, patients or money, that GPU must answer to European or Swiss law. That is the demand we serve.</p>
+<ol aria-label="From daily AI to sovereign compute" style="list-style: none; margin: 4px 0 0; padding: 0; border-left: 1px solid #9C7F45">
+<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 4px 20px; align-items: baseline; padding: 14px 0 14px 22px">
+<span aria-hidden="true" style="position: absolute; left: -4px; top: 25px; width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg)"></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Companies</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #EEE8DC; white-space: nowrap">1 in 3</span></span>
+<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">EU companies used AI in 2026, up from about 1 in 7 in 2024. Among large companies, 7 in 10.</span>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 4px 20px; align-items: baseline; padding: 14px 0 14px 22px">
+<span aria-hidden="true" style="position: absolute; left: -4px; top: 25px; width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg)"></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Compute</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #EEE8DC; white-space: nowrap">2/3</span></span>
+<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">of AI computing in 2026 is forecast to be inference: models at work, not in training.</span>
+</li>
+<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 4px 20px; align-items: baseline; padding: 14px 0 14px 22px">
+<span aria-hidden="true" style="position: absolute; left: -4px; top: 25px; width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg)"></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Sovereignty</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #8FBCF3; white-space: nowrap">55%</span></span>
+<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">of EU companies that held back from AI cite data protection and privacy.</span>
+</li>
+</ol>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8C8678">Sources: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 15 December 2026</a> · <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">Eurostat, AI in enterprises</a> · <a href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/compute-power-ai.html">Deloitte, TMT Predictions 2026</a>, a forecast.</p>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div aria-live="polite" style="display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.demBig}}; line-height: 1; color: #EEE8DC; font-variant-numeric: tabular-nums">{{dem.val}}</span><span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3; max-width: 24em">{{dem.text}}</span></div>
+<div ref="{{setDemand}}">
+<div style="height: 10px; background: #C9A55C; margin: 0 -1.5%; opacity: 0.85"></div>
+<div style="height: 38px; border-left: 1px solid #9C7F45; border-right: 1px solid #9C7F45; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3em; color: #E2C27D; overflow: hidden; white-space: nowrap">{{dem.title}}</div>
+<div style="height: 6px; background: #9C7F45"></div>
+<div role="img" aria-label="{{dem.aria}}" style="display: flex; gap: {{L.demGap}}; align-items: stretch; height: {{L.demColH}}; padding: 0 1.2%">
+<sc-for list="{{dem.cols}}" as="c" hint-placeholder-count="20">
+<div class="rise" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; animation: {{c.anim}}">
+<div style="width: 116%; height: 6px; background: {{c.capT}}; flex: none"></div>
+<div style="width: 100%; height: 6px; background: {{c.echT}}; border-radius: 0 0 50% 50%; flex: none"></div>
+<div style="flex: 1; width: 80%; background: {{c.shaft}}"></div>
+<div style="width: 100%; height: 5px; background: {{c.echB}}; border-radius: 3px; flex: none"></div>
+<div style="width: 114%; height: 5px; background: {{c.capB}}; flex: none"></div>
+</div>
+</sc-for>
+</div>
+<div style="height: 9px; background: #2C3140; margin: 0 -1%"></div>
+<div style="height: 9px; background: #232733; margin: 0 -2%"></div>
+<div style="height: 9px; background: #1A1D26; margin: 0 -3%"></div>
+</div>
+<div role="group" aria-label="Year" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<sc-for list="{{dem.years}}" as="y" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{y.pressed}}" onClick="{{y.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; min-height: 38px; padding: 7px 14px; background: {{y.bg}}; color: {{y.fg}}; border: 1px solid {{y.bd}}" style-hover="border-color: #EEE8DC">{{y.label}}</button>
+</sc-for>
+</div>
+<figcaption style="font-size: 13.5px; line-height: 1.55; color: #8C8678">{{dem.cap}} Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">Eurostat</a>.</figcaption>
+</figure>
+</div>
+</section>
+
 <section id="atlas" aria-labelledby="map-title" style="position: relative; padding-top: {{L.sec}}">
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 {{L.gutter}}; display: flex; flex-direction: {{L.twoCol}}; justify-content: space-between; align-items: {{L.mapHeadAlign}}; gap: 18px 40px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · Where to rent</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · Where to rent</p>
 <h2 id="map-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Where Europe’s AI compute lives.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">{{mp.lede}}</p>
 </div>
@@ -341,7 +397,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Andrea Palladio, Villa La Rotonda, Vicenza, 1567–1592: a portico on every side.</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · How it works</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · How it works</p>
 <h2 id="how-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Four porticos, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">one contract.</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Palladio gave his villa a portico on every side. Your request passes through four.</p>
 <ol style="list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #2C3140">
@@ -371,7 +427,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="position: relative; padding: 0 {{L.gutter}}; margin-top: {{L.libPull}}">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 800px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · The record</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · The record</p>
 <h2 id="ledger-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Every price kept, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">like a book on a shelf.</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{rec.msgColor}}">{{rec.msg}}</p>
 </div>
@@ -407,7 +463,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section id="road" aria-labelledby="road-title" style="padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.roadCols}}; gap: 28px 64px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · The road ahead</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · The road ahead</p>
 <h2 id="road-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">From one contract <em style="font-style: italic; font-weight: 500; color: #8FBCF3">to a market.</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Three openings, one after the other. Each opens only when the one before has proved itself.</p>
 <div role="group" aria-label="Phases" style="display: flex; flex-direction: column; gap: 8px">
@@ -438,7 +494,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section id="contact" aria-labelledby="contact-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
 <div style="max-width: 860px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; padding: 56px clamp(22px, 5vw, 64px) 50px; border: 1px solid rgba(201,165,92,0.45)">
 <span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Request offers</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VI · Request offers</p>
 <h2 id="contact-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Tell us what your AI needs.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; max-width: 30em">GPUs or a private AI platform, for 3 to 36 months. Three to five offers within 48 working hours, free for you.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px">
@@ -468,7 +524,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <rect x="21.5" y="10.5" width="4" height="15.5" fill="#EEE8DC"></rect>
 <rect x="3" y="27" width="26" height="2.5" fill="#EEE8DC"></rect>
 </svg><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: #EEE8DC">Comp<span style="font-style: italic; color: #8FBCF3">EU</span></span></span>
-<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">The broker for AI compute that Europe controls: checked providers, offers priced against a public daily index.</span>
+<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">AI is becoming daily work. We broker the compute that Europe controls: checked providers, offers priced against a public daily index.</span>
 </div>
 <nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pages</span>
@@ -509,6 +565,13 @@ const C = {
   gold: '#C9A55C', goldL: '#E2C27D', goldD: '#9C7F45',
   sov: '#3987E5', sovL: '#8FBCF3', us: '#D95926', usL: '#F2A37F', ref: '#8C8678',
 };
+// I · Why now: share of EU enterprises with 10 or more staff that used AI (Eurostat).
+const DEM = [
+  { id: '2024', label: '2024', v: 13.5, text: 'of EU companies with 10 or more staff used AI in 2024.' },
+  { id: '2025', label: '2025', v: 20.0, text: 'of EU companies with 10 or more staff used AI in 2025.' },
+  { id: '2026', label: '2026', v: 32.5, text: 'of EU companies with 10 or more staff used AI in 2026.' },
+  { id: 'large', label: 'Large firms, 2026', v: 70.8, text: 'of large EU companies, with 250 staff or more, used AI in 2026.' },
+];
 const SERIF = "'Cormorant Garamond', Garamond, Georgia, serif";
 const SANS = "'Geist', 'Helvetica Neue', Arial, sans-serif";
 const MONO = "'Geist Mono', ui-monospace, Consolas, monospace";
@@ -1776,6 +1839,7 @@ class Component extends DCLogic {
       w: 1440, menu: false, gpu: 'h100', mapMode: 'price', mapSel: null,
       altered: false, altHash: null, verified: 0,
       vData: false, vAspect: 0.9, vHover: null, step: 0, phase: 1, phaseHover: null, serAspect: 1.3,
+      demYear: '2026', demSeen: false,
     };
     this.setRoot = rootRef(this);
     this.view = { az: -0.12, pol: 0.97, dist: 6.4, tx: 0.2, tz: -0.45 };
@@ -1807,9 +1871,34 @@ class Component extends DCLogic {
     clearInterval(this.cycle);
     for (const m of [this.venus, this.rot, this.ser, this.lib]) if (m) m.stop();
     if (this.rro) this.rro.disconnect();
+    if (this.demIO) this.demIO.disconnect();
+    if (this.demT) this.demT.forEach(clearTimeout);
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
+
+  // I · Why now: the colonnade replays 2024, 2025 and 2026 the first time it scrolls into view.
+  setDemand = (el) => {
+    if (this.demIO) this.demIO.disconnect();
+    if (!el || this.state.demSeen) return;
+    this.demIO = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      this.demIO.disconnect();
+      if (this.calm()) { this.setState({ demSeen: true }); return; }
+      this.setState({ demSeen: true, demYear: '2024' });
+      this.demT = [
+        setTimeout(() => this.setState({ demYear: '2025' }), 1400),
+        setTimeout(() => this.setState({ demYear: '2026' }), 2800),
+      ];
+    }, { threshold: 0.35 });
+    this.demIO.observe(el);
+  };
+
+  pickDemand(id) {
+    if (this.demT) this.demT.forEach(clearTimeout);
+    this.demT = null;
+    this.setState({ demYear: id, demSeen: true });
+  }
 
   keepAspect(key, a) { if (Math.abs(a - this.state[key]) > 0.005) this.setState({ [key]: a }); }
 
@@ -2482,6 +2571,11 @@ class Component extends DCLogic {
       libH: phone ? '340px' : narrow ? '460px' : '600px',
       libPull: phone ? '-30px' : '-90px',
       tabletDir: narrow ? 'column' : 'row',
+      demCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 6fr)',
+      demColH: phone ? '170px' : narrow ? '240px' : '300px',
+      demGap: phone ? '3px' : narrow ? '6px' : '9px',
+      demBig: phone ? '52px' : '66px',
+      demChainCols: phone ? 'minmax(0, 1fr)' : 'minmax(0, 128px) minmax(0, 1fr)',
     };
 
     // Hero: the chosen GPU's fixing, against the US hyperscalers.
@@ -2657,10 +2751,41 @@ class Component extends DCLogic {
       plain: contactEmail ? 'mailto:' + contactEmail : 'Service.dc.html#request',
     };
 
+    // I · Why now: twenty columns, each 5% of EU companies; lit columns use AI.
+    const dy = DEM.find((d) => d.id === s.demYear) || DEM[2];
+    const marble = 'linear-gradient(90deg, #4A463C 0%, #B9B2A3 30%, #F4EFE6 52%, #BDB6A7 70%, #4E4A40 100%)';
+    const unlit = 'linear-gradient(90deg, #101218 0%, #1B1E27 30%, #262A35 52%, #1C1F28 70%, #111319 100%)';
+    const flutes = 'repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 3px, rgba(0,0,0,0.26) 3px 4px)';
+    const still = this.calm() || !s.demSeen;
+    const dem = {
+      val: dy.v.toFixed(1) + '%',
+      text: dy.text,
+      title: dy.id === 'large' ? 'Large companies using AI' : 'Companies using AI',
+      cap: 'Each column is 5% of ' + (dy.id === 'large' ? 'large EU companies' : 'EU companies with 10 or more staff') + '; a lit column uses AI.',
+      aria: dy.v.toFixed(1) + '% ' + dy.text,
+      years: DEM.map((d) => ({
+        key: d.id, label: d.label, pressed: d.id === dy.id ? 'true' : 'false',
+        bg: d.id === dy.id ? C.ink : 'transparent', fg: d.id === dy.id ? C.bg : C.text, bd: d.id === dy.id ? C.ink : C.line3,
+        pick: () => this.pickDemand(d.id),
+      })),
+      cols: Array.from({ length: 20 }, (_, i) => {
+        const f = clamp(dy.v / 5 - i, 0, 1), on = f > 0, full = f > 0.999;
+        const cut = (f * 100).toFixed(1) + '%';
+        const veil = full ? '' : 'linear-gradient(to top, rgba(0,0,0,0) ' + cut + ', rgba(12,14,19,0.88) ' + cut + '), ';
+        return {
+          key: on ? dy.id + '-' + i : 'off-' + i,
+          shaft: flutes + ', ' + (on ? veil + marble : unlit),
+          capT: full ? C.gold : C.line2, echT: full ? '#6E5A33' : '#1E222C',
+          capB: on ? C.gold : C.line2, echB: on ? '#6E5A33' : '#1E222C',
+          anim: on && !still ? 'rise 0.9s cubic-bezier(.2,.8,.2,1) ' + (i * 0.045).toFixed(2) + 's both' : 'none',
+        };
+      }),
+    };
+
     return {
       ...base, L,
       setVenus: this.setVenus, setMap: this.setMap, setRotonda: this.setRotonda, setSerliana: this.setSerliana,
-      setLibrary: this.setLibrary,
+      setLibrary: this.setLibrary, setDemand: this.setDemand, dem,
       hero, tab, vn, how, road, mp, rec, contact,
       more: { nFix: D.nFix, obs: D.obs.toLocaleString('en-GB'), providers: D.providers.length },
       facts: {

@@ -536,8 +536,9 @@ PAGES = [
     (
         "Main.dc.html",
         "",
-        "CompEU, the broker for sovereign AI compute: three to five offers from GPU clouds "
-        "that Europe controls, checked and priced against a public daily index.",
+        "CompEU, the broker for sovereign AI compute. AI is now part of daily work; when the "
+        "data is sensitive, it must run on GPU clouds that Europe controls. Three to five "
+        "checked offers, priced against a public daily index.",
     ),
     (
         "Service.dc.html",
@@ -548,8 +549,8 @@ PAGES = [
     (
         "Why.dc.html",
         "why/",
-        "Why European AI needs compute that Europe controls: who owns the cloud, how far US "
-        "law reaches, and five questions to ask any provider.",
+        "Why European AI needs compute that Europe controls: one EU company in three now uses AI, "
+        "its data goes where the cloud's owner answers, and five questions to ask any provider.",
     ),
     (
         "Index.dc.html",
