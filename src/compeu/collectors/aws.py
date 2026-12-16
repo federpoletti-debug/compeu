@@ -30,6 +30,8 @@ INDEX_URL = f"{BASE}/offers/v1.0/aws/AmazonEC2/current/region_index.json"
 OTHER_PARTITION = {"eusc-de-east-1"}
 
 # Instance family -> GPU name. GPU count comes from AWS's own "GPU" column.
+# g7, g7e and gr6 from https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html
+# (checked 16 Dec 2026), which gives the same GPU counts as the price list.
 FAMILY_GPU = {
     "p4d": "A100 40GB SXM",
     "p4de": "A100 80GB SXM",
@@ -41,11 +43,16 @@ FAMILY_GPU = {
     "p6e-gb200": "GB200",
     "g6e": "L40S",
     "g6": "L4",
+    "gr6": "L4",
+    "g7": "RTX PRO 4500",
+    "g7e": "RTX PRO 6000 Server",
     "g5": "A10G",
     "g4dn": "T4",
     "p3": "V100 SXM",
     "p3dn": "V100 SXM",
 }
+# Fractions of an L4 (0.125 to 0.5 GPU per instance): known, deliberately skipped.
+FRACTIONAL_FAMILIES = {"g6f", "gr6f"}
 KEEP_COLUMNS = (
     "SKU",
     "Instance Type",
@@ -160,6 +167,8 @@ class AWS:
         offers, unmapped = [], set()
         for row in fetched.records:
             itype = row["Instance Type"]
+            if _family(itype) in FRACTIONAL_FAMILIES or not row["GPU"].isdigit():
+                continue  # a fraction of a GPU
             gpu = FAMILY_GPU.get(_family(itype))
             if gpu is None:
                 unmapped.add(_family(itype))

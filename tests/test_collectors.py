@@ -706,3 +706,46 @@ def test_open_telekom_refuses_a_price_without_its_currency():
     rows = opentelekom.extract_rows([_otc("p5s.5xlarge.12", "1 x H100", "5.22")])
     fetched = Fetched("u", rows)
     assert opentelekom.OpenTelekomCloud().parse(fetched) == [] and fetched.problems
+
+
+# ---- Azure and AWS sizes mapped from the providers' size pages (16 Dec 2026)
+
+
+def test_azure_rtx_pro_6000_whole_gpus_and_fractions():
+    base = {
+        "armSkuName": "Standard_NC288ds_xl_RTXPRO6000BSE_v6",
+        "retailPrice": 20.0,
+        "currencyCode": "USD",
+        "meterName": "NC288ds xl RTXPRO6000BSE v6",
+        "armRegionName": "westeurope",
+        "productName": "Virtual Machines NC RTXPRO6000BSE v6 Series",
+        "unitOfMeasure": "1 Hour",
+        "type": "Consumption",
+    }
+    quarter = dict(base, armSkuName="Standard_NC36ds_xl_RTXPRO6000BSE_v6")
+    v710 = dict(base, armSkuName="Standard_NV24ads_V710_v5")
+    f = Fetched("u", [base, quarter, v710])
+    [o] = azure.Azure().parse(f)
+    assert (o.gpu_count, o.per_gpu_hour()) == (2, Decimal("10"))
+    assert registry.normalize_gpu(o.gpu_raw).model == "rtx-pro-6000"
+    assert f.problems == []  # the quarter GPU and the V710 are known and skipped
+
+
+def test_aws_new_families_and_fractions():
+    row = dict.fromkeys(aws.KEEP_COLUMNS, "")
+    row.update(
+        {
+            "Instance Type": "g7e.12xlarge",
+            "PricePerUnit": "8.0",
+            "Currency": "USD",
+            "GPU": "2",
+            "Region Code": "eu-north-1",
+        }
+    )
+    fraction = dict(row, **{"Instance Type": "g6f.large", "GPU": "0.125"})
+    small = dict(row, **{"Instance Type": "g7.2xlarge", "GPU": "1"})
+    f = Fetched("u", [row, fraction, small])
+    offers = aws.AWS().parse(f)
+    got = [(o.sku, o.gpu_count, registry.normalize_gpu(o.gpu_raw).model) for o in offers]
+    assert got == [("g7e.12xlarge", 2, "rtx-pro-6000"), ("g7.2xlarge", 1, "rtx-pro-4500")]
+    assert f.problems == []

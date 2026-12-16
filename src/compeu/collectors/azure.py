@@ -57,11 +57,21 @@ SKU_GPUS: dict[str, tuple[str, int]] = {
     "Standard_NV36ads_A10_v5": ("A10", 1),
     "Standard_NV36adms_A10_v5": ("A10", 1),
     "Standard_NV72ads_A10_v5": ("A10", 2),
+    # https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series
+    # (checked 16 Dec 2026): whole GPUs only in the 144 and 288 vCPU sizes.
+    "Standard_NC144ds_xl_RTXPRO6000BSE_v6": ("RTX PRO 6000 Blackwell Server", 1),
+    "Standard_NC288ds_xl_RTXPRO6000BSE_v6": ("RTX PRO 6000 Blackwell Server", 2),
+    "Standard_NC144lds_xl_RTXPRO6000BSE_v6": ("RTX PRO 6000 Blackwell Server", 1),
+    "Standard_NC288lds_xl_RTXPRO6000BSE_v6": ("RTX PRO 6000 Blackwell Server", 2),
 }
 GPU_SKU = re.compile(r"^Standard_N[CDV]")
 # Sizes with a fraction of a GPU, or retired graphics GPUs: known, deliberately skipped.
+# RTX PRO 6000 BSE v6 with 24 to 72 vCPUs: a quarter or a half of a GPU. NVads V710 v5:
+# AMD Radeon Pro V710 graphics GPUs for virtual desktops, not AI compute (and a fraction
+# below 24 vCPUs), per the nvadsv710-v5-series size page.
 FRACTIONAL_OR_LEGACY = re.compile(
-    r"^Standard_(NV(6|12|18)ad[m]?s_A10_v5|NV\d+as_v4|NV\d+s_v3|NV?C?\d+r?_Promo|NG\d+|NV\d+$|NC\d+r?$|NC\d+r?s_v[23])"
+    r"^Standard_(NC(24|36|72)l?ds_xl_RTXPRO6000BSE_v6|NV\d+adm?s_V710_v5|"
+    r"NV(6|12|18)ad[m]?s_A10_v5|NV\d+as_v4|NV\d+s_v3|NV?C?\d+r?_Promo|NG\d+|NV\d+$|NC\d+r?$|NC\d+r?s_v[23])"
 )
 
 
