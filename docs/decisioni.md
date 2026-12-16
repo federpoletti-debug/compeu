@@ -201,3 +201,12 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Se la BCE non risponde, la giornata continua con l'ultimo tasso salvato (come nel weekend; la data del tasso resta su ogni conversione, oltre 6 giorni si rifiuta). | Il 15 novembre un 503 della BCE ha fermato tutta la raccolta. |
 | Una sola issue "Sources failing", riscritta ogni giorno e chiusa quando tutto torna a funzionare. | Il bot apriva una issue nuova al giorno: 40 issue uguali in sei settimane. |
 
+## 16 dicembre 2026 (sera): tutto scuro, ologrammi su proiettore, testi corti
+
+| Decisione | Perché |
+|---|---|
+| Tolte le sezioni chiare color travertino: il sito torna tutto scuro. | A Massimo il design non piaceva; gli ologrammi rendono solo sul buio. |
+| Motore degli ologrammi v2, uguale in tutte le pagine: punti con alone, linee di proiezione, lato lontano più scuro e blu, base-proiettore con anelli e particelle che salgono, la forma "stampata" dal basso, parallasse col mouse, onda di luce al clic. | Richiesta: ologrammi 3D, interattivi, classici, "esteticamente incredibili". Le pagine chiamano le stesse funzioni con le stesse opzioni: nulla si rompe. |
+| Testi tagliati su tutte le pagine (titolo, una riga, numeri). Tolta dalla home la sezione sulla roadmap. | "Troppe scritte esplicite del progetto", "scritte troppo lunghe". La roadmap è un piano interno, non serve al cliente. |
+| Riferimenti classici resi leggibili: didascalie in stile museo; venti latini della bussola diventati N, NE, E...; anni romani in cifre; Bodin tradotto in una frase. | "Il riferimento classico all'Europa non si capisce". |
+
