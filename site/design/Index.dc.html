@@ -422,7 +422,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </li>
 </sc-for>
 </ul>
-<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #8C8678">Also read: euro rates from the <a href="https://data.ecb.europa.eu/" target="_blank" rel="noopener" style="color: #C8C1B3">ECB</a> ({{src.fx}}), AI use from <a href="https://ec.europa.eu/eurostat/" target="_blank" rel="noopener" style="color: #C8C1B3">Eurostat</a>, owners and sites from the <a href="https://github.com/federpoletti-debug/compeu/blob/main/registry/providers.yaml" target="_blank" rel="noopener" style="color: #C8C1B3">CompEU registry</a> ({{src.reg}} clouds). A source not read has no price that day: never filled in.</p>
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #8C8678">Also read: <a href="https://data.ecb.europa.eu/" target="_blank" rel="noopener" style="color: #C8C1B3">ECB</a> euro rates ({{src.fx}}), <a href="https://ec.europa.eu/eurostat/" target="_blank" rel="noopener" style="color: #C8C1B3">Eurostat</a> AI use, the <a href="https://github.com/federpoletti-debug/compeu/blob/main/registry/providers.yaml" target="_blank" rel="noopener" style="color: #C8C1B3">CompEU registry</a> of {{src.reg}} clouds. A source not read has no price that day: never filled in.</p>
 </div>
 </section>
 
@@ -2523,9 +2523,9 @@ class Component extends DCLogic {
     const srcOk = srcList.filter((p) => p.lr === 'ok').length;
     const WHY_FAILED = { changed: 'the page changed', blocked: 'the site blocks our robot', down: 'no answer' };
     const src = {
-      line: srcOk + ' of ' + srcList.length + ' price sources read on the last run (' + health.last + '), each straight from the provider: its API or its price page.',
+      line: srcOk + ' of ' + srcList.length + ' sources read on ' + health.last + '. Each straight from the provider.',
       cols: phone ? 'minmax(0, 1fr)' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
-      fx: D.usd ? 'rate of ' + dayShort(D.usd[1]) : 'latest rate',
+      fx: D.usd ? dayShort(D.usd[1]) : 'latest',
       reg: D.providers.length,
       items: srcList.map((p) => {
         const ok = p.lr === 'ok';
