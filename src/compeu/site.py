@@ -70,8 +70,12 @@ def _health(runs: list[dict]) -> dict[str, dict]:
                 h["notes"] = res.get("problems_total", 0)
                 h["source_version"] = res.get("source_version")
             else:
+                if not h["failed_streak"]:
+                    h["failing_since"] = r["started_at"]
                 h["failed_streak"] += 1
                 h["last_error"] = res.get("error")
+            if res["status"] == "ok":
+                h.pop("failing_since", None)
     return out
 
 
@@ -393,6 +397,10 @@ def _provider(p: dict, decided: dict) -> dict:
         "us": ctl.get("country") == "US",
         "ok": (h.get("last_ok") or "")[:16].replace("T", " ") or None,
         "offers": h.get("offers"),
+        # the last collection: read or not, and since when a failing source has failed
+        "lr": h.get("last_status"),
+        "fail": (h.get("failing_since") or "")[:10] or None,
+        "fw": None if h.get("last_status") in (None, "ok") else _why_failed(h.get("last_error")),
         "global": p["scope"] == "global",
         "nsites": len(p["sites"]),
         "ev": [[e["claim"], e["url"]] for e in p["evidence"]],
@@ -432,6 +440,16 @@ def index_days(fixes: list[dict]) -> dict[str, list]:
             ]
         )
     return dict(days)
+
+
+def _why_failed(err: str | None) -> str:
+    """Why a source was not read, in one word for the page: changed, blocked or down."""
+    e = (err or "").lower()
+    if "no price could be read" in e or "no gpu price" in e:
+        return "changed"
+    if "403" in e or "cloudflare" in e or "forbidden" in e:
+        return "blocked"
+    return "down"
 
 
 def design_data(data: dict) -> dict:

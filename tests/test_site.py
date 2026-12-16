@@ -154,3 +154,41 @@ def test_provider_labels_are_published_only_with_their_proof():
     assert site._provider(p, {})["lab"] == [["ISO 27001", "GPU cloud", "https://example.org/cert"]]
     del p["labels"]
     assert site._provider(p, {})["lab"] == []
+
+
+def test_failing_source_is_dated_and_explained():
+    from compeu.site import _health, _why_failed
+
+    runs = [
+        {
+            "started_at": "2026-11-01T10:00:00Z",
+            "results": [{"provider": "x", "status": "ok", "offers": 4}],
+        },
+        {
+            "started_at": "2026-11-02T10:00:00Z",
+            "results": [
+                {
+                    "provider": "x",
+                    "status": "failed",
+                    "error": "RuntimeError: the source answered but no price could be read",
+                }
+            ],
+        },
+        {
+            "started_at": "2026-11-03T10:00:00Z",
+            "results": [{"provider": "x", "status": "failed", "error": "HTTP 403"}],
+        },
+    ]
+    h = _health(runs)["x"]
+    assert h["failing_since"] == "2026-11-02T10:00:00Z"
+    assert h["last_ok"] == "2026-11-01T10:00:00Z"
+    assert _why_failed("RuntimeError: the source answered but no price could be read") == "changed"
+    assert _why_failed("403 Client Error: Forbidden") == "blocked"
+    assert _why_failed("ReadTimeout") == "down"
+    runs.append(
+        {
+            "started_at": "2026-11-04T10:00:00Z",
+            "results": [{"provider": "x", "status": "ok", "offers": 5}],
+        }
+    )
+    assert "failing_since" not in _health(runs)["x"]
