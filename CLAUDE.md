@@ -67,6 +67,7 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 - Dal 27 ottobre: contatto vero (`poletf@usi.ch`, in `site.yaml`) al posto di [CONTACT EMAIL]; `site.yaml` ha anche `custom_domain` (vuoto), che quando è pieno scrive da solo `dist/CNAME` e cambia ovunque il base URL.
 - Dal 15 dicembre: il sito presenta il broker. Pagine nuove How it works (Mercato di Traiano interattivo: GPU, regione, shortlist, email di richiesta), Partners (Stoà di Attalo, una colonna per fornitore) e Free compute (Pantheon; programmi EuroHPC, HEARTS, IT4LIA). Profili con paesi dei data centre e certificazioni dal campo `labels` del registro (vuoto finché non c'è una prova). Dettagli in `docs/decisioni.md`.
 - Dal 16 dicembre: la tesi della domanda è in ogni pagina (Home "I · Why now" con il colonnato interattivo dei dati Eurostat, Why "I · Demand", frasi brevi nelle altre pagine e nel piè di pagina). Dettagli in `docs/decisioni.md`.
+- Dal 16 dicembre il sito alterna notte e giorno: ologrammi sul buio, testo e numeri su sezioni chiare color travertino (classe `day`, palette `DAY` accanto a `C` in ogni pagina). Una sezione nuova senza ologramma può essere chiara: colori da `DAY`, mai testo chiaro su fondo chiaro.
 
 ## Prossimi passi
 
