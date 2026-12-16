@@ -595,3 +595,61 @@ def test_evroc_joins_api_prices_with_documented_gpu_counts():
 def test_evroc_without_the_docs_table_records_nothing():
     rows, problems = evroc.extract_rows(EVROC_PRICES, evroc.gpu_profiles("moved"))
     assert rows == [] and len(problems) == 3
+
+
+# ---- STACKIT (added 16 Dec 2026)
+
+from compeu.collectors import stackit  # noqa: E402
+
+
+def _st(name: str, flavor: str | None, price: str, **kw) -> dict:
+    base = {
+        "name": name,
+        "region": "eu01",
+        "category": "Compute Engine GPU",
+        "unit": "Hours",
+        "price": price,
+        "currency": "€",
+        "deprecated": "No",
+        "maturityModelState": "ga",
+        "attributes": {"flavor": flavor, "hardware": "GPU"},
+    }
+    return base | kw
+
+
+# Reduced from https://pim.api.stackit.cloud/v1/skus, 16 Dec 2026 (the last entry made up).
+STACKIT_SKUS = [
+    _st("Server-c1.2-EU01", "c1.2", "0.0702", category="Compute Engine"),
+    _st("GPU Server-n1.28d.g2-EU01", "n1.28d.g2", "5.31616666667"),
+    _st("GPU Server-n2.14d.g1-EU01", "n2.14d.g1", "1.74290277778"),
+    _st("GPU Server-n3.104d.g8-EU01", "n3.104d.g8", "64.33080555556"),
+    _st("GPU Server-n3.14d.g1-EU01", "n3.14d.g1", "8.04134722222", deprecated="Yes"),
+    _st("GPU Server-n4.14d.g1-EU01", "n4.14d.g1", "9.0"),
+]
+
+
+def test_stackit_reads_gpu_flavours_with_documented_generations():
+    rows = stackit.extract_rows(STACKIT_SKUS)
+    assert len(rows) == 5  # the CPU server is not a GPU entry
+    fetched = Fetched("u", rows)
+    offers = stackit.Stackit().parse(fetched)
+    got = [(o.sku, o.gpu_count, str(o.per_gpu_hour())) for o in offers]
+    assert got == [
+        ("n1.28d.g2", 2, "2.658083333335"),
+        ("n2.14d.g1", 1, "1.74290277778"),
+        ("n3.104d.g8", 8, "8.041350694445"),
+    ]  # the deprecated flavour is skipped, the undocumented generation reported
+    models = [registry.normalize_gpu(o.gpu_raw).model for o in offers]
+    assert models == ["a100", "l40s", "h100"]
+    assert all(o.currency == "EUR" and o.country == "DE" and o.region == "eu01" for o in offers)
+    assert fetched.problems == [
+        "GPU Server-n4.14d.g1-EU01: GPU of flavour 'n4.14d.g1' not documented"
+    ]
+
+
+def test_stackit_skips_a_price_in_another_currency():
+    rows = stackit.extract_rows(
+        [_st("GPU Server-n2.14d.g1-EU01", "n2.14d.g1", "1.9", currency="$")]
+    )
+    fetched = Fetched("u", rows)
+    assert stackit.Stackit().parse(fetched) == [] and "'$'" in fetched.problems[0]

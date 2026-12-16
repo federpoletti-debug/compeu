@@ -15,6 +15,7 @@ from .ovhcloud import OVHcloud
 from .runpod import RunPod
 from .scaleway import Scaleway
 from .seeweb import Seeweb
+from .stackit import Stackit
 from .upcloud import UpCloud
 from .verda import Verda
 
@@ -33,6 +34,7 @@ _ORDER = (
     Koyeb,
     CloudFerro,
     Evroc,
+    Stackit,
     AWS,
     Azure,
     RunPod,

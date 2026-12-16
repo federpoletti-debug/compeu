@@ -457,19 +457,28 @@ providers:
       country: DE
       extraterritorial_law: false
     hq: { city: Neckarsulm, lat: 49.1912, lon: 9.2253 }
-    sites: []
-    locations_note: Data centres in Germany.
+    sites:
+      - { id: eu01, city: Heilbronn, country: DE, lat: 49.1427, lon: 9.2109 }
+    locations_note: Data centres in Germany and Austria; GPU servers in region eu01 (Heilbronn).
     collection:
-      method: none
-      status: planned
+      method: api
+      collector: stackit
       source: https://stackit.com/en/prices/cloud
       note: >-
-        Its public price list (PDF) gives the hourly price of each GPU server flavour
-        (n1, n2, n3, 1 to 8 GPUs, Germany South) but not which GPU model each flavour
-        carries. The model is not guessed: the collector waits for STACKIT to publish it
-        or confirm it.
+        Public price API of the STACKIT calculator (https://pim.api.stackit.cloud/v1/skus),
+        the same prices as the PDF price list: hourly price of each GPU server flavour in
+        euro, net of VAT, region eu01. The flavour gives the number of GPUs (n3.28d.g2: two)
+        and its generation the model, from STACKIT's documentation of machine types (16 Dec
+        2026): n1 NVIDIA A100 80 GB, n2 L40S, n3 H100. The H100 variant is not recorded:
+        the documentation calls n3 H100 HGX, the comparison page calls the 1 to 4 GPU
+        flavours H100 NVL. A flavour of a new generation is left out until its GPU is
+        documented.
     evidence:
       - { claim: "STACKIT is the cloud of the Schwarz Group", url: "https://en.wikipedia.org/wiki/Schwarz_Gruppe" }
+      - { claim: "Machine types: n1 with NVIDIA A100 80 GB, n2 with NVIDIA L40S 48 GB, n3 with NVIDIA H100; g1 to g8 is the number of GPUs", url: "https://docs.stackit.cloud/products/compute-engine/server/basics/machine-types/" }
+      - { claim: "n3.14d.g1 to n3.56d.g4 carry 1 to 4 H100 NVL, n3.104d.g8 eight HGX H100", url: "https://stackit.com/en/products/compute-engine/stackit-compute-engine-gpu/gpu-models-in-comparison" }
+      - { claim: "GPU server prices per hour in euro, net list prices plus taxes", url: "https://stackit.com/en/prices/cloud" }
+      - { claim: "Region EU01 is in Heilbronn, Germany, with three availability zones", url: "https://docs.stackit.cloud/products/compute-engine/server/basics/regions-and-availability-zones/" }
 
   - id: open-telekom-cloud
     name: Open Telekom Cloud
