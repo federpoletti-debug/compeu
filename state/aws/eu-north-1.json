@@ -1,5 +1,5 @@
 {
-"version": "20261211174825",
+"version": "20261214215958",
 "rows": [
 {
 "SKU": "2HG2MZSRDDYV8X4U",
@@ -981,6 +981,24 @@
 "Unit": "Hrs",
 "GPU": "0.5",
 "GPU Memory": "12 GB",
+"Location": "EU (Stockholm)",
+"Region Code": "eu-north-1",
+"TermType": "OnDemand",
+"MarketOption": "OnDemand",
+"Tenancy": "Shared",
+"Operating System": "Linux",
+"Pre Installed S/W": "NA",
+"CapacityStatus": "Used",
+"License Model": "No License required"
+},
+{
+"SKU": "Z3KYC9TNQUVA2XZH",
+"Instance Type": "p5e.48xlarge",
+"PricePerUnit": "67.7267200000",
+"Currency": "USD",
+"Unit": "Hrs",
+"GPU": "8",
+"GPU Memory": "1128 GB HBM3",
 "Location": "EU (Stockholm)",
 "Region Code": "eu-north-1",
 "TermType": "OnDemand",
