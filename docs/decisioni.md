@@ -229,3 +229,13 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Elastx (solo mensile), SwissGPU (elettricità a parte), Sesterce (capacità rivenduta), Hexabyte (lista d'attesa), cloudscale (prezzo calcolato nello script): niente collector, note aggiornate con la data. | Servono regole di metodo (mensile → orario, energia a consumo, rivendita) o dati che non ci sono. |
 | AWS: g7 = RTX PRO 4500, g7e = RTX PRO 6000 Server, gr6 = L4, dalla pagina ufficiale https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html (il numero di GPU lo dà già la colonna "GPU" del listino, uguale alla pagina). g6f e gr6f danno da 1/8 a 1/2 di L4: saltate. | La pagina AWS dice modello e numero di GPU di ogni taglia. Le frazioni non sono GPU intere. |
 | Azure: RTX PRO 6000 BSE v6 solo per le taglie con GPU intere (NC144ds/lds_xl = 1, NC288ds/lds_xl = 2); 24, 36 e 72 vCPU sono 1/4 o 1/2 di GPU, saltate. Le altre taglie del listino (16, 32, 64, 128 vCPU e oltre 288) non sono nella pagina ufficiale e restano segnalate. NVads V710 v5: GPU AMD per desktop virtuali, saltate. NC A10 v4: nessuna pagina ufficiale trovata, restano segnalate. | Fonte: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series e .../nvadsv710-v5-series. Nessun numero di GPU dedotto dal nome o dal prezzo. |
+
+## 16 dicembre 2026 (notte): l'ologramma della home rappresenta CompEU
+
+| Decisione | Perché |
+|---|---|
+| La Venere di Canova lascia la home a un tempio greco costruito su un chip GPU: piedini sui quattro lati, circuiti che portano al tempio, il die (una griglia) al centro, colonne fatte di rocchi come unità di un rack, ognuno con una spia. Didascalia: "A Greek temple on a GPU chip". | Massimo ha chiesto un ologramma che rappresenti il progetto, con il calcolo sempre legato al classico. Il tempio dice Europa; il chip dice calcolo; insieme dicono calcolo europeo. |
+| Ogni 5 secondi una luce entra dai piedini, corre sui circuiti, accende il die, sale le colonne e finisce sul frontone. Con "riduci movimento" la luce non corre e le spie restano accese. | Mostra il servizio senza parole: il calcolo entra nel tempio. |
+| Il pulsante "Temple / Prices" resta: le colonne del tempio diventano le colonne dei prezzi (sovrani blu, USA arancio). | Lega l'immagine ai dati del business: lo stesso H100 costa 2,44 volte tanto sui cloud USA. |
+| Il motore v3 (gruppi 20, 30, 40) è copiato in tutte e 7 le pagine, anche se oggi lo usa solo la home. | Il motore resta identico ovunque, come da regola. |
+

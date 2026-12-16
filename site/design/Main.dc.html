@@ -81,16 +81,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 
 <figure style="grid-area: statue; margin: {{L.statueMargin}}; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{L.phone}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the statue shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
+<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the hologram shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
 <sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
 </sc-for>
 </div></div>
 </sc-if>
 <div style="position: relative; height: {{L.statueH}}">
-<span aria-hidden="true" style="position: absolute; left: {{vn.niche.left}}; width: {{vn.niche.width}}; top: {{vn.niche.top}}; height: {{vn.niche.height}}; border: 1px solid rgba(201,165,92,0.4); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; background: radial-gradient(70% 55% at 50% 38%, rgba(57,135,229,0.07), rgba(57,135,229,0) 70%)"></span>
-<span aria-hidden="true" style="position: absolute; left: {{vn.niche.left}}; width: {{vn.niche.width}}; top: {{vn.niche.top}}; height: {{vn.niche.height}}; box-sizing: border-box; border: 1px solid rgba(201,165,92,0.14); border-bottom: 0; border-radius: 999px 999px 0 0; transform: scale(0.95, 0.975); transform-origin: 50% 100%; opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease"></span>
-<span aria-hidden="true" style="position: absolute; left: {{vn.plinth.left}}; width: {{vn.plinth.width}}; top: {{vn.plinth.top}}; height: 1px; background: linear-gradient(90deg, rgba(201,165,92,0), rgba(201,165,92,0.55) 18%, rgba(201,165,92,0.55) 82%, rgba(201,165,92,0))"></span>
 <span aria-hidden="true" style="position: absolute; left: {{vn.niche.left}}; width: {{vn.niche.width}}; top: {{vn.niche.top}}; height: {{vn.niche.height}}; background: radial-gradient(44% 78% at 50% 100%, rgba(57,135,229,0.2), rgba(57,135,229,0.07) 46%, rgba(57,135,229,0) 74%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; animation: holo 5.5s ease-in-out infinite; pointer-events: none"></span>
 <span aria-hidden="true" style="position: absolute; left: calc({{vn.niche.left}} + {{vn.niche.width}} * 0.14); width: calc({{vn.niche.width}} * 0.72); top: {{vn.plinth.top}}; height: 34px; transform: translateY(-55%); background: radial-gradient(50% 50% at 50% 50%, rgba(120,175,245,0.34), rgba(57,135,229,0.12) 45%, rgba(57,135,229,0) 72%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; pointer-events: none"></span>
 <canvas ref="{{setVenus}}" role="img" aria-label="{{vn.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{vn.cursor}}; touch-action: pan-y"></canvas>
@@ -107,7 +104,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </sc-if>
 <sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
-<div role="group" aria-label="What the statue shows" style="position: absolute; top: 0; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
+<div role="group" aria-label="What the hologram shows" style="position: absolute; top: 0; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
 <sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
 </sc-for>
@@ -975,7 +972,7 @@ attribute vec3 aTarget; attribute float aTone; attribute float aGroup;
 attribute vec3 aPrev; attribute float aPrevTone;
 uniform float uYaw, uPitch, uAspect, uTime, uAssemble, uSize, uDpr, uZoom, uMouseOn, uScan, uMorph, uHi, uSwap, uBaseY, uRise, uPulse, uLive;
 uniform vec2 uMouse, uPulseAt; uniform vec3 uLight; uniform vec3 uTones[6]; uniform vec4 uGroupLit, uGroupFail, uGroupLit2, uGroupFail2;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
 mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
 float h1(float n){ return fract(sin(n) * 43758.5453); }
@@ -1028,7 +1025,18 @@ void main(){
   vPulse = pw;
   vTone = mix(uTones[int(aPrevTone + 0.5)], uTones[int(aTone + 0.5)], sw);
   // groups 0..9 are parts of a building, 10..19 the glass of its openings
-  vGlass = aGroup > 9.5 ? 1. : 0.;
+  vGlass = aGroup > 9.5 && aGroup < 19.5 ? 1. : 0.;
+  // groups 20..21: a circuit, 30..31: a status light, 40..41: marble the light runs
+  // through. The fraction is the point's place on the run (or its blink's seed).
+  float ph = fract(aGroup);
+  float circ = step(19.5, aGroup) * step(aGroup, 21.5);
+  float flow = max(circ, step(39.5, aGroup) * step(aGroup, 41.5));
+  float led = step(29.5, aGroup) * step(aGroup, 31.5);
+  // one wave every few seconds: the light enters at 0 and leaves at 1, with a short tail
+  float run = fract(uTime * uLive * 0.2 - ph);
+  float cur = flow * (pow(1. - run, 24.) + 0.6 * pow(1. - run, 110.)) * step(0.5, uLive);
+  float blink = led * mix(1., step(0.42, fract(ph * 7.31 + uTime * uLive * (0.22 + 0.5 * fract(ph * 3.71)))), uLive);
+  vFx = vec4(circ, cur, blink, step(0.7, fract(ph * 5.3))) * (1. - m) * k;
   float grp = aGroup - 10. * vGlass;
   // groups 0..7 can also be lit (or marked as failing) all at once
   float gi = floor(grp + 0.5);
@@ -1038,12 +1046,12 @@ void main(){
   vFail = dot(uGroupFail, sel) + dot(uGroupFail2, sel2);
   vHi *= 1. - vFail;
   // drawn 1.5 times wider than before: a bright core in a soft halo (see the FS)
-  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw);
+  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y + 0.9 * vFx.z);
 }`;
 
 const SCULPT_FS = `
 precision mediump float;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
 uniform vec3 uMarble, uLapis, uGold, uHiCol, uFailCol; uniform float uAlpha, uGain, uDataAlpha, uFTime, uFDpr, uFLive;
 void main(){
   vec2 c = gl_PointCoord * 2. - 1.;
@@ -1060,6 +1068,11 @@ void main(){
   float spark = step(0.996, fract(vSeed * 311.7)) * (1. - vM) * (1. - vGlass);
   col = mix(col, uGold * 1.4, spark);
   col += uLapis * vPulse * 1.6;
+  // a circuit takes the projection blue; the running light is white-blue; a status
+  // light is blue, one in three gold
+  col = mix(col, uLapis * (0.75 + 0.45 * vI), vFx.x * 0.6);
+  col += vec3(0.72, 0.88, 1.) * vFx.y * 1.05;
+  col = mix(col, mix(uLapis * 2.1, uGold * 1.7, vFx.w), vFx.z);
   // projector lines across the form, and a faint breathing of the light
   float line = 0.88 + 0.12 * sin(gl_FragCoord.y / uFDpr * 1.5708 - uFTime * 3.);
   float breathe = 1. + 0.03 * uFLive * sin(uFTime * 11.) * sin(uFTime * 3.7);
@@ -1069,6 +1082,7 @@ void main(){
   // glass is almost invisible until its opening is lit
   float a = shape * uAlpha * (0.5 + 0.5 * min(vI, 1.)) * mix(1., mix(0.035, 0.75, vHi), vGlass);
   // dense columns get fainter points, so their colour does not burn to white
+  a *= 1. + vFx.y * 0.8 + vFx.z * 1.1;
   gl_FragColor = vec4(col, min(1., a * mix(1., uDataAlpha, vM) + vPulse * 0.5));
 }`;
 
@@ -1490,7 +1504,7 @@ function mountSculpture(canvas, opts) {
     gl.uniform1f(U('uYaw'), yawNow);
     gl.uniform1f(U('uPitch'), pitchNow);
     gl.uniform1f(U('uBaseY'), st.baseY == null ? -1 : st.baseY);
-    gl.uniform1f(U('uRise'), holo.n ? 1 : 0);
+    gl.uniform1f(U('uRise'), holo.n || opts.rise ? 1 : 0);
     gl.uniform1f(U('uLive'), live);
     gl.uniform1f(U('uFLive'), live);
     gl.uniform1f(U('uFTime'), t);
@@ -1691,6 +1705,190 @@ function templePoints() {
   const rl = Math.hypot(0.98, 0.32);
   for (const sx of [-1, 1]) k.plane([sx * 0.98, top + 0.3, -1.9], [-sx * 0.98, 0.32, 0], [0, 0, 3.8], [(sx * 0.32) / rl, 0.98 / rl, 0], -1, 0.3);
   for (const z of [-1.9, 1.9]) k.tri([-0.98, top + 0.3, z], [0.98, top + 0.3, z], [0, top + 0.62, z], [0, 0, Math.sign(z)], -1);
+  return k.done(1);
+}
+
+// The home hero: a Greek temple on a GPU chip. Pins stand out of the chip's sides and
+// circuits run in from them to the temple's steps; every few seconds a light runs in
+// along the circuits (group 20), lights the die under the temple, climbs the columns
+// and the pediment (group 40). Each column drum carries a status light (group 30),
+// like a GPU in a rack.
+function computeTemplePoints() {
+  const k = archKit(2026, 2300);
+  const { rnd, add } = k;
+  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
+  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
+  // a thin line of points from a to b, every ~0.004, with phase ph(t) for t in 0..1
+  const line = (a, b, nrm, g, width = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / 0.004));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
+    }
+  };
+
+  // ---- the chip: a package with pins on its four sides
+  const CX = 1.06, CZ = 1.2, cy0 = -1.0, cy1 = -0.89;
+  const W1 = 0.84, L1 = 0.98;
+  k.box(-CX, CX, cy0, cy1, -CZ, CZ, -1, 'xXzZ', null, 0.6);
+  k.box(-CX, CX, cy0, cy1, -CZ, CZ, -1, 'Y', (f, x, y, z) => Math.abs(x) < W1 && Math.abs(z) < L1, 0.12);
+  for (const [a, b] of [[[-CX, cy1, -CZ], [CX, cy1, -CZ]], [[-CX, cy1, CZ], [CX, cy1, CZ]], [[-CX, cy1, -CZ], [-CX, cy1, CZ]], [[CX, cy1, -CZ], [CX, cy1, CZ]]]) line(a, b, [0, 1, 0], -1, 0.003);
+  // pin 1, the round mark in one corner of every chip
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(-CX + 0.13 + Math.cos(t) * 0.04, cy1 + 0.001, CZ - 0.13 + Math.sin(t) * 0.04, 0, 1, 0, -1); }
+  // pins and the circuits from them to the temple, on all four sides
+  const sides = [
+    { n: [1, 0], half: CZ, edge: CX, step: W1 },
+    { n: [-1, 0], half: CZ, edge: CX, step: W1 },
+    { n: [0, 1], half: CX, edge: CZ, step: L1 },
+    { n: [0, -1], half: CX, edge: CZ, step: L1 },
+  ];
+  for (const s of sides) {
+    const np = 11, span = s.half - 0.17;
+    // circuits fan in: the far end of each sits within the step it reaches
+    const avail = s.edge - s.step - 0.08, sq = Math.max(1 - avail / span, 0.55);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // a point at distance d inward from the edge, offset u along the side
+      const at = (d, v, y) => (s.n[0] ? [s.n[0] * (s.edge - d), y, v] : [v, y, s.n[1] * (s.edge - d)]);
+      const out = (d, v, y) => (s.n[0] ? [s.n[0] * (s.edge + d), y, v] : [v, y, s.n[1] * (s.edge + d)]);
+      // the pin: out of the side, down, and a foot
+      const pw = 0.015;
+      const legBox = (a, b) => {
+        const lo = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2])], hi = [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.max(a[2], b[2])];
+        const ex = s.n[0] ? [0, 0, pw] : [pw, 0, 0];
+        k.box(lo[0] - ex[0], hi[0] + ex[0], lo[1], hi[1] + 0.01, lo[2] - ex[2], hi[2] + ex[2], circ(0.005), 'xXyYzZ', null, 0.5);
+      };
+      legBox(out(0, u, -0.95), out(0.06, u, -0.95));
+      legBox(out(0.06, u, -1.04), out(0.072, u, -0.95));
+      legBox(out(0.06, u, -1.04), out(0.115, u, -1.04));
+      // the circuit: in from the edge, a 45 degree jog, and in to the step
+      const v1 = u * sq, d0 = 0.03, d1 = d0 + Math.abs(u - v1), d2 = s.edge - s.step + 0.005;
+      const pts = [at(0, u, cy1 + 0.002), at(d0, u, cy1 + 0.002), at(d1, v1, cy1 + 0.002), at(d2, v1, cy1 + 0.002)];
+      const lens = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2]));
+      const total = lens[0] + lens[1] + lens[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        const a0 = acc / total, a1 = (acc + lens[j]) / total;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + 0.27 * (a0 + (a1 - a0) * t)), 0.006);
+        acc += lens[j];
+      }
+      // a pad where the circuit leaves the pin
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, cy1 + 0.002); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
+    }
+  }
+
+  // ---- three steps
+  const steps = [[W1, L1, cy1], [W1 - 0.06, L1 - 0.06, cy1 + 0.05], [W1 - 0.12, L1 - 0.12, cy1 + 0.1]];
+  steps.forEach(([w, l, y], s) => {
+    const next = steps[s + 1];
+    k.box(-w, w, y, y + 0.05, -l, l, -1, 'xXzZ', null, 0.75);
+    k.box(-w, w, y, y + 0.05, -l, l, -1, 'Y', next ? (f, x, yy, z) => Math.abs(x) < next[0] && Math.abs(z) < next[1] : null, next ? 0.8 : 0.16);
+  });
+  const sy = cy1 + 0.15;
+
+  // ---- the die at the heart of the temple: a grid of compute units
+  const DX = 0.3, DZ = 0.38;
+  k.box(-DX, DX, sy, sy + 0.025, -DZ, DZ, circ(0.285), 'xXzZ', null, 1.4);
+  for (let i = 0; i <= 8; i++) {
+    const x = -DX + (2 * DX * i) / 8, z = -DZ + (2 * DZ * i) / 8;
+    line([x, sy + 0.026, -DZ], [x, sy + 0.026, DZ], [0, 1, 0], circ(0.288), 0.003);
+    line([-DX, sy + 0.026, z], [DX, sy + 0.026, z], [0, 1, 0], circ(0.288), 0.003);
+  }
+
+  // ---- the peristyle: six columns by eight, each a stack of drums with a status light
+  const top = 0.52, r0 = 0.05, cxs = [], cw = W1 - 0.22, cl = L1 - 0.2;
+  for (let i = 0; i < 6; i++) { const x = -cw + (2 * cw * i) / 5; cxs.push([x, -cl], [x, cl]); }
+  for (let i = 1; i < 7; i++) { const z = -cl + (2 * cl * i) / 7; cxs.push([-cw, z], [cw, z]); }
+  const drums = 6, H = top - sy;
+  for (const [cx, cz] of cxs) {
+    const n = Math.round(2 * Math.PI * r0 * H * 2.1 * 2300);
+    for (let i = 0; i < n; i++) {
+      const hy = rnd(), y = sy + hy * H;
+      // a thin dark joint between drums
+      const dpos = hy * drums;
+      if (Math.abs(dpos - Math.round(dpos)) * (H / drums) < 0.007 && dpos > 0.5 && dpos < drums - 0.5) continue;
+      // most points on the twelve arrises of the flutes: the shaft reads as fine lines
+      const rib = rnd() < 0.6;
+      const t = rib ? (Math.floor(rnd() * 12) / 12) * Math.PI * 2 + (rnd() - 0.5) * 0.05 : rnd() * Math.PI * 2;
+      const r = r0 * (1 - 0.16 * hy) * (rib ? 1.05 : 0.97);
+      add(cx + Math.cos(t) * r, y, cz + Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), flow(0.3 + 0.28 * hy));
+    }
+    // a ring of light at each joint, as between the units of a rack
+    for (let d = 1; d < drums; d++) {
+      const hy = d / drums, rr = r0 * (1 - 0.16 * hy) * 1.12;
+      for (let q = 0; q < 60; q++) { const t = rnd() * Math.PI * 2; add(cx + Math.cos(t) * rr, sy + hy * H, cz + Math.sin(t) * rr, Math.cos(t), 0, Math.sin(t), flow(0.3 + 0.28 * hy)); }
+    }
+    // a status light on each drum, facing out of the temple
+    const ta = Math.atan2(cz, cx * 1.2), seed = rnd();
+    for (let d = 0; d < drums; d++) {
+      const hy = (d + 0.62) / drums, rr = r0 * (1 - 0.16 * hy) * 1.08, s2 = (seed + d * 0.137) % 1;
+      for (let q = 0; q < 12; q++) {
+        const tq = ta + (rnd() - 0.5) * 0.36, yq = sy + hy * H + (rnd() - 0.5) * 0.016;
+        add(cx + Math.cos(tq) * rr, yq, cz + Math.sin(tq) * rr, Math.cos(tq), 0, Math.sin(tq), 30 + s2 * 0.999);
+      }
+    }
+    // capital: a flaring echinus and a square abacus
+    for (let i = 0; i < 120; i++) {
+      const u = rnd(), t = rnd() * Math.PI * 2, r = r0 * 0.84 + u * r0 * 0.75;
+      add(cx + Math.cos(t) * r, top + u * 0.035, cz + Math.sin(t) * r, Math.cos(t) * 0.6, 0.8, Math.sin(t) * 0.6, flow(0.58));
+    }
+    k.box(cx - 0.085, cx + 0.085, top + 0.035, top + 0.06, cz - 0.085, cz + 0.085, flow(0.585), 'xXzZY', null, 0.6);
+  }
+
+  // ---- entablature: architrave, a frieze of triglyphs (like the vents of a server), cornice
+  const ey0 = top + 0.06, ey1 = ey0 + 0.1, fy1 = ey1 + 0.11, EW = cw + 0.1, EL = cl + 0.1;
+  k.box(-EW, EW, ey0, ey1, -EL, EL, flow(0.59), 'xXzZ', null, 1.0);
+  k.box(-EW, EW, ey0, ey1, -EL, EL, -1, 'y', null, 0.25);
+  // triglyphs over every column and between them; plain metopes between
+  const frieze = (len, place, nrm, c0, pitch) => {
+    const n = Math.round(len * (fy1 - ey1) * 2300 * 1.8);
+    for (let i = 0; i < n; i++) {
+      const v = -len / 2 + rnd() * len, y = ey1 + rnd() * (fy1 - ey1);
+      const m = ((v - c0) / pitch) - Math.round((v - c0) / pitch), off = Math.abs(m * pitch);
+      const tri = off < 0.034, groove = tri && (Math.abs(off - 0.012) < 0.004 || Math.abs(off - 0.026) < 0.004);
+      if (groove || (!tri && rnd() > 0.35)) continue;
+      const p = place(v, y);
+      add(p[0], p[1], p[2], nrm[0], nrm[1], nrm[2], flow(0.595));
+    }
+  };
+  frieze(2 * EW, (v, y) => [v, y, EL], [0, 0, 1], -cw, cw / 5);
+  frieze(2 * EW, (v, y) => [v, y, -EL], [0, 0, -1], -cw, cw / 5);
+  frieze(2 * EL, (v, y) => [EW, y, v], [1, 0, 0], -cl, cl / 7);
+  frieze(2 * EL, (v, y) => [-EW, y, v], [-1, 0, 0], -cl, cl / 7);
+  const CW = EW + 0.05, CL = EL + 0.05, cy2 = fy1 + 0.035;
+  k.box(-CW, CW, fy1, cy2, -CL, CL, flow(0.6), 'xXzZ', null, 1);
+  k.box(-CW, CW, fy1, cy2, -CL, CL, -1, 'y', null, 0.2);
+
+  // ---- pediments, front and back, their raking cornices, and the roof
+  const apex = cy2 + 0.27;
+  for (const z of [-CL, CL]) {
+    const sz = Math.sign(z);
+    const n = Math.round(CW * (apex - cy2) * 2300 * 1.3);
+    for (let i = 0; i < n; i++) {
+      const x = (rnd() * 2 - 1) * CW, y = cy2 + rnd() * (apex - cy2);
+      if (y > apex - (Math.abs(x) / CW) * (apex - cy2)) continue;
+      add(x, y, z - sz * 0.02, 0, 0, sz, flow(0.6 + 0.1 * ((y - cy2) / (apex - cy2))));
+    }
+    for (const sx of [-1, 1]) for (const dy of [0, 0.016]) line([sx * CW, cy2 + dy, z], [0, apex + dy, z], [0, 0, sz], (t) => flow(0.6 + 0.1 * t), 0.005);
+    for (const dy of [0, 0.014]) line([-CW, cy2 + dy, z], [CW, cy2 + dy, z], [0, 0, sz], flow(0.6), 0.005);
+    // acroteria: a small ornament at the apex and at both corners
+    for (const [ax, ay] of [[0, apex], [-CW, cy2], [CW, cy2]]) {
+      for (let i = 0; i < 70; i++) {
+        const t = rnd() * Math.PI, rr = 0.035 * Math.sqrt(rnd());
+        add(ax + Math.cos(t) * rr * 0.8, ay + Math.sin(t) * rr * 1.3, z, 0, 0, sz, flow(ax === 0 ? 0.7 : 0.62));
+      }
+    }
+  }
+  const rl = Math.hypot(CW, apex - cy2);
+  for (const sx of [-1, 1]) {
+    const nrm = [(sx * (apex - cy2)) / rl, CW / rl, 0];
+    for (let c = 0; c < 7; c++) {
+      const f = c / 7, x = sx * CW * (1 - f), y = cy2 + 0.016 + (apex - cy2) * f;
+      line([x, y, -CL], [x, y, CL], nrm, -1, 0.003);
+    }
+    k.plane([sx * CW, cy2 + 0.016, -CL], [-sx * CW, apex - cy2, 0], [0, 0, 2 * CL], nrm, -1, 0.06);
+  }
+  line([0, apex, -CL], [0, apex, CL], [0, 1, 0], flow(0.7), 0.005);
   return k.done(1);
 }
 
@@ -1936,8 +2134,9 @@ const COL_FRAC = 0.3;
 const rulerStep = (top) => (top > 12 ? 5 : top > 6 ? 2 : top > 3 ? 1 : 0.5);
 const rulerTop = (maxP) => { const p = Math.max(maxP, 1), s = rulerStep(p); return Math.ceil(p / s - 1e-9) * s; };
 
-// The statue in the hero, and the price columns she turns into.
-const VENUS_ZOOM = 1;
+// The temple in the hero, and the price columns it turns into. The temple is drawn a
+// little smaller (HERO_ZOOM); the columns are scaled back so they keep their size.
+const HERO_ZOOM = 0.86, HZ = 1 / HERO_ZOOM;
 const heroSpecs = {};
 function heroSpec(g) {
   if (g in heroSpecs) return heroSpecs[g];
@@ -1947,17 +2146,17 @@ function heroSpec(g) {
   if (!sov.length && !hyp.length) return (heroSpecs[g] = null);
   const max = Math.max(...sov.concat(hyp).map((x) => x.v), fixS || 0, fixH || 0);
   // one slot per column, and an empty slot between the two baskets
-  const H = 1.62, y0 = -0.92, slots = sov.length + hyp.length + (sov.length && hyp.length ? 1 : 0);
-  const span = Math.min(1.84, 0.21 * (slots - 1)), step = slots > 1 ? span / (slots - 1) : 0.2;
+  const H = 1.62 * HZ, y0 = -0.92 * HZ, slots = sov.length + hyp.length + (sov.length && hyp.length ? 1 : 0);
+  const span = Math.min(1.84, 0.21 * (slots - 1)) * HZ, step = slots > 1 ? span / (slots - 1) : 0.2 * HZ;
   const cols = [];
   let i = 0;
   for (const x of sov) cols.push({ x: -span / 2 + step * i++, h: (x.v / max) * H, tone: 1, q: x });
   if (sov.length && hyp.length) i++;
   for (const x of hyp) cols.push({ x: -span / 2 + step * i++, h: (x.v / max) * H, tone: 2, q: x });
   const marks = [];
-  if (sov.length && fixS != null) marks.push({ x0: cols[0].x - 0.09, x1: cols[sov.length - 1].x + 0.09, y: y0 + (fixS / max) * H, tone: 3, label: 'Sovereign index', val: eur(fixS), color: C.gold, end: 0 });
-  if (hyp.length && fixH != null) marks.push({ x0: cols[sov.length].x - 0.09, x1: cols[cols.length - 1].x + 0.09, y: y0 + (fixH / max) * H, tone: 4, label: 'US hyperscalers', val: eur(fixH), color: C.usL, end: 1 });
-  const spec = { y0, r: Math.min(0.046, step * 0.24), cols: cols.map(({ x, h, tone }) => ({ x, h, tone })), lines: marks.map(({ x0, x1, y, tone }) => ({ x0, x1, y, tone })) };
+  if (sov.length && fixS != null) marks.push({ x0: cols[0].x - 0.09 * HZ, x1: cols[sov.length - 1].x + 0.09 * HZ, y: y0 + (fixS / max) * H, tone: 3, label: 'Sovereign index', val: eur(fixS), color: C.gold, end: 0 });
+  if (hyp.length && fixH != null) marks.push({ x0: cols[sov.length].x - 0.09 * HZ, x1: cols[cols.length - 1].x + 0.09 * HZ, y: y0 + (fixH / max) * H, tone: 4, label: 'US hyperscalers', val: eur(fixH), color: C.usL, end: 1 });
+  const spec = { y0, r: Math.min(0.046 * HZ, step * 0.24), cols: cols.map(({ x, h, tone }) => ({ x, h, tone })), lines: marks.map(({ x0, x1, y, tone }) => ({ x0, x1, y, tone })) };
   return (heroSpecs[g] = { spec, cols, marks, half: step / 2 });
 }
 
@@ -2077,7 +2276,7 @@ class Component extends DCLogic {
     this.specKey = null;
     this.lastData = null;
     this.venus = el ? mountSculpture(el, {
-      url: IMG.italica, yaw: -0.45, zoom: VENUS_ZOOM, size: 2.7, light: [0.75, 0.42, 0.52], spin: 0.1, calm: this.calm(),
+      generate: computeTemplePoints, rise: true, yaw: 0.6, pitch: 0.14, sway: 0.3, zoom: HERO_ZOOM, size: 2.4, gain: 1.3, light: [0.75, 0.42, 0.52], calm: this.calm(),
       onClick: () => this.setState({ vData: !this.state.vData && !!heroSpec(this.state.gpu), vHover: null }),
       onAspect: (a) => this.keepAspect('vAspect', a),
       onPoint: (x, y) => this.venusPoint(x, y),
@@ -2097,7 +2296,7 @@ class Component extends DCLogic {
   venusPoint(x, y) {
     let hit = null;
     const hs = this.state.vData && x != null ? heroSpec(this.state.gpu) : null;
-    if (hs) hs.cols.forEach((c, i) => { if (Math.abs(x - c.x) < hs.half && y > hs.spec.y0 - 0.06 && y < hs.spec.y0 + c.h + 0.1) hit = i; });
+    if (hs) hs.cols.forEach((c, i) => { if (Math.abs(x - c.x) < hs.half && y > hs.spec.y0 - 0.06 * HZ && y < hs.spec.y0 + c.h + 0.1 * HZ) hit = i; });
     if (hit !== this.state.vHover) this.setState({ vHover: hit });
   }
 
@@ -2785,18 +2984,18 @@ class Component extends DCLogic {
     const readable = D.providers.filter((p) => p.m && p.m !== 'none' && p.src && p.lr);
     tab.sources = readable.filter((p) => p.lr === 'ok').length + ' of ' + readable.length + ' sources read';
 
-    // The statue, or the prices she turns into.
+    // The temple, or the prices it turns into.
     const hs = heroSpec(g), vData = !!(s.vData && hs);
-    const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.9, VENUS_ZOOM), pc = (v) => v.toFixed(2) + '%';
-    const n0 = PJ(-0.6, 1.17), n1 = PJ(0.6, -1.0), p0 = PJ(-1.05, -1.0), p1 = PJ(1.05, -1.0);
+    const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.9, HERO_ZOOM), pc = (v) => v.toFixed(2) + '%';
+    const n0 = PJ(-0.95, 0.95), n1 = PJ(0.95, -0.69), p0 = PJ(-1.05, -0.69), p1 = PJ(1.05, -0.69);
     const tipCol = vData && s.vHover != null ? hs.cols[s.vHover] : null;
-    const tipAt = tipCol ? PJ(tipCol.x, hs.spec.y0 + tipCol.h + 0.04) : [0, 0];
+    const tipAt = tipCol ? PJ(tipCol.x, hs.spec.y0 + tipCol.h + 0.04 * HZ) : [0, 0];
     const vn = {
       data: vData, cursor: vData ? 'pointer' : 'grab',
       niche: { left: pc(n0[0]), width: pc(n1[0] - n0[0]), top: pc(n0[1]), height: pc(n1[1] - n0[1]) },
       plinth: { left: pc(p0[0]), width: pc(p1[0] - p0[0]), top: pc(p0[1]) },
       nicheOp: vData ? '0.15' : '1',
-      modes: [[false, 'Statue'], [true, 'Prices']].map(([on, label]) => ({
+      modes: [[false, 'Temple'], [true, 'Prices']].map(([on, label]) => ({
         key: label, label, pressed: vData === on ? 'true' : 'false',
         bg: vData === on ? C.ink : 'transparent', fg: vData === on ? C.bg : C.text,
         pick: () => this.setState({ vData: on && !!hs, vHover: null }),
@@ -2812,11 +3011,11 @@ class Component extends DCLogic {
         st: tipCol ? (tipCol.tone === 1 ? 'Sovereign' : 'US hyperscaler') : '', stColor: tipCol && tipCol.tone === 1 ? C.sovL : C.usL,
       },
       caption: vData
-        ? 'One column per cloud: its cheapest public ' + name + ' price. Click for the statue.'
-        : 'Canova · Venus Italica · 1812',
+        ? 'One column per cloud: its cheapest public ' + name + ' price. Click for the temple.'
+        : 'A Greek temple on a GPU chip',
       aria: vData
-        ? 'The statue turned into ' + hs.cols.length + ' columns of light, one per public ' + name + ' price: ' + hs.cols.map((c) => PROV[c.q.id].n + ' ' + eur(c.q.v)).join(', ') + '.'
-        : 'Canova’s Venus Italica drawn as sixty thousand points of light from a public 3D scan. Drag to turn her; click to see her as prices.',
+        ? 'The temple turned into ' + hs.cols.length + ' columns of light, one per public ' + name + ' price: ' + hs.cols.map((c) => PROV[c.q.id].n + ' ' + eur(c.q.v)).join(', ') + '.'
+        : 'A Greek temple drawn in points of light on a GPU chip; light runs in along its circuits and up its columns. Drag to turn it; click to see the prices.',
     };
 
     // Map controls and the profile of a clicked site.

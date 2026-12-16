@@ -568,7 +568,7 @@ attribute vec3 aTarget; attribute float aTone; attribute float aGroup;
 attribute vec3 aPrev; attribute float aPrevTone;
 uniform float uYaw, uPitch, uAspect, uTime, uAssemble, uSize, uDpr, uZoom, uMouseOn, uScan, uMorph, uHi, uSwap, uBaseY, uRise, uPulse, uLive;
 uniform vec2 uMouse, uPulseAt; uniform vec3 uLight; uniform vec3 uTones[6]; uniform vec4 uGroupLit, uGroupFail, uGroupLit2, uGroupFail2;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
 mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
 float h1(float n){ return fract(sin(n) * 43758.5453); }
@@ -621,7 +621,18 @@ void main(){
   vPulse = pw;
   vTone = mix(uTones[int(aPrevTone + 0.5)], uTones[int(aTone + 0.5)], sw);
   // groups 0..9 are parts of a building, 10..19 the glass of its openings
-  vGlass = aGroup > 9.5 ? 1. : 0.;
+  vGlass = aGroup > 9.5 && aGroup < 19.5 ? 1. : 0.;
+  // groups 20..21: a circuit, 30..31: a status light, 40..41: marble the light runs
+  // through. The fraction is the point's place on the run (or its blink's seed).
+  float ph = fract(aGroup);
+  float circ = step(19.5, aGroup) * step(aGroup, 21.5);
+  float flow = max(circ, step(39.5, aGroup) * step(aGroup, 41.5));
+  float led = step(29.5, aGroup) * step(aGroup, 31.5);
+  // one wave every few seconds: the light enters at 0 and leaves at 1, with a short tail
+  float run = fract(uTime * uLive * 0.2 - ph);
+  float cur = flow * (pow(1. - run, 24.) + 0.6 * pow(1. - run, 110.)) * step(0.5, uLive);
+  float blink = led * mix(1., step(0.42, fract(ph * 7.31 + uTime * uLive * (0.22 + 0.5 * fract(ph * 3.71)))), uLive);
+  vFx = vec4(circ, cur, blink, step(0.7, fract(ph * 5.3))) * (1. - m) * k;
   float grp = aGroup - 10. * vGlass;
   // groups 0..7 can also be lit (or marked as failing) all at once
   float gi = floor(grp + 0.5);
@@ -631,12 +642,12 @@ void main(){
   vFail = dot(uGroupFail, sel) + dot(uGroupFail2, sel2);
   vHi *= 1. - vFail;
   // drawn 1.5 times wider than before: a bright core in a soft halo (see the FS)
-  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw);
+  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y + 0.9 * vFx.z);
 }`;
 
 const SCULPT_FS = `
 precision mediump float;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
 uniform vec3 uMarble, uLapis, uGold, uHiCol, uFailCol; uniform float uAlpha, uGain, uDataAlpha, uFTime, uFDpr, uFLive;
 void main(){
   vec2 c = gl_PointCoord * 2. - 1.;
@@ -653,6 +664,11 @@ void main(){
   float spark = step(0.996, fract(vSeed * 311.7)) * (1. - vM) * (1. - vGlass);
   col = mix(col, uGold * 1.4, spark);
   col += uLapis * vPulse * 1.6;
+  // a circuit takes the projection blue; the running light is white-blue; a status
+  // light is blue, one in three gold
+  col = mix(col, uLapis * (0.75 + 0.45 * vI), vFx.x * 0.6);
+  col += vec3(0.72, 0.88, 1.) * vFx.y * 1.05;
+  col = mix(col, mix(uLapis * 2.1, uGold * 1.7, vFx.w), vFx.z);
   // projector lines across the form, and a faint breathing of the light
   float line = 0.88 + 0.12 * sin(gl_FragCoord.y / uFDpr * 1.5708 - uFTime * 3.);
   float breathe = 1. + 0.03 * uFLive * sin(uFTime * 11.) * sin(uFTime * 3.7);
@@ -662,6 +678,7 @@ void main(){
   // glass is almost invisible until its opening is lit
   float a = shape * uAlpha * (0.5 + 0.5 * min(vI, 1.)) * mix(1., mix(0.035, 0.75, vHi), vGlass);
   // dense columns get fainter points, so their colour does not burn to white
+  a *= 1. + vFx.y * 0.8 + vFx.z * 1.1;
   gl_FragColor = vec4(col, min(1., a * mix(1., uDataAlpha, vM) + vPulse * 0.5));
 }`;
 
@@ -1083,7 +1100,7 @@ function mountSculpture(canvas, opts) {
     gl.uniform1f(U('uYaw'), yawNow);
     gl.uniform1f(U('uPitch'), pitchNow);
     gl.uniform1f(U('uBaseY'), st.baseY == null ? -1 : st.baseY);
-    gl.uniform1f(U('uRise'), holo.n ? 1 : 0);
+    gl.uniform1f(U('uRise'), holo.n || opts.rise ? 1 : 0);
     gl.uniform1f(U('uLive'), live);
     gl.uniform1f(U('uFLive'), live);
     gl.uniform1f(U('uFTime'), t);
