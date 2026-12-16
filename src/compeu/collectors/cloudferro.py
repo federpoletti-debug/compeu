@@ -1,25 +1,28 @@
-"""CloudFerro: GPU virtual machine prices from the public pricing tables.
+"""CloudFerro: GPU virtual machine prices from the public pricing page.
 
-GET https://cloudferro.com/pricing/pricing-tables/<cloud>/virtual-machines-vm-with-gpu/
-One page per cloud: WAW3-1, WAW3-2 and WAW4-1 in Warsaw, LCJ1-1 in Łódź. A page holds
-HTML tables, each under a heading ("Virtual Machines with GPU in Passthrough mode",
-"Virtual Machines with shared GPU", "Spot GPU Virtual Machines"). The first row of a
-table names its columns ("VM Name", "#vCores", "RAM (GB)", "Virtual", "vGPU RAM", ...,
-"Price 1H", or "Available VM" ... "per hour" on older pages); the order changes between
-pages, so it is read from that row. Prices
-are in euro excluding VAT; "Price 1H" is the pay-per-use price per hour, written with
-a decimal comma.
+GET https://www.cloudferro.com/pricing/
+One page for every service and cloud. The section headed "Virtual Machines with GPU"
+holds one tab per cloud (`data-tab-label="WAW4-1"`): WAW3-1, WAW3-2 and WAW4-1 in
+Warsaw, LCJ1-1 in Łódź, FRA1-2 and FRA1-3 in Frankfurt. Each tab holds HTML tables
+whose header row names the columns ("Available VM", "vCores", "RAM (GB)", "Virtual",
+"vGPU RAM (GB)", ..., "per hour (EUR)", then monthly prices); the order changes
+between tabs, so it is read from that row. Prices are in euro excluding VAT; the
+hourly column is the pay-per-use price, written with a decimal comma.
 
 Only whole GPUs count. A flavour is kept when
-- it is a passthrough flavour (its table is headed "Passthrough", or its "Virtual"
-  column says "no") and its name gives the model and the number of GPUs: h100.2 is
-  two H100, gpu.h200x4 four H200, gpu.h200 one; or
+- it is a passthrough flavour (its "Virtual" column says "no") and its name gives
+  the model and the number of GPUs: h100.2 is two H100, gpu.h200x4 four H200,
+  gpu.rtx_pro_6000x8 eight RTX PRO 6000, gpu.h200 one; or
 - its "Virtual" column gives the full card ("full L40S", "FULL RTX 6000 PRO"): one GPU.
 Fractions of a card (1/2, 1/4, 1/8) are skipped. Flavours named "spot." are spot
 prices.
 
-The Frankfurt table (FRA1-3) lists gpu.a100 without saying whether the VM gets a
-whole card, so Frankfurt is not read until CloudFerro confirms it.
+Frankfurt is not read: FRA1-3 lists gpu.a100 with no "Virtual" column, so it does not
+say whether the VM gets a whole card, and the FRA1-2 header is split over two rows.
+
+Until November 2026 each cloud had its own page,
+https://cloudferro.com/pricing/pricing-tables/<cloud>/virtual-machines-vm-with-gpu/;
+those addresses now redirect to the single pricing page.
 """
 
 from __future__ import annotations
@@ -33,16 +36,11 @@ from ..http import TIMEOUT
 from ..util import dec
 from .base import Fetched, Offer
 
-INDEX_URL = "https://cloudferro.com/pricing/pricing-tables/"
-PAGE = "https://cloudferro.com/pricing/pricing-tables/{slug}/virtual-machines-vm-with-gpu/"
+URL = "https://www.cloudferro.com/pricing/"
+GPU_SECTION = "virtual machines with gpu"
 
-# cloud id -> (page slug, country of its data centre)
-CLOUDS = {
-    "waw3-1": ("waw3-1-cloud", "PL"),
-    "waw3-2": ("waw3-2-cloud", "PL"),
-    "waw4-1": ("waw4-1-cloud", "PL"),
-    "lcj1-1": ("lcj1-1", "PL"),
-}
+# cloud id (the tab label, lower case) -> country of its data centre
+CLOUDS = {"waw3-1": "PL", "waw3-2": "PL", "waw4-1": "PL", "lcj1-1": "PL"}
 
 MODELS = {
     "h100": "NVIDIA H100",
@@ -50,31 +48,39 @@ MODELS = {
     "b200": "NVIDIA B200",
     "a100": "NVIDIA A100",
     "l40s": "NVIDIA L40S",
+    "rtx_pro_6000": "NVIDIA RTX PRO 6000",
 }
-# h100.1, h100.4, gpu.h100*, gpu.h100x2*, gpu.h200, gpu.h200x4, gpu.h200.x8, gpu.l40sx2
-PASSTHROUGH = re.compile(r"^(?:gpu\.)?(?P<model>[a-z]\d{2,3}s?)(?:(?:\.x?|x)(?P<n>\d+))?\*?$")
+# h100.1, h100.4, gpu.h100*, gpu.h100x2*, gpu.h200, gpu.h200x4, gpu.h200.x8, gpu.l40sx2,
+# gpu.rtx_pro_6000x8
+PASSTHROUGH = re.compile(
+    r"^(?:gpu\.)?(?P<model>[a-z]\d{2,3}s?|rtx_pro_6000)(?:(?:\.x?|x)(?P<n>\d+))?\*?$"
+)
 FULL_CARD = re.compile(r"^full\s+(?P<model>.+)$", re.I)
 AMOUNT = re.compile(r"^\d+(?:\.\d+)?$")
 NAME_HEADERS = ("vm name", "vn name", "available vm")
 
 
 class _Tables(HTMLParser):
-    """The tables of a page as lists of cell texts, each with the heading above it."""
+    """The tables of a page as lists of cell texts, each with its h2 section and tab."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.tables: list[dict] = []
-        self._heading = ""
+        self._section = ""
+        self._tab = ""
         self._h: list[str] | None = None
         self._table: dict | None = None
         self._row: list[str] | None = None
         self._cell: list[str] | None = None
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("h1", "h2", "h3", "h4") and self._table is None:
+        label = dict(attrs).get("data-tab-label")
+        if label is not None:
+            self._tab = " ".join(label.split())
+        if tag == "h2" and self._table is None:
             self._h = []
         elif tag == "table":
-            self._table = {"heading": self._heading, "rows": []}
+            self._table = {"section": self._section, "tab": self._tab, "rows": []}
         elif tag == "tr" and self._table is not None:
             self._row = []
         elif tag in ("td", "th") and self._row is not None:
@@ -83,8 +89,9 @@ class _Tables(HTMLParser):
             self._cell.append(" ")
 
     def handle_endtag(self, tag):
-        if tag in ("h1", "h2", "h3", "h4") and self._h is not None:
-            self._heading = " ".join("".join(self._h).split())
+        if tag == "h2" and self._h is not None:
+            self._section = " ".join("".join(self._h).split())
+            self._tab = ""
             self._h = None
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
             self._row.append(" ".join("".join(self._cell).split()))
@@ -110,12 +117,15 @@ def _column(header: list[str], test) -> int | None:
     return None
 
 
-def extract_rows(page: str, cloud: str) -> list[dict]:
-    """One record per flavour row of every GPU table, cells as printed."""
+def extract_rows(page: str) -> list[dict]:
+    """One record per flavour row of every GPU table of the clouds read, cells as printed."""
     parser = _Tables()
     parser.feed(page)
     rows = []
     for table in parser.tables:
+        cloud = table["tab"].lower()
+        if table["section"].lower() != GPU_SECTION or cloud not in CLOUDS:
+            continue
         head_at = next(
             (i for i, r in enumerate(table["rows"]) if r and r[0].lower() in NAME_HEADERS),
             None,
@@ -123,7 +133,7 @@ def extract_rows(page: str, cloud: str) -> list[dict]:
         if head_at is None:
             continue
         header = table["rows"][head_at]
-        price = _column(header, lambda n: n in ("price 1h", "per hour"))
+        price = _column(header, lambda n: n in ("price 1h", "per hour") or n.startswith("per hour"))
         virtual = _column(header, lambda n: n.startswith("virtual"))
         vram = _column(header, lambda n: "vgpu ram" in n)
         if price is None:
@@ -134,7 +144,6 @@ def extract_rows(page: str, cloud: str) -> list[dict]:
             rows.append(
                 {
                     "cloud": cloud,
-                    "heading": table["heading"],
                     "name": r[0],
                     "virtual": r[virtual] if virtual is not None else "",
                     "vram_gb": r[vram] if vram is not None else "",
@@ -157,7 +166,7 @@ def _gpus(rec: dict) -> tuple[str, int] | None:
     full = FULL_CARD.match(rec["virtual"])
     if full:
         return f"NVIDIA {full.group('model')}", 1
-    passthrough = "passthrough" in rec["heading"].lower() or rec["virtual"].lower() == "no"
+    passthrough = rec["virtual"].lower() == "no"
     m = PASSTHROUGH.match(name)
     if passthrough and m and m.group("model") in MODELS:
         return MODELS[m.group("model")], int(m.group("n") or 1)
@@ -166,27 +175,16 @@ def _gpus(rec: dict) -> tuple[str, int] | None:
 
 class CloudFerro:
     provider = "cloudferro"
-    version = 1
+    version = 2
     method = "html"
 
     def fetch(self, http: requests.Session) -> Fetched:
-        rows, problems, errors = [], [], []
-        for cloud, (slug, _) in CLOUDS.items():
-            url = PAGE.format(slug=slug)
-            try:
-                r = http.get(url, timeout=TIMEOUT)
-                r.raise_for_status()
-            except requests.RequestException as e:
-                errors.append(e)
-                problems.append(f"{cloud}: {type(e).__name__}: {e}")
-                continue
-            found = extract_rows(r.content.decode("utf-8", errors="replace"), cloud)
-            if not found:
-                problems.append(f"{cloud}: no GPU price table found")
-            rows += found
-        if not rows and errors:
-            raise errors[0]
-        return Fetched(source_url=INDEX_URL, records=rows, problems=problems)
+        r = http.get(URL, timeout=TIMEOUT)
+        r.raise_for_status()
+        rows = extract_rows(r.content.decode("utf-8", errors="replace"))
+        found = {rec["cloud"] for rec in rows}
+        problems = [f"{c}: no GPU price table found" for c in CLOUDS if c not in found]
+        return Fetched(source_url=URL, records=rows, problems=problems)
 
     def parse(self, fetched: Fetched) -> list[Offer]:
         offers = []
@@ -212,7 +210,7 @@ class CloudFerro:
                     unit="hour",
                     pricing_model="spot" if spot else "on_demand",
                     region=rec["cloud"],
-                    country=CLOUDS[rec["cloud"]][1],
+                    country=CLOUDS[rec["cloud"]],
                     extra={"gpu_memory_gb": str(vram / count)} if vram is not None else {},
                 )
             )

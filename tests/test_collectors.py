@@ -1,5 +1,6 @@
 """Parsers tested on trimmed copies of real responses (October 2026)."""
 
+import json
 from decimal import Decimal
 
 from compeu.collectors import (
@@ -486,77 +487,111 @@ def test_koyeb_keeps_regions_and_skips_restricted():
 
 from compeu.collectors import cloudferro, evroc  # noqa: E402
 
-CF_PAGE = """<h2><strong>Virtual Machines with GPU in Passthrough mode</strong></h2>
-<table><thead><tr><th>Virtual Machines with GPU</th><th></th><th></th><th></th><th></th>
-<th></th></tr></thead>
-<tbody><tr><td><strong>VM Name</strong></td><td><strong>#vCores</strong></td>
-<td><strong>Virtual</strong></td><td><strong>vGPU RAM</strong></td>
-<td><strong>Price 1M</strong></td><td><strong>Price 1H</strong></td></tr>
-<tr><td>h100.1</td><td>30</td><td>no</td><td>80</td><td>4 243,72</td><td>6,290</td></tr>
-<tr><td>gpu.h200x4</td><td>160</td><td>no</td><td>564</td><td>19511,65</td><td>28,92</td></tr>
-</tbody></table>
-<h2>Virtual Machines with shared GPU</h2>
-<table><tbody><tr><td>VM Name</td><td>#vCores</td><td>Virtual</td><td>vGPU RAM</td>
-<td>Price 1M</td><td>Price 1H</td></tr>
-<tr><td>vm.100.4</td><td>15</td><td>1/2 H100</td><td>40</td><td>2 121,86</td><td>3,145</td></tr>
-<tr><td>vm.l40s.8</td><td>32</td><td>full L40S</td><td>48</td><td>1 329,11</td><td>1,970</td></tr>
-<tr><td>vgpu.rtx_pro_6000.96g</td><td>32</td><td>FULL RTX 6000 PRO</td><td>96</td>
-<td>1 416,82</td><td>2,100</td></tr></tbody></table>
-<h2>Spot GPU Virtual Machines (VMs)</h2>
-<table><tbody><tr><td>VM Name</td><td>#vCores</td><td>Virtual</td><td>vGPU RAM</td>
-<td>Price 1H</td></tr>
-<tr><td>spot.vm.l40s.8</td><td>32</td><td>full L40S</td><td>48</td><td>0,987</td></tr>
-</tbody></table>
-<h2>Virtual Machines (VM) with GPU</h2>
-<table><tbody><tr><td>VN Name</td><td>#vCores</td><td>Virtual</td><td>vGPU RAM</td>
-<td>Price 1H</td><td>Price 1M</td></tr>
-<tr><td>gpu.a100</td><td>16</td><td>100</td><td>40</td><td>7,381</td><td>5094,91</td></tr>
-</tbody></table>"""
+
+# Reduced from https://www.cloudferro.com/pricing/ on 16 Dec 2026: one h2 per service,
+# one tab panel per cloud, the header row names the columns.
+def _cf_tab(cloud: str, header: str, *rows: str) -> str:
+    cells = lambda r: "".join(f"<td>{c}</td>" for c in r.split("|"))  # noqa: E731
+    body = "".join(f"<tr>{cells(r)}</tr>" for r in (header, *rows))
+    return (
+        f'<div class="b-tabs-horizontal__panel" role="tabpanel" data-tab-label="{cloud}">'
+        f'<section class="b-pricing-table"><figure class="wp-block-table"><table><tbody>'
+        f"<tr><td>\ufeffVirtual Machines with GPU</td><td>Pay per use</td></tr>{body}"
+        "</tbody></table></figure></section></div>"
+    )
 
 
-def test_cloudferro_keeps_whole_gpus_only():
-    rows = cloudferro.extract_rows(CF_PAGE, "waw4-1")
-    assert len(rows) == 7
+CF_HEAD = "Available VM|vCores|RAM (GB)|Virtual|vGPU RAM (GB)|per hour (EUR)|per month (EUR)"
+CF_HEAD_SSD = (
+    "Available VM|vCores|RAM (GB)|Virtual|vGPU RAM (GB)|SSD Network Storage (GB)"
+    "|per hour (EUR)|per month (EUR)"
+)
+CF_PAGE = (
+    '<h2 class="b-section-title__title">Virtual Machines</h2>'
+    + _cf_tab("WAW3-2", CF_HEAD, "eo1.medium|2|4|no|0|0,050|36,50")
+    + '<h2 class="b-section-title__title">Virtual Machines with GPU</h2>'
+    + _cf_tab(
+        "LCJ1-1",
+        CF_HEAD,
+        "vgpu.rtx_pro_6000.12g|4|32|1/8 RTX 6000 PRO|12|0,263|191,99",
+        "vgpu.rtx_pro_6000.96g|32|256|FULL RTX 6000 PRO|96|2,100|1533,00",
+        "gpu.h200x4|160|1000|no|564|28,920|21111,60",
+        "gpu.rtx_pro_6000x8|256|2048|no|768|16,800|12264,00",
+    )
+    + _cf_tab(
+        "WAW3-2",
+        CF_HEAD_SSD,
+        "vm*||||||",
+        "h100.1|30|220|no|80|100|6,290|4 591,70",
+        "vm**||||||",
+        "vm.l40s.4|16|64|1/2 L40S|24||0,985|719,05",
+        "vm.l40s.8|32|128|full L40S|48||1,970|1 438,10",
+        "spot.vm.l40s.1|4|16|1/8 L40S|4|40|0,1230|",
+    )
+    + _cf_tab(
+        "FRA1-3",
+        CF_HEAD,
+        "gpu.a100|16|112|100|40|7,381|5 388,13",
+    )
+    + '<h2 class="b-section-title__title">Spot Virtual Machines</h2>'
+    + _cf_tab("WAW3-2", CF_HEAD, "spot.h100.1|30|220|no|80|2,000|")
+)
+
+
+def test_cloudferro_keeps_whole_gpus_of_the_gpu_section_only():
+    rows = cloudferro.extract_rows(CF_PAGE)
+    assert {r["cloud"] for r in rows} == {"lcj1-1", "waw3-2"}  # not Frankfurt, not CPU VMs
     offers = cloudferro.CloudFerro().parse(Fetched("u", rows))
-    got = [(o.sku, o.gpu_count, str(o.per_gpu_hour()), o.pricing_model) for o in offers]
+    got = [(o.region, o.sku, o.gpu_count, str(o.per_gpu_hour())) for o in offers]
     assert got == [
-        ("h100.1", 1, "6.290", "on_demand"),
-        ("gpu.h200x4", 4, "7.23", "on_demand"),
-        ("vm.l40s.8", 1, "1.970", "on_demand"),
-        ("vgpu.rtx_pro_6000.96g", 1, "2.100", "on_demand"),
-        ("spot.vm.l40s.8", 1, "0.987", "spot"),
-    ]  # the half H100 and the A100 that does not say it is a whole card are left out
-    assert all(o.currency == "EUR" and o.region == "waw4-1" and o.country == "PL" for o in offers)
-    assert registry.normalize_gpu(offers[3].gpu_raw).model == "rtx-pro-6000"
+        ("lcj1-1", "vgpu.rtx_pro_6000.96g", 1, "2.100"),
+        ("lcj1-1", "gpu.h200x4", 4, "7.230"),
+        ("lcj1-1", "gpu.rtx_pro_6000x8", 8, "2.100"),
+        ("waw3-2", "h100.1", 1, "6.290"),
+        ("waw3-2", "vm.l40s.8", 1, "1.970"),
+    ]  # fractions of a card and the spot section's table are left out
+    assert all(o.currency == "EUR" and o.country == "PL" for o in offers)
+    assert all(o.pricing_model == "on_demand" for o in offers)
+    models = {registry.normalize_gpu(o.gpu_raw).model for o in offers}
+    assert models == {"rtx-pro-6000", "h200", "h100", "l40s"}
     assert offers[1].extra == {"gpu_memory_gb": "141"}
 
 
-def test_cloudferro_reads_the_price_column_by_name():
-    # the Frankfurt layout puts "Price 1H" before the monthly prices
-    rows = cloudferro.extract_rows(CF_PAGE, "waw4-1")
-    a100 = next(r for r in rows if r["name"] == "gpu.a100")
-    assert a100["price"] == "7,381"
+# Reduced from https://api.billing.evroc.com/api/v1/public/pricing and
+# https://docs.evroc.com/products/compute/concepts/vm-resource-profiles.md, 16 Dec 2026.
+EVROC_PRICES = json.loads(
+    """[
+ {"id":280,"name":"General VM M - VM Usage","price_per_unit":0.274,
+  "family":"General-Purpose Instance Types","unit":"compute_vm_hours","sku":"A1a.m"},
+ {"id":504,"name":"B200 GPU instance m","price_per_unit":16,"family":"GPU Instance Types",
+  "unit":"compute_vm_hours","sku":"gn-b200.m"},
+ {"id":508,"name":"L40S GPU instance s","price_per_unit":1.5,"family":"GPU Instance Types",
+  "unit":"compute_vm_hours","sku":"gn-l40s.s"},
+ {"id":943,"name":"RTX6000 GPU instance s","price_per_unit":2,"family":"GPU Instance Types",
+  "unit":"compute_vm_hours","sku":"gn-rtx6000.s"}
+]""",
+    parse_float=str,
+)
+EVROC_DOCS = """## GPU profiles
+| Profile Name | vCPUs | Memory  | Architecture | GPU model   | GPU quantity | Local disk |
+| ------------ | ----- | ------- | ------------ | ----------- | ------------ | ---------- |
+| gn-l40s.s    | 15    | 190 GB  | amd64        | NVIDIA L40S | 1            | 3,800 GB   |
+| gn-b200.m    | 52    | 512 GB  | amd64        | NVIDIA B200 | 2            | 8 TB       |
+"""
 
 
-EVROC_PAGE = """<html><head>
-<title data-gatsby-head="true">NVIDIA B200 GPU VMs | Secure EU Cloud | evroc</title></head>
-<body><h1>GPUs. EU-based. Secure.<br/>Supercharged with NVIDIA B200.</h1>
-<p>Compared to the NVIDIA H100 GPU.</p>
-<h3>On-demand GPU VM</h3><p>From €8 / hour / GPU</p>
-<h3>Reserved 36 months</h3><p>From €6 / hour / GPU</p>
-</body></html>"""
+def test_evroc_joins_api_prices_with_documented_gpu_counts():
+    profiles = evroc.gpu_profiles(EVROC_DOCS)
+    assert profiles["gn-b200.m"] == {"gpu": "NVIDIA B200", "gpus": 2}
+    rows, problems = evroc.extract_rows(EVROC_PRICES, profiles)
+    assert [r["sku"] for r in rows] == ["gn-b200.m", "gn-l40s.s"]
+    assert problems == ["gn-rtx6000.s: not in the documented GPU profiles, GPU count unknown"]
+    offers = evroc.Evroc().parse(Fetched("u", rows))
+    got = [(o.gpu_raw, o.gpu_count, str(o.per_gpu_hour()), o.currency) for o in offers]
+    assert got == [("NVIDIA B200", 2, "8", "EUR"), ("NVIDIA L40S", 1, "1.5", "EUR")]
+    assert all(o.region == "catalogue" and o.pricing_model == "on_demand" for o in offers)
 
 
-def test_evroc_reads_the_on_demand_price():
-    rows, problems = evroc.extract_rows(EVROC_PAGE)
-    assert rows == [{"gpu": "NVIDIA B200", "price": "8"}] and problems == []
-    (offer,) = evroc.Evroc().parse(Fetched("u", rows))
-    assert (offer.gpu_count, str(offer.per_gpu_hour()), offer.region) == (1, "8", "catalogue")
-    assert offer.pricing_model == "on_demand" and offer.currency == "EUR"
-
-
-def test_evroc_refuses_an_ambiguous_page():
-    extra = "<h3>On-demand GPU VM</h3><p>From €9 / hour / GPU</p><h3>Reserved"
-    two = EVROC_PAGE.replace("<h3>Reserved", extra)
-    rows, problems = evroc.extract_rows(two)
-    assert rows == [] and "one on-demand price" in problems[0]
+def test_evroc_without_the_docs_table_records_nothing():
+    rows, problems = evroc.extract_rows(EVROC_PRICES, evroc.gpu_profiles("moved"))
+    assert rows == [] and len(problems) == 3

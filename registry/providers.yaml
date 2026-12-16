@@ -435,16 +435,17 @@ providers:
     collection:
       method: html
       collector: cloudferro
-      source: https://cloudferro.com/pricing/pricing-tables/
+      source: https://www.cloudferro.com/pricing/
       note: >-
-        Public pricing tables, one page per cloud, euro excl. VAT, pay-per-use price per
+        Public pricing page, one tab per cloud, euro excl. VAT, pay-per-use price per
         hour. Only whole GPUs are read: passthrough flavours whose name gives the number
-        of GPUs (h100.2, gpu.h200x4) and shared flavours marked "full" (a whole L40S or
-        RTX PRO 6000); fractions of a card are left out. The Frankfurt table (FRA1-3)
-        lists gpu.a100 without saying whether the VM gets a whole card, so Frankfurt is
-        not read until CloudFerro confirms it.
+        of GPUs (h100.2, gpu.h200x4, gpu.rtx_pro_6000x8) and shared flavours marked
+        "full" (a whole L40S or RTX PRO 6000); fractions of a card are left out. The
+        Frankfurt tables are not read: FRA1-3 lists gpu.a100 without saying whether the
+        VM gets a whole card, and the FRA1-2 header is split over two rows. On 16 Dec
+        2026 the per-cloud pages (failing since 2 Nov) were found merged into this page.
     evidence:
-      - { claim: "Pricing tables per cloud, in euro excluding VAT, pay-per-use billed hourly", url: "https://cloudferro.com/pricing/pricing-tables/waw3-2-cloud/virtual-machines-vm-with-gpu/" }
+      - { claim: "Pricing per cloud, in euro excluding VAT, pay-per-use billed hourly", url: "https://www.cloudferro.com/pricing/" }
       - { claim: "Innova Capital bought a minority stake in CloudFerro from its shareholders in 2024", url: "https://rzmlaw.com/en/rymarz-zdort-maruta-advises-cloudferro-on-sale-of-minority-stake-to-innova-capital/" }
 
   - id: stackit
@@ -597,15 +598,21 @@ providers:
       being built in Stockholm (Arlandastad) and Mougins. The GPU page does not say which
       one runs the GPU VMs.
     collection:
-      method: html
+      method: api
       collector: evroc
-      source: https://evroc.com/campaigns/gpu-vm/
+      source: https://evroc.com/ai-services/vms-with-gpus/
       catalogue_in_scope: true   # "No data leaves the EU": every evroc data centre is in the EU
       note: >-
-        GPU page: on-demand price per GPU-hour in euro ("From €8 / hour / GPU") for NVIDIA
-        B200 VMs, and a reserved 36-month price that the index does not use. The page does
-        not say whether VAT is included; evroc sells to businesses.
+        Public pricing API (https://api.billing.evroc.com/api/v1/public/pricing) that the
+        price calculator of the GPU VM page prints in euro: on-demand price per VM-hour
+        of each GPU size (gn-b200.s to .xl, gn-l40s.s to .l). The number of GPUs of each
+        size comes from the GPU profiles table of the documentation; a size the table
+        does not list (gn-rtx6000.s on 16 Dec 2026) is left out. Neither source says
+        whether VAT is included; evroc sells to businesses. Until 30 Oct 2026 the
+        campaign page gave "From €8 / hour / GPU"; it now redirects to the GPU VM page.
     evidence:
+      - { claim: "GPU VMs with NVIDIA L40S or B200, pay-as-you-go hourly pricing, operated entirely in Europe", url: "https://evroc.com/ai-services/vms-with-gpus/" }
+      - { claim: "GPU resource profiles: gn-l40s.s/m/l with 1, 2, 4 L40S; gn-b200.s/m/l/xl with 1, 2, 4, 8 B200", url: "https://docs.evroc.com/products/compute/concepts/vm-resource-profiles.html" }
       - { claim: "On-demand NVIDIA B200 GPU VMs from €8 per hour per GPU; no data leaves the EU", url: "https://evroc.com/campaigns/gpu-vm/" }
       - { claim: "Offices in Stockholm, London and Sophia Antipolis; partner data centres in Paris, Stockholm and Frankfurt", url: "https://evroc.com/data-centers/" }
       - { claim: "Series A of about €50 million led by blisce/ with EQT Ventures, Norrsken VC and Giant Ventures", url: "https://datacenterdynamics.com/en/news/swedish-data-center-firm-evroc-secures-55m-funding-from-blisce-giant-eqt" }
