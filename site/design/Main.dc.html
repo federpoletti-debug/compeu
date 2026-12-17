@@ -430,6 +430,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · The record</p>
 <h2 id="ledger-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Every price, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">sealed in public.</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{rec.msgColor}}">{{rec.msg}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #8C8678">Next: the closing prices of real deals, published only aggregated, anonymous and delayed.</p>
 </div>
 <div style="display: flex; flex-direction: {{L.tabletDir}}; gap: 0; align-items: stretch">
 <sc-for list="{{rec.tablets}}" as="t" hint-placeholder-count="6">
@@ -516,7 +517,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":6077}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":6117}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -3068,8 +3069,8 @@ class Component extends DCLogic {
 
     // The road ahead, through the three openings of a serliana.
     const archDefs = [
-      { n: 'I', title: 'The broker', status: 'Opening', statusColor: C.sovL, text: 'Mid-size contracts, arranged by hand. The index and the registry are our shop window.', more: 'Opens in 2027. Paid by provider fees and sovereignty dossiers; the index has run since 20 October 2026.' },
-      { n: 'II', title: 'Contracts on the index', status: 'Next', statusColor: C.goldL, text: 'Prices linked to the index, group purchases, a second provider for resilience, offers online.', more: 'Opens when enough contracts run through the broker.' },
+      { n: 'I', title: 'The broker', status: 'Opening', statusColor: C.sovL, text: 'Mid-size contracts, arranged by hand. Each deal adds a real closing price to our record.', more: 'Opens in 2027. Paid by provider fees and sovereignty dossiers; the index has run since 20 October 2026.' },
+      { n: 'II', title: 'Contracts on the index', status: 'Next', statusColor: C.goldL, text: 'A deal index of closing prices, contracts priced on it, group purchases, offers online.', more: 'Opens when enough contracts run through the broker. The deal index is aggregated, anonymous and delayed.' },
       { n: 'III', title: 'Data and finance', status: 'Later, licensed', statusColor: C.text2, text: 'Real contract prices as data, and a euro compute index for futures with a licensed partner.', more: 'Requires two years of real prices and authorised partners under FinIA, MiFID II and the EU Benchmarks Regulation.' },
     ];
     const lit = s.phaseHover != null ? s.phaseHover : s.phase;

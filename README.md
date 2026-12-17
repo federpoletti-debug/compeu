@@ -25,6 +25,9 @@ European or Swiss law: among EU companies that held back from AI, 55% cite data 
 ([Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises)).
 CompEU is a broker for that compute: it brings three to five offers from the clouds that
 Europe controls, and the provider pays the fee. The daily index is its public record.
+Each deal it brokers will also add a closing price to a second index, separate from the
+daily one and published only aggregated, anonymous and delayed: the record a competitor
+cannot copy.
 
 ## The site
 
@@ -36,7 +39,7 @@ and push: the Site workflow publishes it.
 
 | Page | Address |
 |---|---|
-| Home: the offer, why now, where to rent, how it works, the record, the road, request offers | `/` |
+| Home: the offer, why now, where to rent, how it works, the record, request offers | `/` |
 | How it works: the market, the sovereignty dossier, the fee | `/how-it-works/` |
 | Why sovereignty: demand, dependence, reach, control | `/why/` |
 | Every fixing, its history and the raw prices | `/fixings/` |

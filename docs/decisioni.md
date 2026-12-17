@@ -239,3 +239,14 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Il pulsante "Temple / Prices" resta: le colonne del tempio diventano le colonne dei prezzi (sovrani blu, USA arancio). | Lega l'immagine ai dati del business: lo stesso H100 costa 2,44 volte tanto sui cloud USA. |
 | Il motore v3 (gruppi 20, 30, 40) è copiato in tutte e 7 le pagine, anche se oggi lo usa solo la home. | Il motore resta identico ovunque, come da regola. |
 
+## 17 dicembre 2026: difendibilità e partner
+
+| Scelta | Motivo |
+|---|---|
+| Il fossato di CompEU sono i prezzi conclusi degli affari, non il codice né i prezzi di listino. Tesi, regole e tappe in `docs/difendibilita.md`; documento completo (privato) https://claude.ai/artifact/MkHJyfECZA5KvdGYyNeG79. | Massimo: "più transazioni private hai, più fai l'indice". Codice, metodo e listini si copiano in settimane; i prezzi conclusi li vede solo chi media gli affari. |
+| L'indice giornaliero resta solo su prezzi pubblici. I prezzi conclusi formeranno un secondo indice, separato: aggregato, anonimo, ritardato, con regole pubblicate prima del primo valore. | Tenere i prezzi degli affari fuori dall'indice pubblico protegge la neutralità e la riservatezza dei clienti. Le linee guida UE sugli scambi di informazioni trattano meglio i dati aggregati e vecchi. |
+| Ogni accordo con un provider chiede una clausola dati (prezzo concluso, durata, quantità, GPU) e offre in cambio il rapporto sull'indice delle transazioni ("dai per ricevere"). | È il modo più rapido per far crescere i dati senza pagarli; Glassdoor usa lo stesso schema dal 2008. |
+| I prezzi conclusi non entrano mai in questo repository, che è pubblico. | Sono dati riservati dei clienti e dei provider. |
+| Sito: una riga in "IV · The record" della home, regola IV di How it works, la scheda "List prices" dei limiti in Method, un quinto termine per i provider in Partners. Testi corti, in inglese, al futuro dove la cosa non esiste ancora. Aggiornate anche le tappe I e II della strada nei dati della home, che però la home non mostra più dal 16 dicembre. | Massimo: "aggiungilo ovunque". Nessuna nuova sezione: la tesi entra nei punti che parlano già di prezzi, regole e provider. |
+| Numeri dei cancelli, analisi dei concorrenti e lista dei partner restano nei documenti privati. | Il repository è pubblico: un concorrente non deve leggere i nostri obiettivi né chi contattiamo. |
+| Lista dei provider che pagano chi porta clienti (privata): https://claude.ai/artifact/G3r52jZvXRdGuzhogjbBiL. Priorità Alta = sovrano che paga e vende GPU in Europa o in Svizzera; Media = canale senza tariffa, crediti o prezzi nell'indice senza programma; Bassa = nessun programma e nessun prezzo nell'indice. | Una regola scritta evita di scegliere i partner a sensazione. Percentuali e condizioni vengono dalla ricerca web e vanno confermate dal provider prima di firmare. |
