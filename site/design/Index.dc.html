@@ -52,9 +52,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </nav>
 <div style="margin-left: auto; display: flex; align-items: center; gap: 18px">
-<span style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap">
-<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Fixing of {{fixDay}}</span>
-</span>
+<a href="Index.dc.html" title="Today’s prices in the index" style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap; text-decoration: none" style-hover="color: #EEE8DC">
+<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Prices of {{fixDay}}</span>
+</a>
 <a href="{{contactHref}}" style="font-size: 14.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; border: 1px solid #9C7F45; padding: 9px 16px; white-space: nowrap" style-hover="background: #C9A55C; border-color: #C9A55C; color: #07080B">{{contactLabel}}</a>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu" style="display: {{L.menuBtn}}; align-items: center; justify-content: center; width: 44px; height: 44px; appearance: none; background: transparent; border: 1px solid #2C3140; cursor: pointer; padding: 0">
 <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#EEE8DC" stroke-width="1.5"></path></svg>
@@ -86,18 +86,18 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.ixCols}}; gap: 26px 64px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 22px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.24em; color: #C9A55C">The index</p>
-<h1 id="ix-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; text-wrap: balance">Every fixing, every price, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">every seal.</em></h1>
-<p style="margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">One price per GPU, every morning: sovereign European clouds against US hyperscalers in Europe.</p>
+<h1 id="ix-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; text-wrap: balance">GPU prices in Europe, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">every morning.</em></h1>
+<p style="margin: 0; max-width: 34em; font-size: 18px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">One median price per GPU from the clouds Europe controls, beside the US hyperscalers. Every price is kept and sealed.</p>
 <div style="margin-top: 6px; display: grid; grid-template-columns: {{L.factsCols}}; gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
-<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Fixing of</span><span style="font-size: 19px">{{fixDay}}</span></div>
-<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Last run</span><span style="font-size: 19px">{{health.last}}</span></div>
-<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Method</span><a href="Methodology.dc.html" style="font-size: 19px; color: #EEE8DC">{{method}} rules</a></div>
-<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Ledger seal</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 17px">{{fixHead}}</span></div>
+<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Prices of</span><span style="font-size: 19px">{{fixDay}}</span></div>
+<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Collected</span><span style="font-size: 19px">{{health.last}}</span></div>
+<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Rules</span><a href="Methodology.dc.html" style="font-size: 19px; color: #EEE8DC">{{method}}</a></div>
+<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Seal of the record</span><span title="The fingerprint of today’s record: change one past price and it no longer matches." style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 17px">{{fixHead}}</span></div>
 </div>
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
 <sc-if value="{{L.phone}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the statue shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
+<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the tower shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
 <sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
 </sc-for>
@@ -118,7 +118,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </sc-if>
 <sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
-<div role="group" aria-label="What the statue shows" style="position: absolute; top: 0; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
+<div role="group" aria-label="What the tower shows" style="position: absolute; top: 0; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
 <sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
 </sc-for>
@@ -285,7 +285,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </span>
 </sc-if>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance; max-width: 54em; margin: 0 auto">Antikythera mechanism, the oldest known computer. Each wheel is a quote; the gold one sets the fixing.</figcaption>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance; max-width: 54em; margin: 0 auto">Each wheel is a quote. The gold one sets today’s price.</figcaption>
 </figure>
 <div style="display: grid; grid-template-columns: {{L.madeCols}}; gap: 24px">
 <sc-for list="{{made}}" as="m" hint-placeholder-count="2">
@@ -399,7 +399,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </span>
 </sc-if>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Armillary sphere · point at a star</figcaption>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Each star is a sovereign cloud. Point at one.</figcaption>
 </figure>
 </div>
 </section>
@@ -469,7 +469,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </nav>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pictures</span>
-<span>Public-domain engravings (BnF) and public 3D scans (SMK Copenhagen, Musée Saint-Raymond). Buildings drawn in code. Map: Natural Earth.</span>
+<span>A public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
@@ -480,7 +480,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5418}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5391}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -557,6 +557,17 @@ function whyText(p) {
 }
 
 // Day-on-day change of a fixing, in words.
+// Who joined or left a basket between its last two fixings, from the daily rows.
+function basketMoves(id) {
+  const rows = ((D.days || {})[id] || []).filter((r) => r[1] != null && r[6]);
+  const r = rows[rows.length - 1], p = rows[rows.length - 2];
+  if (!r || !p) return { joined: [], left: [] };
+  const was = new Set(p[6]), now = new Set(r[6]);
+  return { joined: r[6].filter((x) => !was.has(x)), left: p[6].filter((x) => !now.has(x)) };
+}
+
+// The move of a fixing since the one before. When clouds joined or left the basket that
+// day, the move says so: it is not a change in price.
 function changeOf(b) {
   const methodDays = new Set((D.versions || []).map((v) => v.from));
   if (!b || b.v == null) return { text: 'no fixing today', color: C.muted, arrow: '' };
@@ -564,6 +575,8 @@ function changeOf(b) {
   const pct = (b.v / b.prev - 1) * 100;
   if (Math.abs(b.v - b.prev) < 1e-9) return { text: 'unchanged', color: C.text2, arrow: '' };
   const txt = (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+  const mv = basketMoves(b.id);
+  if (mv.joined.length || mv.left.length) return { text: txt + ' · basket changed', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼', moves: mv };
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
@@ -601,12 +614,12 @@ function baseVals(self, current) {
     return { label, href, current: on ? 'page' : 'false', color: on ? C.ink : C.text2, deco: on ? 'underline' : 'none' };
   });
   const tickOne = D.boards.map((b) => ({
-    code: b.id,
+    code: String(b.g || '').toUpperCase() + (b.b === 'sovereign' ? ' · Sovereign' : ' · US clouds'),
     val: b.v == null ? 'no fixing' : eur(b.v),
     color: b.b === 'sovereign' ? C.sov : C.us,
     valColor: b.v == null ? C.muted : C.ink,
     valStyle: b.v == null ? 'italic' : 'normal',
-    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] : '',
+    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] + (changeOf(b).text.includes('basket') ? ' †' : '') : '',
   }));
   return {
     L, nav, C,
@@ -1638,177 +1651,139 @@ function archKit(seed, density) {
   return kit;
 }
 
-// A Doric peripteral temple, six columns by eleven, on three steps (after Paestum).
-function templePoints() {
-  const k = archKit(1778, 2600);
-  const W = 1.0, L = 1.95, top = 0.55;
+// The index hero: the Tower of the Winds in the Roman Agora of Athens (first century
+// BC), the market's public clock: an octagon of marble with a wind carved on each face,
+// sundials below them, a water clock inside and a vane on the roof. Here its sundial
+// lines are circuits that a light sweeps across like a shadow (group 20), and the clock
+// is a column of light rising inside (group 40).
+function towerPoints() {
+  const k = archKit(48, 4200);
+  const { rnd, add } = k;
+  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
+  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
+  const A = 0.6, Y0 = -0.82, Y1 = 0.62, T8 = Math.tan(Math.PI / 8), HW = A * T8;
+  // face i looks out along (sin, 0, cos) of i * 45 degrees; u runs along it
+  const frame = (i) => { const t = (i * Math.PI) / 4; return { n: [Math.sin(t), 0, Math.cos(t)], t: [Math.cos(t), 0, -Math.sin(t)] }; };
+  const at = (f, d, u, y) => [f.n[0] * d + f.t[0] * u, y, f.n[2] * d + f.t[2] * u];
+  // points on the band of face i between heights y0 and y1, at distance d from the axis
+  const band = (i, d, y0, y1, mult, skip, g = -1) => {
+    const f = frame(i), hw = d * T8, n = Math.round(2 * hw * (y1 - y0) * 4200 * mult);
+    for (let j = 0; j < n; j++) {
+      const u = (rnd() * 2 - 1) * hw, y = y0 + rnd() * (y1 - y0);
+      if (skip && skip(u, y)) continue;
+      const p = at(f, d, u, y);
+      add(p[0], p[1], p[2], f.n[0], 0, f.n[2], g);
+    }
+  };
+  // the flat top of an octagon between apothems d0 and d1, at height y
+  const ring = (d0, d1, y, mult) => {
+    const n = Math.round(8 * (d1 * d1 - d0 * d0) * T8 * 4200 * mult);
+    for (let j = 0; j < n; j++) {
+      const i = Math.floor(rnd() * 8), f = frame(i), d = Math.sqrt(d0 * d0 + rnd() * (d1 * d1 - d0 * d0)), u = (rnd() * 2 - 1) * d * T8;
+      const p = at(f, d, u, y);
+      add(p[0], p[1], p[2], 0, 1, 0, -1);
+    }
+  };
+  const line = (a, b, nrm, g, step = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let j = 0; j < n; j++) {
+      const t = (j + rnd()) / n;
+      add(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
+    }
+  };
+  // three steps
   for (let s = 0; s < 3; s++) {
-    // risers in full, treads only where the step above leaves them in sight
-    const g = 0.12 * (3 - s), gi = 0.12 * (2 - s), y1 = -0.7 + s * 0.05;
-    const under = s < 2 ? (f, x, y, z) => Math.abs(x) < W + gi && Math.abs(z) < L + gi : null;
-    k.box(-W - g, W + g, y1 - 0.05, y1, -L - g, L + g, -1, 'xXzZ', null, 0.7);
-    k.box(-W - g, W + g, y1 - 0.05, y1, -L - g, L + g, -1, 'Y', under, s === 2 ? 0.1 : 0.7);
+    const d = A + 0.075 * (3 - s), y1 = Y0 - 0.06 * (2 - s);
+    for (let i = 0; i < 8; i++) band(i, d, y1 - 0.06, y1, 0.8);
+    ring(d - 0.075, d, y1, 0.6);
   }
-  const cols = [];
-  for (let i = 0; i < 6; i++) { const x = -0.85 + i * 0.34; cols.push([x, -1.78], [x, 1.78]); }
-  for (let i = 1; i < 10; i++) { const z = -1.78 + i * 0.356; cols.push([-0.85, z], [0.85, z]); }
-  for (const [x, z] of cols) {
-    k.column(x, z, 0.075, -0.6, top, -1, 20);
-    k.box(x - 0.12, x + 0.12, top, top + 0.05, z - 0.12, z + 0.12, -1, 'xXzZY');
+  const PORCH = [3, 5], TANK = 0;
+  for (let i = 0; i < 8; i++) {
+    const door = PORCH.includes(i) ? (u, y) => Math.abs(u) < 0.095 && y < Y0 + 0.5 : null;
+    band(i, A, Y0, Y1, 1, door);
+    // the corner where this face meets the next, drawn as a crisp edge
+    const f = frame(i), c = at(f, A, HW, 0);
+    line([c[0], Y0, c[2]], [c[0], Y1, c[2]], [f.n[0], 0, f.n[2]], -1, 0.003);
+    // the frieze: a wind flies across each face, carved in relief
+    const dir = i % 2 ? 1 : -1;
+    // courses of stone, every few rows
+    for (let y = Y0 + 0.16; y < 0.34; y += 0.16) band(i, A + 0.002, y, y + 0.005, 2.2, door);
+    band(i, A + 0.02, 0.38, 0.56, 2.4, (u, y) => {
+      const v = (y - 0.47) / 0.09, w = (u * dir) / HW;
+      const body = Math.pow((w * 0.94 + v * 0.34) / 0.62, 2) + Math.pow((v * 0.94 - w * 0.34) / 0.42, 2) < 1;
+      const wing = v > 0 && v < 0.95 && w > -0.55 && w < 0.1 && v < 1.6 * (w + 0.55);
+      return !(body || wing);
+    });
+    band(i, A + 0.006, 0.36, 0.375, 3);
+    band(i, A + 0.006, 0.565, 0.58, 3);
+    // the cornice
+    band(i, A + 0.04, 0.58, 0.64, 1.6);
   }
-  k.box(-0.98, 0.98, top + 0.05, top + 0.3, -1.9, 1.9, -1, 'xXzZ');
-  k.box(-0.98, 0.98, top + 0.05, top + 0.3, -1.9, 1.9, -1, 'y', null, 0.2);
-  k.box(-0.55, 0.55, -0.6, top, -1.3, 1.3, -1, 'xXzZ', null, 0.4);
-  const rl = Math.hypot(0.98, 0.32);
-  for (const sx of [-1, 1]) k.plane([sx * 0.98, top + 0.3, -1.9], [-sx * 0.98, 0.32, 0], [0, 0, 3.8], [(sx * 0.32) / rl, 0.98 / rl, 0], -1, 0.3);
-  for (const z of [-1.9, 1.9]) k.tri([-0.98, top + 0.3, z], [0.98, top + 0.3, z], [0, top + 0.62, z], [0, 0, Math.sign(z)], -1);
-  return k.done(1);
-}
-
-// Palladio's Villa Rotonda: a cube under a low dome with a temple portico on each of
-// its four sides (groups 0..3: south, east, north, west).
-function rotondaPoints() {
-  const k = archKit(1570, 1900);
-  k.box(-1.35, 1.35, -0.95, -0.72, -1.35, 1.35, -1, 'xXzZY', null, 0.35);
-  const windows = (f, x, y, z) => {
-    const a = f === 'x' || f === 'X' ? z : x;
-    return y > -0.42 && y < -0.02 && (Math.abs(a - 0.68) < 0.1 || Math.abs(a + 0.68) < 0.1);
-  };
-  k.box(-1, 1, -0.72, 0.38, -1, 1, -1, 'xXzZ', windows, 0.55);
-  k.box(-1.06, 1.06, 0.38, 0.46, -1.06, 1.06, -1, 'xXzZ');
-  k.box(-1.06, 1.06, 0.38, 0.46, -1.06, 1.06, -1, 'Y', null, 0.25);
-  for (let i = 0; i < 900; i++) {
-    const t = k.rnd() * Math.PI * 2;
-    k.add(Math.cos(t) * 0.64, 0.46 + k.rnd() * 0.2, Math.sin(t) * 0.64, Math.cos(t), 0, Math.sin(t), -1);
+  ring(A, A + 0.04, 0.64, 0.8);
+  // doors and porches on the north-east and north-west, two columns under a pediment
+  for (const i of PORCH) {
+    const f = frame(i), N = [f.n[0], 0, f.n[2]];
+    for (const u of [-0.095, 0.095]) { const a = at(f, A + 0.002, u, Y0), b = at(f, A + 0.002, u, Y0 + 0.5); line(a, b, N, -1, 0.0025); }
+    line(at(f, A + 0.002, -0.095, Y0 + 0.5), at(f, A + 0.002, 0.095, Y0 + 0.5), N, -1, 0.0025);
+    for (const u of [-0.17, 0.17]) { const p = at(f, A + 0.27, u, 0); k.column(p[0], p[2], 0.028, Y0, 0.16, -1, 16); }
+    const e0 = A, e1 = A + 0.31;
+    for (const d of [e0, e1]) band(i, d, 0.16, 0.24, 1.4, (u) => Math.abs(u) > 0.23);
+    for (let j = 0; j < 900; j++) { const u = (rnd() * 2 - 1) * 0.23, d = e0 + rnd() * (e1 - e0), p = at(f, d, u, 0.24); add(p[0], p[1], p[2], 0, 1, 0, -1); }
+    k.tri(at(f, e1, -0.23, 0.24), at(f, e1, 0.23, 0.24), at(f, e1, 0, 0.36), N, -1);
+    line(at(f, e1, -0.23, 0.24), at(f, e1, 0, 0.36), N, -1, 0.003);
+    line(at(f, e1, 0.23, 0.24), at(f, e1, 0, 0.36), N, -1, 0.003);
   }
-  k.dome(0, 0.66, 0, 0.66, 0.55, -1);
-  k.dome(0, 0.66, 0, 0.665, 0.55, -1);
-  k.column(0, 0, 0.1, 1.02, 1.16, -1, 8);
-  const sides = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-  sides.forEach(([dx, dz], g) => {
-    // local frame: d = outward, a = along the facade
-    const ax = -dz, az = dx;
-    const P = (a, d, y) => [a * ax + d * dx, y, a * az + d * dz];
-    for (let i = 0; i < 6; i++) {
-      const [x, , z] = P(-0.62 + i * 0.248, 1.5, 0);
-      k.column(x, z, 0.055, -0.72, 0.26, g, 20);
+  // the round tank on the south side, which fed the water clock
+  {
+    const f = frame(TANK), rc = 0.25, top = 0.08;
+    for (let j = 0, n = Math.round(Math.PI * rc * (top - Y0) * 4200); j < n; j++) {
+      const a = rnd() * Math.PI, y = Y0 + rnd() * (top - Y0), u = Math.cos(a) * rc, d = A + Math.sin(a) * rc, p = at(f, d, u, y);
+      add(p[0], p[1], p[2], f.n[0] * Math.sin(a) + f.t[0] * Math.cos(a), 0, f.n[2] * Math.sin(a) + f.t[2] * Math.cos(a), -1);
     }
-    for (let i = 0; i < 260; i++) {
-      const a = (k.rnd() - 0.5) * 0.36, y = -0.72 + k.rnd() * 0.6, [x, , z] = P(a, 1.005, 0);
-      k.add(x, y, z, dx, 0, dz, 10 + g);
+    for (let j = 0; j < 1400; j++) {
+      const a = rnd() * Math.PI, r = Math.sqrt(rnd()) * (rc + 0.02), p = at(f, A + Math.sin(a) * r, Math.cos(a) * r, top);
+      add(p[0], p[1], p[2], 0, 1, 0, -1);
     }
-    const lo = P(-0.74, 1.0, 0), hi = P(0.74, 1.6, 0);
-    k.box(Math.min(lo[0], hi[0]), Math.max(lo[0], hi[0]), 0.26, 0.36, Math.min(lo[2], hi[2]), Math.max(lo[2], hi[2]), g, 'xXzZy');
-    k.tri(P(-0.74, 1.6, 0.36), P(0.74, 1.6, 0.36), P(0, 1.6, 0.66), [dx, 0, dz], g);
-    for (let s = 0; s < 6; s++) {
-      const d0 = 1.62 + s * 0.11, y = -0.75 - s * 0.035;
-      const a = P(-0.56, d0, 0), b = P(0.56, d0 + 0.11, 0);
-      k.box(Math.min(a[0], b[0]), Math.max(a[0], b[0]), y - 0.035, y, Math.min(a[2], b[2]), Math.max(a[2], b[2]), g, 'Y', null, 0.5);
+  }
+  // sundials on the five free faces: hour lines fan down from the gnomon, and the light
+  // sweeps across them from morning to evening
+  for (const i of [1, 2, 4, 6, 7]) {
+    const f = frame(i), N = [f.n[0], 0, f.n[2]], g0 = [0, 0.3], d = A + 0.004;
+    for (let h = 0; h < 9; h++) {
+      const a = (-60 + h * 15) * (Math.PI / 180), L = 0.3 + 0.06 * Math.cos(a);
+      line(at(f, d, g0[0], g0[1]), at(f, d, g0[0] + Math.sin(a) * L, g0[1] - Math.cos(a) * L), N, (t) => circ(h / 9 + 0.03 * t), 0.004);
     }
-  });
-  return k.done(1);
-}
-
-// A serliana, the Palladian window: a tall central arch between two lower openings,
-// on paired columns (groups 0, 1, 2: left, centre, right).
-function serlianaPoints() {
-  const k = archKit(1537, 5200);
-  const R = 0.42, imp = 0.12;
-  const hole = (f, x, y) => {
-    if (f !== 'z' && f !== 'Z') return false;
-    if (Math.abs(x) < R && (y < imp || Math.hypot(x, y - imp) < R)) return true;
-    return Math.abs(x) > 0.56 && Math.abs(x) < 1.02 && y < 0.02;
-  };
-  k.box(-1.42, 1.42, -1, 0.95, 0, 0.14, -1, 'zZxXY', hole, 0.5);
-  k.arch(0, imp, R, R + 0.09, 0.14, 0.22, 1);
-  for (const side of [-1, 1]) {
-    const g = side < 0 ? 0 : 2;
-    for (const x of [0.49, 0.95]) k.column(side * x, 0.24, 0.045, -1, 0.02, g, 16);
-    k.box(Math.min(side * 0.44, side * 1.02), Math.max(side * 0.44, side * 1.02), 0.02, imp, 0.14, 0.3, g, 'zZY');
-    k.box(Math.min(side * 0.56, side * 1.02), Math.max(side * 0.56, side * 1.02), -1, -0.97, 0, 0.3, g, 'Y');
-  }
-  k.box(-R, R, -1, -0.97, 0, 0.3, 1, 'Y');
-  k.pane(-R, R, -1, imp + R, 0.07, (x, y) => y < imp || Math.hypot(x, y - imp) < R, 1);
-  k.pane(-1.02, -0.56, -1, 0.02, 0.07, () => true, 0);
-  k.pane(0.56, 1.02, -1, 0.02, 0.07, () => true, 2);
-  k.box(-1.5, 1.5, 0.95, 1.03, -0.02, 0.2, -1, 'zZY');
-  return k.done(1);
-}
-
-// A trifora: three round-headed lights on slender columns inside a frame
-// (groups 0, 1, 2: left, centre, right light).
-function triforaPoints() {
-  const k = archKit(1340, 5600);
-  const r = 0.25, spring = 0.3, xs = [-0.6, 0, 0.6];
-  const hole = (f, x, y) => {
-    if (f !== 'z' && f !== 'Z') return false;
-    return xs.some((c) => Math.abs(x - c) < r && y > -0.72 && (y < spring || Math.hypot(x - c, y - spring) < r));
-  };
-  k.box(-1.08, 1.08, -1, 1, 0, 0.12, -1, 'zZxXY', hole, 0.5);
-  xs.forEach((c, g) => {
-    k.arch(c, spring, r, r + 0.06, 0.12, 0.18, g);
-    k.box(c - r, c + r, -0.75, -0.72, 0, 0.22, g, 'Y');
-    k.pane(c - r, c + r, -0.72, spring + r, 0.06, (x, y) => y < spring || Math.hypot(x - c, y - spring) < r, g);
-  });
-  for (const x of [-0.3, 0.3]) {
-    k.column(x, 0.15, 0.03, -0.72, spring - 0.04, -1, 12);
-    k.box(x - 0.06, x + 0.06, spring - 0.04, spring, 0.09, 0.21, -1, 'zZY');
-  }
-  k.box(-1.0, 1.0, -0.8, -0.75, -0.02, 0.24, -1, 'zZY', null, 0.5);
-  return k.done(1);
-}
-
-// Étienne-Louis Boullée's Royal Library (1785): a long nave under a coffered barrel
-// vault lit from a slit at its crown, lined on both sides by terraces of books with a
-// colonnade along the top, closed by a great arch. Groups 0..5 are six books on the
-// right-hand shelf, one per sealed fixing (the oldest farthest away); group 6 is the
-// light in the far arch.
-function libraryPoints() {
-  const k = archKit(1785, 1150);
-  const L0 = -6, L1 = 1, Wn = 1, tierH = 0.32, tierD = 0.26, tiers = 4;
-  k.box(-Wn, Wn, -0.01, 0, L0, L1, -1, 'Y', null, 0.15);
-  for (const side of [-1, 1]) {
-    for (let t = 0; t < tiers; t++) {
-      // the face of a tier is a wall of books: points gather on three shelf boards
-      const x = side * (Wn + t * tierD), y0 = t * tierH, n = Math.round((L1 - L0) * tierH * 1150 * 1.3);
-      for (let i = 0; i < n; i++) {
-        let y = y0 + k.rnd() * tierH;
-        if (k.rnd() < 0.3) y = y0 + Math.round(((y - y0) / tierH) * 3) * (tierH / 3);
-        k.add(x, y, L0 + k.rnd() * (L1 - L0), -side, 0, 0, -1);
+    for (const r of [0.16, 0.25, 0.34]) {
+      for (let j = 0, n = Math.round((r * 2.1) / 0.004); j < n; j++) {
+        const t = (j + rnd()) / n, a = (-60 + t * 120) * (Math.PI / 180), p = at(f, d, g0[0] + Math.sin(a) * r, g0[1] - Math.cos(a) * r * 0.86);
+        add(p[0], p[1], p[2], N[0], 0, N[2], circ(t * (8 / 9)));
       }
-      const xa = side * (Wn + t * tierD), xb = side * (Wn + (t + 1) * tierD);
-      k.box(Math.min(xa, xb), Math.max(xa, xb), y0 + tierH, y0 + tierH + 0.004, L0, L1, -1, 'Y', null, 0.4);
     }
-    const xc = side * (Wn + tiers * tierD + 0.04), yb = tiers * tierH;
-    for (let z = L0 + 0.2; z <= L1; z += 0.44) k.column(xc, z, 0.034, yb, yb + 0.86, -1, 12);
-    k.box(Math.min(xc - 0.07, xc + 0.07), Math.max(xc - 0.07, xc + 0.07), yb + 0.86, yb + 0.95, L0, L1, -1, 'xXy', null, 0.7);
+    // the gnomon, a bronze rod standing out of the face
+    line(at(f, d, 0, 0.3), at(f, A + 0.09, 0, 0.27), N, -1, 0.0025);
   }
-  // the barrel vault: coffers drawn by their ribs, open along the crown
-  const R = Wn + tiers * tierD + 0.04, cy = tiers * tierH + 0.95;
-  const nV = Math.round(Math.PI * R * (L1 - L0) * 1150 * 0.7);
-  for (let i = 0; i < nV; i++) {
-    const a = k.rnd() * Math.PI, z = L0 + k.rnd() * (L1 - L0);
-    if (Math.abs(a - Math.PI / 2) < 0.08) continue;
-    const onRib = Math.abs(((a / (Math.PI / 16)) % 1) - 0.5) > 0.4 || Math.abs((((z - L0) / 0.44) % 1) - 0.5) > 0.4;
-    if (!onRib && k.rnd() < 0.8) continue;
-    k.add(Math.cos(a) * R, cy + Math.sin(a) * R, z, -Math.cos(a), -Math.sin(a), 0, -1);
+  // the roof: eight sloping faces, 24 slabs meeting at the top
+  const RE = (A + 0.045) / Math.cos(Math.PI / 8), RY0 = 0.64, APEX = 0.97;
+  for (let i = 0; i < 8; i++) {
+    const a0 = (i * Math.PI) / 4 - Math.PI / 8, a1 = a0 + Math.PI / 4, am = (a0 + a1) / 2;
+    const p0 = [Math.sin(a0) * RE, RY0, Math.cos(a0) * RE], p1 = [Math.sin(a1) * RE, RY0, Math.cos(a1) * RE];
+    const sl = Math.atan2(APEX - RY0, A + 0.045), nrm = [Math.sin(am) * Math.sin(sl), Math.cos(sl), Math.cos(am) * Math.sin(sl)];
+    k.tri(p0, p1, [0, APEX, 0], nrm, -1);
+    for (let s = 0; s < 3; s++) {
+      const t = (s + 0.5) / 3, q = [p0[0] + (p1[0] - p0[0]) * t, RY0, p0[2] + (p1[2] - p0[2]) * t];
+      line(q, [0, APEX, 0], nrm, -1, 0.003);
+    }
   }
-  // the end wall and its great arch, with light behind it
-  const ar = 0.95, ay = 1.25;
-  const inArch = (x, y) => Math.abs(x) < ar && (y < ay || Math.hypot(x, y - ay) < ar);
-  k.box(-R, R, 0, cy + R, L0 - 0.02, L0, -1, 'Z', (f, x, y) => inArch(x, y) || Math.hypot(x, y - cy) > R + 0.02 && y > cy, 0.5);
-  k.arch(0, ay, ar, ar + 0.1, L0 - 0.06, L0, -1);
-  for (const x of [-ar - 0.05, ar + 0.05]) k.box(x - 0.05, x + 0.05, 0, ay, L0 - 0.06, L0, -1, 'zZxX');
-  for (let i = 0; i < 9000; i++) {
-    const x = (k.rnd() * 2 - 1) * ar, y = k.rnd() * (ay + ar);
-    if (inArch(x, y)) k.add(x, y, L0 - 0.3, 0, 0, 1, 16);
+  // the finial and the vane
+  k.column(0, 0, 0.03, APEX - 0.02, APEX + 0.1, -1, 8);
+  line([-0.16, APEX + 0.12, 0], [0.16, APEX + 0.12, 0], [0, 0, 1], -1, 0.002);
+  k.tri([0.16, APEX + 0.16, 0], [0.16, APEX + 0.08, 0], [0.24, APEX + 0.12, 0], [0, 0, 1], -1);
+  // the water clock: a column of light that rises inside the tower
+  for (let j = 0; j < 1800; j++) {
+    const t = rnd(), a = rnd() * Math.PI * 2, r = 0.05 * Math.sqrt(rnd()), y = Y0 + t * (0.5 - Y0);
+    add(Math.cos(a) * r, y, Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), flow(t));
   }
-  // six books, one per fixing, on the second tier at the reader's right hand
-  for (let b = 0; b < 6; b++) {
-    const z = -3.6 + b * 0.72, x = Wn + tierD - 0.014;
-    for (let i = 0; i < 260; i++) k.add(x, tierH + 0.03 + k.rnd() * 0.26, z + k.rnd() * 0.32, -1, 0, 0, b);
-  }
-  return k.done(1);
+  return k.done(0.9);
 }
 
 // An armillary sphere, the astronomers' instrument of rings, holding a sky of
@@ -1918,7 +1893,7 @@ function basketOf(b, label) {
   };
 }
 
-// The header statue's data form: today's fixings for the five GPUs, the sovereign
+// The header tower's data form: today's fixings for the five GPUs, the sovereign
 // column in blue beside the US one in orange.
 const IX_ZOOM = 1;
 let ixMemo = null;
@@ -2035,6 +2010,7 @@ function marketVals(self) {
   const flags = rows.map((r, i) => (!events[r[0]] ? null : { key: r[0], left: pctOf(xOf(i), VW), top: pctOf(Y1 + 15, VH) })).filter(Boolean);
   const vals = mkVals(id), last = vals[vals.length - 1], prev = vals[vals.length - 2];
   const lastV = last ? last[1] : null, chg = last && prev ? pctChange(last[1], prev[1]) : null;
+  const lastEv = last && prev ? events[last[0]] : null;
   // the readout of the day under the pointer
   const rr = hx != null ? rows[hx] : null;
   let tip = null;
@@ -2074,7 +2050,7 @@ function marketVals(self) {
   });
   return {
     code: id, name: gpuName(mkGpu(id)) + (sov ? ' · median of the sovereign clouds' : ' · median of the US hyperscalers in Europe'),
-    color, last: lastV != null ? eur(lastV) : 'No fixing', chg: chg == null ? '' : (chg >= 0 ? '▲ ' : '▼ ') + signed(chg, 1) + '% on the day', chgColor: C.text2,
+    color, last: lastV != null ? eur(lastV) : 'No fixing', chg: chg == null ? '' : (chg >= 0 ? '▲ ' : '▼ ') + signed(chg, 1) + '% on the day' + (lastEv ? ' · basket change: ' + lastEv : ''), chgColor: lastEv ? C.goldL : C.text2,
     ranges: MK_RANGES.map(([k, label]) => ({ key: k, label, pressed: range[0] === k ? 'true' : 'false', bg: range[0] === k ? C.ink : 'transparent', fg: range[0] === k ? C.bg : C.text, pick: () => self.setState({ mkRange: k, mkHx: null }) })),
     compare: s.compare !== false ? 'true' : 'false', toggleCompare: () => self.setState({ compare: s.compare === false }),
     cmpLabel: (sov ? 'Compare US clouds' : 'Compare sovereign') + (s.compare !== false ? ' ✓' : ''),
@@ -2442,7 +2418,7 @@ class Component extends DCLogic {
 
   skyClick = () => { if (this.state.star) this.setState({ starSel: this.state.star }); };
 
-  // Thorvaldsen's Venus; a click turns her into today's fixings.
+  // The Tower of the Winds; a click turns it into today's fixings.
   setStatue = (el) => {
     if (el && el === this.statueEl) { clearTimeout(this.statueDrop); return; }
     if (!el) {
@@ -2454,7 +2430,7 @@ class Component extends DCLogic {
     this.statueEl = el;
     this.lastData = null;
     this.statue = el ? mountSculpture(el, {
-      url: IMG.thorvenus, yaw: 0.5, zoom: IX_ZOOM, size: 2.7, light: [0.75, 0.42, 0.52], spin: 0.1, calm: this.reduce || this.props.ambient === false,
+      generate: towerPoints, base: true, yaw: 0.5, pitch: 0.12, zoom: IX_ZOOM, size: 2.1, gain: 1.15, light: [0.75, 0.42, 0.52], spin: 0.1, calm: this.reduce || this.props.ambient === false,
       onClick: () => this.setState({ vData: !this.state.vData, vHover: null }),
       onAspect: (a) => { if (Math.abs(a - this.state.vAspect) > 0.005) this.setState({ vAspect: a }); },
       onPoint: (x, y) => {
@@ -2575,7 +2551,7 @@ class Component extends DCLogic {
       aria: 'An armillary sphere whose stars are the ' + skyOf().stars.length + ' sovereign clouds; ' + skyOf().stars.filter((x) => x.group === 0).length + ' shine with a public frontier GPU price.',
     };
 
-    // The statue, or today's fixings she turns into.
+    // The tower, or today's fixings it turns into.
     const sp = ixSpec(), vData = !!s.vData;
     const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.9, IX_ZOOM), pc = (v) => v.toFixed(2) + '%';
     const p0 = PJ(-1.0, -1.0), p1 = PJ(1.0, -1.0);
@@ -2584,7 +2560,7 @@ class Component extends DCLogic {
     const vn = {
       data: vData, cursor: vData ? 'pointer' : 'grab',
       plinth: { left: pc(p0[0]), width: pc(p1[0] - p0[0]), top: pc(p0[1]) },
-      modes: [[false, 'Statue'], [true, 'Fixings']].map(([on, label]) => ({
+      modes: [[false, 'Tower'], [true, 'Fixings']].map(([on, label]) => ({
         key: label, label, pressed: vData === on ? 'true' : 'false',
         bg: vData === on ? C.ink : 'transparent', fg: vData === on ? C.bg : C.text,
         pick: () => this.setState({ vData: on, vHover: null }),
@@ -2592,10 +2568,10 @@ class Component extends DCLogic {
       names: sp.groups.map((x, i) => { const q = PJ(x.xc, -1.0); return { key: i, label: x.label, left: pc(q[0]), top: pc(q[1]), color: x.g === g ? C.ink : C.text2 }; }),
       hasTip: !!tc,
       tip: { left: pc(tAt[0]), top: pc(tAt[1]), name: tc ? tc.b.id : '', val: tc ? eur(tc.b.v) + ' per GPU-hour' : '' },
-      caption: vData ? 'Today’s fixings. Blue: sovereign. Orange: US hyperscalers.' : 'Thorvaldsen · Venus with the Apple · 1809',
+      caption: vData ? 'Today’s fixings. Blue: sovereign. Orange: US hyperscalers.' : 'Drag to turn it. Click it for today’s fixings.',
       aria: vData
-        ? 'The statue turned into today’s fixings: ' + sp.cols.map((c) => c.b.id + ' ' + eur(c.b.v)).join(', ') + '.'
-        : 'Thorvaldsen’s Venus with the Apple drawn as points of light from a public 3D scan. Drag to turn her; click to see today’s fixings.',
+        ? 'The tower turned into today’s fixings: ' + sp.cols.map((c) => c.b.id + ' ' + eur(c.b.v)).join(', ') + '.'
+        : 'The Tower of the Winds, the public clock of the market of ancient Athens, drawn as points of light: an octagon with sundials on its faces and a column of light rising inside. Drag to turn it; click to see today’s fixings.',
     };
 
     return {

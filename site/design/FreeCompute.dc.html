@@ -55,9 +55,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </nav>
 <div style="margin-left: auto; display: flex; align-items: center; gap: 18px">
-<span style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap">
-<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Fixing of {{fixDay}}</span>
-</span>
+<a href="Index.dc.html" title="Today’s prices in the index" style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap; text-decoration: none" style-hover="color: #EEE8DC">
+<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Prices of {{fixDay}}</span>
+</a>
 <a href="{{contactHref}}" style="font-size: 14.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; border: 1px solid #9C7F45; padding: 9px 16px; white-space: nowrap" style-hover="background: #C9A55C; border-color: #C9A55C; color: #07080B">{{contactLabel}}</a>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu" style="display: {{L.menuBtn}}; align-items: center; justify-content: center; width: 44px; height: 44px; appearance: none; background: transparent; border: 1px solid #2C3140; cursor: pointer; padding: 0">
 <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#EEE8DC" stroke-width="1.5"></path></svg>
@@ -184,13 +184,11 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
 <span aria-hidden="true" style="position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
 <div aria-hidden="true" style="position: absolute; left: 30px; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">Pantheon · AD 125</span>
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #8C8678">41.9° N · 12.5° E</span>
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">Public compute</span>
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #A39C8E">{{pn.readout}}</span>
 </div>
 </div>
 </sc-if>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Pantheon · Rome · AD 125</figcaption>
 </figure>
 </div>
 </section>
@@ -236,7 +234,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
 <div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Sovereign H100 today</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 58px; line-height: 1; color: #8FBCF3">{{price.sov}}</span><span style="font-size: 14px; color: #C8C1B3">per GPU-hour, CompEU index</span></div>
 <div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">US clouds in Europe</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 58px; line-height: 1; color: #F2A37F">{{price.us}}</span><span style="font-size: 14px; color: #C8C1B3">per GPU-hour, same GPU</span></div>
-<div style="grid-column: 1 / -1; background: #07080B; padding: 16px 22px; font-size: 14px; color: #8C8678">Fixing of {{fixDay}}. <a href="Index.dc.html" style="color: #8FBCF3">The full index</a></div>
+<div style="grid-column: 1 / -1; background: #07080B; padding: 16px 22px; font-size: 14px; color: #8C8678">Prices of {{fixDay}}. <a href="Index.dc.html" style="color: #8FBCF3">The full index</a></div>
 </div>
 </div>
 </section>
@@ -269,7 +267,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </nav>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pictures</span>
-<span>Public-domain engravings (BnF) and public 3D scans (SMK Copenhagen, Musée Saint-Raymond). Buildings drawn in code. Map: Natural Earth.</span>
+<span>A public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
@@ -280,7 +278,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":2608}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":2574}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -357,6 +355,17 @@ function whyText(p) {
 }
 
 // Day-on-day change of a fixing, in words.
+// Who joined or left a basket between its last two fixings, from the daily rows.
+function basketMoves(id) {
+  const rows = ((D.days || {})[id] || []).filter((r) => r[1] != null && r[6]);
+  const r = rows[rows.length - 1], p = rows[rows.length - 2];
+  if (!r || !p) return { joined: [], left: [] };
+  const was = new Set(p[6]), now = new Set(r[6]);
+  return { joined: r[6].filter((x) => !was.has(x)), left: p[6].filter((x) => !now.has(x)) };
+}
+
+// The move of a fixing since the one before. When clouds joined or left the basket that
+// day, the move says so: it is not a change in price.
 function changeOf(b) {
   const methodDays = new Set((D.versions || []).map((v) => v.from));
   if (!b || b.v == null) return { text: 'no fixing today', color: C.muted, arrow: '' };
@@ -364,6 +373,8 @@ function changeOf(b) {
   const pct = (b.v / b.prev - 1) * 100;
   if (Math.abs(b.v - b.prev) < 1e-9) return { text: 'unchanged', color: C.text2, arrow: '' };
   const txt = (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+  const mv = basketMoves(b.id);
+  if (mv.joined.length || mv.left.length) return { text: txt + ' · basket changed', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼', moves: mv };
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
@@ -401,12 +412,12 @@ function baseVals(self, current) {
     return { label, href, current: on ? 'page' : 'false', color: on ? C.ink : C.text2, deco: on ? 'underline' : 'none' };
   });
   const tickOne = D.boards.map((b) => ({
-    code: b.id,
+    code: String(b.g || '').toUpperCase() + (b.b === 'sovereign' ? ' · Sovereign' : ' · US clouds'),
     val: b.v == null ? 'no fixing' : eur(b.v),
     color: b.b === 'sovereign' ? C.sov : C.us,
     valColor: b.v == null ? C.muted : C.ink,
     valStyle: b.v == null ? 'italic' : 'normal',
-    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] : '',
+    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] + (changeOf(b).text.includes('basket') ? ' †' : '') : '',
   }));
   return {
     L, nav, C,

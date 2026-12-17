@@ -136,8 +136,9 @@ Exchange rates: ECB euro foreign exchange reference rates.
 ## Licence
 
 Code: MIT. Data: CC BY 4.0. Preact (MIT) and the fonts Cormorant Garamond, Cinzel, Geist and
-Geist Mono (OFL) are vendored with their licences in `site/static/`. The engravings are
-public-domain works by Boullée and Piranesi (BnF, via Wikimedia Commons). The statues in
-`site/static/3d/` are point clouds made from public 3D scans: the Venus de Milo cast at
-the SMK, Copenhagen (public domain) and the Augustus of the Musée Saint-Raymond,
-Toulouse (CC0). The map uses Natural Earth (public domain).
+Geist Mono (OFL) are vendored with their licences in `site/static/`. The engraving shown
+is Boullée's Royal Library, a public-domain work (BnF, via Wikimedia Commons). The statue
+of Augustus is a point cloud made from a public 3D scan by the Musée Saint-Raymond,
+Toulouse (CC0). The buildings and objects (temple, aqueduct, Tower of the Winds, balance,
+law tablets and the rest) are drawn in code. The map uses Natural Earth (public domain).
+`site/static/` also keeps older pictures and scans the pages no longer show.

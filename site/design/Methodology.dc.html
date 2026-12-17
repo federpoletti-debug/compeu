@@ -52,9 +52,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </nav>
 <div style="margin-left: auto; display: flex; align-items: center; gap: 18px">
-<span style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap">
-<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Fixing of {{fixDay}}</span>
-</span>
+<a href="Index.dc.html" title="Today’s prices in the index" style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap; text-decoration: none" style-hover="color: #EEE8DC">
+<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Prices of {{fixDay}}</span>
+</a>
 <a href="{{contactHref}}" style="font-size: 14.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; border: 1px solid #9C7F45; padding: 9px 16px; white-space: nowrap" style-hover="background: #C9A55C; border-color: #C9A55C; color: #07080B">{{contactLabel}}</a>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu" style="display: {{L.menuBtn}}; align-items: center; justify-content: center; width: 44px; height: 44px; appearance: none; background: transparent; border: 1px solid #2C3140; cursor: pointer; padding: 0">
 <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#EEE8DC" stroke-width="1.5"></path></svg>
@@ -87,7 +87,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span aria-hidden="true" style="position: absolute; left: 50%; bottom: 14%; width: 84%; height: 14%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(201,165,92,0.14), rgba(201,165,92,0))"></span>
 <canvas ref="{{setTemple}}" role="img" aria-label="A Doric temple drawn as points of light: thirty-four fluted columns on three steps under a pediment. Drag to turn it." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center">Doric temple · after Paestum</figcaption>
 </figure>
 </div>
 </section>
@@ -183,9 +182,11 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </section>
 
 <div style="margin-top: {{L.sec}}; position: relative; height: {{L.bandH}}; overflow: hidden">
-<img src="/_blob/101df7df33a79c46ee06a03d61fd4f10" alt="Giovanni Battista Piranesi's etching of the Doric temple at Paestum, redrawn in gold on black: massive fluted columns under a heavy entablature." loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; opacity: 0.85">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0.1) 25%, rgba(7,8,11,0.1) 60%, #07080B 100%)"></div>
-<span style="position: absolute; right: 14px; top: 14px; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 15px; color: #C8C1B3">Piranesi · Paestum · 1778</span>
+<canvas ref="{{setStelae}}" role="img" aria-label="{{stoneAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0.1) 25%, rgba(7,8,11,0.1) 60%, #07080B 100%)"></div>
+<sc-if value="{{stone.has}}" hint-placeholder-val="{{false}}">
+<div aria-live="polite" style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: min(640px, 92%); padding: 10px 16px; background: rgba(12,14,19,0.94); border: 1px solid #3B4153; border-top: 1px solid #C9A55C; font-size: 14px; line-height: 1.5; color: #C8C1B3; text-align: center; pointer-events: none; animation: fadein 0.3s ease both"><strong style="font-weight: 600; color: #EEE8DC">{{stone.title}}</strong> · {{stone.text}}</div>
+</sc-if>
 </div>
 
 <section aria-labelledby="ver-title" style="padding: 12px {{L.gutter}} 0">
@@ -251,7 +252,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </nav>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pictures</span>
-<span>Public-domain engravings (BnF) and public 3D scans (SMK Copenhagen, Musée Saint-Raymond). Buildings drawn in code. Map: Natural Earth.</span>
+<span>A public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
@@ -262,7 +263,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4663}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4636}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -339,6 +340,17 @@ function whyText(p) {
 }
 
 // Day-on-day change of a fixing, in words.
+// Who joined or left a basket between its last two fixings, from the daily rows.
+function basketMoves(id) {
+  const rows = ((D.days || {})[id] || []).filter((r) => r[1] != null && r[6]);
+  const r = rows[rows.length - 1], p = rows[rows.length - 2];
+  if (!r || !p) return { joined: [], left: [] };
+  const was = new Set(p[6]), now = new Set(r[6]);
+  return { joined: r[6].filter((x) => !was.has(x)), left: p[6].filter((x) => !now.has(x)) };
+}
+
+// The move of a fixing since the one before. When clouds joined or left the basket that
+// day, the move says so: it is not a change in price.
 function changeOf(b) {
   const methodDays = new Set((D.versions || []).map((v) => v.from));
   if (!b || b.v == null) return { text: 'no fixing today', color: C.muted, arrow: '' };
@@ -346,6 +358,8 @@ function changeOf(b) {
   const pct = (b.v / b.prev - 1) * 100;
   if (Math.abs(b.v - b.prev) < 1e-9) return { text: 'unchanged', color: C.text2, arrow: '' };
   const txt = (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+  const mv = basketMoves(b.id);
+  if (mv.joined.length || mv.left.length) return { text: txt + ' · basket changed', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼', moves: mv };
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
@@ -383,12 +397,12 @@ function baseVals(self, current) {
     return { label, href, current: on ? 'page' : 'false', color: on ? C.ink : C.text2, deco: on ? 'underline' : 'none' };
   });
   const tickOne = D.boards.map((b) => ({
-    code: b.id,
+    code: String(b.g || '').toUpperCase() + (b.b === 'sovereign' ? ' · Sovereign' : ' · US clouds'),
     val: b.v == null ? 'no fixing' : eur(b.v),
     color: b.b === 'sovereign' ? C.sov : C.us,
     valColor: b.v == null ? C.muted : C.ink,
     valStyle: b.v == null ? 'italic' : 'normal',
-    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] : '',
+    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] + (changeOf(b).text.includes('basket') ? ' †' : '') : '',
   }));
   return {
     L, nav, C,
@@ -1282,6 +1296,90 @@ function triforaPoints() {
   return k.done(1);
 }
 
+// The rules as tablets on a wall, the way Rome posted its laws: each version of the
+// method or of the sovereignty rule is a new tabula ansata (a tablet with a dovetail
+// handle on each side) with its name cut into it. Old tablets stay up beside the new
+// ones, and two blank outlines wait for the versions to come. stones: [{title, sub,
+// motto, lit} or {ghost: true}]. Groups 0..7 are the tablets (a lit one is in force),
+// 10.. the glass of those to come; the letters are circuits a light reads (group 20).
+function stelaePoints(stones) {
+  const k = archKit(1815, 2600);
+  const { rnd, add } = k;
+  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
+  const W = 0.3, Y0 = 0.1, Y1 = 0.98, GAP = 1.0, n = stones.length, YM = (Y0 + Y1) / 2;
+  // the letters of a tablet, drawn on a hidden canvas and read back as points in 0..1
+  const letters = (s) => {
+    if (typeof document === 'undefined') return [];
+    const cw = 360, ch = 540, cv = document.createElement('canvas');
+    cv.width = cw; cv.height = ch;
+    const g = cv.getContext('2d');
+    if (!g) return [];
+    g.fillStyle = '#fff';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = "600 52px Cinzel, Georgia, serif";
+    g.fillText(s.title, cw / 2, 64, cw - 30);
+    g.fillRect(cw * 0.3, 108, cw * 0.4, 3);
+    g.font = "500 27px Cinzel, Georgia, serif";
+    g.fillText(s.sub.toUpperCase(), cw / 2, 150, cw - 30);
+    const words = s.motto.toUpperCase().split(' '), lines = [];
+    let ln = '';
+    for (const w of words) { if ((ln + ' ' + w).trim().length > 14 && ln) { lines.push(ln); ln = w; } else ln = (ln + ' ' + w).trim(); }
+    if (ln) lines.push(ln);
+    g.font = "500 30px Cinzel, Georgia, serif";
+    lines.forEach((l, i) => g.fillText(l, cw / 2, 232 + i * 50, cw - 30));
+    const px = g.getImageData(0, 0, cw, ch).data, out = [];
+    for (let y = 0; y < ch; y += 2) for (let x = 0; x < cw; x += 2) if (px[(y * cw + x) * 4 + 3] > 110) out.push([x / cw, y / ch]);
+    return out;
+  };
+  // the wall: a faint face with courses of stone, a cornice and a base
+  const X0 = -((n - 1) / 2) * GAP - 0.5, X1 = -X0;
+  k.box(X0, X1, -0.06, 1.12, -0.08, 0, -1, 'Z', null, 0.12);
+  for (let y = 0.14; y < 1.1; y += 0.24) k.box(X0, X1, y, y + 0.004, -0.08, 0, -1, 'Z', null, 0.8);
+  k.box(X0 - 0.03, X1 + 0.03, 1.12, 1.18, -0.1, 0.03, -1, 'xXzZY', null, 0.6);
+  k.box(X0 - 0.03, X1 + 0.03, -0.12, -0.06, -0.1, 0.05, -1, 'xXzZY', null, 0.6);
+  // a line of points from a to b on the plane z, dashed for a tablet still to come
+  const edge = (a, b, z, g, dashed) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.round(len / 0.004);
+    for (let j = 0; j < m; j++) {
+      const t = (j + rnd()) / m;
+      if (dashed && Math.floor(t * len * 60) % 2) continue;
+      add(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, z, 0, 0, 1, g);
+    }
+  };
+  stones.forEach((s, i) => {
+    const cx = (i - (n - 1) / 2) * GAP, g = s.ghost ? -1 : i, Z = 0.03;
+    // the outline of a tabula ansata: the tablet, and a dovetail handle on each side
+    const shape = [[cx - W, Y0], [cx + W, Y0], [cx + W, YM - 0.17], [cx + W + 0.11, YM - 0.07], [cx + W + 0.11, YM + 0.07], [cx + W, YM + 0.17], [cx + W, Y1], [cx - W, Y1], [cx - W, YM + 0.17], [cx - W - 0.11, YM + 0.07], [cx - W - 0.11, YM - 0.07], [cx - W, YM - 0.17]];
+    for (let j = 0; j < shape.length; j++) edge(shape[j], shape[(j + 1) % shape.length], Z + 0.004, g, !!s.ghost);
+    if (s.ghost) {
+      // a tablet to come: glass, dark until it is lit
+      k.box(cx - W, cx + W, Y0, Y1, Z - 0.002, Z, 10 + i, 'Z', null, 0.6);
+      return;
+    }
+    // the tablet and its handles, standing proud of the wall, with a raised frame
+    k.box(cx - W, cx + W, Y0, Y1, 0, Z, g, 'xXyYZ', null, 1);
+    for (const sd of [-1, 1]) {
+      const bx = cx + sd * W, ox = bx + sd * 0.11;
+      k.tri([bx, YM - 0.17, Z], [bx, YM + 0.17, Z], [ox, YM, Z], [0, 0, 1], g);
+    }
+    const f = 0.035;
+    for (const [a, b] of [[[cx - W + f, Y0 + f], [cx + W - f, Y0 + f]], [[cx + W - f, Y0 + f], [cx + W - f, Y1 - f]], [[cx + W - f, Y1 - f], [cx - W + f, Y1 - f]], [[cx - W + f, Y1 - f], [cx - W + f, Y0 + f]]]) edge(a, b, Z + 0.006, g, false);
+    // the inscription, cut into its face; the light reads it line by line
+    for (const [u, v] of letters(s)) {
+      const x = cx - (W - 0.06) + u * 2 * (W - 0.06), y = Y1 - 0.05 - v * (Y1 - Y0 - 0.1);
+      add(x + (rnd() - 0.5) * 0.002, y + (rnd() - 0.5) * 0.002, Z + 0.003, 0, 0, 1, circ(v * 0.9 + u * 0.08));
+    }
+  });
+  const out = k.done(1);
+  // where each tablet sits once scaled, so the page can tell which one is under the pointer
+  out.tabs = stones.map((s, i) => {
+    const cx = (i - (n - 1) / 2) * GAP, c = out.place([cx, YM, 0]), e = out.place([cx + W + 0.11, Y1, 0]);
+    return { x: c[0], y: c[1], hw: e[0] - c[0], hh: e[1] - c[1] };
+  });
+  return out;
+}
+
 // Étienne-Louis Boullée's Royal Library (1785): a long nave under a coffered barrel
 // vault lit from a slit at its crown, lined on both sides by terraces of books with a
 // colonnade along the top, closed by a great arch. Groups 0..5 are six books on the
@@ -1481,10 +1579,21 @@ function exampleSteps() {
   ];
 }
 
+// The tablets: the sovereignty rule and each method version, oldest first; the newest of
+// each is in force. Two blank outlines wait for the versions to come.
+function stoneList() {
+  const vs = (D.versions || []).slice().sort((a, b) => (a.from < b.from ? -1 : 1));
+  const cur = vs.length ? vs[vs.length - 1].id : null;
+  const motto = { 'sovereignty/1': 'Seat, control, foreign reach', 'index/1': 'Sovereign providers only', 'index/2': 'Also those admitted by a recorded decision' };
+  const list = [{ id: 'sovereignty/1', from: '2026-09-23', lit: true }].concat(vs.map((v) => ({ id: v.id, from: v.from, lit: v.id === cur })));
+  return list.map((v) => ({ id: v.id, title: v.id.toUpperCase(), sub: 'From ' + day(v.from), motto: motto[v.id] || '', lit: v.lit }))
+    .concat([{ ghost: true }, { ghost: true }]);
+}
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, step: 0, pick: 'scaleway', triAspect: 1.2 };
+    this.state = { w: 1440, menu: false, step: 0, pick: 'scaleway', triAspect: 1.2, stoneHover: null };
     this.setRoot = rootRef(this);
     this.examples = exampleSteps();
   }
@@ -1493,10 +1602,13 @@ class Component extends DCLogic {
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  componentDidUpdate() { this.syncTri(); }
+  componentDidUpdate() {
+    this.syncTri();
+    if (this.stones && this.lastStone !== this.state.stoneHover) { this.lastStone = this.state.stoneHover; this.stones.highlight(this.state.stoneHover); }
+  }
 
   componentWillUnmount() {
-    for (const m of [this.temple, this.tri]) if (m) m.stop();
+    for (const m of [this.temple, this.tri, this.stones]) if (m) m.stop();
     if (this.rro) this.rro.disconnect();
   }
 
@@ -1507,6 +1619,28 @@ class Component extends DCLogic {
     if (this.temple) this.temple.stop();
     this.templeEl = el;
     this.temple = el ? mountSculpture(el, { generate: templePoints, base: true, yaw: 0.62, pitch: 0.12, zoom: 1.22, size: 2.3, spin: 0.07, repel: 0, light: [0.75, 0.42, 0.52], calm: this.calm() }) : null;
+  };
+
+  // The rules as tablets, between the fixing and its versions: those in force are lit.
+  setStelae = (el) => {
+    if (el === this.stonesEl) return;
+    if (this.stones) this.stones.stop();
+    this.stonesEl = el;
+    const list = stoneList();
+    // the band is wide on a desk and narrow on a phone: fit the wall to its width
+    const o = {
+      generate: () => (this.stoneGeo = stelaePoints(list)), yaw: 0, pitch: 0.04, sway: 0.035, zoom: 3, size: 0.8, repel: 0.4, light: [0.5, 0.55, 0.67], calm: this.calm(),
+      onAspect: (a) => { o.zoom = Math.max(1.2, Math.min(3, 0.92 * a)); },
+      // the tablet under the pointer lights up, and the band says what it holds
+      onPoint: (x, y) => {
+        const tabs = (this.stoneGeo && this.stoneGeo.tabs) || [];
+        const i = x == null ? -1 : tabs.findIndex((t) => Math.abs(x - t.x) < t.hw && Math.abs(y - t.y) < t.hh);
+        const hv = i < 0 ? null : i;
+        if (hv !== this.state.stoneHover) this.setState({ stoneHover: hv });
+      },
+    };
+    this.stones = el ? mountSculpture(el, o) : null;
+    if (this.stones) this.stones.lightGroups(list.map((x) => (x.lit ? 1 : 0)));
   };
 
   // The trifora: each light is one test, lit when the chosen provider passes it.
@@ -1569,6 +1703,14 @@ class Component extends DCLogic {
     };
     const versions = vs.map((v, i) => ({ key: v.id, id: v.id, when: 'From ' + day(v.from), text: texts[v.id] || '', dot: i === 0 ? C.goldL : C.bg }))
       .concat([{ key: 'rule', id: 'sovereignty/1', when: 'From 23 Sep 2026', text: 'The three tests of seat, control and foreign reach.', dot: C.bg }]);
+    // the tablet under the pointer, in words
+    const sl = stoneList(), sh = s.stoneHover != null ? sl[s.stoneHover] : null;
+    const sv = sh && !sh.ghost ? versions.find((v) => v.id === sh.id) : null;
+    const stone = {
+      has: !!sh,
+      title: !sh ? '' : sh.ghost ? 'The next version' : sh.id + ' · ' + sh.sub.replace(/^From/, 'from'),
+      text: !sh ? '' : sh.ghost ? 'A new rule goes on a new tablet. The old ones stay up.' : (sv ? sv.text + ' ' : '') + (sh.lit ? 'In force.' : 'Kept, no longer in force.'),
+    };
     const decisions = D.providers.filter((p) => p.dec).map((p) => ({ key: p.id, name: p.n, on: day(p.dec.on), why: p.dec.why }));
     const cur = vs[0] || { from: FIX_DAY };
 
@@ -1597,7 +1739,8 @@ class Component extends DCLogic {
     };
     return {
       ...base, L, tests: TESTS.map((t, i) => ({ ...t, key: i })), steps, step, versions, decisions, tri,
-      setTemple: this.setTemple, setTrifora: this.setTrifora,
+      setTemple: this.setTemple, setTrifora: this.setTrifora, setStelae: this.setStelae, stone,
+      stoneAria: 'Tablets of law on a wall, drawn as points of light, one for each rule: ' + stoneList().filter((x) => !x.ghost).map((x) => x.id + ' ' + x.sub.toLowerCase() + (x.lit ? ', in force' : ', kept')).join('; ') + '. Two blank outlines wait for the next versions.',
       methodFrom: day(cur.from), nProv: D.providers.filter((p) => p.prov).length,
     };
   }

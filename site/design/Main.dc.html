@@ -52,9 +52,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </nav>
 <div style="margin-left: auto; display: flex; align-items: center; gap: 18px">
-<span style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap">
-<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Fixing of {{fixDay}}</span>
-</span>
+<a href="Index.dc.html" title="Today’s prices in the index" style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap; text-decoration: none" style-hover="color: #EEE8DC">
+<span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Prices of {{fixDay}}</span>
+</a>
 <a href="{{contactHref}}" style="font-size: 14.5px; font-weight: 500; color: #EEE8DC; text-decoration: none; border: 1px solid #9C7F45; padding: 9px 16px; white-space: nowrap" style-hover="background: #C9A55C; border-color: #C9A55C; color: #07080B">{{contactLabel}}</a>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu" style="display: {{L.menuBtn}}; align-items: center; justify-content: center; width: 44px; height: 44px; appearance: none; background: transparent; border: 1px solid #2C3140; cursor: pointer; padding: 0">
 <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#EEE8DC" stroke-width="1.5"></path></svg>
@@ -117,7 +117,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="grid-area: body; align-self: start; display: flex; flex-direction: column; gap: 16px; min-width: 0; margin-top: {{L.bodyTop}}">
 <div style="display: flex; flex-direction: column">
 <div aria-hidden="true" style="display: grid; grid-template-columns: {{L.tabCols}}; column-gap: 12px; padding: 0 14px 9px; border-bottom: 1px solid rgba(201,165,92,0.5); font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: #8C8678">
-<span>GPU</span><span style="text-align: right">Sovereign</span><span style="text-align: right">Day</span><span style="text-align: right">US clouds</span>
+<span>GPU</span><span style="text-align: right">Sovereign</span><span style="text-align: right">Change</span><span style="text-align: right">US clouds</span>
 </div>
 <sc-for list="{{tab.rows}}" as="r" hint-placeholder-count="5">
 <button type="button" aria-pressed="{{r.pressed}}" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="appearance: none; cursor: pointer; font: inherit; text-align: left; display: grid; grid-template-columns: {{L.tabCols}}; column-gap: 12px; align-items: baseline; padding: 10px 14px 10px 12px; margin: 0; background: {{r.bg}}; border: 0; border-left: 2px solid {{r.edge}}; border-bottom: 1px solid #20242F; color: #EEE8DC; font-variant-numeric: tabular-nums" style-hover="background: rgba(201,165,92,0.07)">
@@ -133,6 +133,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 <sc-if value="{{hero.noRatio}}" hint-placeholder-val="{{false}}">
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C8C1B3; text-wrap: pretty">{{hero.alt}}</p>
+</sc-if>
+<sc-if value="{{tab.hasBasket}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 13px; line-height: 1.45; color: #E2C27D">{{tab.basket}}</span>
 </sc-if>
 <span style="font-size: 12.5px; color: #8C8678">{{tab.meta}} · <a href="Index.dc.html#sources" style="color: #A39C8E; text-decoration: none; border-bottom: 1px solid rgba(163,156,142,0.35)" style-hover="color: #EEE8DC">{{tab.sources}}</a></span>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
@@ -390,11 +393,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.howCols}}; gap: 28px 64px; align-items: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
 <div style="position: relative; height: {{L.rotH}}">
-<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 9%; width: 76%; height: 12%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(201,165,92,0.14), rgba(201,165,92,0))"></span>
-<canvas ref="{{setRotonda}}" role="img" aria-label="Palladio’s Villa La Rotonda drawn as points of light: a cube under a low dome, with a temple portico on each of its four sides. The lit portico is the step you picked." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 22%; width: 84%; height: 12%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(201,165,92,0.13), rgba(201,165,92,0))"></span>
+<canvas ref="{{setRotonda}}" role="img" aria-label="A Roman aqueduct drawn as points of light: three tiers of arches carry a channel of light from racks of computers on one hill to a basin on the other. The lit stretch is the step you picked. Click it for the next step." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
 <span aria-live="polite" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em; color: #E2C27D; white-space: nowrap">{{how.tag}}</span>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Palladio · Villa La Rotonda · 1567</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · How it works</p>
@@ -422,7 +424,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="position: relative; height: {{L.libH}}; overflow: hidden">
 <canvas ref="{{setLibrary}}" role="img" aria-label="{{rec.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0) 16%, rgba(7,8,11,0) 60%, #07080B 100%)"></div>
-<span style="position: absolute; right: 14px; top: 14px; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 15px; color: #A39C8E">Boullée · Royal Library · 1785</span>
 </div>
 <div style="position: relative; padding: 0 {{L.gutter}}; margin-top: {{L.libPull}}">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
@@ -441,7 +442,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #A39C8E">{{t.code}}</span>
 <span style="font-size: 18px; font-variant-numeric: tabular-nums; color: #EEE8DC">{{t.value}}</span>
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #C8C1B3">seal {{t.hash}}</span>
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: {{t.prevColor}}">after {{t.prev}}</span>
+<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: {{t.prevColor}}">linked to {{t.prev}}</span>
 <span style="font-size: 12.5px; color: {{t.tickColor}}; min-height: 18px">{{t.tick}}</span>
 </div>
 </sc-for>
@@ -506,7 +507,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </nav>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pictures</span>
-<span>Public-domain engravings (BnF) and public 3D scans (SMK Copenhagen, Musée Saint-Raymond). Buildings drawn in code. Map: Natural Earth.</span>
+<span>A public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
@@ -517,7 +518,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":6117}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":6116}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -601,6 +602,17 @@ function whyText(p) {
 }
 
 // Day-on-day change of a fixing, in words.
+// Who joined or left a basket between its last two fixings, from the daily rows.
+function basketMoves(id) {
+  const rows = ((D.days || {})[id] || []).filter((r) => r[1] != null && r[6]);
+  const r = rows[rows.length - 1], p = rows[rows.length - 2];
+  if (!r || !p) return { joined: [], left: [] };
+  const was = new Set(p[6]), now = new Set(r[6]);
+  return { joined: r[6].filter((x) => !was.has(x)), left: p[6].filter((x) => !now.has(x)) };
+}
+
+// The move of a fixing since the one before. When clouds joined or left the basket that
+// day, the move says so: it is not a change in price.
 function changeOf(b) {
   const methodDays = new Set((D.versions || []).map((v) => v.from));
   if (!b || b.v == null) return { text: 'no fixing today', color: C.muted, arrow: '' };
@@ -608,6 +620,8 @@ function changeOf(b) {
   const pct = (b.v / b.prev - 1) * 100;
   if (Math.abs(b.v - b.prev) < 1e-9) return { text: 'unchanged', color: C.text2, arrow: '' };
   const txt = (pct >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+  const mv = basketMoves(b.id);
+  if (mv.joined.length || mv.left.length) return { text: txt + ' · basket changed', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼', moves: mv };
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
@@ -645,12 +659,12 @@ function baseVals(self, current) {
     return { label, href, current: on ? 'page' : 'false', color: on ? C.ink : C.text2, deco: on ? 'underline' : 'none' };
   });
   const tickOne = D.boards.map((b) => ({
-    code: b.id,
+    code: String(b.g || '').toUpperCase() + (b.b === 'sovereign' ? ' · Sovereign' : ' · US clouds'),
     val: b.v == null ? 'no fixing' : eur(b.v),
     color: b.b === 'sovereign' ? C.sov : C.us,
     valColor: b.v == null ? C.muted : C.ink,
     valStyle: b.v == null ? 'italic' : 'normal',
-    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] : '',
+    chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] + (changeOf(b).text.includes('basket') ? ' †' : '') : '',
   }));
   return {
     L, nav, C,
@@ -1893,48 +1907,128 @@ function computeTemplePoints() {
   return k.done(1);
 }
 
-// Palladio's Villa Rotonda: a cube under a low dome with a temple portico on each of
-// its four sides (groups 0..3: south, east, north, west).
-function rotondaPoints() {
-  const k = archKit(1570, 1900);
-  k.box(-1.35, 1.35, -0.95, -0.72, -1.35, 1.35, -1, 'xXzZY', null, 0.35);
-  const windows = (f, x, y, z) => {
-    const a = f === 'x' || f === 'X' ? z : x;
-    return y > -0.42 && y < -0.02 && (Math.abs(a - 0.68) < 0.1 || Math.abs(a + 0.68) < 0.1);
+// How it works: a Roman aqueduct bridge of three tiers of arches, after the Pont du Gard.
+// Light runs along its channel from racks on the left hill to a basin on the right one,
+// where pipes share it out (group 40). Groups 0..3 are four stretches of the bridge, one
+// per step: a lit stretch fills its arches with light (glass, groups 10..13).
+const AQ_YAW = [-0.2, -0.26, -0.32, -0.38];
+function aqueductPoints() {
+  const k = archKit(50, 2900);
+  const { rnd, add } = k;
+  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
+  const led = (ph) => 30 + Math.min(0.999, Math.max(0, ph));
+  const B = 0;
+  // the hills the bridge rests on: the ground rises from x = ±1.35 to the plateaus at ±1.92
+  const TOP = 1.37;
+  const ground = (x) => Math.max(0, Math.min(TOP, ((Math.abs(x) - 1.35) / 0.57) * TOP));
+  const buried = (x, y) => y < ground(x) - 0.004;
+  // a tier: piers of width pw between openings, arches springing so that crowns sit at `crown`
+  const tier = (x0, pw, spans, y0, y1, hd, crown) => {
+    const ops = [];
+    let x = x0 + pw;
+    for (const s of spans) { ops.push([x + s / 2, s / 2]); x += s + pw; }
+    const isOpen = (px, py) => py >= y0 && ops.some(([c, r]) => {
+      const sp = crown - r;
+      return Math.abs(px - c) < r && (py < sp || Math.hypot(px - c, py - sp) < r);
+    });
+    return { x0, x1: x, y0, y1, hd, ops, crown, isOpen };
   };
-  k.box(-1, 1, -0.72, 0.38, -1, 1, -1, 'xXzZ', windows, 0.55);
-  k.box(-1.06, 1.06, 0.38, 0.46, -1.06, 1.06, -1, 'xXzZ');
-  k.box(-1.06, 1.06, 0.38, 0.46, -1.06, 1.06, -1, 'Y', null, 0.25);
-  for (let i = 0; i < 900; i++) {
-    const t = k.rnd() * Math.PI * 2;
-    k.add(Math.cos(t) * 0.64, 0.46 + k.rnd() * 0.2, Math.sin(t) * 0.64, Math.cos(t), 0, Math.sin(t), -1);
+  const lowSp = [0.34, 0.4, 0.5, 0.4, 0.34];
+  const T1 = tier(-1.35, 0.12, lowSp, 0, 0.58, 0.1, 0.52);
+  const T2 = tier(-1.67, 0.12, [0.2, ...lowSp, 0.2], 0.58, 1.08, 0.075, 1.03);
+  const n3 = 32, pw3 = 0.035, sp3 = (3.6 - (n3 + 1) * pw3) / n3;
+  const T3 = tier(-1.8, pw3, Array(n3).fill(sp3), 1.08, 1.29, 0.055, 1.245);
+  const build = (t, next) => {
+    k.box(t.x0, t.x1, t.y0, t.y1, -t.hd, t.hd, B, 'zZ', (f, x, y) => t.isOpen(x, y) || buried(x, y));
+    k.box(t.x0, t.x1, t.y0, t.y1, -t.hd, t.hd, B, 'xX', (f, x, y) => buried(x, y), 0.8);
+    // its top, where the tier above does not stand on it (or stands open)
+    k.box(t.x0, t.x1, t.y0, t.y1, -t.hd, t.hd, B, 'Y', (f, x, y, z) => !!next && Math.abs(z) < next.hd && x > next.x0 && x < next.x1 && !next.isOpen(x, t.y1 + 1e-4), 0.5);
+    // a cornice line along the top of each face
+    k.box(t.x0 - 0.008, t.x1 + 0.008, t.y1 - 0.016, t.y1, -t.hd - 0.01, t.hd + 0.01, B, 'zZ', (f, x, y) => buried(x, y), 1.6);
+    for (const [c, r] of t.ops) {
+      const sp = t.crown - r;
+      k.arch(c, sp, r, r + Math.min(0.03, r * 0.35), -t.hd, t.hd, B);
+      k.box(c - r - 0.001, c - r, t.y0, sp, -t.hd, t.hd, B, 'X', (f, x, y) => buried(x, y), 1.3);
+      k.box(c + r, c + r + 0.001, t.y0, sp, -t.hd, t.hd, B, 'x', (f, x, y) => buried(x, y), 1.3);
+      // glass that fills the opening with light when its stretch is lit
+      for (let i = 0; i < 3; i++) k.pane(c - r, c + r, t.y0, t.crown, 0, (x, y) => !buried(x, y) && (y < sp || Math.hypot(x - c, y - sp) < r), B);
+    }
+  };
+  build(T1, T2);
+  build(T2, T3);
+  build(T3, null);
+  // where a tier reaches past the one below, solid masonry fills down to the hillside
+  for (const s of [-1, 1]) {
+    const fill = (xa, xb, ytop, hd) => k.box(Math.min(s * xa, s * xb), Math.max(s * xa, s * xb), 0, ytop, -hd, hd, B, 'zZ', (f, x, y) => buried(x, y), 0.9);
+    fill(1.35, 1.67, T2.y0, T2.hd);
+    fill(1.67, 1.8, T3.y0, T3.hd);
   }
-  k.dome(0, 0.66, 0, 0.66, 0.55, -1);
-  k.dome(0, 0.66, 0, 0.665, 0.55, -1);
-  k.column(0, 0, 0.1, 1.02, 1.16, -1, 8);
-  const sides = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-  sides.forEach(([dx, dz], g) => {
-    // local frame: d = outward, a = along the facade
-    const ax = -dz, az = dx;
-    const P = (a, d, y) => [a * ax + d * dx, y, a * az + d * dz];
-    for (let i = 0; i < 6; i++) {
-      const [x, , z] = P(-0.62 + i * 0.248, 1.5, 0);
-      k.column(x, z, 0.055, -0.72, 0.26, g, 20);
+  // the water channel on top, covered with slabs
+  k.box(-1.8, 1.8, 1.29, 1.36, -0.055, 0.055, B, 'zZ', null, 1.2);
+  k.box(-1.8, 1.8, 1.36, 1.372, -0.062, 0.062, B, 'Y', (f, x) => ((x * 9 + 50) % 1) < 0.14, 0.7);
+  // the valley floor, and hillsides that open out away from the bridge, drawn with
+  // contour lines as on a survey
+  const hill = 0.42;
+  const W = (y, z) => 1.35 + (y / TOP) * 0.57 + 0.22 * (z / hill) * (z / hill);
+  k.plane([-1.35, 0, -hill], [2.7, 0, 0], [0, 0, 2 * hill], [0, 1, 0], -1, 0.06);
+  const len = Math.hypot(0.57, TOP);
+  for (const s of [-1, 1]) {
+    const nrm = [(-s * TOP) / len, 0.57 / len, 0];
+    for (let i = 0, n = Math.round(1.5 * 2 * hill * 2900 * 0.1); i < n; i++) {
+      const y = rnd() * TOP, z = (rnd() * 2 - 1) * hill;
+      add(s * W(y, z), y, z, nrm[0], nrm[1], 0, -1);
     }
-    for (let i = 0; i < 260; i++) {
-      const a = (k.rnd() - 0.5) * 0.36, y = -0.72 + k.rnd() * 0.6, [x, , z] = P(a, 1.005, 0);
-      k.add(x, y, z, dx, 0, dz, 10 + g);
+    for (let h = 1; h <= 10; h++) {
+      const y = (TOP * h) / 10;
+      for (let z = -hill; z < hill; z += 0.007) { const zz = z + rnd() * 0.007; add(s * W(y, zz), y, zz, nrm[0], nrm[1], 0, -1); }
     }
-    const lo = P(-0.74, 1.0, 0), hi = P(0.74, 1.6, 0);
-    k.box(Math.min(lo[0], hi[0]), Math.max(lo[0], hi[0]), 0.26, 0.36, Math.min(lo[2], hi[2]), Math.max(lo[2], hi[2]), g, 'xXzZy');
-    k.tri(P(-0.74, 1.6, 0.36), P(0.74, 1.6, 0.36), P(0, 1.6, 0.66), [dx, 0, dz], g);
-    for (let s = 0; s < 6; s++) {
-      const d0 = 1.62 + s * 0.11, y = -0.75 - s * 0.035;
-      const a = P(-0.56, d0, 0), b = P(0.56, d0 + 0.11, 0);
-      k.box(Math.min(a[0], b[0]), Math.max(a[0], b[0]), y - 0.035, y, Math.min(a[2], b[2]), Math.max(a[2], b[2]), g, 'Y', null, 0.5);
+    // the plateau, and its edge
+    for (let i = 0; i < 700; i++) {
+      const z = (rnd() * 2 - 1) * hill, x = W(TOP, z) + rnd() * 0.4;
+      add(s * x, TOP, z, 0, 1, 0, -1);
     }
-  });
-  return k.done(1);
+  }
+  // the source: a rack of computers on the left plateau, its status lights blinking
+  const R0 = -2.24, R1 = -2.04, RY = TOP + 0.23;
+  k.box(R0, R1, TOP, RY, -0.1, 0.1, -1, 'xXzZY', null, 0.7);
+  for (let i = 0; i < 4; i++) k.box(R0 - 0.002, R1 + 0.002, TOP + 0.03 + i * 0.05, TOP + 0.034 + i * 0.05, -0.102, 0.102, -1, 'zZX', null, 3);
+  for (let i = 0; i < 40; i++) {
+    const onX = i % 2, ph = rnd(), a = 0.012 + (Math.floor(i / 2) % 5) * 0.034, y = TOP + 0.04 + (Math.floor(i / 10)) * 0.05;
+    for (let j = 0; j < 5; j++) {
+      const jx = (rnd() - 0.5) * 0.006, jy = (rnd() - 0.5) * 0.006;
+      if (onX) add(R1 + 0.003, y + jy, -0.085 + a + jx, 1, 0, 0, led(ph));
+      else add(R0 + 0.02 + a + jx, y + jy, 0.103, 0, 0, 1, led(ph));
+    }
+  }
+  // the light: out of the rack, along the channel, into the basin and out by its pipes
+  const XS = R1, XE = 2.06, YC = 1.325;
+  const nRun = Math.round((XE - XS) / 0.003);
+  for (let i = 0; i < nRun; i++) {
+    const t = (i + rnd()) / nRun;
+    add(XS + (XE - XS) * t, YC + (rnd() - 0.5) * 0.02, (rnd() - 0.5) * 0.04, 0, 1, 0, flow(t * 0.82));
+  }
+  // the basin: a round tank on the right plateau, and pipes that share the light out
+  const BX = 2.06, BR = 0.11;
+  k.column(BX, 0, BR, TOP, TOP + 0.07, -1, 24);
+  for (let i = 0; i < 260; i++) { const t = rnd() * Math.PI * 2; add(BX + Math.cos(t) * BR, TOP + 0.07, Math.sin(t) * BR, 0, 1, 0, -1); }
+  for (let i = 0; i < 260; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * BR * 0.92; add(BX + Math.cos(t) * r, TOP + 0.05, Math.sin(t) * r, 0, 1, 0, flow(0.82 + 0.05 * (r / BR))); }
+  for (let p = 0; p < 7; p++) {
+    const a = -1.45 + (p * 2.9) / 6, dx = Math.cos(a), dz = Math.sin(a);
+    for (let i = 0; i < 70; i++) {
+      const t = (i + rnd()) / 70, r = BR + t * 0.2;
+      add(BX + dx * r, TOP + 0.012, dz * r, 0, 1, 0, flow(0.87 + 0.12 * t));
+    }
+  }
+  const out = k.done(1);
+  // each part of the bridge belongs to the stretch it stands in, from left to right
+  const cut = [-0.9, 0, 0.9].map((x) => out.place([x, 0, 0])[0]);
+  const g = out.group;
+  for (let i = 0; i < g.length; i++) {
+    if (g[i] !== B && g[i] !== 10 + B) continue;
+    const x = out.pos[i * 3], s = (x > cut[0]) + (x > cut[1]) + (x > cut[2]);
+    g[i] = (g[i] === B ? 0 : 10) + s;
+  }
+  return out;
 }
 
 // A serliana, the Palladian window: a tall central arch between two lower openings,
@@ -2161,8 +2255,6 @@ function heroSpec(g) {
   return (heroSpecs[g] = { spec, cols, marks, half: step / 2 });
 }
 
-// How it works: Palladio's Rotonda turns each portico to the reader in turn.
-const PORTICO_YAW = [0, -Math.PI / 2, Math.PI, Math.PI / 2];
 
 function laea(lon, lat) {
   const R = 6371.0072, lat0 = (52 * Math.PI) / 180, lon0 = (10 * Math.PI) / 180;
@@ -2218,7 +2310,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // the Rotonda shows its four porticos in turn until the reader picks one
+    // the aqueduct lights its four stretches in turn until the reader picks a step
     this.cycle = setInterval(() => {
       if (this.stepPinned || this.calm() || document.hidden || !this.rotEl) return;
       const r = this.rotEl.getBoundingClientRect();
@@ -2307,14 +2399,14 @@ class Component extends DCLogic {
     if (this.rot) this.rot.stop();
     this.rotEl = el;
     this.lastStep = null;
-    this.rot = el ? mountSculpture(el, { generate: rotondaPoints, base: true, yaw: 0.5, pitch: 0.3, zoom: 1.12, size: 2.3, repel: 0, light: [0.75, 0.42, 0.52], calm: this.calm() }) : null;
+    this.rot = el ? mountSculpture(el, { generate: aqueductPoints, yaw: AQ_YAW[0], pitch: 0.22, zoom: 1.22, size: 1.9, repel: 0, light: [0.55, 0.5, 0.67], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) }) : null;
     this.syncHow();
   };
 
   syncHow() {
     if (!this.rot || this.lastStep === this.state.step) return;
     this.lastStep = this.state.step;
-    this.rot.turnTo(PORTICO_YAW[this.state.step] + 0.55);
+    this.rot.turnTo(AQ_YAW[this.state.step]);
     this.rot.highlight(this.state.step);
   }
 
@@ -2920,12 +3012,13 @@ class Component extends DCLogic {
       heroH: narrow ? 'auto' : 'max(700px, min(900px, calc(100vh - 68px)))',
       heroPad: phone ? '34px 20px 44px' : narrow ? '48px 32px 60px' : '36px 56px 44px',
       heroCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
-      heroAreas: narrow ? "'head' 'statue' 'body'" : "'head statue' 'body statue'",
+      // on a phone the prices come right under the promise, the temple after them
+      heroAreas: phone ? "'head' 'body' 'statue'" : narrow ? "'head' 'statue' 'body'" : "'head statue' 'body statue'",
       h1: phone ? '46px' : narrow ? '62px' : '72px',
       lede: phone ? '17px' : '18.5px',
       statueH: phone ? '430px' : narrow ? '560px' : 'max(580px, min(760px, calc(100vh - 190px)))',
       statueMargin: narrow ? '26px 0 30px' : '0',
-      bodyTop: narrow ? '0' : '30px',
+      bodyTop: phone ? '26px' : narrow ? '0' : '30px',
       tabCols: phone ? '50px minmax(0, 1fr) 70px minmax(0, 1fr)' : '58px minmax(0, 1fr) 84px minmax(0, 1fr)',
       mapH: phone ? '520px' : narrow ? '620px' : '760px',
       mapHeadAlign: narrow ? 'flex-start' : 'flex-end',
@@ -2964,12 +3057,14 @@ class Component extends DCLogic {
 
     // The price tablet: today's fixings, one row per GPU; a row picks the GPU.
     let widened = false;
+    const joinedAll = new Set(), leftAll = new Set();
     const tab = {
       rows: GPU_TABS.map(([id, label]) => {
         const b = sovBoard(id), h = hypBoard(id), on = id === g, c = changeOf(b);
         const hasB = !!(b && b.v != null), hasU = !!(h && h.v != null);
-        const wide = c.text.includes('widened');
+        const wide = /widened|changed/.test(c.text);
         if (wide) widened = true;
+        if (c.moves) { c.moves.joined.forEach((x) => joinedAll.add(x)); c.moves.left.forEach((x) => leftAll.add(x)); }
         const chg = !hasB ? '' : b.prev == null ? 'new' : c.arrow ? c.arrow + ' ' + c.text.split(' ')[0] + (wide ? ' †' : '') : '=';
         return {
           key: id, name: label, pressed: on ? 'true' : 'false', pick: () => this.setState({ gpu: id, vHover: null }),
@@ -2977,11 +3072,16 @@ class Component extends DCLogic {
           sov: hasB ? eur(b.v) : '—', sovColor: hasB ? C.ink : C.muted,
           chg, chgColor: wide ? C.goldL : C.text2,
           us: hasU ? eur(h.v) : '—', usColor: hasU ? C.text : C.muted,
-          aria: label + ': sovereign index ' + (hasB ? eur(b.v) : 'none today') + (hasB && b.prev != null && c.arrow ? ', ' + c.text.split(' ')[0] + ' on the day' : '') + '; US hyperscalers ' + (hasU ? eur(h.v) : 'none today') + '.',
+          aria: label + ': sovereign index ' + (hasB ? eur(b.v) : 'none today') + (hasB && b.prev != null && c.arrow ? ', ' + c.text.split(' ')[0] + ' on the day' + (wide ? ', because the basket changed' : '') : '') + '; US hyperscalers ' + (hasU ? eur(h.v) : 'none today') + '.',
         };
       }),
     };
-    tab.meta = 'Euro per GPU-hour · fixed ' + day(FIX_DAY) + (D.lastRun ? ', ' + D.lastRun.slice(11, 16) + ' UTC' : '') + (widened ? ' · † the basket grew today' : '');
+    tab.meta = 'Median price in euro per GPU-hour · fixed ' + day(FIX_DAY) + (D.lastRun ? ', ' + D.lastRun.slice(11, 16) + ' UTC' : '');
+    // a move that comes from a change in the basket, not in prices, is marked and explained
+    const nm = (id) => (PROV[id] ? PROV[id].n : id), names = (set) => { const xs = [...set].map(nm); return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; };
+    tab.basket = !widened ? '' : joinedAll.size ? '† New clouds in the index today: ' + names(joinedAll) + '.' + (leftAll.size ? ' No quote from ' + names(leftAll) + '.' : '')
+      : leftAll.size ? '† Fewer clouds in the index today: no quote from ' + names(leftAll) + '.' : '† The index counts more clouds from today: a new method version.';
+    tab.hasBasket = !!tab.basket;
     const readable = D.providers.filter((p) => p.m && p.m !== 'none' && p.src && p.lr);
     tab.sources = readable.filter((p) => p.lr === 'ok').length + ' of ' + readable.length + ' sources read';
 
@@ -3012,8 +3112,8 @@ class Component extends DCLogic {
         st: tipCol ? (tipCol.tone === 1 ? 'Sovereign' : 'US hyperscaler') : '', stColor: tipCol && tipCol.tone === 1 ? C.sovL : C.usL,
       },
       caption: vData
-        ? 'One column per cloud: its cheapest public ' + name + ' price. Click for the temple.'
-        : 'A Greek temple on a GPU chip',
+        ? 'One column per cloud: its cheapest public ' + name + ' price. Click to go back.'
+        : 'Drag to turn it. Click it for today’s prices.',
       aria: vData
         ? 'The temple turned into ' + hs.cols.length + ' columns of light, one per public ' + name + ' price: ' + hs.cols.map((c) => PROV[c.q.id].n + ' ' + eur(c.q.v)).join(', ') + '.'
         : 'A Greek temple drawn in points of light on a GPU chip; light runs in along its circuits and up its columns. Drag to turn it; click to see the prices.',
@@ -3037,7 +3137,12 @@ class Component extends DCLogic {
     };
 
 
-    // The record: the last fixings of the chain, as sealed tablets.
+    // The record: the last fixings of the chain, as sealed tablets, named in plain words:
+    // CSX is the sovereign basket, CHX the US clouds, CSC how many clouds list a frontier GPU.
+    const plainCode = (id) => {
+      const [k, g] = String(id).split('-');
+      return k === 'CSC' ? 'Frontier GPUs listed' : (g || id) + (k === 'CSX' ? ' · Sovereign' : k === 'CHX' ? ' · US clouds' : '');
+    };
     if (!this.chain) this.chain = D.chain.slice(-6);
     const tablets = this.chain.map((t, i) => {
       const altered = s.altered && i === 1;
@@ -3045,7 +3150,7 @@ class Component extends DCLogic {
       const checked = s.verified > i;
       const bad = s.altered && i >= 1;
       return {
-        key: i, code: t.i, value: altered ? '€4.9000' : t.v == null ? 'no fixing' : String(t.v).includes('/') ? t.v + ' providers' : '€' + t.v,
+        key: i, code: plainCode(t.i), value: altered ? '€4.9000' : t.v == null ? 'no fixing' : String(t.v).includes('/') ? String(t.v).replace('/', ' of ') + ' clouds' : eur(t.v, 4),
         hash: altered ? s.altHash : t.h, prev: t.p,
         bd: altered ? C.us : C.line2, bg: altered ? '#1A0F0B' : 'rgba(12,14,19,0.92)',
         linkColor: broken ? C.us : checked && !bad ? C.sov : C.gold,
@@ -3064,7 +3169,7 @@ class Component extends DCLogic {
         : 'Each daily fixing is sealed to the one before. Change one number and the chain breaks.',
       msgColor: s.altered ? C.usL : C.text,
       fixHead: D.fixHead, nFix: D.nFix, nRuns: D.nRuns, obs: D.obs.toLocaleString('en-GB'),
-      aria: 'Boullée’s Royal Library drawn as points of light: a long vaulted hall lined with terraces of books. Six bright books on the right are the last six fixings; they turn blue when their seals check out and orange when the chain is broken. Drag to look around.',
+      aria: 'A great vaulted library drawn as points of light: a long hall lined with terraces of books. Six bright books on the right are the last six fixings; they turn blue when their seals check out and orange when the chain is broken. Drag to look around.',
     };
 
     // The road ahead, through the three openings of a serliana.
@@ -3094,7 +3199,7 @@ class Component extends DCLogic {
     const counts = { sovereign: 0, under_review: 0, non_sovereign: 0 };
     for (const p of D.providers) counts[p.st]++;
 
-    // How it works: four steps, four porticos of the Rotonda.
+    // How it works: four steps, four stretches of the aqueduct.
     const stepDefs = [
       ['I', 'Ask', 'GPUs, months, data. No commitment.'],
       ['II', 'Check', 'Only clouds Europe controls: ' + counts.sovereign + ' of ' + D.providers.length + ' today.'],
@@ -3108,7 +3213,7 @@ class Component extends DCLogic {
         edge: s.step === i ? C.gold : 'transparent', bg: s.step === i ? 'rgba(201,165,92,0.06)' : 'transparent',
         pick: () => this.pickStep(i),
       })),
-      tag: 'Portico ' + stepDefs[s.step][0] + ' · ' + stepDefs[s.step][1],
+      tag: stepDefs[s.step][0] + ' · ' + stepDefs[s.step][1],
     };
 
     // The request button: a mailto with the five lines we need, when site.yaml names an address.

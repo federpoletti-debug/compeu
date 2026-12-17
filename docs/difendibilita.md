@@ -41,6 +41,29 @@ nei contratti degli altri come riferimento.
 
 Ogni sei mesi un cancello dice se il fossato cresce. I numeri dei cancelli sono nel documento privato.
 
+## Altre difese
+
+Oltre ai prezzi conclusi, sei difese rendono CompEU più difficile da copiare. Nessuna è ancora
+attiva: sono le prossime mosse.
+
+- **Prova esterna del registro.** Ogni giorno l'impronta del fixing va marcata da un servizio
+  esterno (per esempio OpenTimestamps, gratuito), così chiunque può verificare che quel fixing
+  esisteva quel giorno. Oggi lo prova solo la catena di impronte interna.
+- **Regole d'uso dell'indice.** Vederlo e citarlo resta gratis; usarlo come riferimento in
+  contratti o prodotti richiede una licenza. I termini vanno scritti con un legale, prima del
+  primo contratto che cita l'indice.
+- **Contratto tipo.** Un contratto di prenotazione GPU gratuito, con una clausola d'indice e un
+  allegato di sovranità: sede, controllo, leggi estere, uscita.
+- **Dossier nel formato DORA.** Il dossier di sovranità segue i campi del registro dei fornitori
+  ICT che banche e assicurazioni dell'UE devono tenere (regolamento di esecuzione 2024/2956),
+  così entra nel registro senza lavoro in più.
+- **Accordi quadro.** Condizioni già negoziate con i provider sovrani, che ogni cliente attiva con
+  un ordine. Ogni cliente firma con il provider: CompEU non compra capacità.
+- **Archivio delle offerte.** Anche le offerte non scelte (prezzo, quantità, tempi di consegna) si
+  registrano, con le stesse regole dei prezzi conclusi: aggregate, anonime, ritardate.
+
+Costi, aspetti legali e concorrenti sono nel documento privato.
+
 ## Dove si vede sul sito
 
 - Home, "IV · The record": dopo i prezzi pubblici arrivano i prezzi conclusi degli affari,
