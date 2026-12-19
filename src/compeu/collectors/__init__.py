@@ -5,6 +5,7 @@ from .azure import Azure
 from .cloudferro import CloudFerro
 from .evroc import Evroc
 from .exoscale import Exoscale
+from .googlecloud import GoogleCloud
 from .hetzner import Hetzner
 from .ionos import Ionos
 from .koyeb import Koyeb
@@ -39,6 +40,7 @@ _ORDER = (
     OpenTelekomCloud,
     AWS,
     Azure,
+    GoogleCloud,
     RunPod,
 )
 ALL = {c.provider: c for c in _ORDER}

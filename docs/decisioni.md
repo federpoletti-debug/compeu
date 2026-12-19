@@ -271,3 +271,11 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Decisione | Perché |
 |---|---|
 | Massimo sceglie di aspettare: 3DS Outscale, centron e Hikube restano fuori dall'indice finché il fornitore non dichiara una macchina minima per ogni GPU. Nessuna "macchina standard" scelta da noi. | Il prezzo della sola GPU (es. Outscale H100 €4,00 l'ora) senza processori e memoria (circa €0,59 l'ora in più per 8 vCPU e 64 GB) farebbe sembrare il fornitore più economico; una macchina scelta da noi sarebbe una nostra ipotesi, non un prezzo pubblicato. |
+
+## 19 dicembre 2026: Google Cloud
+
+| Decisione | Perché |
+|---|---|
+| Collector Google Cloud dalla Cloud Billing Catalog API, prezzi in USD (convertiti con la BCE, come AWS e Azure). La chiave è il secret GitHub `GOOGLE_API_KEY`, mai nel repository. | Massimo ha creato la chiave. Il repository è pubblico. |
+| Il prezzo di una macchina = GPU + vCPU × prezzo del core + GB × prezzo della memoria, con la forma della macchina presa dalla documentazione (a3-highgpu-1g: 1 H100, 26 vCPU, 234 GB). A4 (B200) ha un prezzo per "gpu slice" con vCPU e memoria inclusi. | Google fattura così ogni macchina predefinita ("each vCPU and each GB of memory is billed separately"). Non è la regola sospesa della "GPU venduta a parte": qui il fornitore dichiara la macchina esatta, come chiede la decisione di oggi. |
+| Solo le regioni dove la pagina ufficiale di disponibilità elenca la famiglia (A3 High in BE, GB, DE, NL, FR; A3 Ultra BE; A2 NL; G2 BE, GB, DE, NL, CH; A4 NL). A3 Mega e A4X non ancora letti. | Il catalogo dà un prezzo anche nelle regioni dove la GPU non esiste: sarebbe un'offerta finta. |

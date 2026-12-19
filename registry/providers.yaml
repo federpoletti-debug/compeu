@@ -1005,12 +1005,27 @@ providers:
     hq: { city: Mountain View, lat: 37.3861, lon: -122.0839 }
     sites:
       - { id: europe-west1, city: St. Ghislain, country: BE, lat: 50.4710, lon: 3.8170 }
+      - { id: europe-west2, city: London, country: GB, lat: 51.5072, lon: -0.1276 }
+      - { id: europe-west3, city: Frankfurt, country: DE, lat: 50.1109, lon: 8.6821 }
       - { id: europe-west4, city: Eemshaven, country: NL, lat: 53.4386, lon: 6.8355 }
+      - { id: europe-west6, city: Zurich, country: CH, lat: 47.3769, lon: 8.5417 }
+      - { id: europe-west9, city: Paris, country: FR, lat: 48.8566, lon: 2.3522 }
     collection:
-      method: none
-      status: planned
+      method: api
+      collector: google-cloud
       source: https://cloud.google.com/compute/gpus-pricing
-      note: The Cloud Billing Catalog API needs a free API key; a collector is planned.
+      note: >-
+        Cloud Billing Catalog API (free API key, GitHub secret GOOGLE_API_KEY), prices in
+        USD. Google bills the GPUs, vCPUs and memory of a predefined machine type
+        separately; a machine's hourly price is the sum of its parts, with the shape of
+        each machine type (a3-highgpu-1g: 1 H100, 26 vCPUs, 234 GB) from the
+        accelerator-optimized machines documentation. A4 (B200) is priced per GPU slice
+        with vCPUs and memory included. Only regions where the GPU availability page lists
+        the family are read (19 Dec 2026). A3 Mega and A4X are not read yet.
+    evidence:
+      - { claim: "Each vCPU and each GB of memory is billed separately, on predefined machine types", url: "https://cloud.google.com/compute/gpus-pricing" }
+      - { claim: "Machine types: GPUs, vCPUs and memory of A4, A3, A2 and G2", url: "https://cloud.google.com/compute/docs/accelerator-optimized-machines" }
+      - { claim: "GPU families available in each European zone", url: "https://cloud.google.com/compute/docs/gpus/gpu-regions-zones" }
 
   - id: coreweave
     name: CoreWeave

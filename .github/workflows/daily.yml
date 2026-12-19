@@ -70,6 +70,8 @@ jobs:
       - run: uv sync --frozen
 
       - name: Collect, convert, fix
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}   # Cloud Billing Catalog API, free key
         run: uv run compeu daily
 
       - name: Check the ledger only grew

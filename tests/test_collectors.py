@@ -749,3 +749,67 @@ def test_aws_new_families_and_fractions():
     got = [(o.sku, o.gpu_count, registry.normalize_gpu(o.gpu_raw).model) for o in offers]
     assert got == [("g7e.12xlarge", 2, "rtx-pro-6000"), ("g7.2xlarge", 1, "rtx-pro-4500")]
     assert f.problems == []
+
+
+# ---- Google Cloud (added 19 Dec 2026)
+
+from compeu.collectors import googlecloud  # noqa: E402
+
+
+def _gsku(desc: str, region: str, units: str, nanos: int, unit: str = "h") -> dict:
+    return {
+        "skuId": desc[:8],
+        "description": desc,
+        "category": {"usageType": "OnDemand"},
+        "serviceRegions": [region],
+        "pricingInfo": [
+            {
+                "pricingExpression": {
+                    "usageUnit": unit,
+                    "tieredRates": [
+                        {"unitPrice": {"currencyCode": "USD", "units": units, "nanos": nanos}}
+                    ],
+                }
+            }
+        ],
+    }
+
+
+# Reduced from the Cloud Billing Catalog API (Compute Engine SKUs), 19 Dec 2026; prices
+# rounded.
+GCP_SKUS = [
+    _gsku("Nvidia H100 80GB GPU running in Belgium", "europe-west1", "11", 0),
+    _gsku("A3 Instance Core running in Belgium", "europe-west1", "0", 25_000_000),
+    _gsku("A3 Instance Ram running in Belgium", "europe-west1", "0", 2_000_000, "GiBy.h"),
+    _gsku("Nvidia H100 80GB Mega GPU running in Belgium", "europe-west1", "12", 0),
+    _gsku("A4 Nvidia B200 (1 gpu slice) running in Netherlands", "europe-west4", "16", 0),
+    _gsku("Nvidia H100 80GB GPU running in Finland", "europe-north1", "11", 0),
+]
+
+
+def test_google_cloud_sums_the_parts_of_a_machine():
+    rows = googlecloud.extract_rows(GCP_SKUS)
+    assert len(rows) == 5  # the Mega GPU is not a part of a machine read
+    fetched = Fetched("u", rows)
+    offers = {(o.sku, o.region): o for o in googlecloud.GoogleCloud().parse(fetched)}
+    one = offers[("a3-highgpu-1g", "europe-west1")]
+    # 1 x 11 + 26 vCPUs x 0.025 + 234 GB x 0.002 = 12.118
+    assert (one.price, one.gpu_count, one.currency) == (Decimal("12.118"), 1, "USD")
+    assert one.country == "BE"
+    b200 = offers[("a4-highgpu-8g", "europe-west4")]
+    assert (b200.price, b200.gpu_count) == (Decimal("128"), 8)  # vCPUs and memory included
+    assert registry.normalize_gpu(b200.gpu_raw).model == "b200"
+    assert not any(r == "europe-north1" for _, r in offers)  # A3 High is not offered there
+    assert (
+        "europe-west1 a4-highgpu-8g: no price for A4 Nvidia B200 (1 gpu slice)" in fetched.problems
+    )
+
+
+def test_google_cloud_needs_its_key(monkeypatch):
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    try:
+        googlecloud.GoogleCloud().fetch(None)
+    except RuntimeError as e:
+        assert "GOOGLE_API_KEY" in str(e)
+    else:
+        raise AssertionError("fetch without a key must fail")
