@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..700&amp;family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
 <style>
 html{background:#07080B;color-scheme:dark}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:#07080B}
 a{color:#8FBCF3}a:hover{color:#CFE1FA}
 ::selection{background:#3987E5;color:#07080B}
@@ -38,7 +39,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div ref="{{setRoot}}" style="font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #EEE8DC; background: #07080B; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility">
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(7,8,11,0.84); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid #20242F">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: 28px">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
 <a href="{{homeHref}}" aria-label="CompEU, home" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #EEE8DC; flex: none">
 <svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="display: block; flex: none">
 <path d="M3 9L16 3L29 9Z" fill="#EEE8DC"></path>
@@ -54,7 +55,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <a href="{{n.href}}" aria-current="{{n.current}}" style="font-size: 15px; color: {{n.color}}; text-decoration: {{n.deco}}; text-underline-offset: 7px; text-decoration-color: #C9A55C; padding: 8px 12px" style-hover="color: #EEE8DC; text-decoration: underline; text-underline-offset: 7px; text-decoration-color: #C9A55C">{{n.label}}</a>
 </sc-for>
 </nav>
-<div style="margin-left: auto; display: flex; align-items: center; gap: 18px">
+<div style="margin-left: auto; display: flex; align-items: center; gap: {{L.hdrGap}}">
 <a href="Index.dc.html" title="Today’s prices in the index" style="display: {{L.statusDisplay}}; align-items: center; gap: 10px; font-size: 13.5px; color: #A39C8E; white-space: nowrap; text-decoration: none" style-hover="color: #EEE8DC">
 <span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #3987E5; box-shadow: 0 0 10px #3987E5; animation: breathe 2.4s ease-in-out infinite"></span><span>Prices of {{fixDay}}</span>
 </a>
@@ -80,7 +81,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.24em; color: #C9A55C">How it works</p>
 <h1 id="svc-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; color: #EEE8DC; text-wrap: balance">One request. <em style="font-style: italic; color: #8FBCF3">Three to five offers.</em></h1>
 </div>
-<p style="margin: 0; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a GPU and a region. The market lights up the clouds Europe controls.</p>
+<p style="margin: 0; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a GPU and a region. Shortlist the clouds you like. Then request offers, each with the sovereignty SLA.</p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: flex-end; padding-top: 18px; border-top: 1px solid #2C3140">
@@ -267,7 +268,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A39C8E">{{mk.costNote}}</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="{{mk.mail}}" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Request these offers</a>
+<a href="#request" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Request these offers ↓</a>
 <button type="button" onClick="{{mk.reset}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Reset</button>
 </div>
 </div>
@@ -302,7 +303,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · What you get</p>
 <h2 id="get-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Free for you. <em style="font-style: italic; color: #8FBCF3">Paid by the provider.</em></h2>
 </div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
+<div style="margin-top: 40px; display: grid; grid-template-columns: {{L.svcCols}}; gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
 <sc-for list="{{services}}" as="s" hint-placeholder-count="5">
 <div style="background: #07080B; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: #EEE8DC">{{s.title}}</span>
@@ -314,10 +315,53 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
+<section id="sla" aria-labelledby="sla-title" style="padding: {{L.sec}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 16px 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · The sovereignty SLA</p>
+<h2 id="sla-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Five promises, <em style="font-style: italic; color: #8FBCF3">signed by the provider.</em></h2>
+</div>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">An annex to your contract. We check each promise before you sign, and again with monitoring.</p>
+</div>
+<div style="position: relative; padding: {{L.annexPad}}; border: 1px solid rgba(201,165,92,0.5); background: linear-gradient(180deg, rgba(57,135,229,0.07), rgba(7,8,11,0) 36%), #090B0F">
+<span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid #9C7F45">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 14px; font-weight: 600; letter-spacing: 0.24em; color: #E2C27D">Annex S · Sovereignty SLA</span>
+<span style="font-size: 13.5px; color: #8C8678">Version sla/1 · from 19 December 2026</span>
+</div>
+<div aria-hidden="true" style="position: relative; display: {{L.annexHead}}; grid-template-columns: {{L.annexCols}}; gap: 0 28px; padding: 14px 0 10px; font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: #8C8678">
+<span></span><span>Promise</span><span>What the contract says</span><span>How we check it</span>
+</div>
+<ol style="position: relative; list-style: none; margin: 0; padding: 0">
+<sc-for list="{{slaRows}}" as="c" hint-placeholder-count="5">
+<li style="display: grid; grid-template-columns: {{L.annexCols}}; gap: 6px 28px; align-items: baseline; padding: 22px 0; border-top: 1px solid #2C3140; transition: background 0.3s" style-hover="background: rgba(57,135,229,0.06)">
+<span style="grid-row: {{L.annexNumRow}}; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 38px; line-height: 1; color: #E2C27D">{{c.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #A39C8E">{{c.name}}</span><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 23px; line-height: 1.2; color: #EEE8DC">{{c.promise}}</strong></span>
+<span style="grid-column: {{L.annexCol}}; font-size: 16px; line-height: 1.6; color: #EEE8DC">{{c.clause}}</span>
+<span style="grid-column: {{L.annexCol}}; font-size: 14.5px; line-height: 1.55; color: #A39C8E">{{c.check}}</span>
+</li>
+</sc-for>
+</ol>
+<div style="position: relative; display: grid; grid-template-columns: {{L.noteCols}}; gap: 1px; background: #2C3140; border-top: 1px solid #9C7F45">
+<div style="background: #090B0F; padding: {{L.note1Pad}}; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #F2A37F">If a promise breaks</span>
+<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">You may leave without penalty and take your data back. With monitoring, we warn you first and find you a new provider, free.</span>
+</div>
+<div style="background: #090B0F; padding: {{L.note2Pad}}; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8FBCF3">If a provider changes a clause</span>
+<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">The offer says which clause and why, before you choose. You decide if it is acceptable.</span>
+</div>
+</div>
+<p style="position: relative; margin: 18px 0 0; font-size: 13.5px; line-height: 1.55; color: #8C8678">Built on the contract terms EU financial rules require: <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" style="color: #A39C8E">DORA, Art. 30</a>. Your lawyer reviews the final contract.</p>
+</div>
+</div>
+</section>
+
 <section id="dossier" aria-labelledby="dos-title" style="padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · The sovereignty dossier</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · The sovereignty dossier</p>
 <h2 id="dos-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Six questions <em style="font-style: italic; color: #8FBCF3">your auditor will ask.</em></h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Each answer cites its source and the date it was checked.</p>
 </div>
@@ -340,7 +384,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section id="fees" aria-labelledby="fee-title" style="padding: {{L.secHalf}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · Who pays</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Who pays</p>
 <h2 id="fee-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">One fee, <em style="font-style: italic; color: #8FBCF3">written in every offer.</em></h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Never above going direct: providers sign it.</p>
 </div>
@@ -362,8 +406,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section id="rules" aria-labelledby="rule-title" style="padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.twoCols}}; gap: 36px 64px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Neutral by rule</p>
-<h2 id="rule-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Rules, <em style="font-style: italic; color: #8FBCF3">not promises.</em></h2>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Neutral by rule</p>
+<h2 id="rule-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Our rules, <em style="font-style: italic; color: #8FBCF3">in writing.</em></h2>
 <ol style="list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #3B4153">
 <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
 <li style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #20242F">
@@ -389,7 +433,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section id="who" aria-labelledby="who-title" style="padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Who it is for</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VI · Who it is for</p>
 <h2 id="who-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">AI that must <em style="font-style: italic; color: #8FBCF3">pass an audit.</em></h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">4 to 512 GPUs or a private AI platform, for 3 to 36 months, on clouds Europe controls.</p>
 </div>
@@ -405,29 +449,138 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="request" aria-labelledby="req-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
-<div style="max-width: 980px; margin: 0 auto; position: relative; display: grid; grid-template-columns: {{L.reqCols}}; gap: 28px 56px; align-items: center; padding: 52px clamp(22px, 5vw, 60px) 48px; border: 1px solid rgba(201,165,92,0.45)">
-<span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
+<section id="faq" aria-labelledby="faq-title" style="padding: {{L.sec}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.faqCols}}; gap: 28px 64px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VI · Request offers</p>
-<h2 id="req-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Send five lines.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3">We reply within 48 working hours with three to five offers. Free, with no commitment.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
-<a href="{{request.href}}" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Write the request</a>
-<a href="#find" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Find your GPUs first</a>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VII · Questions</p>
+<h2 id="faq-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">What buyers <em style="font-style: italic; color: #8FBCF3">ask first.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3">Short answers. Anything else, ask us.</p>
 </div>
-<sc-if value="{{request.has}}" hint-placeholder-val="{{true}}">
-<p style="margin: 0; font-size: 14.5px; color: #A39C8E">Or write to <a href="{{request.plain}}" style="color: #8FBCF3">{{request.email}}</a>. Integrator, adviser or provider? <a href="Partners.dc.html" style="color: #8FBCF3">Partners</a>.</p>
-</sc-if>
+<div style="border-top: 1px solid #3B4153">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="8">
+<details style="border-bottom: 1px solid #20242F">
+<summary style="cursor: pointer; display: flex; align-items: baseline; gap: 14px; padding: 18px 4px; font-size: 17.5px; font-weight: 600; line-height: 1.4; color: #EEE8DC" style-hover="color: #FFFFFF"><span class="chev" aria-hidden="true" style="flex: none; display: inline-block; width: 12px; color: #C9A55C; transition: transform 0.2s">›</span>{{f.q}}</summary>
+<p style="margin: 0; padding: 0 4px 20px 30px; font-size: 16px; line-height: 1.6; color: #C8C1B3">{{f.a}}</p>
+</details>
+</sc-for>
 </div>
-<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #3B4153">
-<sc-for list="{{lines}}" as="l" hint-placeholder-count="5">
-<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #20242F">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1; color: #C9A55C">{{l.n}}</span>
-<span style="font-size: 16px; line-height: 1.5; color: #EEE8DC">{{l.text}}</span>
+</div>
+</section>
+
+<section id="request" aria-labelledby="req-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 16px 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VIII · Request offers</p>
+<h2 id="req-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Ask once. <em style="font-style: italic; color: #8FBCF3">Offers in two working days.</em></h2>
+</div>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick what you know; the request writes itself {{rqWhere}}. Free, with no commitment.</p>
+</div>
+<div style="display: grid; grid-template-columns: {{L.formCols}}; gap: 40px 56px; align-items: start">
+<div role="group" aria-label="Your needs" style="display: flex; flex-direction: column; gap: 26px; min-width: 0">
+<div role="group" aria-label="GPU" style="display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">GPU</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{mk.gpus}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-label="How many GPUs" style="display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">How many GPUs</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.sizes}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+</sc-for>
+<input type="number" inputmode="numeric" min="1" step="1" value="{{rq.nText}}" onInput="{{rq.setN}}" aria-label="Another number of GPUs" placeholder="Other" style="box-sizing: border-box; width: 96px; min-height: 40px; padding: 8px 12px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+</div>
+</div>
+<div role="group" aria-label="For how many months" style="display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">For how many months</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.terms}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-label="Start" style="display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Start</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.starts}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-label="Where the data may be processed" style="display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Where the data may be processed</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{mk.regions}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-label="Data that will touch the GPUs" style="display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Data that will touch the GPUs</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.data}}" as="c" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: {{L.fieldCols}}; gap: 20px 20px; padding-top: 22px; border-top: 1px solid #20242F">
+<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Company</span>
+<input type="text" value="{{rq.co}}" onInput="{{rq.setCo}}" autocomplete="organization" placeholder="Company name" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+</label>
+<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Your name</span>
+<input type="text" value="{{rq.who}}" onInput="{{rq.setWho}}" autocomplete="name" placeholder="First and last name" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+</label>
+<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Email</span>
+<input type="email" value="{{rq.mailVal}}" onInput="{{rq.setMail}}" autocomplete="email" placeholder="name@company.com" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+</label>
+<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Anything else</span>
+<input type="text" value="{{rq.note}}" onInput="{{rq.setNote}}" autocomplete="off" placeholder="Deadline, another GPU, a private AI platform" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+</label>
+</div>
+<p style="margin: 0; font-size: 14.5px; color: #8C8678">Clouds come from your shortlist above. <a href="#find" style="color: #8FBCF3">Change the shortlist ↑</a></p>
+</div>
+<aside aria-label="Your request" style="position: {{L.asidePos}}; top: 92px; display: flex; flex-direction: column; gap: 18px; padding: 28px clamp(20px, 3vw, 32px) 26px; border: 1px solid rgba(201,165,92,0.55); background: linear-gradient(180deg, rgba(57,135,229,0.08), rgba(7,8,11,0) 42%), #0A0C10">
+<span aria-hidden="true" style="position: absolute; inset: 5px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
+<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid #9C7F45">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 13.5px; font-weight: 600; letter-spacing: 0.22em; color: #E2C27D">Your request</span>
+<sc-if value="{{rq.has}}" hint-placeholder-val="{{true}}"><span style="font-size: 13.5px; color: #8C8678">to {{rq.email}}</span></sc-if>
+</div>
+<dl style="position: relative; margin: 0; display: flex; flex-direction: column">
+<sc-for list="{{rq.lines}}" as="l" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #191D27">
+<dt style="font-size: 13.5px; color: #8C8678">{{l.label}}</dt>
+<dd style="margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; color: {{l.color}}; font-style: {{l.style}}">{{l.value}}</dd>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0">
+<dt style="font-size: 13.5px; color: #8C8678">In every offer</dt>
+<dd style="margin: 0; font-size: 15px; line-height: 1.45; color: #8FBCF3">The sovereignty SLA</dd>
+</div>
+</dl>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px">
+<a href="{{rq.mail}}" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Send by email →</a>
+<button type="button" onClick="{{rq.copy}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; padding: 13px 20px; border: 1px solid {{rq.copyBd}}" style-hover="border-color: #C9A55C">{{rq.copyLabel}}</button>
+</div>
+<p role="status" style="position: relative; margin: -4px 0 0; font-size: 13.5px; line-height: 1.5; color: {{rq.statusColor}}">{{rq.status}}</p>
+<ol aria-label="What happens next" style="position: relative; list-style: none; margin: 4px 0 0; padding: 16px 0 0; border-top: 1px solid #2C3140; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{rq.next}}" as="x" hint-placeholder-count="3">
+<li style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: baseline">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1; color: #C9A55C">{{x.n}}</span>
+<span style="font-size: 14.5px; line-height: 1.5; color: #C8C1B3"><strong style="font-weight: 600; color: #EEE8DC">{{x.when}}</strong> {{x.what}}</span>
 </li>
 </sc-for>
 </ol>
+</aside>
+</div>
+<p style="margin: 0; font-size: 14.5px; color: #A39C8E">Integrator, adviser or provider? <a href="Partners.dc.html" style="color: #8FBCF3">Become a partner</a>. Research start-up? <a href="FreeCompute.dc.html" style="color: #8FBCF3">Free compute first</a>.</p>
 </div>
 </section>
 
@@ -436,7 +589,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="position: absolute; inset: 0; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 13H20M15 13V1.5H4.5V9H11V5.5' fill='none' stroke='%239C7F45' stroke-width='1'/%3E%3C/svg%3E&quot;); background-repeat: repeat-x; background-position: center; opacity: 0.75"></div>
 <div class="trace" style="position: absolute; inset: 0; -webkit-mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 13H20M15 13V1.5H4.5V9H11V5.5' fill='none' stroke='%23FFFFFF' stroke-width='1.6'/%3E%3C/svg%3E&quot;); mask-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 13H20M15 13V1.5H4.5V9H11V5.5' fill='none' stroke='%23FFFFFF' stroke-width='1.6'/%3E%3C/svg%3E&quot;); -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-position: center; mask-position: center; background-image: linear-gradient(90deg, rgba(57,135,229,0) 0%, rgba(143,188,243,1) 50%, rgba(57,135,229,0) 100%); background-size: 18% 100%; background-repeat: no-repeat; animation: trace 7s linear infinite"></div>
 </div>
-<div style="max-width: 1320px; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 36px 44px">
+<div style="max-width: 1320px; margin: 48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 36px 40px">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="display: flex; align-items: center; gap: 12px"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true" style="display: block; flex: none">
 <path d="M3 9L16 3L29 9Z" fill="#EEE8DC"></path>
@@ -445,32 +598,42 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <rect x="21.5" y="10.5" width="4" height="15.5" fill="#EEE8DC"></rect>
 <rect x="3" y="27" width="26" height="2.5" fill="#EEE8DC"></rect>
 </svg><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: #EEE8DC">Comp<span style="font-style: italic; color: #8FBCF3">EU</span></span></span>
-<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">Sovereign AI compute, brokered. Prices public every day.</span>
+<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">Sovereign AI compute, brokered. A sovereignty SLA in every offer.</span>
+<span style="font-size: 13.5px; color: #8C8678">Lugano, Switzerland</span>
 </div>
-<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pages</span>
+<nav aria-label="Service" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Service</span>
 <a href="Service.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">How it works</a>
-<a href="Index.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">The index</a>
-<a href="Why.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Why sovereignty</a>
-<a href="Methodology.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Method and rules</a>
+<a href="Service.dc.html#sla" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Sovereignty SLA</a>
+<a href="Service.dc.html#request" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Request offers</a>
+<a href="Service.dc.html#faq" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Questions</a>
 <a href="Partners.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Partners</a>
 <a href="FreeCompute.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Free compute</a>
+</nav>
+<nav aria-label="Data" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Data</span>
+<a href="Index.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">GPU prices</a>
+<a href="Methodology.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Method and rules</a>
+<a href="Why.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Why sovereignty</a>
 <a href="https://github.com/federpoletti-debug/compeu" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Code and data</a>
 </nav>
-<div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Pictures</span>
-<span>A public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
+<div style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; line-height: 1.5; color: #A39C8E">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Contact</span>
+<sc-if value="{{hasContact}}" hint-placeholder-val="{{true}}"><a href="{{contactMail}}" style="color: #8FBCF3; text-decoration: none; overflow-wrap: anywhere" style-hover="color: #CFE1FA">{{contactEmail}}</a></sc-if>
+<a href="Service.dc.html#request" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Request form</a>
+<span style="font-size: 13.5px; color: #8C8678">No cookies, no trackers.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
 <span>Public list prices, for information only. Not investment or legal advice, not a financial benchmark.</span>
+<span style="color: #8C8678">Pictures: a public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 </div>
-<p style="max-width: 1320px; margin: 44px auto 0; font-size: 13px; color: #8C8678; border-top: 1px solid #20242F; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>© 2026 CompEU</span><span>Method {{method}} · Rule sovereignty/1 · Fixing of {{fixDay}}</span></p>
+<p style="max-width: 1320px; margin: 44px auto 0; font-size: 13px; color: #8C8678; border-top: 1px solid #20242F; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>© 2026 CompEU</span><span>Method {{method}} · Rule sovereignty/1 · SLA sla/1 · Fixing of {{fixDay}}</span></p>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":5789}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8498}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -513,8 +676,51 @@ const GPU_TABS = [['h100', 'H100'], ['h200', 'H200'], ['b200', 'B200'], ['a100',
 const PROV = Object.fromEntries(D.providers.map((p) => [p.id, p]));
 const BOARD = Object.fromEntries(D.boards.map((b) => [b.id, b]));
 const FIX_DAY = (D.boards.find((b) => b.d) || {}).d || D.asOf;
-const PAGES = [['How it works', 'Service.dc.html'], ['The index', 'Index.dc.html'], ['Why sovereignty', 'Why.dc.html'], ['Method', 'Methodology.dc.html']];
+const PAGES = [['How it works', 'Service.dc.html'], ['Sovereignty SLA', 'Service.dc.html#sla'], ['GPU prices', 'Index.dc.html'], ['Why sovereignty', 'Why.dc.html']];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+// The sovereignty SLA: five promises the provider signs with the client, in every offer we bring.
+// Built on the contract terms DORA asks of critical IT suppliers (Art. 30). Shared by Main and Service.
+const SLA = [
+  { n: 'I', name: 'Location', promise: 'Your data stays in Europe.',
+    clause: 'Data, backups and administrator access stay in the EU or Switzerland, at the sites the contract names. A move needs your written consent.',
+    check: 'Site addresses, and where the administrators work, in writing.' },
+  { n: 'II', name: 'Control', promise: 'Control stays European.',
+    clause: 'The provider and every owner above it stay under EU or Swiss control. You hear of any change of control in advance.',
+    check: 'Every owner up the chain, from public registers.' },
+  { n: 'III', name: 'Law', promise: 'Only European law applies.',
+    clause: 'Your data is handed over only under EU or Swiss law. Any other demand is refused where the law allows, and reported to you.',
+    check: 'Which foreign laws could reach the provider or its owners.' },
+  { n: 'IV', name: 'Audit', promise: 'You can check.',
+    clause: 'You, your auditor and your supervisor get access, documents and certificates on request.',
+    check: 'Certificates and audit reports, with their dates.' },
+  { n: 'V', name: 'Exit', promise: 'You can leave.',
+    clause: 'If a promise breaks, you may end the contract without penalty and take your data back in an open format.',
+    check: 'Exit terms, notice periods and how your data comes back.' },
+];
+
+// The five promises as columns of a temple: the chosen one lit, the others in stone.
+function slaVals(self) {
+  const cur = self.state.sla || 0;
+  return {
+    cols: SLA.map((x, i) => {
+      const on = i === cur;
+      return {
+        ...x, key: i, pressed: on ? 'true' : 'false',
+        pick: () => { if ((self.state.sla || 0) !== i) self.setState({ sla: i }); },
+        shaft: on ? 'linear-gradient(180deg, rgba(57,135,229,0.24), rgba(57,135,229,0.07) 70%, rgba(57,135,229,0.12))' : 'linear-gradient(180deg, #12151D, #0C0E13)',
+        glow: on ? '0 0 54px rgba(57,135,229,0.30), inset 0 0 0 1px rgba(143,188,243,0.6)' : 'inset 0 0 0 1px #2C3140',
+        flute: on ? 'rgba(143,188,243,0.16)' : 'rgba(201,165,92,0.07)',
+        beam: on ? 1 : 0,
+        cap: on ? C.goldL : C.goldD, echinus: on ? C.gold : '#5E4D2B',
+        numColor: on ? C.goldL : C.goldD, nameColor: on ? C.ink : C.text2, promColor: on ? C.ink : C.text,
+        rowBg: on ? 'rgba(57,135,229,0.07)' : 'transparent', rowEdge: on ? C.sovL : C.line,
+      };
+    }),
+    cur: SLA[cur],
+    frieze: self.state.w < 640 ? 'CHECKED · WATCHED' : 'CHECKED BEFORE YOU SIGN · WATCHED AFTER',
+  };
+}
 
 const eur = (v, d = 2) => (v == null ? '—' : '€' + Number(v).toFixed(d));
 const day = (iso) => { const [y, m, d] = String(iso).slice(0, 10).split('-'); return Number(d) + ' ' + MONTHS[Number(m) - 1] + ' ' + y; };
@@ -594,10 +800,12 @@ function baseVals(self, current) {
     gutter: phone ? '20px' : narrow ? '32px' : '56px',
     sec: phone ? '72px' : narrow ? '96px' : '128px',
     secHalf: phone ? '40px' : narrow ? '56px' : '72px',
-    navLinks: w < 900 ? 'none' : 'flex',
-    menuBtn: w < 900 ? 'inline-flex' : 'none',
+    navLinks: w < 1000 ? 'none' : 'flex',
+    menuBtn: w < 1000 ? 'inline-flex' : 'none',
     statusDisplay: w < 1240 ? 'none' : 'flex',
     h2: phone ? '38px' : narrow ? '48px' : '60px',
+    hdrGap: w < 400 ? '10px' : '18px',
+    hdrRow: w < 400 ? '12px' : '28px',
   };
   const nav = PAGES.map(([label, href]) => {
     const on = href === current;
@@ -611,12 +819,14 @@ function baseVals(self, current) {
     valStyle: b.v == null ? 'italic' : 'normal',
     chg: changeOf(b).arrow ? changeOf(b).arrow + ' ' + changeOf(b).text.split(' ')[0] + (changeOf(b).text.includes('basket') ? ' †' : '') : '',
   }));
+  const email = (D.site && D.site.contact) || '';
   return {
     L, nav, C,
     tick: tickOne.concat(tickOne).map((t, i) => ({ ...t, key: i })),
     homeHref: current === 'Main.dc.html' ? '#top' : 'Main.dc.html',
-    contactHref: current === 'Main.dc.html' ? '#contact' : current === 'Service.dc.html' ? '#request' : 'Service.dc.html#request',
-    contactLabel: w < 640 ? 'Get offers' : 'Request offers',
+    contactHref: current === 'Service.dc.html' ? '#request' : 'Service.dc.html#request',
+    contactEmail: email, contactMail: email ? 'mailto:' + email : 'Service.dc.html#request', hasContact: !!email,
+    contactLabel: w < 360 ? 'Offers' : w < 640 ? 'Get offers' : 'Request offers',
     fixDay: day(FIX_DAY), method: D.method,
     menuOpen: self.state.menu, toggleMenu: () => self.setState({ menu: !self.state.menu }),
     setRoot: self.setRoot,
@@ -1575,11 +1785,12 @@ const money = (v) => {
 
 // ------------------------------------------------------------------ the page's words
 const SERVICES = [
-  { title: 'Offers compared', text: 'Three to five offers within 48 working hours.', price: 'Free', unit: 'paid by the provider', color: C.sovL },
-  { title: 'Sovereignty sheet', text: 'Who controls each provider, on one page, with sources.', price: 'Free', unit: 'with every offer', color: C.sovL },
+  { title: 'Offers compared', text: 'Three to five offers within two working days, side by side.', price: 'Free', unit: 'paid by the provider', color: C.sovL },
+  { title: 'Sovereignty SLA', text: 'Five promises in your contract: location, control, law, audit, exit.', price: 'Free', unit: 'in every offer', color: C.sovL },
+  { title: 'Sovereignty sheet', text: 'One page per provider: who controls it and where it runs, with sources.', price: 'Free', unit: 'with every offer', color: C.sovL },
   { title: 'Negotiation', text: 'Price and terms, with the daily index as reference.', price: 'Free', unit: 'paid by the provider', color: C.sovL },
-  { title: 'Sovereignty dossier', text: 'Six questions answered with documents, for your compliance file.', price: 'CHF 3,000–5,000', unit: 'per dossier', color: C.goldL },
-  { title: 'Monitoring', text: 'Owners, certificates and prices checked again, with a warning when they change.', price: 'CHF 3,000–8,000', unit: 'a year', color: C.goldL },
+  { title: 'Sovereignty dossier', text: 'The full evidence for your auditor: six questions, documents attached.', price: 'CHF 3,000–5,000', unit: 'per dossier', color: C.goldL },
+  { title: 'Monitoring', text: 'The five promises, owners and prices checked again, with a warning when they change.', price: 'CHF 3,000–8,000', unit: 'a year', color: C.goldL },
 ];
 const QUESTIONS_SIX = [
   ['Who controls it?', 'Every owner up the chain, to the last one.'],
@@ -1609,12 +1820,34 @@ const AUDIENCES = [
   { title: 'Sensitive data', text: 'Training on health, finance, defence or trade secrets.' },
   { title: 'Public sector', text: 'Public bodies and hospitals, through the integrators who serve them.' },
 ];
-const LINES = ['GPUs or platform: type and number', 'Months, and when to start', 'The data that will touch the GPUs', 'Where the data may be processed', 'Company and contact'];
+const FAQ = [
+  ['Is it really free for us?', 'Yes. The provider pays our fee, and every offer shows it. Your price is never above the provider’s direct price.'],
+  ['Who signs the contract?', 'You sign with the provider. We never buy capacity, resell it or sign for you.'],
+  ['What is the sovereignty SLA?', 'Five promises written into your contract: location, control, law, audit and exit. We check them before you sign.'],
+  ['What if a provider breaks a promise?', 'You may leave without penalty and take your data back. With monitoring we warn you first, and find you a new provider for free.'],
+  ['Which GPUs, how many, how long?', 'H100, H200, B200, A100, L40S and more, or a private AI platform. From 4 to 512 GPUs, for 3 to 36 months.'],
+  ['How fast?', 'Three to five offers within two working days. When capacity is scarce it takes longer, and our first reply says so.'],
+  ['What makes a cloud sovereign?', 'Its legal seat and its control are in the EU or Switzerland. One public rule decides, the same for every provider.'],
+  ['Do you see our data?', 'No. We see only your request. Your data goes from you to the provider you choose.'],
+];
+// The request form: quick picks for size, term and start, and the kinds of data.
+const RQ_SIZES = [4, 8, 16, 32, 64, 128, 256, 512];
+const RQ_TERMS = [3, 6, 12, 24, 36];
+const RQ_START = [['now', 'As soon as possible'], ['m1', 'Within a month'], ['q3', 'Within 3 months'], ['later', 'Later']];
+const RQ_DATA = [['personal', 'Personal data'], ['health', 'Health'], ['finance', 'Financial'], ['secret', 'Trade secrets'], ['public', 'Public sector'], ['none', 'Nothing sensitive']];
+const RQ_NEXT = [
+  ['I', 'We confirm', 'and ask for anything missing.'],
+  ['II', 'Within two working days:', 'three to five offers, each with its sovereignty sheet and the SLA.'],
+  ['III', 'You choose.', 'We negotiate; you sign with the provider. Free for you.'],
+];
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, tick: 0, full: 0, aspect: 2.4, scan: 0 };
+    this.state = {
+      w: 1440, menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, tick: 0, full: 0, aspect: 2.4, scan: 0,
+      nText: '', rqStart: 'now', rqData: [], rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
+    };
     this.setRoot = rootRef(this);
   }
 
@@ -1629,11 +1862,47 @@ class Component extends DCLogic {
     if (this.rro) this.rro.disconnect();
     cancelAnimationFrame(this.ramp);
     clearTimeout(this.fullTimer);
+    clearTimeout(this.copyTimer);
     this.unbind();
     if (this.mk) this.mk.stop();
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
+
+  // ------------------------------------------------------------- the request
+  // "Nothing sensitive" stands alone; any other kind of data clears it.
+  toggleData(k) {
+    const cur = this.state.rqData;
+    const next = k === 'none' ? (cur.includes('none') ? [] : ['none'])
+      : cur.includes(k) ? cur.filter((x) => x !== k) : cur.filter((x) => x !== 'none').concat(k);
+    this.setState({ rqData: next });
+  }
+
+  // Copy the request for those without a mail app: the clipboard, else a hidden text area, else say so.
+  copyRequest(text) {
+    const done = () => {
+      clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => this.setState({ copied: 0 }), 5000);
+      this.setState({ copied: Date.now(), copyFail: false });
+    };
+    const fallback = () => {
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (ok) done(); else this.setState({ copied: 0, copyFail: true });
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
 
   // ------------------------------------------------------------- the market
   setMarket = (el) => {
@@ -1775,7 +2044,19 @@ class Component extends DCLogic {
       feeCols: phone ? '1fr' : 'minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr)',
       feeHead: phone ? 'none' : 'grid',
       twoCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
-      reqCols: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
+      svcCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
+      annexPad: phone ? '24px 18px 22px' : narrow ? '32px 30px 28px' : '40px 48px 34px',
+      annexHead: narrow ? 'none' : 'grid',
+      annexCols: narrow ? '44px minmax(0, 1fr)' : '64px minmax(0, 1.05fr) minmax(0, 2fr) minmax(0, 1.35fr)',
+      annexNumRow: narrow ? 'span 3' : 'auto',
+      annexCol: narrow ? '2' : 'auto',
+      noteCols: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
+      note1Pad: narrow ? '20px 0 18px' : '22px 28px 20px 0',
+      note2Pad: narrow ? '20px 0 18px' : '22px 0 20px 28px',
+      faqCols: narrow ? '1fr' : 'minmax(0, 4fr) minmax(0, 7fr)',
+      formCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
+      fieldCols: phone ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
+      asidePos: narrow ? 'relative' : 'sticky',
     };
     const pill = (on) => (on ? { bg: C.ink, fg: C.bg, bd: C.ink } : { bg: 'transparent', fg: C.text, bd: C.line3 });
 
@@ -1808,10 +2089,6 @@ class Component extends DCLogic {
       (hyp && hyp.v != null ? 'At the US cloud index: about ' + money(hyp.v * hours) + '.' : 'No US cloud index for the ' + name + ' today.');
     const email = (D.site && D.site.contact) || '';
     const names = picks.map((id) => PROV[id].n);
-    const body = 'Hello CompEU,\n\nPlease ask for offers:\nGPUs: ' + s.n + ' × ' + name + '\nTerm: ' + s.m + ' months, starting:\nRegion: ' + regionLabel +
-      '\nClouds to ask: ' + (names.length ? names.join(', ') + ', and any other that fits' : 'any that fits') +
-      '\nData that will touch the GPUs:\nCompany and contact:\n';
-    const mail = email ? 'mailto:' + email + '?subject=' + encodeURIComponent('Request for offers: ' + s.n + ' × ' + name) + '&body=' + encodeURIComponent(body) : '#request';
 
     // marks over the shortlist and the label of the shop under the pointer
     const pc = (x) => x.toFixed(2) + '%';
@@ -1841,7 +2118,7 @@ class Component extends DCLogic {
       };
     });
     const mk = {
-      gl: s.gl, gpus, regions, sizes, terms, slots, cost, costNote, mail, marks, list,
+      gl: s.gl, gpus, regions, sizes, terms, slots, cost, costNote, marks, list,
       nShops: SHOPS.length, hasTip: !!hv && !!M, tip, hasFull: !!s.full,
       cursor: hv ? 'pointer' : 'grab',
       sweep: this.calm() ? [] : [{ key: 'scan' + s.scan }],
@@ -1851,7 +2128,43 @@ class Component extends DCLogic {
         v.nPriced + ' list a public price and ' + v.nAsk + ' would quote on request. Your shortlist: ' + (names.join(', ') || 'empty') + '.',
     };
 
-    const req = 'Hello CompEU,\n\n' + LINES.map((l) => l + ':').join('\n') + '\n';
+    const startLabel = RQ_START.find((x) => x[0] === s.rqStart)[1];
+    const dataLabels = RQ_DATA.filter(([k]) => s.rqData.includes(k)).map((x) => x[1]);
+    const rqLines = [
+      ['GPUs', s.n + ' × ' + name],
+      ['Term', s.m + ' months, start ' + startLabel.toLowerCase()],
+      ['Region', regionLabel],
+      ['Clouds to ask', names.length ? names.join(', ') + ', and any other that fits' : 'Any that fits'],
+      ['Data', dataLabels.join(', ')],
+      ['Company', s.rqCo.trim()],
+      ['Contact', [s.rqWho.trim(), s.rqMail.trim()].filter(Boolean).join(', ')],
+    ].concat(s.rqNote.trim() ? [['Notes', s.rqNote.trim()]] : []);
+    const subject = 'Request for offers: ' + s.n + ' × ' + name + ', ' + s.m + ' months';
+    const text = 'Hello CompEU,\n\nPlease ask for offers, each with the sovereignty SLA.\n\n' + rqLines.map(([k, val]) => k + ': ' + val).join('\n') + '\n\nThank you.\n';
+    const field = (key) => (e) => this.setState({ [key]: e.target.value, copied: 0, copyFail: false });
+    const rq = {
+      has: !!email, email,
+      sizes: RQ_SIZES.map((n) => ({ key: n, label: String(n), pressed: s.n === n ? 'true' : 'false', ...pill(s.n === n), pick: () => this.setState({ n, nText: '' }) })),
+      terms: RQ_TERMS.map((m) => ({ key: m, label: String(m), pressed: s.m === m ? 'true' : 'false', ...pill(s.m === m), pick: () => this.setState({ m }) })),
+      starts: RQ_START.map(([k, label]) => ({ key: k, label, pressed: s.rqStart === k ? 'true' : 'false', ...pill(s.rqStart === k), pick: () => this.setState({ rqStart: k }) })),
+      data: RQ_DATA.map(([k, label]) => ({ key: k, label, pressed: s.rqData.includes(k) ? 'true' : 'false', ...pill(s.rqData.includes(k)), pick: () => this.toggleData(k) })),
+      nText: s.nText, co: s.rqCo, who: s.rqWho, mailVal: s.rqMail, note: s.rqNote,
+      setN: (e) => {
+        const t = e.target.value, v = parseInt(t, 10);
+        this.setState(v >= 1 && v <= 100000 ? { nText: t, n: v } : { nText: t });
+      },
+      setCo: field('rqCo'), setWho: field('rqWho'), setMail: field('rqMail'), setNote: field('rqNote'),
+      lines: rqLines.map(([label, val], i) => ({ key: i, label, value: val || 'To add', color: val ? C.ink : C.muted, style: val ? 'normal' : 'italic' })),
+      mail: email ? 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text) : '#request',
+      copy: () => this.copyRequest((email ? 'To: ' + email + '\n' : '') + 'Subject: ' + subject + '\n\n' + text),
+      copyLabel: s.copied ? 'Copied ✓' : 'Copy the text',
+      copyBd: s.copied ? C.sovL : C.line3,
+      status: s.copyFail ? 'Copying is blocked here: select the lines above and copy them.'
+        : s.copied ? 'Copied. Paste it into an email to ' + email + '.'
+        : 'No mail app? Copy the text and send it to ' + email + '.',
+      statusColor: s.copyFail ? C.usL : s.copied ? C.sovL : C.muted,
+      next: RQ_NEXT.map(([n, when, what], i) => ({ key: i, n, when, what })),
+    };
     return {
       ...base, L, setMarket: this.setMarket, mk,
       services: SERVICES.map((x, i) => ({ ...x, key: i })),
@@ -1860,11 +2173,9 @@ class Component extends DCLogic {
       rules: RULES.map((text, i) => ({ key: i, n: ROMAN[i + 1], text })),
       nevers: NEVERS.map((text, i) => ({ key: i, text })),
       audiences: AUDIENCES.map((a, i) => ({ ...a, key: i })),
-      lines: LINES.map((text, i) => ({ key: i, n: ROMAN[i + 1], text })),
-      request: {
-        has: !!email, email, plain: email ? 'mailto:' + email : '#request',
-        href: email ? 'mailto:' + email + '?subject=' + encodeURIComponent('Request for offers') + '&body=' + encodeURIComponent(req) : '#request',
-      },
+      slaRows: SLA.map((x, i) => ({ ...x, key: i })),
+      faq: FAQ.map(([q, a], i) => ({ key: i, q, a })),
+      rq, rqWhere: narrow ? 'below' : 'on the right',
     };
   }
 }
