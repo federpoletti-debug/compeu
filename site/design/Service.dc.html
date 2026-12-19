@@ -14,6 +14,7 @@
 <style>
 html{background:#07080B;color-scheme:dark}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+p{text-wrap:pretty}
 body{margin:0;background:#07080B}
 a{color:#8FBCF3}a:hover{color:#CFE1FA}
 ::selection{background:#3987E5;color:#07080B}
@@ -386,7 +387,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Who pays</p>
 <h2 id="fee-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">One fee, <em style="font-style: italic; color: #8FBCF3">written in every offer.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Never above going direct: providers sign it.</p>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Your price is never above going to the provider direct. Providers sign that.</p>
 </div>
 <div role="table" aria-label="Who pays what" style="margin-top: 36px; border-top: 1px solid #C9A55C">
 <div role="row" style="display: {{L.feeHead}}; grid-template-columns: {{L.feeCols}}; gap: 8px 28px; padding: 12px 0; border-bottom: 1px solid #3B4153">
@@ -396,7 +397,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div role="row" style="display: grid; grid-template-columns: {{L.feeCols}}; gap: 6px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #20242F">
 <span role="cell" style="font-size: 16.5px; font-weight: 600; color: #EEE8DC">{{f.who}}</span>
 <span role="cell" style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3">{{f.what}}</span>
-<span role="cell" style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: {{f.color}}">{{f.much}}</span>
+<span role="cell" style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: {{f.color}}; text-wrap: balance">{{f.much}}</span>
 </div>
 </sc-for>
 </div>
@@ -633,7 +634,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8498}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8527}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -1801,7 +1802,7 @@ const QUESTIONS_SIX = [
   ['Which certificates?', 'ISO 27001, ISAE 3000 or 3402, C5, SecNumCloud, ACN levels.'],
 ];
 const FEES = [
-  { who: 'The provider', what: 'Our fee on the contract', much: '3–5% large, 10–15% small', color: C.ink },
+  { who: 'The provider', what: 'Our fee on the contract', much: '3–5% on large contracts, 10–15% on small ones', color: C.ink },
   { who: 'You, if you want it', what: 'The sovereignty dossier', much: 'CHF 3,000–5,000', color: C.goldL },
   { who: 'You, if you want it', what: 'Monitoring of your providers', much: 'CHF 3,000–8,000 a year', color: C.goldL },
   { who: 'You, only for scarce capacity', what: 'A success fee, agreed in advance', much: '1–3%', color: C.goldL },

@@ -297,3 +297,12 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Difetti corretti: la riga "new method version" compariva il 19 dicembre perché la parola "unchanged" contiene "changed"; su telefoni da 320 px l'intestazione usciva dallo schermo di 43 px; la pagina Why a 1024 px usciva di 94 px (ora i tre riquadri si impilano sotto i 1180 px); la linea dorata sotto la torre di Index usciva dal riquadro. | Controllati con Playwright: 136 link e ancore interni, errori in console, sbordamenti a 320, 360, 390, 768, 820, 1024, 1100, 1180, 1280, 1440 e 1920 px, controlli senza nome, immagini senza testo alternativo. |
 | Tempi scritti in un solo modo: "two working days" (due giorni lavorativi) in tutte le pagine, al posto di "48 h", "48 hours" e "48 working hours". | "48 ore lavorative" si può leggere come sei giornate da otto ore; un cliente deve sapere quando aspettarsi le offerte. |
 | Altri difetti trovati con un controllo nuovo (testo che esce dal suo riquadro, con le liste aperte, da 320 a 1440 px): nell'apertura della home le intestazioni "Sovereign" e "Change" si sovrapponevano su telefoni da 320 e 360 px (sotto 360 px la colonna della variazione sparisce); nella pagina dei prezzi, aprendo "All 11 quotes" sul telefono, i nomi dei cloud finivano sopra il prezzo di listino (ora il listino va sotto il nome); il sigillo e i due prezzi grandi di Free compute toccavano il bordo a 320 px. | Un difetto visibile su un telefono comune fa sembrare il sito non finito. |
+
+## 19 dicembre 2026 (sera): rifiniture di design e chiarezza
+
+| Scelta | Motivo |
+|---|---|
+| L'acquedotto di Home «II · How it works» ha una cornice più bassa (480 px invece di 620 su desktop) e uno zoom che segue la forma della cornice (al massimo 1,45). Se il layout cambia la forma (primo disegno, telefono, finestra ridimensionata), l'acquedotto si ricostruisce alla misura giusta. | L'acquedotto è lungo e basso: nella cornice alta galleggiava piccolo; con uno zoom fisso le due estremità uscivano dalla cornice a 1100 px e sul telefono. |
+| Grafico dei prezzi: una data dell'asse troppo vicina all'ultima non si scrive. | "18 Dec" e "19 Dec" si sovrapponevano. |
+| Tariffe più chiare: "Your price is never above going to the provider direct. Providers sign that." e "3–5% on large contracts, 10–15% on small ones". | "Never above going direct" e "3–5% large" non dicevano di cosa si parla. |
+| Tutti i paragrafi evitano una parola sola sull'ultima riga (`p{text-wrap:pretty}`, uguale nelle sette pagine). | Una parola orfana ("you.") fa sembrare il testo trascurato. |

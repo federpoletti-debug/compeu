@@ -14,6 +14,7 @@
 <style>
 html{background:#07080B;color-scheme:dark}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+p{text-wrap:pretty}
 body{margin:0;background:#07080B}
 a{color:#8FBCF3}a:hover{color:#CFE1FA}
 ::selection{background:#3987E5;color:#07080B}
@@ -2549,12 +2550,25 @@ class Component extends DCLogic {
     if (el === this.rotEl) return;
     if (this.rot) this.rot.stop();
     this.rotEl = el;
-    this.lastStep = null;
-    this.rot = el ? mountSculpture(el, { generate: aqueductPoints, yaw: AQ_YAW[0], pitch: 0.22, zoom: 1.22, size: 1.9, repel: 0, light: [0.55, 0.5, 0.67], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) }) : null;
+    this.rot = null;
+    if (el) this.mountAqueduct();
     this.syncHow();
   };
 
+  // The aqueduct is long and low, and the engine scales it by the frame's height:
+  // its zoom follows the frame's proportions, so both ends stay inside the frame.
+  aqZoom(el) { return Math.min(1.45, el.clientWidth / Math.max(1, el.clientHeight)); }
+
+  mountAqueduct() {
+    const el = this.rotEl;
+    this.lastStep = null;
+    this.rotZoom = this.aqZoom(el);
+    this.rot = mountSculpture(el, { generate: aqueductPoints, yaw: AQ_YAW[0], pitch: 0.22, zoom: this.rotZoom, size: 1.9, repel: 0, light: [0.55, 0.5, 0.67], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) });
+  }
+
   syncHow() {
+    // the layout changed the frame's shape (first render, phone layout, resize): build it again at the right size
+    if (this.rot && this.rotEl && Math.abs(this.aqZoom(this.rotEl) - this.rotZoom) > 0.08) { this.rot.stop(); this.mountAqueduct(); }
     if (!this.rot || this.lastStep === this.state.step) return;
     this.lastStep = this.state.step;
     this.rot.turnTo(AQ_YAW[this.state.step]);
@@ -3180,7 +3194,7 @@ class Component extends DCLogic {
       mapCtlAlign: narrow ? 'flex-start' : 'flex-end',
       legendPos: narrow ? 'left: 16px; right: 16px' : 'right: 56px',
       howCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 5fr)',
-      rotH: phone ? '360px' : narrow ? '480px' : '620px',
+      rotH: phone ? '340px' : narrow ? '440px' : '480px',   // the aqueduct is long and low: a shorter frame keeps it from floating
       roadCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 6fr)',
       serH: phone ? '290px' : narrow ? '440px' : '520px',
       libH: phone ? '340px' : narrow ? '460px' : '600px',
