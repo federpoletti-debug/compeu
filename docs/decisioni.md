@@ -265,3 +265,9 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Sul telefono i prezzi vengono subito sotto il titolo della home, la statua dopo. | Su uno schermo stretto la statua spingeva i prezzi sotto la piega. |
 | Difese nuove nel documento privato: marca temporale esterna, licenza d'uso dell'indice, diritto sulla banca dati, marchi, contratto tipo, dossier nel formato DORA, accordi quadro, archivio delle offerte. In `docs/difendibilita.md` solo la parte pubblica: diritto sulla banca dati e marchi restano privati. | Massimo: "se hai altre idee circa difendibilità aggiungile". La strategia legale non va mostrata ai concorrenti. |
 | Il repository resta senza file di licenza. | È una scelta legale di Massimo, da fare con un legale insieme alla licenza d'uso dell'indice. |
+
+## 19 dicembre 2026: GPU venduta a parte dalla VM
+
+| Decisione | Perché |
+|---|---|
+| Massimo sceglie di aspettare: 3DS Outscale, centron e Hikube restano fuori dall'indice finché il fornitore non dichiara una macchina minima per ogni GPU. Nessuna "macchina standard" scelta da noi. | Il prezzo della sola GPU (es. Outscale H100 €4,00 l'ora) senza processori e memoria (circa €0,59 l'ora in più per 8 vCPU e 64 GB) farebbe sembrare il fornitore più economico; una macchina scelta da noi sarebbe una nostra ipotesi, non un prezzo pubblicato. |

@@ -80,4 +80,4 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 5. Contatti con Infomaniak, Polarise, Safe Swiss Cloud, Hikube per dati di Livello 2.
 6. Repository GitHub ancora pubblico, con le note del registro sui fornitori: decisione di Massimo se tenerlo così per gli investitori o renderlo privato.
 7. Certificazioni dei fornitori: riempire `labels` in `registry/providers.yaml` solo con il link alla prova (ISO 27001, C5, SecNumCloud, livelli ACN).
-8. Due regole da decidere (Massimo): GPU venduta a parte dalla VM (Hikube, centron, 3DS Outscale) e capacità rivenduta di un operatore sconosciuto (Sesterce). Con le regole, Hikube porta H100 e H200 sovrane in più.
+8. GPU venduta a parte dalla VM (Hikube, centron, 3DS Outscale): deciso il 19 dicembre di aspettare che il fornitore dichiari una macchina minima. Regola ancora da decidere (Massimo): capacità rivenduta di un operatore sconosciuto (Sesterce). Con le regole, Hikube porta H100 e H200 sovrane in più.
