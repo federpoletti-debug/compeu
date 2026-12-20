@@ -463,7 +463,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <h2 id="who-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">AI that must <em style="font-style: italic; color: #8FBCF3">pass an audit.</em></h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">4 to 512 GPUs or a private AI platform, for 3 to 36 months, on clouds Europe controls.</p>
 </div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
+<div style="margin-top: 40px; display: grid; grid-template-columns: {{L.audCols}}; gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
 <sc-for list="{{audiences}}" as="a" hint-placeholder-count="4">
 <div style="background: #07080B; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px; transition: background 0.2s" style-hover="background: #0C0E13">
 <span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: #C9A55C">{{a.num}}</span>
@@ -1170,7 +1170,7 @@ function sculptColumns(spec, n) {
 // lightGroups(lit, fail), setGroups(group), project(x, y, z), hold(on) }.
 // opts: url (scan JSON) or generate() -> {pos, nor, group}, yaw, pitch, zoom, size, alpha, gain,
 // light, spin (radians per second), sway (radians each way around yaw, instead of spin),
-// calm (no motion), scrollTurn (radians per screen of
+// calm (no motion), fixed (a drag does not turn it), scrollTurn (radians per screen of
 // scroll), repel (how hard the pointer pushes points, 1 by default), onClick(),
 // onAspect(width / height), onPoint(x, y) with the pointer in model
 // units of the face-on view (null when it leaves).
@@ -1352,7 +1352,7 @@ function mountSculpture(canvas, opts) {
     const d = st.drag;
     if (!d) return;
     d.moved = Math.max(d.moved, Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y));
-    if (st.morphTarget > 0.5) return; // the data form faces the reader
+    if (st.morphTarget > 0.5 || opts.fixed) return; // the data form faces the reader; a labelled form keeps its pose
     st.turn = null;
     st.yaw = d.yaw + (e.clientX - d.x) * 0.008;
     st.pitch = Math.max(-0.5, Math.min(0.6, d.pitch + (e.clientY - d.y) * 0.004));
@@ -1975,7 +1975,7 @@ class Component extends DCLogic {
     const fit = (a) => Math.min(1.42, 0.9 * a) / 0.809, small = el.clientWidth < 600;
     const o = {
       generate: porticoOf, base: true, yaw: 0, pitch: 0.12, zoom: fit(el.clientWidth / Math.max(1, el.clientHeight)), size: small ? 1.7 : 2.1,
-      spin: 0, parallax: 0, repel: 0.25, alpha: small ? 0.55 : 0.66, hiColor: '#EBB65C', light: [0.35, 0.55, 0.75], calm: this.calm(),
+      spin: 0, parallax: 0, fixed: true, repel: 0.25, alpha: small ? 0.55 : 0.66, hiColor: '#EBB65C', light: [0.35, 0.55, 0.75], calm: this.calm(),
       onAspect: (a) => { o.zoom = fit(a); this.placePortico(); },
     };
     this.por = mountSculpture(el, o);
@@ -2129,6 +2129,7 @@ class Component extends DCLogic {
       lede: phone ? '17px' : '18.5px',
       heroPad: (phone ? '44px ' : narrow ? '60px ' : '76px ') + base.L.gutter + ' 0',
       introCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
+      audCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
       mkH: phone ? Math.round(Math.min(w, 640) / 1.5) + 'px' : narrow ? '440px' : '540px',
       legendDisplay: phone ? 'none' : 'flex',
       hudMore: phone ? 'none' : 'block',

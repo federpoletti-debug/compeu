@@ -77,7 +77,7 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 
 ## Prossimi passi
 
-1. Dominio vero (Massimo: comprarlo e puntare il DNS); riempire `custom_domain` in `site.yaml` quando c'è.
+1. Dominio vero (Massimo: comprarlo e puntare il DNS); riempire `custom_domain` in `site.yaml` quando c'è. Opzioni viste il 20 dicembre 2026: compeu.ch (circa 7–15 CHF l'anno, registro svizzero SWITCH, nessun requisito di residenza; consigliato), compeu.com (circa 11 $ l'anno, registro Verisign, USA), compeu.eu (circa 5–10 € l'anno, ma solo per cittadini UE/SEE o per chi risiede o ha sede in UE/SEE: una società svizzera non può tenerlo), compeu.ai (circa 80 $ l'anno, minimo 2 anni, registro gestito da Identity Digital, USA). La disponibilità non si può verificare da questa sessione: la verifica Massimo. Per GitHub Pages: 4 record A (185.199.108–111.153) e CNAME www, poi Settings → Pages → Custom domain e «Enforce HTTPS» (lo fa Massimo: da qui le impostazioni di Pages danno 403).
 2. Hosting europeo di riserva: Scaleway Object Storage è già nel workflow (`daily.yml`), mancano solo le chiavi (account Scaleway di Massimo, poi i secret `SCW_ACCESS_KEY`/`SCW_SECRET_KEY`/`SCW_BUCKET` su GitHub).
 3. Exoscale e Nebius contano per decisione (index/2): confermare i fatti sul controllo con un parere.
 4. Collector: AWS European Sovereign Cloud; Google Cloud A3 Mega e A4X.

@@ -801,7 +801,7 @@ function sculptColumns(spec, n) {
 // lightGroups(lit, fail), setGroups(group), project(x, y, z), hold(on) }.
 // opts: url (scan JSON) or generate() -> {pos, nor, group}, yaw, pitch, zoom, size, alpha, gain,
 // light, spin (radians per second), sway (radians each way around yaw, instead of spin),
-// calm (no motion), scrollTurn (radians per screen of
+// calm (no motion), fixed (a drag does not turn it), scrollTurn (radians per screen of
 // scroll), repel (how hard the pointer pushes points, 1 by default), onClick(),
 // onAspect(width / height), onPoint(x, y) with the pointer in model
 // units of the face-on view (null when it leaves).
@@ -983,7 +983,7 @@ function mountSculpture(canvas, opts) {
     const d = st.drag;
     if (!d) return;
     d.moved = Math.max(d.moved, Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y));
-    if (st.morphTarget > 0.5) return; // the data form faces the reader
+    if (st.morphTarget > 0.5 || opts.fixed) return; // the data form faces the reader; a labelled form keeps its pose
     st.turn = null;
     st.yaw = d.yaw + (e.clientX - d.x) * 0.008;
     st.pitch = Math.max(-0.5, Math.min(0.6, d.pitch + (e.clientY - d.y) * 0.004));
