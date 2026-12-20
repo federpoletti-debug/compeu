@@ -26,7 +26,7 @@ Istruzioni per Claude Code, lette all'inizio di ogni sessione.
 - Codice, commenti, nomi e testi del sito in inglese.
 - Massimo vuole lavoro autonomo: scegli il default migliore, procedi, e a fine lavoro elenca cosa non hai potuto fare. Chiedi solo per scelte che spettano a lui (legali, commerciali, account, pubblicazione).
 - Ogni scelta non ovvia va in `docs/decisioni.md` (data, scelta, motivo).
-- A ogni messaggio di Massimo, oltre a ciò che chiede, migliora anche il design del sito (sua richiesta del 20 dicembre 2026), senza rifarlo da zero: stesso stile classico-ologramma.
+- A ogni messaggio di Massimo, oltre a ciò che chiede, migliora anche il design del sito (sua richiesta del 20 dicembre 2026), senza rifarlo da zero: stesso stile classico-ologramma. Ordine: prima rispondi alla domanda e fai ciò che chiede, poi il sito come ultima cosa.
 
 ## Comandi
 
