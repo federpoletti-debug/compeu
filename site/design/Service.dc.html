@@ -325,6 +325,31 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">An annex to your contract. We check each promise before you sign, and again with monitoring.</p>
 </div>
+<sc-if value="{{por.on}}" hint-placeholder-val="{{true}}">
+<figure style="margin: 0; display: grid; grid-template-columns: {{L.porCols}}; gap: 18px 56px; align-items: center">
+<div style="position: relative; min-width: 0">
+<div style="position: relative; height: {{L.porH}}">
+<canvas ref="{{setPortico}}" role="img" aria-label="{{por.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+</div>
+<div role="group" aria-label="The five promises" style="position: relative; height: 52px">
+<sc-for list="{{por.labels}}" as="p" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{p.pressed}}" aria-label="{{p.aria}}" onClick="{{p.pick}}" style="position: absolute; left: {{p.left}}; top: 0; transform: translateX(-50%); appearance: none; cursor: pointer; font: inherit; margin: 0; padding: 6px 6px 4px; min-width: 44px; min-height: 44px; background: transparent; border: 0; border-top: 2px solid {{p.edge}}; display: flex; flex-direction: column; align-items: center; gap: 3px; color: {{p.color}}; transition: color 0.2s" style-hover="color: #EEE8DC">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1">{{p.n}}</span>
+<span style="display: {{L.porNames}}; font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap">{{p.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<figcaption aria-live="polite" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: {{por.headColor}}">{{por.head}}</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-size: 28px; line-height: 1.2; font-weight: 600; color: #EEE8DC">{{por.line}}</span>
+<span style="font-size: 15.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">{{por.text}}</span>
+<sc-if value="{{por.canBreak}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-pressed="{{por.breakPressed}}" onClick="{{por.toggleBreak}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; margin: 6px 0 0; padding: 10px 16px; min-height: 44px; background: transparent; color: #F2A37F; border: 1px solid rgba(242,163,127,0.6)" style-hover="background: rgba(217,89,38,0.1)">{{por.breakLabel}}</button>
+</sc-if>
+</figcaption>
+</figure>
+</sc-if>
 <div style="position: relative; padding: {{L.annexPad}}; border: 1px solid rgba(201,165,92,0.5); background: linear-gradient(180deg, rgba(57,135,229,0.07), rgba(7,8,11,0) 36%), #090B0F">
 <span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
 <div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid #9C7F45">
@@ -336,7 +361,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <ol style="position: relative; list-style: none; margin: 0; padding: 0">
 <sc-for list="{{slaRows}}" as="c" hint-placeholder-count="5">
-<li style="display: grid; grid-template-columns: {{L.annexCols}}; gap: 6px 28px; align-items: baseline; padding: 22px 0; border-top: 1px solid #2C3140; transition: background 0.3s" style-hover="background: rgba(57,135,229,0.06)">
+<li style="display: grid; grid-template-columns: {{L.annexCols}}; gap: 6px 28px; align-items: baseline; padding: 22px 0; border-top: 1px solid #2C3140; background: {{c.bg}}; transition: background 0.3s" style-hover="background: rgba(57,135,229,0.06)">
 <span style="grid-row: {{L.annexNumRow}}; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 38px; line-height: 1; color: #E2C27D">{{c.n}}</span>
 <span style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #A39C8E">{{c.name}}</span><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 23px; line-height: 1.2; color: #EEE8DC">{{c.promise}}</strong></span>
 <span style="grid-column: {{L.annexCol}}; font-size: 16px; line-height: 1.6; color: #EEE8DC">{{c.clause}}</span>
@@ -635,7 +660,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8527}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8986}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -1843,12 +1868,42 @@ const RQ_NEXT = [
   ['III', 'You choose.', 'We negotiate; you sign with the provider. Free for you.'],
 ];
 
+// The SLA as a portico: five columns, one per promise (groups 0..4), on three steps under
+// one architrave and pediment. The page lights the chosen column, or burns a broken one.
+function porticoPoints() {
+  const k = archKit(1919, 2400);
+  const X = [-1.04, -0.52, 0, 0.52, 1.04], foot = -0.51, top = 0.46;
+  for (let s = 0; s < 3; s++) {
+    // risers in full, treads only where the step above leaves them in sight
+    const g = 0.1 * (3 - s), gi = 0.1 * (2 - s), y1 = -0.61 + s * 0.05;
+    const under = s < 2 ? (f, x, y, z) => Math.abs(x) < 1.28 + gi && Math.abs(z) < 0.3 + gi : null;
+    k.box(-1.28 - g, 1.28 + g, y1 - 0.05, y1, -0.3 - g, 0.3 + g, -1, 'xXzZ', null, 0.7);
+    k.box(-1.28 - g, 1.28 + g, y1 - 0.05, y1, -0.3 - g, 0.3 + g, -1, 'Y', under, s === 2 ? 0.15 : 0.7);
+  }
+  X.forEach((x, i) => {
+    k.column(x, 0, 0.072, foot, top, i, 20);
+    k.box(x - 0.11, x + 0.11, top, top + 0.045, -0.11, 0.11, i, 'xXzZY');
+    k.box(x - 0.1, x + 0.1, foot, foot + 0.035, -0.1, 0.1, i, 'xXzZY');
+  });
+  k.box(-1.22, 1.22, top + 0.045, top + 0.25, -0.2, 0.2, -1, 'xXzZ');
+  k.box(-1.22, 1.22, top + 0.045, top + 0.25, -0.2, 0.2, -1, 'y', null, 0.2);
+  for (const z of [-0.2, 0.2]) k.tri([-1.22, top + 0.25, z], [1.22, top + 0.25, z], [0, top + 0.6, z], [0, 0, Math.sign(z)], -1);
+  const rl = Math.hypot(1.22, 0.35);
+  for (const sx of [-1, 1]) k.plane([sx * 1.22, top + 0.25, -0.2], [-sx * 1.22, 0.35, 0], [0, 0, 0.4], [(sx * 0.35) / rl, 1.22 / rl, 0], -1, 0.3);
+  const out = k.done(1);
+  // the foot of each column: its label goes straight below it
+  out.feet = X.map((x) => out.place([x, foot, 0]));
+  return out;
+}
+let PORTICO = null;
+const porticoOf = () => PORTICO || (PORTICO = porticoPoints());
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
       w: 1440, menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, tick: 0, full: 0, aspect: 2.4, scan: 0,
-      nText: '', rqStart: 'now', rqData: [], rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
+      nText: '', slaPick: null, slaBreak: false, porGL: true, porAt: null, porKey: '', rqStart: 'now', rqData: [], rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
     };
     this.setRoot = rootRef(this);
   }
@@ -1858,7 +1913,7 @@ class Component extends DCLogic {
     if (!window.WebGLRenderingContext) this.setState({ gl: false });
   }
 
-  componentDidUpdate() { this.syncMarket(); }
+  componentDidUpdate() { this.syncMarket(); this.syncPortico(); }
 
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
@@ -1867,6 +1922,7 @@ class Component extends DCLogic {
     clearTimeout(this.copyTimer);
     this.unbind();
     if (this.mk) this.mk.stop();
+    if (this.por) this.por.stop();
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -1904,6 +1960,45 @@ class Component extends DCLogic {
     };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
     else fallback();
+  }
+
+  // ------------------------------------------------------------- the SLA portico
+  // Five columns, one per promise: the chosen one lights; "What if it breaks?" burns it.
+  setPortico = (el) => {
+    if (el === this.porEl) return;
+    if (this.por) this.por.stop();
+    this.porEl = el;
+    this.por = null;
+    this.porLit = null;
+    if (!el) return;
+    // as large as the height allows, never wider than the canvas: the zoom follows its shape
+    const fit = (a) => Math.min(1.42, 0.9 * a) / 0.809, small = el.clientWidth < 600;
+    const o = {
+      generate: porticoOf, base: true, yaw: 0, pitch: 0.12, zoom: fit(el.clientWidth / Math.max(1, el.clientHeight)), size: small ? 1.7 : 2.1,
+      spin: 0, parallax: 0, repel: 0.25, alpha: small ? 0.55 : 0.66, hiColor: '#EBB65C', light: [0.35, 0.55, 0.75], calm: this.calm(),
+      onAspect: (a) => { o.zoom = fit(a); this.placePortico(); },
+    };
+    this.por = mountSculpture(el, o);
+    // no WebGL here: the annex below says it all
+    if (this.por.project(0, 0, 0)[2] === 9) { this.por = null; this.setState({ porGL: false }); return; }
+    this.syncPortico();
+  };
+
+  // each label under its column, wherever the canvas draws it
+  placePortico = () => {
+    if (!this.por) return;
+    const at = porticoOf().feet.map((q) => this.por.project(q[0], q[1], q[2])[0]);
+    const key = at.map((x) => x.toFixed(1)).join(' ');
+    if (key !== this.state.porKey) this.setState({ porKey: key, porAt: at });
+  };
+
+  syncPortico() {
+    if (!this.por) return;
+    const p = this.state.slaPick, b = this.state.slaBreak && p != null, key = p + ':' + b;
+    if (this.porLit === key) return;
+    this.porLit = key;
+    this.por.lightGroups([0, 1, 2, 3, 4].map((i) => (p == null ? 0.3 : i === p ? 0 : 0.12)), [0, 1, 2, 3, 4].map((i) => (b && i === p ? 1 : 0)));
+    this.por.highlight(p != null && !b ? p : null);
   }
 
   // ------------------------------------------------------------- the market
@@ -2048,6 +2143,7 @@ class Component extends DCLogic {
       twoCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
       svcCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
       annexPad: phone ? '24px 18px 22px' : narrow ? '32px 30px 28px' : '40px 48px 34px',
+      porCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)', porH: phone ? '210px' : narrow ? '270px' : '340px', porNames: narrow ? 'none' : 'block',
       annexHead: narrow ? 'none' : 'grid',
       annexCols: narrow ? '44px minmax(0, 1fr)' : '64px minmax(0, 1.05fr) minmax(0, 2fr) minmax(0, 1.35fr)',
       annexNumRow: narrow ? 'span 3' : 'auto',
@@ -2167,15 +2263,33 @@ class Component extends DCLogic {
       statusColor: s.copyFail ? C.usL : s.copied ? C.sovL : C.muted,
       next: RQ_NEXT.map(([n, when, what], i) => ({ key: i, n, when, what })),
     };
+    const pick = s.slaPick, P = pick != null ? SLA[pick] : null, brk = !!P && s.slaBreak;
+    const at = s.porAt || [14, 32, 50, 68, 86];
+    const por = {
+      on: s.gl && s.porGL,
+      aria: 'A portico of five columns, one for each promise of the SLA' + (P ? '. ' + P.n + ', ' + P.name + (brk ? ', shown broken.' : ', lit.') : '.'),
+      labels: SLA.map((x, i) => ({
+        key: i, n: x.n, name: x.name, aria: x.n + ', ' + x.name, left: at[i].toFixed(2) + '%', pressed: pick === i ? 'true' : 'false',
+        color: pick === i ? (brk ? C.usL : C.goldL) : C.text2, edge: pick === i ? (brk ? C.us : C.gold) : 'transparent',
+        pick: () => this.setState({ slaPick: pick === i ? null : i, slaBreak: false }),
+      })),
+      head: P ? P.n + ' · ' + P.name + (brk ? ' · broken' : '') : 'Five columns, five promises',
+      headColor: brk ? C.usL : C.gold,
+      line: !P ? 'Your contract stands on all five.' : brk ? 'Then you may leave.' : P.promise,
+      text: !P ? 'Pick a column to read its promise.' : brk ? 'End the contract without penalty and take your data back in an open format. With monitoring, we warn you first and find you a new provider, free.' : P.clause,
+      canBreak: !!P && P.name !== 'Exit',
+      breakLabel: brk ? 'Mend it' : 'What if it breaks?', breakPressed: brk ? 'true' : 'false',
+      toggleBreak: () => this.setState({ slaBreak: !this.state.slaBreak }),
+    };
     return {
-      ...base, L, setMarket: this.setMarket, mk,
+      ...base, L, setMarket: this.setMarket, mk, setPortico: this.setPortico, por,
       services: SERVICES.map((x, i) => ({ ...x, key: i })),
       questions: QUESTIONS_SIX.map(([q, a], i) => ({ key: i, n: ROMAN[i + 1], q, a })),
       fees: FEES.map((f, i) => ({ ...f, key: i })),
       rules: RULES.map((text, i) => ({ key: i, n: ROMAN[i + 1], text })),
       nevers: NEVERS.map((text, i) => ({ key: i, text })),
       audiences: AUDIENCES.map((a, i) => ({ ...a, key: i, num: ['I', 'II', 'III', 'IV', 'V', 'VI'][i] || '' })),
-      slaRows: SLA.map((x, i) => ({ ...x, key: i })),
+      slaRows: SLA.map((x, i) => ({ ...x, key: i, bg: pick === i ? (brk ? 'rgba(217,89,38,0.08)' : 'rgba(226,194,125,0.07)') : 'transparent' })),
       faq: FAQ.map(([q, a], i) => ({ key: i, q, a })),
       rq, rqWhere: narrow ? 'below' : 'on the right',
     };
