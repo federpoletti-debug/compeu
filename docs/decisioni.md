@@ -320,3 +320,12 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Controllo dei dati: tutte e 7 le pagine del sito pubblicato mostrano il fixing del giorno (19 dicembre); i numeri scritti a mano sono solo fatti datati (Eurostat, UBS, Synergy) e costanti del servizio (5 promesse, 2 giorni, 0 euro). | Richiesta di Massimo: ogni dato che deve cambiare cambia ogni giorno. |
 | Il 15 dicembre non ha prezzi: GitHub ha saltato tutti e sette gli avvii di quel giorno. Ora il lavoro parte ogni ora dalle 05:20 UTC (il primo avvio del giorno raccoglie, gli altri si fermano in pochi secondi). | Un giorno perso è un buco dichiarato nell'indice: più avvii lo rendono improbabile. |
 | Avvio manuale con "collect" spento: solo le prove Bitcoin, senza una seconda raccolta. | Per completare o creare una prova senza toccare i prezzi del giorno. |
+
+## 20 dicembre 2026: design e numeri fermi
+
+| Scelta | Motivo |
+|---|---|
+| Quando un prezzo non cambia, il sito scrive "unchanged": nella lista e nell'intestazione dell'indice, nel suggerimento sul grafico e nel nastro dei prezzi. Prima scriveva "▲ +0.0%". Un movimento piccolo ma vero (di solito il cambio euro/dollaro) mostra due o tre decimali, mai "+0.0%". | Una freccia in su su un prezzo fermo è un dato sbagliato. Il 20 dicembre tutti gli indici erano fermi. |
+| Home su telefono: la catena dei sigilli diventa una colonna di tavolette compatte (da circa 1030 a 640 px), con gli stessi dati e la stessa prova "cambia un numero". Indice: le date degli annali restano su una riga. | Meno scorrimento, nessun dato in meno. |
+| Methodology, «IV · Proof»: il percorso della prova (sigillo del giorno → OpenTimestamps → Bitcoin), con lo stato vero dell'ultima prova (in un blocco, in attesa, non ancora fatta). | Fa capire in un colpo d'occhio cosa vuol dire "scritto in Bitcoin". |
+| I dati di esempio nei file di design passano dal 16 al 20 dicembre. Il sito li sostituisce comunque con i dati del giorno. | Il canvas mostra gli stessi numeri del sito, prova Bitcoin compresa. |
