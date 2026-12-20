@@ -242,7 +242,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <div style="flex: 1 1 0; min-width: 0; border: 1px solid {{proofs.bd}}; border-top: 1px solid {{proofs.color}}; background: {{proofs.bg}}; padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 5px">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Bitcoin</span>
-<span style="font-size: 16px; color: {{proofs.color}}">{{proofs.block}}</span>
+<span style="font-size: 16px; color: {{proofs.color}}"><span class="pulse" aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px 0; border-radius: 50%; vertical-align: middle; background: {{proofs.color}}; box-shadow: 0 0 9px {{proofs.color}}; animation: {{proofs.anim}}"></span>{{proofs.block}}</span>
 <span style="font-size: 13px; line-height: 1.45; color: #8C8678">{{proofs.note}}</span>
 </div>
 </div>
@@ -253,10 +253,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span style="flex: none; width: 108px; font-size: 15.5px; font-variant-numeric: tabular-nums; color: #EEE8DC">{{r.day}}</span>
 <span title="The seal of that day’s record" style="flex: none; width: 118px; display: {{L.proofSeal}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #A39C8E">{{r.seal}}</span>
 <sc-if value="{{r.inBlock}}" hint-placeholder-val="{{true}}">
-<a href="{{r.blockUrl}}" target="_blank" rel="noopener" style="font-size: 15px; color: #8FBCF3; text-decoration: none" style-hover="color: #EEE8DC">{{r.state}} ↗</a>
+<a href="{{r.blockUrl}}" target="_blank" rel="noopener" style="font-size: 15px; color: #8FBCF3; text-decoration: none" style-hover="color: #EEE8DC"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px 0; border-radius: 50%; vertical-align: middle; background: #3987E5; box-shadow: 0 0 9px #3987E5"></span>{{r.state}} ↗</a>
 </sc-if>
 <sc-if value="{{r.pending}}" hint-placeholder-val="{{false}}">
-<span style="font-size: 15px; color: #E2C27D">{{r.state}}</span>
+<span style="font-size: 15px; color: #E2C27D"><span class="pulse" aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; margin: 0 9px 2px 0; border-radius: 50%; vertical-align: middle; background: #E2C27D; box-shadow: 0 0 9px #C9A55C; animation: breathe 2.4s ease-in-out infinite"></span>{{r.state}}</span>
 </sc-if>
 </div>
 <span style="flex: none; margin-left: auto; font-size: 14px; color: #8C8678; white-space: nowrap"><a href="{{r.file}}" download="" style="color: #C8C1B3" style-hover="color: #EEE8DC">File</a> · <a href="{{r.proof}}" download="" style="color: #C8C1B3" style-hover="color: #EEE8DC">Proof</a></span>
@@ -1815,6 +1815,7 @@ class Component extends DCLogic {
       block: inBlock ? 'Block ' + Number(lastA.b).toLocaleString('en-GB') : lastA ? 'The next block' : 'From the next run',
       note: inBlock ? 'Anyone can check it.' : lastA ? 'Within hours.' : 'Daily, after the fixing.',
       color: inBlock ? C.sovL : C.goldL, bd: inBlock ? 'rgba(57,135,229,0.45)' : C.line2,
+      anim: lastA && !inBlock ? 'breathe 2.4s ease-in-out infinite' : 'none',
       bg: inBlock ? 'rgba(57,135,229,0.07)' : 'rgba(12,14,19,0.92)',
       aria: 'The path of the day’s seal ' + (lastA ? lastA.h : D.fixHead) + ': its fingerprint goes to four OpenTimestamps calendars, which write it into one Bitcoin transaction' + (inBlock ? ', in block ' + Number(lastA.b).toLocaleString('en-GB') + '.' : '.'),
       rows: anchors.map((a) => ({
