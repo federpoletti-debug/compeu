@@ -1670,10 +1670,10 @@ function btcProof() {
   const list = D.anchors || [], last = list[list.length - 1];
   const done = list.filter((a) => a.b != null).pop();
   const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
-  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL };
-  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL };
-  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2 };
-  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted };
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL, anim: 'none' };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2, anim: 'none' };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted, anim: 'none' };
 }
 
 class Component extends DCLogic {

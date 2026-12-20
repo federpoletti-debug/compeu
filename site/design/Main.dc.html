@@ -572,7 +572,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <button type="button" onClick="{{rec.verify}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; border: 1px solid #EEE8DC; padding: 12px 18px" style-hover="background: #FFFFFF">Check every seal</button>
 <span style="font-size: 13.5px; color: #8C8678">{{rec.nFix}} fixings and {{rec.obs}} prices sealed so far · chain head <span style="font-family: 'Geist Mono', ui-monospace, monospace">{{rec.fixHead}}</span></span>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A39C8E">Each day’s seal is also written into Bitcoin, so no one, us included, can rewrite it. <a href="Methodology.dc.html#proof" style="color: {{rec.btcColor}}; text-decoration: none; white-space: nowrap" style-hover="color: #EEE8DC">{{rec.btc}}</a></p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A39C8E">Each day’s seal is also written into Bitcoin, so no one, us included, can rewrite it. <a href="Methodology.dc.html#proof" style="color: {{rec.btcColor}}; text-decoration: none; white-space: nowrap" style-hover="color: #EEE8DC"><span class="pulse" aria-hidden="true" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; vertical-align: middle; margin: 0 8px 2px 0; background: {{rec.btcColor}}; box-shadow: 0 0 8px {{rec.btcColor}}; animation: {{rec.btcAnim}}"></span>{{rec.btc}}</a></p>
 </div>
 </div>
 </section>
@@ -2467,10 +2467,10 @@ function btcProof() {
   const list = D.anchors || [], last = list[list.length - 1];
   const done = list.filter((a) => a.b != null).pop();
   const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
-  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL };
-  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL };
-  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2 };
-  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted };
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL, anim: 'none' };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2, anim: 'none' };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted, anim: 'none' };
 }
 
 class Component extends DCLogic {
@@ -3384,7 +3384,7 @@ class Component extends DCLogic {
         : 'Each daily fixing is sealed to the one before. Change one number and the chain breaks.',
       msgColor: s.altered ? C.usL : C.text,
       fixHead: D.fixHead, nFix: D.nFix, nRuns: D.nRuns, obs: D.obs.toLocaleString('en-GB'),
-      btc: btcProof().line, btcColor: btcProof().color,
+      btc: btcProof().line, btcColor: btcProof().color, btcAnim: btcProof().anim,
       aria: 'A great vaulted library drawn as points of light: a long hall lined with terraces of books. Six bright books on the right are the last six fixings; they turn blue when their seals check out and orange when the chain is broken. Drag to look around.',
     };
 
