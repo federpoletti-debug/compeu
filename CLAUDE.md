@@ -26,6 +26,7 @@ Istruzioni per Claude Code, lette all'inizio di ogni sessione.
 - Codice, commenti, nomi e testi del sito in inglese.
 - Massimo vuole lavoro autonomo: scegli il default migliore, procedi, e a fine lavoro elenca cosa non hai potuto fare. Chiedi solo per scelte che spettano a lui (legali, commerciali, account, pubblicazione).
 - Ogni scelta non ovvia va in `docs/decisioni.md` (data, scelta, motivo).
+- A ogni messaggio di Massimo, oltre a ciò che chiede, migliora anche il design del sito (sua richiesta del 20 dicembre 2026), senza rifarlo da zero: stesso stile classico-ologramma.
 
 ## Comandi
 
@@ -34,7 +35,8 @@ uv sync --system-certs           # ambiente (Avast su questo PC: serve --system-
 uv run compeu daily             # cambi BCE + raccolta + fixing del giorno
 uv run compeu classify          # stato di sovranità di ogni fornitore
 uv run compeu build             # sito in dist/
-uv run compeu verify            # controlla le catene di hash
+uv run compeu verify            # controlla le catene di hash e le prove Bitcoin
+uv run compeu anchor            # prova Bitcoin del giorno (OpenTimestamps): la fa solo GitHub
 uv run pytest; uv run ruff check .; uv run ruff format .
 ```
 
@@ -48,7 +50,8 @@ Le prove che scaricano dati vanno fatte con `COMPEU_ROOT` che punta a una copia 
 - Parametri del metodo in `registry/methodology/`, impostazioni del sito in `site/site.yaml`.
 - Prima di ogni commit: `uv run pytest`, `uv run ruff check .`, `uv run ruff format .`.
 - Nessun push se Massimo non lo chiede.
-- Il ledger lo scrive GitHub una volta per giorno UTC (dalle 05:20, con avvii di riserva ogni 3 ore perché GitHub ritarda o salta gli orari; commit di `compeu-bot`): **prima di lavorare, `git pull`**, e non lanciare `compeu daily` in locale sul ramo main (creerebbe righe in conflitto con quelle del bot).
+- Il ledger lo scrive GitHub una volta per giorno UTC (dalle 05:20, con avvii di riserva ogni ora perché GitHub ritarda o salta gli orari; commit di `compeu-bot`): **prima di lavorare, `git pull`**, e non lanciare `compeu daily` né `compeu anchor` in locale sul ramo main (creerebbero righe e prove in conflitto con quelle del bot).
+- Ogni giorno, dopo la raccolta, `compeu anchor` scrive in `ledger/anchors/` le teste delle due catene e la loro prova OpenTimestamps; i giri orari successivi completano la prova quando Bitcoin conferma. Il `.txt` non cambia mai; il `.ots` può solo guadagnare attestazioni (`verify` lo controlla). Un calendario che non risponde non blocca mai i dati.
 - `gh` (GitHub CLI) è in `C:\Program Files\GitHub CLI\gh.exe` e funziona solo dallo strumento PowerShell (il login è nel keyring di Windows).
 
 ## Sito e design

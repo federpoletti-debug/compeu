@@ -94,7 +94,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Prices of</span><span style="font-size: 19px">{{fixDay}}</span></div>
 <div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Collected</span><span style="font-size: 19px">{{health.last}}</span></div>
 <div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Rules</span><a href="Methodology.dc.html" style="font-size: 19px; color: #EEE8DC">{{method}}</a></div>
-<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Seal of the record</span><span title="The fingerprint of today’s record: change one past price and it no longer matches." style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: {{L.sealFs}}">{{fixHead}}</span></div>
+<div style="background: #07080B; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Seal of the record</span><span title="The fingerprint of today’s record: change one past price and it no longer matches." style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: {{L.sealFs}}">{{fixHead}}</span><a href="Methodology.dc.html#proof" style="font-size: 12.5px; line-height: 1.35; color: {{btc.color}}; text-decoration: none" style-hover="color: #EEE8DC">{{btc.tile}}</a></div>
 </div>
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
@@ -2342,6 +2342,17 @@ function mountGears(el, o) {
   };
 }
 
+// Today's seal in Bitcoin (OpenTimestamps, see Methodology): in a block, waiting for one, or not made yet.
+function btcProof() {
+  const list = D.anchors || [], last = list[list.length - 1];
+  const done = list.filter((a) => a.b != null).pop();
+  const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2 };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted };
+}
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -2603,7 +2614,7 @@ class Component extends DCLogic {
       hypNote: 'There is no US hyperscaler index for the ' + name + ' yet: the US clouds list too few of them in Europe.',
       selProfile, hasSelProfile: selProfile.length > 0,
       cov: { big: covParts[0] + ' of ' + covParts[1], items: covItems },
-      health, src, fixHead: D.fixHead, nFix: D.nFix, obs: D.obs.toLocaleString('en-GB'),
+      health, src, fixHead: D.fixHead, nFix: D.nFix, obs: D.obs.toLocaleString('en-GB'), btc: btcProof(),
     };
   }
 }

@@ -211,10 +211,41 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
+<section id="proof" aria-labelledby="proof-title" style="padding: {{L.sec}} {{L.gutter}} 0; scroll-margin-top: 72px">
+<div style="max-width: 1320px; margin: 0 auto">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Proof</p>
+<h2 id="proof-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Every seal, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">written into Bitcoin.</em></h2>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">Each morning the day’s seal goes to OpenTimestamps, a free public service that writes it into a Bitcoin block within hours. From then on no one can change a past price unseen, CompEU included.</p>
+</div>
+<ol aria-label="Bitcoin proofs of the last days" style="list-style: none; margin: 30px 0 0; padding: 0; max-width: 900px; border-top: 1px solid #C9A55C">
+<sc-for list="{{proofs.rows}}" as="r" hint-placeholder-count="5">
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding: 14px 2px; border-bottom: 1px solid #20242F">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<span style="flex: none; width: 108px; font-size: 15.5px; font-variant-numeric: tabular-nums; color: #EEE8DC">{{r.day}}</span>
+<span title="The seal of that day’s record" style="flex: none; width: 118px; display: {{L.proofSeal}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #A39C8E">{{r.seal}}</span>
+<sc-if value="{{r.inBlock}}" hint-placeholder-val="{{true}}">
+<a href="{{r.blockUrl}}" target="_blank" rel="noopener" style="font-size: 15px; color: #8FBCF3; text-decoration: none" style-hover="color: #EEE8DC">{{r.state}} ↗</a>
+</sc-if>
+<sc-if value="{{r.pending}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 15px; color: #E2C27D">{{r.state}}</span>
+</sc-if>
+</div>
+<span style="flex: none; margin-left: auto; font-size: 14px; color: #8C8678; white-space: nowrap"><a href="{{r.file}}" download="" style="color: #C8C1B3" style-hover="color: #EEE8DC">File</a> · <a href="{{r.proof}}" download="" style="color: #C8C1B3" style-hover="color: #EEE8DC">Proof</a></span>
+</li>
+</sc-for>
+<sc-if value="{{proofs.none}}" hint-placeholder-val="{{false}}">
+<li style="padding: 14px 2px; border-bottom: 1px solid #20242F; font-size: 15px; color: #A39C8E">The first proof is made at the next daily run.</li>
+</sc-if>
+</ol>
+<p style="margin: 18px 0 0; max-width: 820px; font-size: 15px; line-height: 1.6; color: #8C8678">Check one yourself: download a day’s file and its proof, then drop both on <a href="https://opentimestamps.org/" target="_blank" rel="noopener" style="color: #C8C1B3">opentimestamps.org</a>. A proof shows when the record existed, not that its prices are right.</p>
+</div>
+</section>
+
 <section aria-labelledby="lim-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Limits</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Limits</p>
 <h2 id="lim-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em">What the index does not claim.</h2>
 </div>
 <div style="margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
@@ -275,7 +306,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4604}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5053}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -1589,8 +1620,8 @@ function exampleSteps() {
     {
       text: 'Each fixing is sealed into a public ledger that can only grow. The time of every run is recorded.',
       exTitle: 'CSX-H100 · ' + day(b.d),
-      lines: [line('Value', eur(b.v, 4), { weight: '600' }), line('Seal', seal[0], { mono: true }), line('Sealed after', seal[1], { mono: true }), line('Method', D.method)],
-      foot: 'Anyone can run “uv run compeu verify” to check every seal in the chain.',
+      lines: [line('Value', eur(b.v, 4), { weight: '600' }), line('Seal', seal[0], { mono: true }), line('Sealed after', seal[1], { mono: true }), line('In Bitcoin', btcProof().word, { color: btcProof().color }), line('Method', D.method)],
+      foot: 'Anyone can run “uv run compeu verify” to check every seal in the chain, and the Bitcoin proof below.',
     },
   ];
 }
@@ -1604,6 +1635,17 @@ function stoneList() {
   const list = [{ id: 'sovereignty/1', from: '2026-09-23', lit: true }].concat(vs.map((v) => ({ id: v.id, from: v.from, lit: v.id === cur })));
   return list.map((v) => ({ id: v.id, title: v.id.toUpperCase(), sub: 'From ' + day(v.from), motto: motto[v.id] || '', lit: v.lit }))
     .concat([{ ghost: true }, { ghost: true }]);
+}
+
+// Today's seal in Bitcoin (OpenTimestamps, see Methodology): in a block, waiting for one, or not made yet.
+function btcProof() {
+  const list = D.anchors || [], last = list[list.length - 1];
+  const done = list.filter((a) => a.b != null).pop();
+  const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2 };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted };
 }
 
 class Component extends DCLogic {
@@ -1696,6 +1738,7 @@ class Component extends DCLogic {
       testCols: narrow ? '1fr' : 'repeat(3, minmax(0, 1fr))',
       stepCols: narrow ? '1fr' : 'minmax(0, 4fr) minmax(0, 7fr)',
       stepList: phone ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+      proofSeal: phone ? 'none' : 'block',
     };
     const steps = STEP_TITLES.map((title, i) => ({
       key: i, n: ROMAN[i + 1], title,
@@ -1727,6 +1770,16 @@ class Component extends DCLogic {
       title: !sh ? '' : sh.ghost ? 'The next version' : sh.id + ' · ' + sh.sub.replace(/^From/, 'from'),
       text: !sh ? '' : sh.ghost ? 'A new rule goes on a new tablet. The old ones stay up.' : (sv ? sv.text + ' ' : '') + (sh.lit ? 'In force.' : 'Kept, no longer in force.'),
     };
+    // The Bitcoin proofs of the last days, newest first.
+    const anchors = (D.anchors || []).slice().reverse();
+    const proofs = {
+      none: anchors.length === 0,
+      rows: anchors.map((a) => ({
+        key: a.f, day: day(a.d), seal: a.h, inBlock: a.b != null, pending: a.b == null,
+        state: a.b != null ? 'Bitcoin block ' + Number(a.b).toLocaleString('en-GB') : 'Waiting for its block',
+        blockUrl: a.b != null ? 'https://mempool.space/block/' + a.b : '', file: a.f, proof: a.p || a.f,
+      })),
+    };
     const decisions = D.providers.filter((p) => p.dec).map((p) => ({ key: p.id, name: p.n, on: day(p.dec.on), why: p.dec.why }));
     const cur = vs[0] || { from: FIX_DAY };
 
@@ -1754,7 +1807,7 @@ class Component extends DCLogic {
       aria: 'A trifora with three lights, one per test, for ' + pp.n + ': ' + TESTS.map((t, i) => t.title + ' ' + (VERDICT[crit[TEST_KEYS[i]]] || VERDICT.unknown)[0].toLowerCase()).join(', ') + '.',
     };
     return {
-      ...base, L, tests: TESTS.map((t, i) => ({ ...t, key: i })), steps, step, versions, decisions, tri,
+      ...base, L, tests: TESTS.map((t, i) => ({ ...t, key: i })), steps, step, versions, decisions, tri, proofs,
       setTemple: this.setTemple, setTrifora: this.setTrifora, setStelae: this.setStelae, stone,
       stoneAria: 'Tablets of law on a wall, drawn as points of light, one for each rule: ' + stoneList().filter((x) => !x.ghost).map((x) => x.id + ' ' + x.sub.toLowerCase() + (x.lit ? ', in force' : ', kept')).join('; ') + '. Two blank outlines wait for the next versions.',
       methodFrom: day(cur.from), nProv: D.providers.filter((p) => p.prov).length,

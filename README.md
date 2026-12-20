@@ -62,6 +62,7 @@ src/compeu/
   fx.py              ECB euro reference rates
   index.py           observations -> daily fixings
   ledger.py          append-only files, hash chains, verification
+  anchor.py          daily Bitcoin proof of the chain heads (OpenTimestamps)
   site.py            ledger + design -> static site in dist/
   dc.py              reads the Claude Design artboards the pages are made of
 ledger/              the data: append-only, never edited (see below)
@@ -70,8 +71,8 @@ site/
   design/            the pages: Claude Design artboards (.dc.html), copied from the canvas
   static/            pictures, fonts (self-hosted), Preact and the page runtime dcrun.js
   templates/         the HTML shell around each page
-.github/workflows/   daily.yml (one collection per UTC day from 05:20 + deploy), site.yml (deploy on design
-                     changes), ci.yml
+.github/workflows/   daily.yml (one collection per UTC day from 05:20, offered hourly; Bitcoin proofs;
+                     deploy), site.yml (deploy on design changes), ci.yml
 ```
 
 ### The ledger
@@ -82,8 +83,15 @@ and the hash of the previous run. Fixings are chained the same way in
 `ledger/fixings.jsonl`. Verbatim source records are stored once per content in
 `ledger/snapshots/`. CI rejects any commit that changes an existing ledger line.
 
+Each day the heads of the two chains also go into Bitcoin, with
+[OpenTimestamps](https://opentimestamps.org): `ledger/anchors/YYYY-MM-DD.txt` names the
+last record of each chain and its hash, and `YYYY-MM-DD.txt.ots` is the proof. The proof
+is pending for a few hours, until the calendars' Bitcoin transaction confirms; a later run
+completes it. Drop both files on opentimestamps.org to check one. A proof shows the record
+existed by that block, not that its prices are right.
+
 ```bash
-uv run compeu verify                      # recompute every hash
+uv run compeu verify                      # recompute every hash, check every anchor
 uv run compeu verify --against origin/main  # and check the ledger only grew
 ```
 

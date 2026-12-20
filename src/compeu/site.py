@@ -25,7 +25,7 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import __version__, dc, fx, index, ledger, registry
+from . import __version__, anchor, dc, fx, index, ledger, registry
 from .util import money, root, utc_now
 
 
@@ -230,6 +230,7 @@ def build_data() -> dict:
             "runs_head": runs[-1]["hash"] if runs else None,
             "fixings_head": fixings[-1]["hash"] if fixings else None,
         },
+        "anchors": anchor.anchors(),
     }
 
 
@@ -285,6 +286,9 @@ def write_downloads(data: dict, out: Path) -> None:
     shutil.copy2(
         ledger.fixings_file(), d / "fixings.jsonl"
     ) if ledger.fixings_file().exists() else None
+    # The Bitcoin proofs and the files they prove, to download and check.
+    if anchor.anchors_dir().exists():
+        shutil.copytree(anchor.anchors_dir(), d / "anchors", dirs_exist_ok=True)
 
 
 # ------------------------------------------------------------------ design data
@@ -505,6 +509,7 @@ def design_data(data: dict) -> dict:
     except fx.MissingRate:
         usd = [None, None]
     cov = data["coverage"] or {}
+    proofs = data["site"]["base_url"] + "data/anchors/"
     return {
         "asOf": data["today"],
         "method": data["methodology"]["id"],
@@ -529,6 +534,16 @@ def design_data(data: dict) -> dict:
             for f in fixes
             if f["date"] == last_day
         },
+        "anchors": [
+            {
+                "d": a["day"],
+                "h": _short(a["fixings"][1]),
+                "b": a["bitcoin"],
+                "f": proofs + a["file"],
+                "p": proofs + a["proof"] if a["proof"] else None,
+            }
+            for a in data["anchors"][-7:]
+        ],
         "usd": usd,
         "days": days,
         "cov": cov.get("value"),
@@ -562,7 +577,7 @@ PAGES = [
         "Service.dc.html",
         "how-it-works/",
         "How CompEU works: pick a GPU, see today's public prices, and get three to five offers "
-        "from sovereign European clouds within 48 working hours. Free for you.",
+        "from sovereign European clouds within two working days. Free for you.",
     ),
     (
         "Why.dc.html",
@@ -580,7 +595,7 @@ PAGES = [
         "Methodology.dc.html",
         "methodology/",
         "How CompEU decides who is sovereign and how public prices become one daily fixing: "
-        "the rules, the versions and the limits.",
+        "the rules, the versions, the daily Bitcoin proof and the limits.",
     ),
     (
         "Partners.dc.html",

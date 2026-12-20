@@ -1,22 +1,24 @@
 # Daily collection: read every provider, append to the ledger, publish fixings,
-# rebuild the site. Once per UTC day, however late GitHub starts it. The ledger commit happens before the site deploy, so the
+# anchor the chain heads in Bitcoin, rebuild the site. Once per UTC day, however
+# late GitHub starts it. The ledger commit happens before the site deploy, so the
 # published page always matches a commit in the repository.
 name: Daily collection
 
 on:
   schedule:
     # GitHub starts scheduled runs late (hours, in Nov-Dec 2026) and sometimes
-    # drops them. So the job is offered every three hours from 05:20 UTC: the
-    # first run that starts on a UTC day collects; later ones find that day's
-    # run in the ledger and stop after a few seconds.
-    - cron: "20 5 * * *"
-    - cron: "20 8 * * *"
-    - cron: "20 11 * * *"
-    - cron: "20 14 * * *"
-    - cron: "20 17 * * *"
-    - cron: "20 20 * * *"
-    - cron: "20 23 * * *"
+    # drops them: on 15 December 2026 it dropped all seven three-hourly ones, and
+    # that day has no fixing. So the job is offered every hour from 05:20 UTC:
+    # the first run that starts on a UTC day collects; later ones find that
+    # day's run in the ledger and stop after a few seconds, unless a Bitcoin
+    # proof is waiting to be completed.
+    - cron: "20 5-23 * * *"
   workflow_dispatch:
+    inputs:
+      collect:
+        description: "Collect today's prices (off: only the Bitcoin anchors)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -34,32 +36,52 @@ jobs:
     timeout-minutes: 5
     outputs:
       run: ${{ steps.check.outputs.run }}
+      anchor: ${{ steps.check.outputs.anchor }}
     steps:
       # The branch tip, not the commit the schedule fired on: an earlier run
       # may have pushed today's collection since.
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
-          sparse-checkout: ledger/runs.jsonl
+          sparse-checkout: |
+            ledger/runs.jsonl
+            ledger/anchors/
           sparse-checkout-cone-mode: false
       - id: check
         run: |
           today=$(date -u +%F)
           last=$(tail -n 1 ledger/runs.jsonl | python3 -c 'import json, sys; print(json.load(sys.stdin)["started_at"][:10])')
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
-            echo "Today's collection ($today) is already in the ledger: nothing to do."
+            echo "Today's collection ($today) is already in the ledger."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.collect }}" = "false" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
+          # Bitcoin anchors: due if today has no proof yet, or if a proof of the
+          # last week is still pending (the calendars complete it hours later).
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as d, pathlib as p
+          today = d.datetime.now(d.timezone.utc).date()
+          week = (today - d.timedelta(days=7)).isoformat()
+          btc = bytes.fromhex("0588960d73d71901")  # tag of a Bitcoin block attestation
+          proofs = list(p.Path("ledger/anchors").glob("*.ots"))
+          missing = not any(x.name.startswith(today.isoformat()) for x in proofs)
+          pending = any(x.name[:10] >= week and btc not in x.read_bytes() for x in proofs)
+          print("anchor=" + str(missing or pending).lower())
+          PY
 
   collect:
     needs: due
-    if: needs.due.outputs.run == 'true'
+    if: needs.due.outputs.run == 'true' || needs.due.outputs.anchor == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
     env:
       SCW_BUCKET: ${{ secrets.SCW_BUCKET }}   # empty unless the European mirror is configured
+      COLLECT: ${{ needs.due.outputs.run }}   # false: only the Bitcoin anchors
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,14 +92,17 @@ jobs:
       - run: uv sync --frozen
 
       - name: Collect, convert, fix
+        if: env.COLLECT == 'true'
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}   # Cloud Billing Catalog API, free key
         run: uv run compeu daily
 
       - name: Check the ledger only grew
+        if: env.COLLECT == 'true'
         run: uv run compeu verify --against HEAD
 
       - name: Commit the new ledger lines
+        if: env.COLLECT == 'true'
         run: |
           git config user.name "compeu-bot"
           git config user.email "compeu-bot@users.noreply.github.com"
@@ -88,9 +113,48 @@ jobs:
           git pull --rebase origin "${{ github.event.repository.default_branch }}"
           git push
 
+      # Bitcoin anchors (OpenTimestamps, src/compeu/anchor.py): complete the proofs
+      # the calendars have finished, then send today's chain heads. A calendar
+      # outage never holds back the data: proofs that fail the ledger check or
+      # cannot be pushed are left out, and the site is published without them.
+      - name: Anchor the ledger in Bitcoin
+        id: anchor
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "compeu-bot"
+          git config user.email "compeu-bot@users.noreply.github.com"
+          uv run compeu anchor || echo "::warning::Today's heads were not anchored; the next run tries again."
+          if ! uv run compeu verify --against HEAD; then
+            echo "::warning::The proofs failed the ledger check: not committed."
+            git checkout -q -- ledger/anchors 2>/dev/null || true
+            git clean -fdq ledger/anchors
+          fi
+          git add ledger/anchors
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif git commit -qm "Anchors $(date -u +%Y-%m-%d)" && git pull -q --rebase origin "$BRANCH" && git push -q; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The proofs could not be pushed: the site is published without them."
+            git rebase --abort 2>/dev/null || true
+            git reset -q --hard "origin/$BRANCH"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # If the step above stopped half way, publish exactly what the repository holds.
+      - name: Leave out proofs that are not in the repository
+        if: steps.anchor.outcome == 'failure'
+        run: |
+          git reset -q --hard "origin/${{ github.event.repository.default_branch }}"
+          git clean -fdq ledger/anchors
+
       # One open issue lists the sources failing now: its text is rewritten
       # each day (no new issue, no notification) and it closes once all read.
       - name: Keep one issue listing failing sources
+        if: env.COLLECT == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -109,17 +173,23 @@ jobs:
             fi
           fi
 
+      - name: Publish if there is something new
+        id: publish
+        run: echo "publish=${{ env.COLLECT == 'true' || steps.anchor.outputs.changed == 'true' }}" >> "$GITHUB_OUTPUT"
+
       - name: Build the site
+        if: steps.publish.outputs.publish == 'true'
         run: uv run compeu build
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.publish.outputs.publish == 'true'
         with:
           path: dist
 
       # Optional: publish to a European host as well (Scaleway Object Storage, Paris).
       # Set the repository secrets SCW_ACCESS_KEY, SCW_SECRET_KEY and SCW_BUCKET to enable.
       - name: Deploy to Scaleway Object Storage
-        if: ${{ env.SCW_BUCKET != '' }}
+        if: steps.publish.outputs.publish == 'true' && env.SCW_BUCKET != ''
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.SCW_ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.SCW_SECRET_KEY }}
@@ -128,6 +198,7 @@ jobs:
 
   deploy:
     needs: collect
+    if: needs.collect.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

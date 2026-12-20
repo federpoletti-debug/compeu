@@ -5,7 +5,8 @@ collect    run the collectors once (--only scaleway,azure to restrict)
 fx         append new ECB reference rates
 fix        publish today's fixings (or --date YYYY-MM-DD) if not already published
 build      generate the static site into dist/
-verify     check hash chains and observation integrity (--against REF adds the git check)
+verify     check hash chains, observations and anchors (--against REF adds the git check)
+anchor     complete pending Bitcoin proofs, then anchor today's chain heads (OpenTimestamps)
 classify   print each provider's sovereignty status and the criteria behind it
 alerts     list providers whose collection failed N runs in a row (exit 1 if any)
 """
@@ -65,13 +66,24 @@ def _build(args) -> int:
 
 
 def _verify(args) -> int:
-    errors = ledger.verify()
+    from . import anchor
+
+    errors = ledger.verify() + anchor.verify()
     if args.against:
         errors += ledger.verify_append_only(args.against)
     for e in errors:
         print("  ERROR", e)
     print("ledger OK" if not errors else f"{len(errors)} problem(s)")
     return 1 if errors else 0
+
+
+def _anchor(_args) -> int:
+    from . import anchor
+
+    notes, ok = anchor.run()
+    for n in notes:
+        print(" ", n)
+    return 0 if ok else 1
 
 
 def _classify(_args) -> int:
@@ -118,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         ("fix", _fix),
         ("build", _build),
         ("verify", _verify),
+        ("anchor", _anchor),
         ("classify", _classify),
         ("alerts", _alerts),
     ]:

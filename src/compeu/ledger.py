@@ -7,6 +7,7 @@ Layout (all under ledger/):
     fixings.jsonl                     one line per published index value, hash-chained
     fx/ecb.jsonl                      ECB reference rates, one line per day
     snapshots/<provider>/<hash>.json.gz   verbatim source records, stored once per content
+    anchors/YYYY-MM-DD.txt(.ots)      the day's chain heads and their Bitcoin proof (anchor.py)
 
 Nothing here ever rewrites a line. A run record stores the SHA-256 of the
 observation lines it added, and the hash of the previous run record, so editing
@@ -157,7 +158,11 @@ def verify() -> list[str]:
 
 
 def verify_append_only(base_ref: str) -> list[str]:
-    """Every ledger file tracked at `base_ref` must be a prefix of its current content."""
+    """Every ledger file tracked at `base_ref` must be a prefix of its current content.
+
+    Two exceptions: a snapshot (.gz) must be unchanged, and a Bitcoin proof (.ots)
+    may only gain attestations when it is completed.
+    """
     repo = root()
     listed = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", base_ref, "ledger/"],
@@ -168,6 +173,17 @@ def verify_append_only(base_ref: str) -> list[str]:
     ).stdout.split()
     errors = []
     for rel in listed:
+        if rel.endswith(".ots"):
+            # A Bitcoin proof is rewritten when it is completed: it may only gain.
+            from .anchor import proof_only_grew
+
+            old = subprocess.run(
+                ["git", "show", f"{base_ref}:{rel}"], cwd=repo, capture_output=True, check=True
+            ).stdout
+            new = (repo / rel).read_bytes() if (repo / rel).exists() else b""
+            if not proof_only_grew(old, new):
+                errors.append(f"{rel}: proof changed other than by completion, or deleted")
+            continue
         if rel.endswith(".gz"):
             old = subprocess.run(
                 ["git", "show", f"{base_ref}:{rel}"], cwd=repo, capture_output=True, check=True
