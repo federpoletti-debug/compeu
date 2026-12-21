@@ -44,13 +44,21 @@ def test_build_publishes_every_artboard_with_live_data(tmp_root):
     assert "fixings/" in (out / "sitemap.xml").read_text(encoding="utf-8")
 
 
+def _set_custom_domain(root, domain):
+    """Set custom_domain in the test copy of site.yaml, whatever the real file holds."""
+    path = root / "site" / "site.yaml"
+    text = path.read_text(encoding="utf-8")
+    line = f'custom_domain: "{domain}"'
+    if re.search(r"^custom_domain:.*$", text, flags=re.M):
+        text = re.sub(r"^custom_domain:.*$", line, text, flags=re.M)
+    else:
+        text += line + "\n"
+    path.write_text(text, encoding="utf-8")
+
+
 def test_custom_domain_overrides_base_url_and_writes_cname(tmp_root):
     _with_site_and_ledger(tmp_root)
-    (tmp_root / "site" / "site.yaml").write_text(
-        (tmp_root / "site" / "site.yaml").read_text(encoding="utf-8")
-        + 'custom_domain: "compeu.eu"\n',
-        encoding="utf-8",
-    )
+    _set_custom_domain(tmp_root, "compeu.eu")
     out = site.build("dist")
     assert (out / "CNAME").read_text(encoding="utf-8") == "compeu.eu\n"
     assert site.settings()["base_url"] == "https://compeu.eu/"
@@ -62,6 +70,7 @@ def test_custom_domain_overrides_base_url_and_writes_cname(tmp_root):
 
 def test_no_custom_domain_means_no_cname_file(tmp_root):
     _with_site_and_ledger(tmp_root)
+    _set_custom_domain(tmp_root, "")
     out = site.build("dist")
     assert not (out / "CNAME").exists()
     assert site.settings()["base_url"] == "https://federpoletti-debug.github.io/compeu/"

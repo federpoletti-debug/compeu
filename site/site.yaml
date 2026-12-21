@@ -14,4 +14,4 @@ base_url: "https://federpoletti-debug.github.io/compeu/"
 # https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
 # Once set, `compeu build` writes it into dist/CNAME and every link on the site uses
 # it as the base URL instead of the line above.
-custom_domain: ""
+custom_domain: "compeu.ch"
