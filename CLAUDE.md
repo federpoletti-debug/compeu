@@ -27,6 +27,8 @@ Istruzioni per Claude Code, lette all'inizio di ogni sessione.
 - Massimo vuole lavoro autonomo: scegli il default migliore, procedi, e a fine lavoro elenca cosa non hai potuto fare. Chiedi solo per scelte che spettano a lui (legali, commerciali, account, pubblicazione).
 - Ogni scelta non ovvia va in `docs/decisioni.md` (data, scelta, motivo).
 - A ogni messaggio di Massimo, oltre a ciò che chiede, migliora anche il design del sito (sua richiesta del 20 dicembre 2026), senza rifarlo da zero: stesso stile classico-ologramma. Ordine: prima rispondi alla domanda e fai ciò che chiede, poi il sito come ultima cosa. Nel giro sul sito tocca anche gli ologrammi e il 3D (modificali o aggiungine di nuovi) e la chiarezza: testi più semplici, progetto più chiaro, sito più semplice (sua richiesta del 20 dicembre 2026).
+- Prima le risposte (sua richiesta del 21 dicembre 2026): la risposta a ciò che chiede viene prima e conta di più; il giro sul sito resta, ma piccolo e mirato.
+- Il sito deve restare professionale, mai giocoso (stessa richiesta): ologrammi sobri e fermi, niente effetti da gadget o da guasto, testi seri e precisi. Nel dubbio, togliere invece di aggiungere.
 
 ## Comandi
 
