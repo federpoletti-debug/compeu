@@ -1880,7 +1880,6 @@ const MX_GPUS = ['b300', 'b200', 'h200', 'h100', 'mi300x', 'a100', 'rtx-pro-6000
 const ORDER = { sovereign: 0, under_review: 1, non_sovereign: 2 };
 const GPU_LABEL = (g) => (D.gpus[g] ? D.gpus[g][0].replace(/^NVIDIA |^AMD (Instinct )?/, '') : g.toUpperCase());
 const MEMBERS = new Set(D.providers.filter((p) => p.st === 'sovereign' || p.dec).map((p) => p.id));
-const SITE = 'https://federpoletti-debug.github.io/compeu/';
 
 // How one basket's fixing was made: its quotes sorted, the middle one(s) marked.
 function basketOf(b, label) {

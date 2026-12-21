@@ -223,17 +223,39 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </section>
 
 <section aria-labelledby="then-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.twoCols}}; gap: 36px 64px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="max-width: 1320px; margin: 0 auto">
+<div style="display: grid; grid-template-columns: {{L.clCols}}; gap: 28px 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · When the free hours end</p>
 <h2 id="then-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Production needs <em style="font-style: italic; color: #8FBCF3">a contract.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Calls are for trials. For steady compute, we bring 3 to 5 offers from clouds Europe controls, in two working days.</p>
+<p style="margin: 0; max-width: 30em; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Calls are for trials. For steady compute, we bring 3 to 5 offers from clouds Europe controls, in two working days.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
 <a href="Service.dc.html#find" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Find your GPUs →</a>
 <a href="Service.dc.html#request" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Request offers</a>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
+<sc-if value="{{cl.on}}" hint-placeholder-val="{{true}}">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="position: relative; height: {{L.clH}}">
+<canvas ref="{{setClepsydra}}" role="img" aria-label="{{cl.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+<sc-for list="{{cl.tags}}" as="t" hint-placeholder-count="3">
+<span aria-hidden="true" style="display: {{L.clTags}}; position: absolute; left: {{t.left}}; top: {{t.top}}; transform: {{t.shift}}; font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: {{t.color}}; white-space: nowrap; pointer-events: none; transition: color 0.3s">{{t.label}}</span>
+</sc-for>
+</div>
+<div role="group" aria-label="Three stages" style="display: flex; justify-content: center; gap: 18px">
+<sc-for list="{{cl.stages}}" as="p" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{p.pressed}}" aria-label="{{p.aria}}" onClick="{{p.pick}}" style="appearance: none; cursor: pointer; font: inherit; margin: 0; padding: 6px 8px 4px; min-width: 64px; min-height: 44px; background: transparent; border: 0; border-top: 2px solid {{p.edge}}; display: flex; flex-direction: column; align-items: center; gap: 3px; color: {{p.color}}; transition: color 0.2s" style-hover="color: #EEE8DC">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1">{{p.n}}</span>
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap">{{p.name}}</span>
+</button>
+</sc-for>
+</div>
+<figcaption aria-live="polite" style="min-height: 3.1em; font-size: 15px; line-height: 1.55; color: #C8C1B3; text-align: center; text-wrap: balance">{{cl.say}}</figcaption>
+</figure>
+</sc-if>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: {{L.bandCols}}; gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
+<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Public calls</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.bigNum}}; line-height: 1; color: #E2C27D">Free</span><span style="font-size: 14px; color: #C8C1B3">for AI start-ups and SMEs, for a limited time</span></div>
 <div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Sovereign H100 today</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.bigNum}}; line-height: 1; color: #8FBCF3">{{price.sov}}</span><span style="font-size: 14px; color: #C8C1B3">per GPU-hour, CompEU index</span></div>
 <div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">US clouds in Europe</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.bigNum}}; line-height: 1; color: #F2A37F">{{price.us}}</span><span style="font-size: 14px; color: #C8C1B3">per GPU-hour, same GPU</span></div>
 <div style="grid-column: 1 / -1; background: #07080B; padding: 16px 22px; font-size: 14px; color: #8C8678">Prices of {{fixDay}}. <a href="Index.dc.html" style="color: #8FBCF3">The full index</a></div>
@@ -290,7 +312,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":2542}}'>
+<script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":3033}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -1291,6 +1313,199 @@ function pantheonPoints() {
   return k.done(1);
 }
 
+// ------------------------------------------------------------- the water clock
+// A Roman water clock (clepsydra) for section II. A bowl of GPU hours stands on a beam
+// between two columns and drains through a spout into a tank of hours used, marked
+// with an hour scale. An aqueduct, the contract, brings water along the top beam and
+// can keep the bowl full. The water is redrawn per stage by clepsydraGroups: points
+// above the level are hidden (19), the water is lit lapis (0 bowl, 1 tank), its
+// surface ripples and the streams run (20..21, the fraction is the phase).
+function clepsydraPoints() {
+  const k = archKit(1600, 2000), { rnd, add } = k;
+  const CX = 0.55, G = -0.92, PT = -0.81, XC = 0.46;
+  const RB = 0.3, YB0 = 0.33, YB1 = 0.6, HB = 0.31;
+  const rB = (y) => RB * Math.sqrt(Math.max(0, 1 - ((YB1 - y) / HB) ** 2));
+  const RT = 0.29, YT0 = PT, YT1 = -0.22, SP = 0.11, YC0 = 0.8, YC1 = 0.9, YO = YC0 - 0.05;
+  const XA0 = CX - 1.82, XJ = CX - 0.52, KD = 8;
+  const discs = (y0, y1) => [...Array(KD)].map((_, i) => y0 + (i * (y1 - y0)) / (KD - 1));
+  const discsB = discs(YB0 + 0.015, YB1 - 0.035), discsT = discs(YT0 + 0.015, YT1 - 0.035);
+  const ring = (cx, cz, r, y0, h, n, g, w = 0) => {
+    for (let i = 0; i < n; i++) {
+      const t = rnd() * Math.PI * 2, rr = r + rnd() * w;
+      add(cx + Math.cos(t) * rr, y0 + rnd() * h, cz + Math.sin(t) * rr, Math.cos(t), 0, Math.sin(t), g);
+    }
+  };
+  const disc = (cx, y, R, n, g, up = 1) => {
+    for (let i = 0; i < n; i++) { const r = Math.sqrt(rnd()) * R, t = rnd() * Math.PI * 2; add(cx + Math.cos(t) * r, y, Math.sin(t) * r, 0, up, 0, g); }
+  };
+  // the plinth in two steps, two columns and the beam the bowl stands on
+  k.box(CX - 0.62, CX + 0.62, G, G + 0.06, -0.34, 0.34, -1, 'xXzZ', null, 0.45);
+  k.box(CX - 0.56, CX + 0.56, G + 0.06, PT, -0.28, 0.28, -1, 'xXzZ', null, 0.45);
+  k.box(CX - 0.62, CX + 0.62, G, G + 0.06, -0.34, 0.34, -1, 'Y', null, 0.12);
+  k.box(CX - 0.56, CX + 0.56, G + 0.06, PT, -0.28, 0.28, -1, 'Y', null, 0.12);
+  for (const s of [-1, 1]) {
+    const x = CX + s * XC;
+    k.column(x, 0, 0.05, PT + 0.03, YC0 - 0.04, -1, 16);
+    k.box(x - 0.07, x + 0.07, PT, PT + 0.03, -0.07, 0.07, -1, 'xXzZY');
+    k.box(x - 0.075, x + 0.075, YC0 - 0.04, YC0, -0.075, 0.075, -1, 'xXzZy');
+  }
+  k.box(CX - XC, CX + XC, 0.19, 0.27, -0.085, 0.085, -1, 'zZyY', (f, x, y, z) => (x - CX) ** 2 + z * z < 0.0009, 0.7);
+  ring(CX, 0, 0.018, SP, 0.19 - SP, 90, -1);
+  ring(CX, 0, 0.026, SP, 0.012, 60, -1);
+  // the bowl on its foot: wall, floor and rim
+  ring(CX, 0, 0.075, 0.27, YB0 - 0.27, 160, -1);
+  const s0 = Math.acos((YB1 - YB0) / HB);
+  for (let i = 0; i < 2600; i++) {
+    const s = s0 + rnd() * (Math.PI / 2 - s0), r = RB * Math.sin(s), y = YB1 - HB * Math.cos(s);
+    if (rnd() > r / RB) continue;
+    const t = rnd() * Math.PI * 2, nr = HB * Math.sin(s), ny = -RB * Math.cos(s), l = Math.hypot(nr, ny);
+    add(CX + Math.cos(t) * r, y, Math.sin(t) * r, (Math.cos(t) * nr) / l, ny / l, (Math.sin(t) * nr) / l, -1);
+  }
+  disc(CX, YB0, rB(YB0), 150, -1, -1);
+  for (let i = 0; i < 700; i++) {
+    const t = rnd() * Math.PI * 2, rr = RB + rnd() * 0.028;
+    add(CX + Math.cos(t) * rr, YB1 + rnd() * 0.012, Math.sin(t) * rr, 0, 1, 0, -1);
+  }
+  // the tank: wall, foot, lip and the hour scale on the side that faces you
+  ring(CX, 0, RT, YT0, YT1 - YT0, 2100, -1);
+  ring(CX, 0, RT + 0.012, YT0, 0.03, 500, -1, 0.012);
+  for (let i = 0; i < 700; i++) {
+    const t = rnd() * Math.PI * 2, rr = RT + rnd() * 0.03;
+    add(CX + Math.cos(t) * rr, YT1 + rnd() * 0.012, Math.sin(t) * rr, 0, 1, 0, -1);
+  }
+  const mark = (y, t0, t1, n) => {
+    for (let i = 0; i < n; i++) {
+      const t = t0 + rnd() * (t1 - t0), r = RT + 0.006;
+      add(CX + Math.cos(t) * r, y + (rnd() - 0.5) * 0.006, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1);
+    }
+  };
+  discsT.forEach((y, d) => mark(y, 0.62, d % 2 ? 0.74 : 0.86, d % 2 ? 26 : 52));
+  for (let i = 0; i < 150; i++) mark(discsT[0] + rnd() * (discsT[KD - 1] - discsT[0]), 0.62, 0.63, 1);
+  // the water of the bowl and of the tank: a wet wall, a little body, and a surface at
+  // each of KD levels; codes 61..62 and 70..87 (disc + distance from the axis) for now
+  const water = (rOf, y0, ds, nWall, nBody, vol, surf) => {
+    const top = ds[KD - 1], R0 = rOf(top);
+    for (let i = 0; i < nWall; i++) {
+      const y = y0 + rnd() * (top - y0), r = rOf(y) - 0.016, t = rnd() * Math.PI * 2;
+      if (r > 0 && rnd() < r / R0) add(CX + Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), vol);
+    }
+    for (let i = 0; i < nBody; i++) {
+      const y = y0 + rnd() * (top - y0), R = rOf(y) - 0.02, r = Math.sqrt(rnd()) * R, t = rnd() * Math.PI * 2;
+      if (R > 0) add(CX + Math.cos(t) * r, y, Math.sin(t) * r, 0, 1, 0, vol);
+    }
+    ds.forEach((y, d) => {
+      const R = rOf(y) - 0.016, n = Math.round(Math.PI * R * R * 2600);
+      for (let i = 0; i < n; i++) {
+        const f = Math.sqrt(rnd()), t = rnd() * Math.PI * 2;
+        add(CX + Math.cos(t) * f * R, y, Math.sin(t) * f * R, 0, 1, 0, surf + d + Math.min(0.999, f));
+      }
+    });
+  };
+  water(rB, YB0 + 0.005, discsB, 1500, 500, 61, 70);
+  water(() => RT, YT0 + 0.005, discsT, 1600, 450, 62, 80);
+  // the stream from the spout to the floor of the tank (91 + its phase)
+  for (let i = 0; i < 620; i++) {
+    const f = rnd(), a = rnd() * Math.PI * 2, r = 0.004 + rnd() * 0.008;
+    add(CX + Math.cos(a) * r, SP - f * (SP - YT0 - 0.005), Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), 91 + Math.min(0.999, 0.5 * f));
+  }
+  // the aqueduct: two tiers of three arches, one over the other, as at Segovia
+  const wall = (x0, x1, y0, y1, z, open) => {
+    for (const zz of [-z, z]) {
+      const n = Math.round((x1 - x0) * (y1 - y0) * 900);
+      for (let i = 0; i < n; i++) {
+        const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0);
+        if (!open(x, y)) add(x, y, zz, 0, 0, Math.sign(zz), -1);
+      }
+    }
+  };
+  const tier = (cs, r, ys, y0, y1, z) => {
+    wall(XA0, XJ, y0, y1, z, (x, y) => cs.some((cx) => (y < ys ? Math.abs(x - cx) < r : (x - cx) ** 2 + (y - ys) ** 2 < r * r)));
+    // each opening drawn round its edge: the ring of the arch and the sides of the piers
+    for (const cx of cs) {
+      for (let i = 0; i < 2; i++) k.arch(cx, ys, r, r + 0.035, -z, z, -1);
+      for (const s of [-1, 1]) {
+        k.plane([cx + s * r, y0, -z], [0, ys - y0, 0], [0, 0, 2 * z], [-s, 0, 0], -1, 0.9);
+        for (const zz of [-z, z]) for (let i = 0; i < 70; i++) add(cx + s * r, y0 + rnd() * (ys - y0), zz, 0, 0, Math.sign(zz), -1);
+      }
+    }
+  };
+  const AC = [0, 1, 2].map((i) => XA0 + 0.25 + i * 0.4);
+  tier(AC, 0.15, -0.27, G, -0.04, 0.05);
+  k.box(XA0, XJ, -0.04, 0.0, -0.065, 0.065, -1, 'zZYy', null, 0.5);
+  tier(AC, 0.15, 0.5, 0.0, YC0, 0.05);
+  k.plane([XA0, G, -0.05], [0, YC0 - G, 0], [0, 0, 0.1], [-1, 0, 0], -1, 0.5);
+  // the channel along the top, open to the sky, and its outlet over the bowl
+  k.box(XA0, CX + 0.56, YC0, YC0 + 0.07, -0.1, 0.1, -1, 'xXzZy', null, 0.6);
+  for (const s of [-1, 1]) k.box(XA0, CX + 0.56, YC0 + 0.07, YC1, s > 0 ? 0.075 : -0.1, s > 0 ? 0.1 : -0.075, -1, 'zZY', null, 0.6);
+  ring(CX, 0, 0.022, YO, YC0 - YO, 70, -1);
+  // its water (92 + phase): along the channel, then down from the outlet into the bowl
+  for (let i = 0; i < 1300; i++) {
+    const f = rnd();
+    add(XA0 + f * (CX - XA0), YC0 + 0.082 + rnd() * 0.01, (rnd() * 2 - 1) * 0.068, 0, 1, 0, 92 + 0.75 * f);
+  }
+  for (let i = 0; i < 360; i++) {
+    const f = rnd(), a = rnd() * Math.PI * 2, r = 0.004 + rnd() * 0.009;
+    add(CX + Math.cos(a) * r, YO - f * (YO - YB0), Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), 92 + 0.75 + 0.24 * f);
+  }
+  // nothing to see: room on the right for the names of the parts
+  add(CX + 1.0, 0, 0, 0, 0, 1, 19);
+  const out = k.done(1);
+  // keep the water points apart; until a stage draws them, they are hidden
+  const dyn = [], code = [];
+  for (let i = 0; i < out.group.length; i++) if (out.group[i] > 59.5) { dyn.push(i); code.push(out.group[i]); out.group[i] = 19; }
+  const ny = (y) => out.place([0, y, 0])[1];
+  out.dyn = dyn;
+  out.code = Float32Array.from(code);
+  out.discsB = discsB.map(ny);
+  out.discsT = discsT.map(ny);
+  out.floorB = ny(YB0 - 0.002);
+  out.floorT = ny(YT0 - 0.002);
+  out.sp = ny(SP);
+  out.outlet = ny(YO);
+  out.tags = [[XA0 + 0.65, YC1 + 0.08, 0], [CX + 0.68, (YB0 + YB1) / 2, 0], [CX + 0.68, (YT0 + YT1) / 2, 0]].map(out.place);
+  return out;
+}
+let CLEP = null;
+const clepsydraOf = () => CLEP || (CLEP = clepsydraPoints());
+// the height of the water when lv of the KD discs are full (fractions between them;
+// below 0 the vessel empties to its floor)
+function waterAt(ds, floor, lv) {
+  if (lv <= -1) return -9;
+  if (lv < 0) return floor + (ds[0] - floor) * (lv + 1);
+  const i = Math.min(ds.length - 2, Math.floor(lv)), f = lv - i;
+  return ds[i] + (ds[i + 1] - ds[i]) * f;
+}
+// the groups for a stage: lb and lt discs of water in the bowl and in the tank; on, the
+// aqueduct runs. A ripple starts on each surface where its stream reaches it.
+function clepsydraGroups(lb, lt, on) {
+  const W = clepsydraOf(), g = Float32Array.from(W.group);
+  const hb = waterAt(W.discsB, W.floorB, lb), ht = waterAt(W.discsT, W.floorT, lt);
+  const db = lb > -0.5 ? Math.round(lb) : -1, dt = lt > -0.5 ? Math.round(lt) : -1, runs = lb > -0.5;
+  const fr = (x) => x - Math.floor(x);
+  const hitT = 0.5 * clamp((W.sp - ht) / (W.sp - W.floorT), 0, 1);
+  const hitB = 0.75 + 0.24 * clamp((W.outlet - hb) / (W.outlet - W.floorB), 0, 1);
+  for (let j = 0; j < W.dyn.length; j++) {
+    const i = W.dyn[j], c = W.code[j], y = W.pos[3 * i + 1], d = Math.floor(c), f = c - d;
+    let v = 19;
+    if (d === 61) v = y <= hb ? 0 : 19;
+    else if (d === 62) v = y <= ht ? 1 : 19;
+    else if (d >= 70 && d < 80) v = d - 70 === db ? 20 + Math.min(0.999, on ? fr(hitB + 0.35 * f) : 0.35 * (1 - f)) : 19;
+    else if (d >= 80 && d < 90) v = d - 80 === dt ? (runs ? 20 + Math.min(0.999, fr(hitT + 0.35 * f)) : 1) : 19;
+    else if (d === 91) v = runs && y > ht ? 20 + f : 19;
+    else if (d === 92) v = on && y > hb ? 21 + f : 19;
+    g[i] = v;
+  }
+  return g;
+}
+// The three stages under the water clock: what each one says
+const CL_STAGES = [
+  ['Trial', 'A public call fills the bowl with free GPU hours.'],
+  ['Pilot', 'The hours run low. Ask for offers before the bowl is dry.'],
+  ['Production', 'A contract, the aqueduct, keeps the bowl full: 3 to 5 offers in two working days.'],
+];
+// the water of each stage, in discs [bowl, tank]; the last is the rest pose
+const CL_LEVELS = [[7, 0], [1, 4], [7, 6], [4, 2]];
+
 // Where to apply. Checked on 15 December 2026 against the EuroHPC, CORDIS and Cineca pages.
 const PROGS = [
   { name: 'Playground', by: 'EuroHPC AI Factories', who: 'New users with small needs', get: 'Access in about two working days', note: 'First come, first served', href: 'https://www.eurohpc-ju.europa.eu/playground-access-ai-factories_en' },
@@ -1303,7 +1518,7 @@ const PROGS = [
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, gl: true };
+    this.state = { w: 1440, menu: false, gl: true, clPick: null, clGL: true, clAt: null, clKey: '', clWide: false };
     this.setRoot = rootRef(this);
   }
 
@@ -1312,10 +1527,14 @@ class Component extends DCLogic {
     if (!window.WebGLRenderingContext) this.setState({ gl: false });
   }
 
+  componentDidUpdate() { this.syncClepsydra(); }
+
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
     clearInterval(this.beat);
+    cancelAnimationFrame(this.clRaf);
     if (this.pan) this.pan.stop();
+    if (this.cl) this.cl.stop();
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -1339,6 +1558,59 @@ class Component extends DCLogic {
     }
   };
 
+  // ------------------------------------------------------------- the water clock
+  // Pick a stage: the water in the bowl and in the tank flows to its level, and in
+  // production the aqueduct runs.
+  setClepsydra = (el) => {
+    if (el === this.clEl) return;
+    if (this.cl) this.cl.stop();
+    cancelAnimationFrame(this.clRaf);
+    this.clEl = el;
+    this.cl = null;
+    this.clLit = null;
+    this.clNow = null;
+    if (!el) return;
+    // as large as the frame allows: the zoom follows its shape
+    const fit = (a) => 3.4 / (2.75 / Math.min(1.3, 0.93 * a) + 0.3), small = el.clientWidth < 600;
+    const o = {
+      generate: clepsydraOf, base: false, yaw: -0.38, pitch: 0.2, zoom: fit(el.clientWidth / Math.max(1, el.clientHeight)), size: small ? 1.6 : 2,
+      spin: 0, parallax: 0, fixed: true, repel: 0.2, alpha: small ? 0.55 : 0.66, hiColor: '#3987E5', light: [0.4, 0.55, 0.72], calm: this.calm(),
+      onAspect: (a) => { o.zoom = fit(a); this.clAsp = a; this.placeClepsydra(); },
+    };
+    this.cl = mountSculpture(el, o);
+    // no WebGL here: the text and the prices below say it all
+    if (this.cl.project(0, 0, 0)[2] === 9) { this.cl = null; this.setState({ clGL: false }); return; }
+    this.cl.lightGroups([0.85, 0.85], null);
+    this.syncClepsydra();
+  };
+
+  // the names of the parts beside them, wherever the canvas draws them; a frame too
+  // narrow for them leaves the naming to the captions
+  placeClepsydra = () => {
+    if (!this.cl) return;
+    const at = clepsydraOf().tags.map((q) => this.cl.project(q[0], q[1], q[2]).slice(0, 2));
+    const wide = (this.clAsp || 0) >= 1.45, key = wide + ' ' + at.map((q) => q.map((x) => x.toFixed(1)).join(',')).join(' ');
+    if (key !== this.state.clKey) this.setState({ clKey: key, clAt: at, clWide: wide });
+  };
+
+  syncClepsydra() {
+    if (!this.cl) return;
+    const p = this.state.clPick, key = String(p);
+    if (this.clLit === key) return;
+    this.clLit = key;
+    const to = CL_LEVELS[p == null ? 3 : p], on = p === 2, from = this.clNow || to;
+    cancelAnimationFrame(this.clRaf);
+    const t0 = performance.now(), dur = this.calm() || from === to ? 0 : 1500;
+    const step = () => {
+      if (!this.cl) return;
+      const f = dur ? Math.min(1, (performance.now() - t0) / dur) : 1, e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f);
+      this.clNow = f < 1 ? [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e] : to;
+      this.cl.setGroups(clepsydraGroups(this.clNow[0], this.clNow[1], on));
+      if (f < 1) this.clRaf = requestAnimationFrame(step);
+    };
+    step();
+  }
+
   renderVals() {
     const base = baseVals(this, 'FreeCompute.dc.html');
     const { phone, narrow } = base.L;
@@ -1355,11 +1627,31 @@ class Component extends DCLogic {
       dialDisplay: phone ? 'none' : 'block',
       progCols: phone ? '1fr' : narrow ? 'minmax(0, 1fr) minmax(0, 1fr)' : 'minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1.1fr)',
       progHead: narrow ? 'none' : 'grid',
-      twoCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 6fr)',
+      clCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 7fr)',
+      clH: phone ? '250px' : narrow ? '400px' : '420px',
+      clTags: this.state.clWide ? 'block' : 'none',
+      bandCols: phone ? '1fr' : 'repeat(3, minmax(0, 1fr))',
     };
-    const sov = sovBoard('h100'), us = hypBoard('h100');
+    const sov = sovBoard('h100'), us = hypBoard('h100'), s = this.state, pc = (x) => x.toFixed(2) + '%';
+    const cp = s.clPick, at = s.clAt || [[24, 10], [80, 34], [80, 72]];
+    const cl = {
+      on: s.gl && s.clGL,
+      aria: 'A Roman water clock drawn as points of light: a bowl of GPU hours drains into a tank of hours used, and an aqueduct, the contract, can keep the bowl full' +
+        (cp != null ? '. Stage ' + ROMAN[cp + 1] + ', ' + CL_STAGES[cp][0] + ': ' + CL_STAGES[cp][1] : '.'),
+      // the aqueduct's name lights when it runs; the water's names are in its blue
+      tags: [['Contract', 'translate(-50%, -100%)'], ['GPU hours', 'translate(10px, -50%)'], ['Hours used', 'translate(10px, -50%)']].map(([label, shift], j) => ({
+        key: j, label, shift, left: pc(clamp(at[j][0], 4, 96)), top: pc(at[j][1]),
+        color: j ? C.sovL : cp === 2 ? C.goldL : C.muted,
+      })),
+      stages: CL_STAGES.map(([name], i) => ({
+        key: i, n: ROMAN[i + 1], name, aria: 'Stage ' + ROMAN[i + 1] + ', ' + name, pressed: cp === i ? 'true' : 'false',
+        color: cp === i ? C.goldL : C.text2, edge: cp === i ? C.gold : 'transparent',
+        pick: () => this.setState({ clPick: cp === i ? null : i }),
+      })),
+      say: cp == null ? 'Free GPU hours fill the bowl, then run out. Pick a stage.' : ROMAN[cp + 1] + ' · ' + CL_STAGES[cp][1],
+    };
     return {
-      ...base, L, setPantheon: this.setPantheon,
+      ...base, L, setPantheon: this.setPantheon, setClepsydra: this.setClepsydra, cl,
       pn: { gl: this.state.gl, readout: PROGS.length + ' public programmes · checked 15 Dec 2026' },
       progs: PROGS.map((p, i) => ({ ...p, key: i })),
       price: { sov: sov && sov.v != null ? eur(sov.v) : '—', us: us && us.v != null ? eur(us.v) : '—' },
