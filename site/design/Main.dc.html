@@ -249,9 +249,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
 <div style="position: relative; height: {{L.rotH}}">
 <span aria-hidden="true" style="position: absolute; left: 50%; bottom: 22%; width: 84%; height: 12%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(201,165,92,0.13), rgba(201,165,92,0))"></span>
-<canvas ref="{{setRotonda}}" role="img" aria-label="A Roman aqueduct drawn as points of light: three tiers of arches carry a channel of light from racks of computers on one hill to a basin on the other. The lit stretch is the step you picked. Click it for the next step." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
+<canvas ref="{{setGate}}" role="img" aria-label="{{how.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
 <span aria-live="polite" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em; color: #E2C27D; white-space: nowrap">{{how.tag}}</span>
 </div>
+<figcaption style="font-size: 13.5px; line-height: 1.55; color: #8C8678; text-align: center; text-wrap: balance">{{how.legend}}</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · How it works</p>
@@ -1875,11 +1876,53 @@ function templePoints() {
   return k.done(1);
 }
 
+// Roman capitals drawn as strokes, for inscriptions on the buildings: for each letter, its
+// width (in letter heights) and its strokes, each a polyline in a unit box (0..1 across the
+// width, 0..1 up the height) with a weight (thick 1, thin 0.45), as cut with a broad chisel.
+const CAPITALS = (() => {
+  const arc = (cx, cy, rx, ry, a0, a1, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  const P = Math.PI;
+  const serifs = (pts) => pts.map(([u, v]) => [[[u - 0.13, v], [u + 0.13, v]], 0.4]);
+  return {
+    E: [0.6, [[[[0.1, 0], [0.1, 1]], 1], [[[0.1, 1], [0.92, 1]], 0.45], [[[0.1, 0.52], [0.74, 0.52]], 0.45], [[[0.1, 0], [0.96, 0]], 0.45], [[[0.92, 1], [0.92, 0.86]], 0.4], [[[0.96, 0], [0.96, 0.16]], 0.4], ...serifs([[0.1, 0], [0.1, 1]])]],
+    U: [0.74, [[[[0.1, 1], [0.1, 0.34], ...arc(0.5, 0.34, 0.4, 0.34, P, 2 * P).slice(1)], 1], [[[0.9, 0.34], [0.9, 1]], 0.45], ...serifs([[0.1, 1], [0.9, 1]])]],
+    R: [0.7, [[[[0.12, 0], [0.12, 1]], 1], [[[0.12, 1], [0.52, 1], ...arc(0.52, 0.76, 0.32, 0.24, P / 2, -P / 2).slice(1), [0.12, 0.52]], 0.75], [[[0.44, 0.52], [0.98, 0]], 1], ...serifs([[0.12, 0], [0.12, 1]])]],
+    O: [0.86, [[arc(0.5, 0.5, 0.44, 0.5, 0, 2 * P, 40), 0.8]]],
+    P: [0.64, [[[[0.12, 0], [0.12, 1]], 1], [[[0.12, 1], [0.55, 1], ...arc(0.55, 0.73, 0.36, 0.27, P / 2, -P / 2).slice(1), [0.12, 0.46]], 0.75], ...serifs([[0.12, 0], [0.12, 1]])]],
+    A: [0.82, [[[[0.02, 0], [0.5, 1]], 0.45], [[[0.5, 1], [0.98, 0]], 1], [[[0.24, 0.36], [0.76, 0.36]], 0.45], ...serifs([[0.02, 0], [0.98, 0]])]],
+  };
+})();
+
+// Sow points along the strokes of `text` on a vertical face: centred on x = cx, letters h
+// high from y0, `gap` between them (in letter heights), at depth z, facing +z. Returns the
+// box the inscription takes, so the face behind can be cleared for it.
+function inscribe(add, rnd, text, cx, y0, h, gap, z, g, perLen = 2600) {
+  const letters = [...text].map((c) => CAPITALS[c]).filter(Boolean);
+  const width = letters.reduce((t, L) => t + L[0] * h, 0) + gap * h * (letters.length - 1);
+  let x = cx - width / 2;
+  for (const [w, strokes] of letters) {
+    for (const [pts, weight] of strokes) {
+      const th = h * (0.035 + 0.075 * weight);
+      for (let i = 1; i < pts.length; i++) {
+        const a = [x + pts[i - 1][0] * w * h, y0 + pts[i - 1][1] * h], b = [x + pts[i][0] * w * h, y0 + pts[i][1] * h];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(len * perLen * (0.5 + weight)));
+        const nx = -(b[1] - a[1]) / (len || 1), ny = (b[0] - a[0]) / (len || 1);
+        for (let j = 0; j < n; j++) {
+          const t = rnd(), q = (rnd() - 0.5) * th;
+          add(a[0] + (b[0] - a[0]) * t + nx * q, a[1] + (b[1] - a[1]) * t + ny * q, z, 0, 0, 1, g);
+        }
+      }
+    }
+    x += (w + gap) * h;
+  }
+  return [cx - width / 2, cx + width / 2];
+}
+
 // The home hero: a Greek temple on a GPU chip. Pins stand out of the chip's sides and
 // circuits run in from them to the temple's steps; every few seconds a light runs in
 // along the circuits (group 20), lights the die under the temple, climbs the columns
 // and the pediment (group 40). Each column drum carries a status light (group 30),
-// like a GPU in a rack.
+// like a GPU in a rack. The front architrave is dedicated to Europe (group 7, lit gold).
 function computeTemplePoints() {
   const k = archKit(2026, 2300);
   const { rnd, add } = k;
@@ -2004,7 +2047,11 @@ function computeTemplePoints() {
 
   // ---- entablature: architrave, a frieze of triglyphs (like the vents of a server), cornice
   const ey0 = top + 0.06, ey1 = ey0 + 0.1, fy1 = ey1 + 0.11, EW = cw + 0.1, EL = cl + 0.1;
-  k.box(-EW, EW, ey0, ey1, -EL, EL, flow(0.59), 'xXzZ', null, 1.0);
+  k.box(-EW, EW, ey0, ey1, -EL, EL, flow(0.59), 'xXz', null, 1.0);
+  // the dedication on the front architrave, in gold (group 7): EUROPA. The face is
+  // thinned behind the letters so that they stand clear.
+  k.box(-EW, EW, ey0, ey1, -EL, EL, flow(0.59), 'Z', (f, x, y) => Math.abs(x) < 0.28 && y > ey0 + 0.008 && y < ey1 - 0.008 && rnd() < 0.92, 1.0);
+  inscribe(add, rnd, 'EUROPA', 0, ey0 + 0.015, 0.07, 0.5, EL + 0.003, 7, 240);
   k.box(-EW, EW, ey0, ey1, -EL, EL, -1, 'y', null, 0.25);
   // triglyphs over every column and between them; plain metopes between
   const frieze = (len, place, nrm, c0, pitch) => {
@@ -2059,128 +2106,196 @@ function computeTemplePoints() {
   return k.done(1);
 }
 
-// How it works: a Roman aqueduct bridge of three tiers of arches, after the Pont du Gard.
-// Light runs along its channel from racks on the left hill to a basin on the right one,
-// where pipes share it out (group 40). Groups 0..3 are four stretches of the bridge, one
-// per step: a lit stretch fills its arches with light (glass, groups 10..13).
-const AQ_YAW = [-0.2, -0.26, -0.32, -0.38];
-function aqueductPoints() {
-  const k = archKit(50, 2900);
+// How it works: a walled Roman city seen from the road to its gate. Inside the walls
+// stand the clouds under European control, one block of racks per cloud, in the
+// projection blue; outside stand the clouds that are not, one per cloud. Each step lights
+// its own part: 0 the road and its milestone (Ask); 1 the gate and its towers, with light
+// filling its passages (Check); 2 the offers inside (Compare); 3 the chosen offer (Compare
+// and Sign), both as shells of light (glass 12 and 13) round blue racks; 6 the panel over the gate, where the contract is written (Sign). Group 4 is
+// the walls, lit once the contract is signed; group 5 the clouds outside, marked orange
+// from the check on. A light runs from the road through the gate to the chosen offer,
+// then on through the city.
+const GATE_YAW = [-0.12, -0.22, -0.42, -0.52];
+function gatePoints() {
+  const sov = D.providers.filter((p) => p.st === 'sovereign').length;
+  const nIn = Math.max(6, Math.min(60, sov || 30)), nOut = Math.max(0, Math.min(30, D.providers.length - sov));
+  const k = archKit(476, 2600);
   const { rnd, add } = k;
   const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
-  const led = (ph) => 30 + Math.min(0.999, Math.max(0, ph));
-  const B = 0;
-  // the hills the bridge rests on: the ground rises from x = ±1.35 to the plateaus at ±1.92
-  const TOP = 1.37;
-  const ground = (x) => Math.max(0, Math.min(TOP, ((Math.abs(x) - 1.35) / 0.57) * TOP));
-  const buried = (x, y) => y < ground(x) - 0.004;
-  // a tier: piers of width pw between openings, arches springing so that crowns sit at `crown`
-  const tier = (x0, pw, spans, y0, y1, hd, crown) => {
-    const ops = [];
-    let x = x0 + pw;
-    for (const s of spans) { ops.push([x + s / 2, s / 2]); x += s + pw; }
-    const isOpen = (px, py) => py >= y0 && ops.some(([c, r]) => {
-      const sp = crown - r;
-      return Math.abs(px - c) < r && (py < sp || Math.hypot(px - c, py - sp) < r);
-    });
-    return { x0, x1: x, y0, y1, hd, ops, crown, isOpen };
-  };
-  const lowSp = [0.34, 0.4, 0.5, 0.4, 0.34];
-  const T1 = tier(-1.35, 0.12, lowSp, 0, 0.58, 0.1, 0.52);
-  const T2 = tier(-1.67, 0.12, [0.2, ...lowSp, 0.2], 0.58, 1.08, 0.075, 1.03);
-  const n3 = 32, pw3 = 0.035, sp3 = (3.6 - (n3 + 1) * pw3) / n3;
-  const T3 = tier(-1.8, pw3, Array(n3).fill(sp3), 1.08, 1.29, 0.055, 1.245);
-  const build = (t, next) => {
-    k.box(t.x0, t.x1, t.y0, t.y1, -t.hd, t.hd, B, 'zZ', (f, x, y) => t.isOpen(x, y) || buried(x, y));
-    k.box(t.x0, t.x1, t.y0, t.y1, -t.hd, t.hd, B, 'xX', (f, x, y) => buried(x, y), 0.8);
-    // its top, where the tier above does not stand on it (or stands open)
-    k.box(t.x0, t.x1, t.y0, t.y1, -t.hd, t.hd, B, 'Y', (f, x, y, z) => !!next && Math.abs(z) < next.hd && x > next.x0 && x < next.x1 && !next.isOpen(x, t.y1 + 1e-4), 0.5);
-    // a cornice line along the top of each face
-    k.box(t.x0 - 0.008, t.x1 + 0.008, t.y1 - 0.016, t.y1, -t.hd - 0.01, t.hd + 0.01, B, 'zZ', (f, x, y) => buried(x, y), 1.6);
-    for (const [c, r] of t.ops) {
-      const sp = t.crown - r;
-      k.arch(c, sp, r, r + Math.min(0.03, r * 0.35), -t.hd, t.hd, B);
-      k.box(c - r - 0.001, c - r, t.y0, sp, -t.hd, t.hd, B, 'X', (f, x, y) => buried(x, y), 1.3);
-      k.box(c + r, c + r + 0.001, t.y0, sp, -t.hd, t.hd, B, 'x', (f, x, y) => buried(x, y), 1.3);
-      // glass that fills the opening with light when its stretch is lit
-      for (let i = 0; i < 3; i++) k.pane(c - r, c + r, t.y0, t.crown, 0, (x, y) => !buried(x, y) && (y < sp || Math.hypot(x - c, y - sp) < r), B);
+  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
+  const line = (a, b, nrm, g, width = 0.003, step = 0.0035) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + (rnd() - 0.5) * width, a[2] + (b[2] - a[2]) * t - j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
     }
   };
-  build(T1, T2);
-  build(T2, T3);
-  build(T3, null);
-  // where a tier reaches past the one below, solid masonry fills down to the hillside
+  const X = 1.42, ZF = 0.4, ZB = -0.98, T = 0.034, WH = 0.21, W = 4, GX = 0.3;
+
+  // ---- the ground, faint, and the streets inside the walls
+  k.plane([-1.6, 0, -1.12], [3.2, 0, 0], [0, 0, 2.44], [0, 1, 0], -1, 0.03);
+  k.plane([-X, 0.001, ZB], [2 * X, 0, 0], [0, 0, ZF - ZB], [0, 1, 0], -1, 0.03);
+  for (const s of [-1, 1]) line([s * 0.1, 0.003, ZF - 0.12], [s * 0.1, 0.003, ZB + 0.04], [0, 1, 0], -1, 0.003, 0.006);
+  for (const z of [-0.3, -0.34]) line([-X + 0.04, 0.003, z], [X - 0.04, 0.003, z], [0, 1, 0], -1, 0.003, 0.006);
+
+  // ---- the walls: crenellated, with square towers at the corners and along the sides
+  const wall = (x0, z0, x1, z1) => {
+    const len = Math.hypot(x1 - x0, z1 - z0), u = [(x1 - x0) / len, (z1 - z0) / len], n = [-u[1], u[0]];
+    for (const s of [-1, 1]) for (let i = 0, m = Math.round(len * WH * 2600 * (s > 0 ? 0.6 : 0.3)); i < m; i++) {
+      const t = rnd() * len, y = rnd() * WH;
+      add(x0 + u[0] * t + n[0] * T * s, y, z0 + u[1] * t + n[1] * T * s, n[0] * s, 0, n[1] * s, W);
+    }
+    for (let i = 0, m = Math.round(len * 2 * T * 2600 * 0.6); i < m; i++) {
+      const t = rnd() * len, q = (rnd() * 2 - 1) * T;
+      add(x0 + u[0] * t + n[0] * q, WH, z0 + u[1] * t + n[1] * q, 0, 1, 0, W);
+    }
+    // merlons on the outer edge of the wall walk
+    for (let t = 0.04; t < len - 0.05; t += 0.07) {
+      for (let i = 0; i < 26; i++) {
+        const tt = t + rnd() * 0.034, y = WH + rnd() * 0.032;
+        add(x0 + u[0] * tt + n[0] * T, y, z0 + u[1] * tt + n[1] * T, n[0], 0, n[1], W);
+      }
+    }
+    line([x0 + n[0] * T, WH, z0 + n[1] * T], [x1 + n[0] * T, WH, z1 + n[1] * T], [n[0], 0, n[1]], W, 0.003, 0.004);
+    line([x0 + n[0] * T, 0.002, z0 + n[1] * T], [x1 + n[0] * T, 0.002, z1 + n[1] * T], [n[0], 0, n[1]], W, 0.003, 0.006);
+  };
+  wall(-X, ZF, -GX - 0.2, ZF);
+  wall(GX + 0.2, ZF, X, ZF);
+  wall(X, ZF, X, ZB);
+  wall(X, ZB, -X, ZB);
+  wall(-X, ZB, -X, ZF);
+  const tower = (cx, cz, h, g) => {
+    const r = 0.07;
+    k.box(cx - r, cx + r, 0, h, cz - r, cz + r, g, 'xXzZ', null, 0.6);
+    k.box(cx - r, cx + r, 0, h, cz - r, cz + r, g, 'Y', null, 0.5);
+    for (const [ax, az, bx, bz] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) {
+      for (let m = 0; m < 3; m++) {
+        for (let i = 0; i < 20; i++) {
+          const t = (m + 0.15) / 3 + rnd() * 0.17;
+          add(cx + r * (ax + (bx - ax) * t), h + rnd() * 0.032, cz + r * (az + (bz - az) * t), ax === bx ? ax : 0, 0, az === bz ? az : 0, g);
+        }
+      }
+    }
+    // a slit on each face
+    for (const [nx, nz] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
+      for (let i = 0; i < 16; i++) {
+        const y = h * 0.55 + rnd() * h * 0.22;
+        add(cx + nx * (r + 0.002) + (nz ? (rnd() - 0.5) * 0.008 : 0), y, cz + nz * (r + 0.002) + (nx ? (rnd() - 0.5) * 0.008 : 0), nx, 0, nz, g);
+      }
+    }
+  };
+  for (const [cx, cz] of [[-X, ZF], [X, ZF], [-X, ZB], [X, ZB], [-X, (ZF + ZB) / 2], [X, (ZF + ZB) / 2], [0, ZB], [-0.88, ZF], [0.88, ZF], [-0.7, ZB], [0.7, ZB]]) tower(cx, cz, 0.29, W);
+
+  // ---- the gate: two arched passages, a gallery of arched windows over them, the panel
+  // that will carry the contract, and two towers rounded toward the road
+  const G = 1, GZ0 = ZF - 0.1, GZ1 = ZF + 0.1, GH = 0.44;
+  const pass = [-0.1, 0.1], pr = 0.066, ps = 0.15;
+  const inPass = (x, y) => pass.some((c) => Math.abs(x - c) < pr && (y < ps || Math.hypot(x - c, y - ps) < pr));
+  const win = [-0.21, -0.07, 0.07, 0.21], wr = 0.026, ws = 0.31;
+  const inWin = (x, y) => y > 0.27 && win.some((c) => Math.abs(x - c) < wr && (y < ws || Math.hypot(x - c, y - ws) < wr));
+  k.box(-GX, GX, 0, GH, GZ0, GZ1, G, 'Z', (f, x, y) => inPass(x, y) || inWin(x, y), 0.62);
+  k.box(-GX, GX, 0, GH, GZ0, GZ1, G, 'z', (f, x, y) => inPass(x, y) || inWin(x, y), 0.3);
+  k.box(-GX, GX, 0, GH, GZ0, GZ1, G, 'Y', null, 0.6);
+  for (const c of pass) {
+    k.arch(c, ps, pr, pr + 0.016, GZ0, GZ1, G);
+    k.box(c - pr - 0.001, c - pr, 0, ps, GZ0, GZ1, G, 'X', null, 1.1);
+    k.box(c + pr, c + pr + 0.001, 0, ps, GZ0, GZ1, G, 'x', null, 1.1);
+    // light that fills the passage when the gate checks: the check itself
+    for (const z of [GZ1, GZ1 - 0.05, (GZ0 + GZ1) / 2, GZ0 + 0.05, GZ0]) for (let r = 0; r < 2; r++) k.pane(c - pr, c + pr, 0, ps + pr, z, (x, y) => y < ps || Math.hypot(x - c, y - ps) < pr, G);
+  }
+  for (const c of win) for (let i = 0; i < 70; i++) {
+    const t = rnd() * Math.PI;
+    add(c + Math.cos(t) * (wr + 0.004), ws + Math.sin(t) * (wr + 0.004), GZ1 + 0.002, 0, 0, 1, G);
+  }
+  for (const y of [0.245, 0.375, GH]) line([-GX - 0.012, y, GZ1 + 0.004], [GX + 0.012, y, GZ1 + 0.004], [0, 0, 1], G, 0.003, 0.0028);
+  // the panel over the gate: a tabula ansata, blank until the contract is signed
+  const P = 6, py0 = 0.388, py1 = 0.43, px = 0.115, pz = GZ1 + 0.006, pm = (py0 + py1) / 2;
+  for (const [a, b] of [[[-px, py0], [px, py0]], [[-px, py1], [px, py1]], [[-px, py0], [-px, py1]], [[px, py0], [px, py1]]]) line([a[0], a[1], pz], [b[0], b[1], pz], [0, 0, 1], P, 0.002, 0.0022);
+  for (const s of [-1, 1]) for (const y of [py0, py1]) line([s * px, y, pz], [s * (px + 0.03), pm, pz], [0, 0, 1], P, 0.002, 0.0022);
+  for (const [y, w] of [[pm + 0.009, 0.085], [pm - 0.009, 0.06]]) {
+    for (let x = -w; x < w; x += 0.0016) if ((x * 97 + 50) % 1 < 0.8) add(x, y + (rnd() - 0.5) * 0.004, pz, 0, 0, 1, P);
+  }
+  const TR = 0.095, TH = 0.5;
   for (const s of [-1, 1]) {
-    const fill = (xa, xb, ytop, hd) => k.box(Math.min(s * xa, s * xb), Math.max(s * xa, s * xb), 0, ytop, -hd, hd, B, 'zZ', (f, x, y) => buried(x, y), 0.9);
-    fill(1.35, 1.67, T2.y0, T2.hd);
-    fill(1.67, 1.8, T3.y0, T3.hd);
-  }
-  // the water channel on top, covered with slabs
-  k.box(-1.8, 1.8, 1.29, 1.36, -0.055, 0.055, B, 'zZ', null, 1.2);
-  k.box(-1.8, 1.8, 1.36, 1.372, -0.062, 0.062, B, 'Y', (f, x) => ((x * 9 + 50) % 1) < 0.14, 0.7);
-  // the valley floor, and hillsides that open out away from the bridge, drawn with
-  // contour lines as on a survey
-  const hill = 0.42;
-  const W = (y, z) => 1.35 + (y / TOP) * 0.57 + 0.22 * (z / hill) * (z / hill);
-  k.plane([-1.35, 0, -hill], [2.7, 0, 0], [0, 0, 2 * hill], [0, 1, 0], -1, 0.06);
-  const len = Math.hypot(0.57, TOP);
-  for (const s of [-1, 1]) {
-    const nrm = [(-s * TOP) / len, 0.57 / len, 0];
-    for (let i = 0, n = Math.round(1.5 * 2 * hill * 2900 * 0.1); i < n; i++) {
-      const y = rnd() * TOP, z = (rnd() * 2 - 1) * hill;
-      add(s * W(y, z), y, z, nrm[0], nrm[1], 0, -1);
+    const cx = s * (GX + TR - 0.01), cz = ZF + 0.02;
+    for (let i = 0, m = Math.round(Math.PI * TR * TH * 2600 * 1.1); i < m; i++) {
+      const t = rnd() * Math.PI, y = rnd() * TH, x = cx + Math.cos(t) * TR, z = cz + Math.sin(t) * TR;
+      // two storeys of arched windows facing the road
+      const off = Math.abs(t - Math.PI / 2 + s * 0.25);
+      if (off < 0.2 && ((y > 0.2 && y < 0.26) || (y > 0.32 && y < 0.38))) continue;
+      add(x, y, z, Math.cos(t), 0, Math.sin(t), G);
     }
-    for (let h = 1; h <= 10; h++) {
-      const y = (TOP * h) / 10;
-      for (let z = -hill; z < hill; z += 0.007) { const zz = z + rnd() * 0.007; add(s * W(y, zz), y, zz, nrm[0], nrm[1], 0, -1); }
+    k.box(cx - TR, cx + TR, 0, TH, GZ0, cz, G, 'xXz', null, 0.7);
+    for (let i = 0; i < 300; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * TR; if (Math.sin(t) * r + cz > GZ0) add(cx + Math.cos(t) * r, TH, cz + Math.sin(t) * r, 0, 1, 0, G); }
+    for (let m = 0; m < 9; m++) {
+      const t0 = (m / 8) * Math.PI;
+      for (let i = 0; i < 18; i++) { const t = t0 + (rnd() - 0.5) * 0.18; add(cx + Math.cos(t) * TR, TH + rnd() * 0.032, cz + Math.sin(t) * TR, Math.cos(t), 0, Math.sin(t), G); }
     }
-    // the plateau, and its edge
-    for (let i = 0; i < 700; i++) {
-      const z = (rnd() * 2 - 1) * hill, x = W(TOP, z) + rnd() * 0.4;
-      add(s * x, TOP, z, 0, 1, 0, -1);
+    line([cx - TR, 0.245, GZ0], [cx - TR, 0.245, cz], [s, 0, 0], G, 0.002, 0.004);
+  }
+
+  // ---- the road to the gate, paved, with a milestone where it starts
+  const RZ = 1.36, RW = 0.15;
+  for (let i = 0, m = Math.round(2 * RW * (RZ - GZ1) * 2600 * 0.22); i < m; i++) add((rnd() * 2 - 1) * RW, 0.002, GZ1 + rnd() * (RZ - GZ1), 0, 1, 0, 0);
+  for (const s of [-1, 1]) line([s * RW, 0.006, GZ1], [s * RW, 0.006, RZ], [0, 1, 0], 0, 0.004, 0.0045);
+  const mx = RW + 0.07, mz = RZ - 0.14;
+  k.column(mx, mz, 0.02, 0.012, 0.1, 0, 10);
+  k.box(mx - 0.03, mx + 0.03, 0, 0.012, mz - 0.03, mz + 0.03, 0, 'xXzZY', null, 1.5);
+  for (let i = 0; i < 90; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.024; add(mx + Math.cos(t) * r, 0.1, mz + Math.sin(t) * r, 0, 1, 0, 0); }
+
+  // ---- the clouds: a block of racks for each
+  const rack = (cx, cz, g, base, h = 0.1, big = 1) => {
+    const hw = 0.034 * big, hd = 0.028 * big;
+    k.box(cx - hw, cx + hw, 0, h, cz - hd, cz + hd, g, 'xXzZ', null, 0.55);
+    k.box(cx - hw, cx + hw, 0, h, cz - hd, cz + hd, g, 'Y', null, 0.5);
+    // the units of the rack, as lines across its face
+    for (let u = 1; u < 6; u++) line([cx - hw, (h * u) / 6, cz + hd + 0.001], [cx + hw, (h * u) / 6, cz + hd + 0.001], [0, 0, 1], g, 0.0015, 0.0045);
+    if (base != null) for (let i = 0; i < 90; i++) add(cx + (rnd() * 2 - 1) * (hw + 0.012), 0.004, cz + (rnd() * 2 - 1) * (hd + 0.012), 0, 1, 0, base);
+  };
+  // inside: the offers stand in a row on the square behind the gate; the others fill the
+  // city from its centre out
+  const offers = [[-0.33, -0.34, 2], [-0.11, -0.34, 2], [0.11, -0.34, 3], [0.33, -0.34, 2]];
+  const slots = [];
+  for (const z of [0.18, 0.02, -0.16, -0.5, -0.66, -0.84]) for (let x = 0.17; x < X - 0.1; x += 0.15) for (const s of [-1, 1]) {
+    if (x < 0.52 && z < 0.1 && z > -0.58) continue;
+    if (Math.abs(x - 0.88) < 0.06 && z > 0.1) continue;
+    slots.push([s * x, z]);
+  }
+  slots.sort((a, b) => Math.hypot(a[0], (a[1] + 0.3) * 1.6) - Math.hypot(b[0], (b[1] + 0.3) * 1.6));
+  const gate = [0.1, GZ0];
+  const far = Math.hypot(X, ZB - GZ0);
+  const phIn = (x, z) => 0.43 + 0.52 * Math.min(1, Math.hypot(x - gate[0], z - gate[1]) / far);
+  // the square where the offers stand, paved and edged
+  for (const [a, b] of [[[-0.46, -0.16], [0.46, -0.16]], [[-0.46, -0.52], [0.46, -0.52]], [[-0.46, -0.16], [-0.46, -0.52]], [[0.46, -0.16], [0.46, -0.52]]]) line([a[0], 0.004, a[1]], [b[0], 0.004, b[1]], [0, 1, 0], -1, 0.003, 0.005);
+  // an offer is a cloud like the others, in blue, inside a shell of light that only shows
+  // at its step (glass 12, and 13 for the chosen one, with a ring on the ground round it)
+  for (const [x, z, g] of offers) {
+    const h = g === 3 ? 0.2 : 0.15;
+    rack(x, z, circ(phIn(x, z)), null, h, 1.6);
+    for (let r = 0; r < 2; r++) rack(x, z, 10 + g, null, h + 0.012, 1.85);
+    if (g === 3) for (let i = 0; i < 420; i++) { const t = rnd() * Math.PI * 2, rr = 0.1 + rnd() * 0.012; add(x + Math.cos(t) * rr, 0.004, z + Math.sin(t) * rr * 0.9, 0, 1, 0, 13); }
+  }
+  for (const [x, z] of slots.slice(0, Math.max(0, nIn - offers.length))) rack(x, z, circ(phIn(x, z)));
+  // outside: along the road, kept out by the walls
+  const outs = [];
+  for (const z of [0.66, 0.86, 1.06, 1.24]) for (let x = 0.42; x < X; x += 0.17) for (const s of [-1, 1]) outs.push([s * (x + (z * 7 % 1) * 0.05), z]);
+  for (let i = outs.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [outs[i], outs[j]] = [outs[j], outs[i]]; }
+  const left = outs.filter((p) => p[0] < 0), right = outs.filter((p) => p[0] > 0);
+  for (let i = 0; i < nOut; i++) { const p = (i % 2 ? right : left)[Math.floor(i / 2)]; if (p) rack(p[0], p[1], 5, null); }
+
+  // ---- the light: along the road, through the right passage, up the main street to the chosen offer
+  const path = [[0, 0.008, RZ], [0, 0.008, GZ1 + 0.12], [0.1, 0.008, GZ1], [0.1, 0.008, GZ0], [0.11, 0.008, -0.34 + 0.07]];
+  const segs = path.slice(1).map((b, i) => [path[i], b, Math.hypot(b[0] - path[i][0], b[2] - path[i][2])]);
+  const total = segs.reduce((t, s) => t + s[2], 0);
+  let acc = 0;
+  for (const [a, b, len] of segs) {
+    for (let i = 0, m = Math.round(len / 0.0022); i < m; i++) {
+      const t = (i + rnd()) / m, ph = ((acc + t * len) / total) * 0.62;
+      add(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * 0.012, a[1] + (rnd() - 0.5) * 0.006, a[2] + (b[2] - a[2]) * t + (rnd() - 0.5) * 0.012, 0, 1, 0, flow(ph));
     }
+    acc += len;
   }
-  // the source: a rack of computers on the left plateau, its status lights blinking
-  const R0 = -2.24, R1 = -2.04, RY = TOP + 0.23;
-  k.box(R0, R1, TOP, RY, -0.1, 0.1, -1, 'xXzZY', null, 0.7);
-  for (let i = 0; i < 4; i++) k.box(R0 - 0.002, R1 + 0.002, TOP + 0.03 + i * 0.05, TOP + 0.034 + i * 0.05, -0.102, 0.102, -1, 'zZX', null, 3);
-  for (let i = 0; i < 40; i++) {
-    const onX = i % 2, ph = rnd(), a = 0.012 + (Math.floor(i / 2) % 5) * 0.034, y = TOP + 0.04 + (Math.floor(i / 10)) * 0.05;
-    for (let j = 0; j < 5; j++) {
-      const jx = (rnd() - 0.5) * 0.006, jy = (rnd() - 0.5) * 0.006;
-      if (onX) add(R1 + 0.003, y + jy, -0.085 + a + jx, 1, 0, 0, led(ph));
-      else add(R0 + 0.02 + a + jx, y + jy, 0.103, 0, 0, 1, led(ph));
-    }
-  }
-  // the light: out of the rack, along the channel, into the basin and out by its pipes
-  const XS = R1, XE = 2.06, YC = 1.325;
-  const nRun = Math.round((XE - XS) / 0.003);
-  for (let i = 0; i < nRun; i++) {
-    const t = (i + rnd()) / nRun;
-    add(XS + (XE - XS) * t, YC + (rnd() - 0.5) * 0.02, (rnd() - 0.5) * 0.04, 0, 1, 0, flow(t * 0.82));
-  }
-  // the basin: a round tank on the right plateau, and pipes that share the light out
-  const BX = 2.06, BR = 0.11;
-  k.column(BX, 0, BR, TOP, TOP + 0.07, -1, 24);
-  for (let i = 0; i < 260; i++) { const t = rnd() * Math.PI * 2; add(BX + Math.cos(t) * BR, TOP + 0.07, Math.sin(t) * BR, 0, 1, 0, -1); }
-  for (let i = 0; i < 260; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * BR * 0.92; add(BX + Math.cos(t) * r, TOP + 0.05, Math.sin(t) * r, 0, 1, 0, flow(0.82 + 0.05 * (r / BR))); }
-  for (let p = 0; p < 7; p++) {
-    const a = -1.45 + (p * 2.9) / 6, dx = Math.cos(a), dz = Math.sin(a);
-    for (let i = 0; i < 70; i++) {
-      const t = (i + rnd()) / 70, r = BR + t * 0.2;
-      add(BX + dx * r, TOP + 0.012, dz * r, 0, 1, 0, flow(0.87 + 0.12 * t));
-    }
-  }
-  const out = k.done(1);
-  // each part of the bridge belongs to the stretch it stands in, from left to right
-  const cut = [-0.9, 0, 0.9].map((x) => out.place([x, 0, 0])[0]);
-  const g = out.group;
-  for (let i = 0; i < g.length; i++) {
-    if (g[i] !== B && g[i] !== 10 + B) continue;
-    const x = out.pos[i * 3], s = (x > cut[0]) + (x > cut[1]) + (x > cut[2]);
-    g[i] = (g[i] === B ? 0 : 10) + s;
-  }
-  return out;
+  return k.done(1);
 }
 
 // A serliana, the Palladian window: a tall central arch between two lower openings,
@@ -2232,55 +2347,97 @@ function triforaPoints() {
   return k.done(1);
 }
 
-// Étienne-Louis Boullée's Royal Library (1785): a long nave under a coffered barrel
-// vault lit from a slit at its crown, lined on both sides by terraces of books with a
-// colonnade along the top, closed by a great arch. Groups 0..5 are six books on the
-// right-hand shelf, one per sealed fixing (the oldest farthest away); group 6 is the
-// light in the far arch.
-function libraryPoints() {
-  const k = archKit(1785, 1150);
-  const L0 = -6, L1 = 1, Wn = 1, tierH = 0.32, tierD = 0.26, tiers = 4;
-  k.box(-Wn, Wn, -0.01, 0, L0, L1, -1, 'Y', null, 0.15);
-  for (const side of [-1, 1]) {
-    for (let t = 0; t < tiers; t++) {
-      // the face of a tier is a wall of books: points gather on three shelf boards
-      const x = side * (Wn + t * tierD), y0 = t * tierH, n = Math.round((L1 - L0) * tierH * 1150 * 1.3);
-      for (let i = 0; i < n; i++) {
-        let y = y0 + k.rnd() * tierH;
-        if (k.rnd() < 0.3) y = y0 + Math.round(((y - y0) / tierH) * 3) * (tierH / 3);
-        k.add(x, y, L0 + k.rnd() * (L1 - L0), -side, 0, 0, -1);
-      }
-      const xa = side * (Wn + t * tierD), xb = side * (Wn + (t + 1) * tierD);
-      k.box(Math.min(xa, xb), Math.max(xa, xb), y0 + tierH, y0 + tierH + 0.004, L0, L1, -1, 'Y', null, 0.4);
+// The record: six bronze tablets hung in the arches of a Roman record office, as Rome
+// posted its laws for all to read. Each tablet is one of the last six fixings (groups
+// 0..5, oldest on the left); one cord runs through the seals at their feet, as each
+// day's seal is chained to the day before, and a light runs along it.
+// Group 16 is the light in the arches behind the tablets.
+function tabletsPoints() {
+  const k = archKit(451, 2000);
+  const { rnd, add } = k;
+  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
+  const line = (a, b, g, width = 0.003, step = 0.003) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n;
+      add(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * width, a[1] + (b[1] - a[1]) * t + (rnd() - 0.5) * width, a[2] + (b[2] - a[2]) * t, 0, 0, 1, typeof g === 'function' ? g(t) : g);
     }
-    const xc = side * (Wn + tiers * tierD + 0.04), yb = tiers * tierH;
-    for (let z = L0 + 0.2; z <= L1; z += 0.44) k.column(xc, z, 0.034, yb, yb + 0.86, -1, 12);
-    k.box(Math.min(xc - 0.07, xc + 0.07), Math.max(xc - 0.07, xc + 0.07), yb + 0.86, yb + 0.95, L0, L1, -1, 'xXy', null, 0.7);
+  };
+  const ring = (cx, cy, z, r, g, n) => { for (let i = 0; i < n; i++) { const t = rnd() * Math.PI * 2, rr = r * (0.92 + rnd() * 0.08); add(cx + Math.cos(t) * rr, cy + Math.sin(t) * rr, z, 0, 0, 1, g); } };
+
+  // ---- the arcade: seven arches on piers, each framed by Doric half-columns under an entablature
+  const BAY = 0.62, NB = 6, AW = 0.23, SPR = 0.36, Y0 = -0.62, ZW = -0.16;
+  const xs = Array.from({ length: NB + 1 }, (_, i) => (i - NB / 2) * BAY);
+  const inArch = (x, y) => xs.slice(0, NB).some((p, i) => {
+    const c = p + BAY / 2;
+    return Math.abs(x - c) < AW && (y < SPR || Math.hypot(x - c, y - SPR) < AW);
+  });
+  const XW = xs[NB] + 0.16, TOP = 0.86;
+  k.box(-XW, XW, Y0, TOP, ZW - 0.06, ZW, -1, 'Z', (f, x, y) => inArch(x, y), 0.32);
+  for (let i = 0; i < NB; i++) {
+    const c = xs[i] + BAY / 2;
+    k.arch(c, SPR, AW, AW + 0.035, ZW - 0.06, ZW, -1);
+    k.box(c - AW - 0.001, c - AW, Y0, SPR, ZW - 0.06, ZW, -1, 'X', null, 0.9);
+    k.box(c + AW, c + AW + 0.001, Y0, SPR, ZW - 0.06, ZW, -1, 'x', null, 0.9);
+    // the light in the arch, behind the tablet
+    for (let r = 0; r < 3; r++) k.pane(c - AW, c + AW, Y0, SPR + AW, ZW - 0.07 - r * 0.02, (x, y) => y < SPR || Math.hypot(x - c, y - SPR) < AW, 6);
+    // the impost: a moulding where the arch springs
+    line([c - AW - 0.03, SPR, ZW + 0.002], [c - AW, SPR, ZW + 0.002], -1, 0.006, 0.003);
+    line([c + AW, SPR, ZW + 0.002], [c + AW + 0.03, SPR, ZW + 0.002], -1, 0.006, 0.003);
   }
-  // the barrel vault: coffers drawn by their ribs, open along the crown
-  const R = Wn + tiers * tierD + 0.04, cy = tiers * tierH + 0.95;
-  const nV = Math.round(Math.PI * R * (L1 - L0) * 1150 * 0.7);
-  for (let i = 0; i < nV; i++) {
-    const a = k.rnd() * Math.PI, z = L0 + k.rnd() * (L1 - L0);
-    if (Math.abs(a - Math.PI / 2) < 0.08) continue;
-    const onRib = Math.abs(((a / (Math.PI / 16)) % 1) - 0.5) > 0.4 || Math.abs((((z - L0) / 0.44) % 1) - 0.5) > 0.4;
-    if (!onRib && k.rnd() < 0.8) continue;
-    k.add(Math.cos(a) * R, cy + Math.sin(a) * R, z, -Math.cos(a), -Math.sin(a), 0, -1);
+  // half-columns on the piers, and the entablature they carry
+  for (const x of xs) {
+    const r = 0.042, n = Math.round(Math.PI * r * (0.66 - Y0) * 2000 * 1.6);
+    for (let i = 0; i < n; i++) {
+      const t = rnd() * Math.PI, y = Y0 + rnd() * (0.66 - Y0);
+      add(x + Math.cos(t) * r, y, ZW + Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1);
+    }
+    k.box(x - 0.06, x + 0.06, 0.66, 0.69, ZW, ZW + 0.06, -1, 'xXZY', null, 1.2);
+    k.box(x - 0.07, x + 0.07, Y0, Y0 + 0.05, ZW, ZW + 0.07, -1, 'xXZY', null, 1.0);
   }
-  // the end wall and its great arch, with light behind it
-  const ar = 0.95, ay = 1.25;
-  const inArch = (x, y) => Math.abs(x) < ar && (y < ay || Math.hypot(x, y - ay) < ar);
-  k.box(-R, R, 0, cy + R, L0 - 0.02, L0, -1, 'Z', (f, x, y) => inArch(x, y) || Math.hypot(x, y - cy) > R + 0.02 && y > cy, 0.5);
-  k.arch(0, ay, ar, ar + 0.1, L0 - 0.06, L0, -1);
-  for (const x of [-ar - 0.05, ar + 0.05]) k.box(x - 0.05, x + 0.05, 0, ay, L0 - 0.06, L0, -1, 'zZxX');
-  for (let i = 0; i < 9000; i++) {
-    const x = (k.rnd() * 2 - 1) * ar, y = k.rnd() * (ay + ar);
-    if (inArch(x, y)) k.add(x, y, L0 - 0.3, 0, 0, 1, 16);
+  for (const [y, d] of [[0.69, 0.065], [0.75, 0.065], [0.8, 0.08], [0.835, 0.09]]) line([-XW, y, ZW + d], [XW, y, ZW + d], -1, 0.004, 0.0035);
+  k.box(-XW, XW, 0.69, 0.8, ZW, ZW + 0.065, -1, 'Z', null, 0.35);
+
+  // ---- the tablets, one per fixing, each with its seal tied to the next
+  const TW = 0.4, TH = 0.56, ZT = 0.02;
+  const seals = [];
+  for (let b = 0; b < NB; b++) {
+    const c = xs[b] + BAY / 2, xa = c - TW / 2, xb = c + TW / 2, ya = -0.28, yb = ya + TH;
+    // the bronze plate, its raised rim and an inner frame
+    k.box(xa, xb, ya, yb, ZT - 0.012, ZT, b, 'Z', null, 0.2);
+    k.box(xa, xb, ya, yb, ZT - 0.012, ZT, b, 'xXyY', null, 0.8);
+    for (const [ia, d, st] of [[0, 0.004, 0.0036], [0.022, 0.0024, 0.006]]) {
+      const x0 = xa + ia, x1 = xb - ia, y0 = ya + ia, y1 = yb - ia;
+      for (const [p, q] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]]) line([p[0], p[1], ZT + 0.002], [q[0], q[1], ZT + 0.002], b, d, st);
+    }
+    // the heading, and ten lines of text, set as words
+    const lx0 = xa + 0.05, lx1 = xb - 0.05;
+    line([lx0 + 0.04, yb - 0.065, ZT + 0.002], [lx1 - 0.04, yb - 0.065, ZT + 0.002], b, 0.007, 0.004);
+    for (let l = 0; l < 9; l++) {
+      const y = yb - 0.12 - l * 0.036, end = l === 8 ? lx0 + (lx1 - lx0) * 0.45 : lx1;
+      let x = lx0;
+      while (x < end) {
+        const w = Math.min(end - x, 0.025 + rnd() * 0.05);
+        line([x, y, ZT + 0.002], [x + w, y, ZT + 0.002], b, 0.003, 0.006);
+        x += w + 0.016;
+      }
+    }
+    // the seal at the foot, on a short cord
+    const sx = xb - 0.075, sy = ya + 0.045;
+    ring(sx, sy, ZT + 0.012, 0.03, b, 150);
+    ring(sx, sy, ZT + 0.012, 0.018, b, 70);
+    for (let i = 0; i < 40; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.012; add(sx + Math.cos(t) * r, sy + Math.sin(t) * r, ZT + 0.012, 0, 0, 1, b); }
+    seals.push([sx, sy]);
   }
-  // six books, one per fixing, on the second tier at the reader's right hand
-  for (let b = 0; b < 6; b++) {
-    const z = -3.6 + b * 0.72, x = Wn + tierD - 0.014;
-    for (let i = 0; i < 260; i++) k.add(x, tierH + 0.03 + k.rnd() * 0.26, z + k.rnd() * 0.32, -1, 0, 0, b);
+  // the chain: one cord through the six seals, hanging a little between the tablets, with
+  // the light running along it from the oldest to the newest
+  const sag = (t) => 0.07 * Math.sin(Math.PI * t);
+  for (let b = 0; b + 1 < NB; b++) {
+    const [ax, ay] = seals[b], [bx, by] = seals[b + 1], m = Math.round((bx - ax) / 0.0016);
+    for (let j = 0; j < m; j++) {
+      const t = (j + rnd()) / m;
+      add(ax + (bx - ax) * t, ay + (by - ay) * t - sag(t) + (rnd() - 0.5) * 0.004, ZT + 0.014, 0, 0, 1, flow((b + t) / (NB - 1)));
+    }
   }
   return k.done(1);
 }
@@ -2473,10 +2630,10 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // the aqueduct lights its four stretches in turn until the reader picks a step
+    // the walled city lights its four parts in turn until the reader picks a step
     this.cycle = setInterval(() => {
-      if (this.stepPinned || this.calm() || document.hidden || !this.rotEl) return;
-      const r = this.rotEl.getBoundingClientRect();
+      if (this.stepPinned || this.calm() || document.hidden || !this.gateEl) return;
+      const r = this.gateEl.getBoundingClientRect();
       if (r.bottom > 0 && r.top < window.innerHeight) this.setState({ step: (this.state.step + 1) % 4 });
     }, 4200);
   }
@@ -2491,7 +2648,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this.stopMap();
     clearInterval(this.cycle);
-    for (const m of [this.venus, this.rot, this.ser, this.lib]) if (m) m.stop();
+    for (const m of [this.venus, this.gate, this.ser, this.lib]) if (m) m.stop();
     if (this.rro) this.rro.disconnect();
     if (this.demIO) this.demIO.disconnect();
     if (this.demT) this.demT.forEach(clearTimeout);
@@ -2545,7 +2702,12 @@ class Component extends DCLogic {
     const g = this.state.gpu, hs = heroSpec(g);
     if (this.specKey !== g) { this.specKey = g; this.venus.setColumns(hs ? hs.spec : null); }
     const on = !!(this.state.vData && hs);
-    if (this.lastData !== on) { this.lastData = on; this.venus.setMorph(on); }
+    if (this.lastData !== on) {
+      this.lastData = on;
+      this.venus.setMorph(on);
+      // the gold inscription belongs to the temple, not to the price columns
+      this.venus.lightGroups(on ? null : [0, 0, 0, 0, 0, 0, 0, 1]);
+    }
   }
 
   // the column under the pointer, for its label
@@ -2557,57 +2719,73 @@ class Component extends DCLogic {
   }
 
   // ------------------------------------------------------------- architecture
-  setRotonda = (el) => {
-    if (el === this.rotEl) return;
-    if (this.rot) this.rot.stop();
-    this.rotEl = el;
-    this.rot = null;
-    if (el) this.mountAqueduct();
+  setGate = (el) => {
+    if (el === this.gateEl) return;
+    if (this.gate) this.gate.stop();
+    this.gateEl = el;
+    this.gate = null;
+    if (el) this.mountGate();
     this.syncHow();
   };
 
-  // The aqueduct is long and low, and the engine scales it by the frame's height:
-  // its zoom follows the frame's proportions, so both ends stay inside the frame.
-  aqZoom(el) { return Math.min(1.45, el.clientWidth / Math.max(1, el.clientHeight)); }
+  // The walled city is wide, and the engine scales it by the frame's height: its zoom
+  // follows the frame's proportions, so both ends of the walls stay inside the frame.
+  gateZoom(el) { return Math.min(1.4, (0.98 * el.clientWidth) / Math.max(1, el.clientHeight)); }
 
-  mountAqueduct() {
-    const el = this.rotEl;
+  mountGate() {
+    const el = this.gateEl;
     this.lastStep = null;
-    this.rotZoom = this.aqZoom(el);
-    this.rot = mountSculpture(el, { generate: aqueductPoints, yaw: AQ_YAW[0], pitch: 0.22, zoom: this.rotZoom, size: 1.9, repel: 0, light: [0.55, 0.5, 0.67], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) });
+    this.gateZ = this.gateZoom(el);
+    this.gate = mountSculpture(el, { generate: gatePoints, yaw: GATE_YAW[0], pitch: 0.68, zoom: this.gateZ, size: 1.9, repel: 0, light: [0.55, 0.62, 0.56], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) });
   }
 
   syncHow() {
     // the layout changed the frame's shape (first render, phone layout, resize): build it again at the right size
-    if (this.rot && this.rotEl && Math.abs(this.aqZoom(this.rotEl) - this.rotZoom) > 0.08) { this.rot.stop(); this.mountAqueduct(); }
-    if (!this.rot || this.lastStep === this.state.step) return;
-    this.lastStep = this.state.step;
-    this.rot.turnTo(AQ_YAW[this.state.step]);
-    this.rot.highlight(this.state.step);
+    if (this.gate && this.gateEl && Math.abs(this.gateZoom(this.gateEl) - this.gateZ) > 0.08) { this.gate.stop(); this.mountGate(); }
+    if (!this.gate || this.lastStep === this.state.step) return;
+    const s = (this.lastStep = this.state.step);
+    this.gate.turnTo(GATE_YAW[s]);
+    // the step's own part in gold; from the check on, the clouds outside are marked
+    // orange; once the contract is signed, the walls glow round the chosen offer
+    this.gate.lightGroups(
+      [s === 0 ? 1 : 0, s === 1 ? 1 : 0, s === 2 ? 1 : s === 3 ? 0.25 : 0, s >= 2 ? 1 : 0, s === 3 ? 0.45 : 0, 0, s === 3 ? 1 : 0],
+      [0, 0, 0, 0, 0, s >= 1 ? 1 : 0],
+    );
   }
 
   pickStep = (i) => { this.stepPinned = true; this.setState({ step: i }); };
 
-  // Boullée's library: six books are the last six fixings of the sealed chain.
+  // The record: six bronze tablets are the last six fixings of the sealed chain. The row
+  // is wide: its zoom follows the band's proportions, so it fills the band at any width.
+  libZoom(el) { return Math.max(1.25, Math.min(2.9, (0.86 * el.clientWidth) / Math.max(1, el.clientHeight))); }
+
   setLibrary = (el) => {
     if (el === this.libEl) return;
-    if (this.lib) this.lib.stop();
     this.libEl = el;
-    this.lastLib = null;
-    this.lib = el ? mountSculpture(el, {
-      generate: libraryPoints, yaw: 0, pitch: 0.06, zoom: 1.6, size: 2.2, sway: 0.12, repel: 0,
-      hiColor: '#3987E5', light: [0.3, 0.5, 0.8], calm: this.calm(),
-    }) : null;
-    this.syncLibrary();
+    this.mountLibrary();
   };
 
+  mountLibrary() {
+    if (this.lib) this.lib.stop();
+    const el = this.libEl;
+    this.lastLib = null;
+    this.libZ = el ? this.libZoom(el) : 0;
+    this.lib = el ? mountSculpture(el, {
+      generate: tabletsPoints, yaw: 0.2, pitch: 0.04, zoom: this.libZ, size: 2.0, sway: 0.1, repel: 0,
+      marble: '#D8BF94', gain: 0.5, hiColor: '#3987E5', light: [0.35, 0.45, 0.82], calm: this.calm(),
+    }) : null;
+    this.syncLibrary();
+  }
+
   syncLibrary() {
+    if (this.lib && this.libEl && Math.abs(this.libZoom(this.libEl) - this.libZ) > 0.15) { this.mountLibrary(); return; }
     if (!this.lib) return;
     const { altered, verified } = this.state, key = altered + ':' + verified;
     if (key === this.lastLib) return;
     this.lastLib = key;
-    // books in the chain's order, oldest first; the light in the far arch stays on
-    const lit = [0, 1, 2, 3, 4, 5].map((i) => (verified > i && !(altered && i >= 1) ? 1 : 0.25)).concat([0.55]);
+    // tablets in the chain's order, oldest first: bronze until their seal checks out, then
+    // blue; the light in the arches behind them stays on
+    const lit = [0, 1, 2, 3, 4, 5].map((i) => (verified > i && !(altered && i >= 1) ? 1 : 0)).concat([0.55]);
     const fail = [0, 1, 2, 3, 4, 5].map((i) => (altered && (i === 1 || (i > 1 && verified > i)) ? 1 : 0));
     this.lib.lightGroups(lit, fail);
   }
@@ -3205,7 +3383,7 @@ class Component extends DCLogic {
       mapCtlAlign: narrow ? 'flex-start' : 'flex-end',
       legendPos: narrow ? 'left: 16px; right: 16px' : 'right: 56px',
       howCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 5fr)',
-      rotH: phone ? '340px' : narrow ? '440px' : '480px',   // the aqueduct is long and low: a shorter frame keeps it from floating
+      rotH: phone ? '340px' : narrow ? '440px' : '480px',   // the walled city is wide and low: a shorter frame keeps it from floating
       roadCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 6fr)',
       serH: phone ? '290px' : narrow ? '440px' : '520px',
       libH: phone ? '260px' : narrow ? '360px' : '440px',
@@ -3366,7 +3544,7 @@ class Component extends DCLogic {
       msgColor: s.altered ? C.usL : C.text,
       fixHead: D.fixHead, nFix: D.nFix, nRuns: D.nRuns, obs: D.obs.toLocaleString('en-GB'),
       btc: btcProof().line, btcColor: btcProof().color, btcAnim: btcProof().anim,
-      aria: 'A great vaulted library drawn as points of light: a long hall lined with terraces of books. Six bright books on the right are the last six fixings; they turn blue when their seals check out and orange when the chain is broken. Drag to look around.',
+      aria: 'Six bronze tablets hung in the arches of a Roman record office, drawn as points of light, as Rome posted its laws for all to read. Each tablet is one of the last six fixings, and the seal at its foot is tied to the next. They turn blue when their seals check out and orange when the chain is broken. Drag to look along the row.',
     };
 
     // The road ahead, through the three openings of a serliana.
@@ -3396,7 +3574,7 @@ class Component extends DCLogic {
     const counts = { sovereign: 0, under_review: 0, non_sovereign: 0 };
     for (const p of D.providers) counts[p.st]++;
 
-    // How it works: four steps, four stretches of the aqueduct.
+    // How it works: four steps, four parts of the walled city.
     const stepDefs = [
       ['I', 'Ask', 'GPUs, months, data: two minutes on our form. No commitment.'],
       ['II', 'Check', 'Only clouds Europe controls: ' + counts.sovereign + ' of ' + D.providers.length + ' today.'],
@@ -3411,6 +3589,8 @@ class Component extends DCLogic {
         pick: () => this.pickStep(i),
       })),
       tag: stepDefs[s.step][0] + ' · ' + stepDefs[s.step][1],
+      legend: 'Inside the walls, in blue: the ' + counts.sovereign + ' clouds under European control. Outside: the other ' + (D.providers.length - counts.sovereign) + '.',
+      aria: 'A walled Roman city drawn as points of light, seen from the road to its gate. Inside the walls stand ' + counts.sovereign + ' blocks of racks in blue, one for each cloud under European control; outside stand the other ' + (D.providers.length - counts.sovereign) + '. The lit part is the step you picked: the road, the gate, the offers inside, the signed contract. Click it for the next step.',
     };
 
     // The closing call sends people to the request form; the address is there for those who prefer to write.
@@ -3450,7 +3630,7 @@ class Component extends DCLogic {
 
     return {
       ...base, L,
-      setVenus: this.setVenus, setMap: this.setMap, setRotonda: this.setRotonda, setSerliana: this.setSerliana,
+      setVenus: this.setVenus, setMap: this.setMap, setGate: this.setGate, setSerliana: this.setSerliana,
       setLibrary: this.setLibrary, setDemand: this.setDemand, dem,
       hero, tab, vn, how, road, mp, rec, contact, sla: slaVals(this),
       more: { nFix: D.nFix, obs: D.obs.toLocaleString('en-GB'), providers: D.providers.length },

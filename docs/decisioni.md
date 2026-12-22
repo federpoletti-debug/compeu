@@ -362,3 +362,12 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Sezione «The record»: l'ologramma della sala d'archivio è più basso (440 px invece di 600 su schermo largo, 260 invece di 340 su telefono). | Meno spazio vuoto prima del contenuto; la sezione arriva prima al punto. |
 | Il pulsante della prova di manomissione dice «Try to change a past price» invece di «Change one past number». | Si capisce che è una prova, non un'azione sui dati. |
 | Dati di anteprima nei file di design aggiornati: indirizzo https://compeu.ch/ e contatto contact@compeu.ch. | Canvas allineato al sito vero. |
+
+## 22 dicembre 2026: ologrammi che dicono Europa e sovranità
+
+| Scelta | Motivo |
+|---|---|
+| Regola: ogni ologramma dice Europa e sovranità e spiega la sua sezione. Un edificio romano come metafora precisa; blu sotto controllo europeo, arancio no, oro il passo scelto; niente stelle della bandiera UE, aquile o fasci. | Richiesta di Massimo: alcuni ologrammi sembravano messi lì, e il concetto di Europa e di difesa non si vedeva. I clienti sono grandi aziende: serve sobrietà. Le stelle UE farebbero pensare a un patrocinio, e la Svizzera non è nell'UE. |
+| Il tempio della home porta l'iscrizione EUROPA in oro sull'architrave, in capitali romane disegnate a punti. Si spegne quando il tempio diventa le colonne dei prezzi. | Il tempio piace e resta; l'iscrizione lo dedica all'Europa, come le dediche dei templi romani. |
+| I quattro passi della home: una città romana murata vista dalla strada che porta alla porta, al posto dell'acquedotto. Dentro le mura un blocco di rack blu per ogni cloud sotto controllo europeo (30 oggi), fuori gli altri (10), arancio dal controllo in poi. I: la strada. II: la porta. III: quattro offerte sulla piazza. IV: l'offerta scelta, la targa sulla porta e le mura. Sotto, una riga: «Inside the walls, in blue: the 30 clouds under European control. Outside: the other 10.» | L'acquedotto parlava di trasporto, non di sovranità. Le mura e la porta dicono confine, controllo e protezione, e ogni passo accende la parte che spiega. I numeri sono quelli veri del giorno. |
+| Il registro: sei tavole di bronzo appese negli archi di un archivio romano, una per prezzo sigillato, con una corda che passa per i sigilli, al posto della biblioteca di Boullée. | Roma pubblicava le leggi su tavole di bronzo perché tutti potessero leggerle: è la metafora esatta di «Every price, sealed in public». Le sei tavole sono le sei schede sotto; si accendono di blu quando il sigillo torna, d'arancio quando la catena si rompe. |
