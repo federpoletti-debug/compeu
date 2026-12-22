@@ -147,6 +147,6 @@ Code: MIT. Data: CC BY 4.0. Preact (MIT) and the fonts Cormorant Garamond, Cinze
 Geist Mono (OFL) are vendored with their licences in `site/static/`. The engraving shown
 is Boullée's Royal Library, a public-domain work (BnF, via Wikimedia Commons). The statue
 of Augustus is a point cloud made from a public 3D scan by the Musée Saint-Raymond,
-Toulouse (CC0). The buildings and objects (temple, aqueduct, Tower of the Winds, balance,
-law tablets and the rest) are drawn in code. The map uses Natural Earth (public domain).
+Toulouse (CC0). The buildings and objects (temples, aqueduct, amphitheatre, Trajan's Market,
+Pantheon, arches, bridge, columns, shields, law tablets and the rest) are drawn in code. The map uses Natural Earth (public domain).
 `site/static/` also keeps older pictures and scans the pages no longer show.

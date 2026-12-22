@@ -87,8 +87,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
 <div style="position: relative; height: {{L.templeH}}">
-<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 14%; width: 84%; height: 14%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(201,165,92,0.14), rgba(201,165,92,0))"></span>
-<canvas ref="{{setTemple}}" role="img" aria-label="A Doric temple drawn as points of light: thirty-four fluted columns on three steps under a pediment. Drag to turn it." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<canvas ref="{{setTemple}}" role="img" aria-label="A Roman temple on its high podium, drawn as points of light on a GPU: the light comes in from the pins and climbs its columns. Drag to turn it." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
 </div>
 </figure>
 </div>
@@ -104,15 +103,15 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="margin-top: 36px; display: grid; grid-template-columns: {{L.triCols}}; gap: 28px 56px; align-items: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
 <div style="position: relative; height: {{L.triH}}">
-<canvas ref="{{setTrifora}}" role="img" aria-label="{{tri.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+<canvas ref="{{setTrifora}}" role="img" aria-label="{{tri.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<div ref="{{setTriPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
 <sc-for list="{{tri.marks}}" as="m" hint-placeholder-count="3">
-<span aria-hidden="true" style="position: absolute; left: {{m.left}}; top: {{m.top}}; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: {{m.color}}; text-shadow: {{m.shadow}}; transition: color 0.4s, text-shadow 0.4s">{{m.n}}</span>
-<span style="font-size: 18px; line-height: 1; color: {{m.markColor}}">{{m.mark}}</span>
-</span>
+<span data-pin="{{m.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.triNum}}; line-height: 1; color: {{m.color}}; text-shadow: 0 0 10px #07080B, 0 0 4px #07080B; transition: color 0.4s">{{m.n}}<span style="font-family: 'Geist', sans-serif; font-size: 0.6em">{{m.mark}}</span></span>
 </sc-for>
+<span data-pin="3" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; color: {{tri.beamColor}}; white-space: nowrap; transition: color 0.4s">{{tri.beam}}</span>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center">Three lights, three tests. A failed test stays dark.</figcaption>
+</div>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center">Three columns, three tests. The beam lights only when all three pass.</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <div role="group" aria-label="Provider" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -434,6 +433,9 @@ function changeOf(b) {
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
+
+// The page's width before the first drawing, so a phone never starts from the desktop page.
+const startWidth = () => document.documentElement.clientWidth || 1440;
 
 // A ref callback that keeps state.w equal to the root's width.
 function rootRef(self) {
@@ -1011,6 +1013,12 @@ function mountSculpture(canvas, opts) {
     if (st.morphTarget > 0.5) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
+      st.flat = true;
+    } else if (st.flat) {
+      // back from the data form: take up the pose again
+      st.yaw += wrap((opts.yaw || 0) - st.yaw) * k;
+      st.pitch += ((opts.pitch || 0) - st.pitch) * k;
+      st.flat = !st.drag && Math.abs((opts.pitch || 0) - st.pitch) > 0.004;
     } else if (st.turn != null) {
       st.yaw += wrap(st.turn - st.yaw) * k;
     } else if (!st.drag && !st.hold && !calm && now - st.idle > 2500) {
@@ -1245,137 +1253,233 @@ function archKit(seed, density) {
   return kit;
 }
 
-// A Doric peripteral temple, six columns by eleven, on three steps (after Paestum).
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
+    }
+  };
+  return k;
+}
+// The GPU under a monument: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the monument's foot. foot(side, v) is how far the monument reaches
+// from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
+// it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
+// pf is the number of pins in front, and without wires the circuits are left to the monument.
+function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
+  const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'Y', (f, x, yy, z) => Math.abs(x - ox) < foot(x > ox ? 'X' : 'x', z - oz), top);
+  for (const [yy, up, st] of [[y, 1, 0.004], [y - h, 0, 0.006]]) {
+    for (const z of [z0, z1]) line([x0, yy, z], [x1, yy, z], [0, up, up ? 0 : Math.sign(z - oz)], -1, 0.003, st * U);
+    for (const x of [x0, x1]) line([x, yy, z0], [x, yy, z1], [up ? 0 : Math.sign(x - ox), up, 0], -1, 0.003, st * U);
+  }
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(x0 + 0.11 * U + Math.cos(t) * 0.036 * U, y + 0.001, z1 - 0.11 * U + Math.sin(t) * 0.036 * U, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, pf, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15 * U;
+    const at = (d, v, yy) => (n[0] ? [ox + n[0] * (edge - d), yy, oz + v] : [ox + v, yy, oz + n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045 * U;
+      for (const w of [-0.014 * U, 0, 0.014 * U]) {
+        const q = [at(0, u + w, py), at(-0.05 * U, u + w, py), at(-0.062 * U, u + w, fy), at(-0.115 * U, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006 * U);
+      }
+      if (!wires) continue;
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
+    }
+  }
+}
+// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+function mountStage(canvas, opts, fit, pins, at) {
+  const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
+  shape();
+  o.onAspect = shape;
+  const holo = mountSculpture(canvas, o), halt = holo.stop;
+  if (holo.project(0, 0, 0)[2] === 9) return holo; // no WebGL here: the text beside it says it all
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const host = pins(), r = canvas.getBoundingClientRect();
+    if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
+    for (const el of host.querySelectorAll('[data-pin]')) {
+      const p = at(holo, Number(el.dataset.pin));
+      if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
+    }
+    host.style.opacity = 1;
+  };
+  raf = requestAnimationFrame(frame);
+  holo.stop = () => { cancelAnimationFrame(raf); halt(); };
+  return holo;
+}
+const put = (holo, q) => holo.project(q[0], q[1], q[2]);
+const once = (make) => { let v; return () => v || (v = make()); };
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// The rules, that carry the index: a Roman temple on its high podium, as at Nimes, on a GPU.
+// The light comes in from the pins, climbs the podium and runs up the columns.
 function templePoints() {
-  const k = archKit(1778, 2600);
-  const W = 1.0, L = 1.95, top = 0.55;
-  for (let s = 0; s < 3; s++) {
-    // risers in full, treads only where the step above leaves them in sight
-    const g = 0.12 * (3 - s), gi = 0.12 * (2 - s), y1 = -0.7 + s * 0.05;
-    const under = s < 2 ? (f, x, y, z) => Math.abs(x) < W + gi && Math.abs(z) < L + gi : null;
-    k.box(-W - g, W + g, y1 - 0.05, y1, -L - g, L + g, -1, 'xXzZ', null, 0.7);
-    k.box(-W - g, W + g, y1 - 0.05, y1, -L - g, L + g, -1, 'Y', under, s === 2 ? 0.1 : 0.7);
+  const k = chipKit(4, 2000), { rnd, add, line, flow, circ } = k;
+  const W = 0.68, L = 1.3, H0 = 0.3, HC = 0.92, Y1 = H0 + HC, TAU = Math.PI * 2, IN = 0.075, DZ = (2 * L - 2 * IN) / 10, zw = L - IN - 3 * DZ;
+  const rect = (hw, z0, z1, y, g, st = 0.0055, up = 0.3) => { for (const z of [z0, z1]) line([-hw, y, z], [hw, y, z], [0, up, z === z1 ? 1 : -1], g, 0.003, st); for (const s of [-1, 1]) line([s * hw, y, z0], [s * hw, y, z1], [s, up, 0], g, 0.003, st); };
+  const ring = (cx, cz, r, y, n, g, up = 0.2) => { for (let q = 0; q < n; q++) { const t = ((q + rnd()) / n) * TAU; add(cx + Math.cos(t) * r, y, cz + Math.sin(t) * r, Math.cos(t), up, Math.sin(t), g); } };
+  // the podium, in courses, between a base and a cornice
+  for (const [y, o] of [[0, 0.05], [0.045, 0.05], [0.06, 0.012], [0.115, 0], [0.17, 0], [0.225, 0], [0.24, 0.02], [0.262, 0.045], [H0, 0.045]]) rect(W + o, -L - o, L + o, y, flow(0.24 + 0.3 * y), 0.006);
+  k.box(-W, W, 0.06, 0.24, -L, L, flow(0.3), 'xXzZ', null, 0.2);
+  // the stairs in front, between two low walls
+  const N = 11, SZ = 0.5;
+  for (let s = 0; s < N; s++) { const y = H0 - (H0 * s) / N, z = L + 0.045 + (SZ * s) / N; line([-W + 0.13, y, z], [W - 0.13, y, z], [0, 0.5, 1], flow(0.26 + 0.3 * y), 0.003, 0.0055); }
+  for (const s of [-1, 1]) for (const x of [W + 0.02, W - 0.11]) { for (const [y0, y1, z0, z1] of [[H0, H0, L, L + 0.24], [H0, 0.15, L + 0.24, L + 0.24], [0.15, 0.15, L + 0.24, L + 0.045 + SZ], [0.15, 0, L + 0.045 + SZ, L + 0.045 + SZ]]) line([s * x, y0, z0], [s * x, y1, z1], [s, 0.3, 0.3], flow(0.3), 0.003, 0.0055); }
+  for (const s of [-1, 1]) for (const [y, z] of [[H0, L + 0.24], [0.15, L + 0.24], [0.15, L + 0.045 + SZ], [0, L + 0.045 + SZ]]) line([s * (W - 0.11), y, z], [s * (W + 0.02), y, z], [0, 0.3, 1], flow(0.3), 0.003, 0.0055);
+  // the columns: six across the front, eleven down each side, the front three rows free
+  const X = (i) => -W + IN + ((2 * W - 2 * IN) * i) / 5, cols = [];
+  for (let i = 0; i < 6; i++) { cols.push([X(i), L - IN, 1]); cols.push([X(i), -L + IN, 0]); }
+  for (let r = 1; r < 10; r++) for (const i of [0, 5]) cols.push([X(i), L - IN - r * DZ, r < 3 ? 1 : 0]);
+  const y0 = H0 + 0.035, yb = Y1 - 0.125, R = (y) => 0.047 * (1 - 0.13 * ((y - y0) / (yb - y0)) ** 1.6);
+  for (const [cx, cz, free] of cols) {
+    const fl = free ? 14 : 10, c0 = 0.36 + 0.03 * rnd();
+    for (let f = 0; f < fl; f++) { const t = ((f + 0.5) / fl) * TAU; for (let q = 0; q < (free ? 92 : 58); q++) { const y = y0 + rnd() * (yb - y0), r = R(y); add(cx + Math.cos(t) * r, y, cz + Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), flow(c0 + 0.4 * ((y - y0) / (yb - y0)))); } }
+    for (const [y, r, n] of [[H0 + 0.004, 0.066, 60], [H0 + 0.02, 0.058, 50], [y0, 0.055, 50], [yb, 0.044, 46]]) ring(cx, cz, r, y, n, flow(c0));
+    // the capital: two rows of leaves, scrolls at the corners, a slab
+    for (const [n, h, r1, off] of [[8, 0.045, 0.056, 0], [8, 0.078, 0.064, 0.5]]) for (let l = 0; l < n; l++) { const t0 = ((l + off) / n) * TAU; for (let q = 0; q < 16; q++) { const u = q / 15, a = t0 + (u - 0.5) * 0.62, v = 1 - Math.abs(2 * u - 1) ** 2.2, rr = 0.043 + (r1 - 0.043) * v * v; add(cx + Math.cos(a) * rr, yb + 0.004 + h * v, cz + Math.sin(a) * rr, Math.cos(a), 0.3, Math.sin(a), flow(0.8)); } }
+    for (const y of [Y1 - 0.022, Y1]) for (const s of [-1, 1]) { line([cx - 0.07, y, cz + s * 0.07], [cx + 0.07, y, cz + s * 0.07], [0, 0.2, s], flow(0.84), 0.003, 0.006); line([cx + s * 0.07, y, cz - 0.07], [cx + s * 0.07, y, cz + 0.07], [s, 0.2, 0], flow(0.84), 0.003, 0.006); }
   }
-  const cols = [];
-  for (let i = 0; i < 6; i++) { const x = -0.85 + i * 0.34; cols.push([x, -1.78], [x, 1.78]); }
-  for (let i = 1; i < 10; i++) { const z = -1.78 + i * 0.356; cols.push([-0.85, z], [0.85, z]); }
-  for (const [x, z] of cols) {
-    k.column(x, z, 0.075, -0.6, top, -1, 20);
-    k.box(x - 0.12, x + 0.12, top, top + 0.05, z - 0.12, z + 0.12, -1, 'xXzZY');
+  // the room behind the porch, with its tall door
+  const wx = W - IN;
+  for (let y = H0 + 0.09; y < Y1 - 0.02; y += 0.09) { for (const s of [-1, 1]) line([s * wx, y, -L + IN], [s * wx, y, zw], [s, 0, 0], -1, 0.003, 0.02); line([-wx, y, -L + IN], [wx, y, -L + IN], [0, 0, -1], -1, 0.003, 0.022); for (const s of [-1, 1]) line([s * wx, y, zw], [s * 0.2, y, zw], [0, 0, 1], -1, 0.003, 0.016); }
+  for (const s of [-1, 1]) { line([s * wx, H0, zw], [s * wx, Y1, zw], [s, 0, 1], -1, 0.003, 0.006); for (const x of [0.17, 0.2]) line([s * x, H0, zw + 0.005], [s * x, Y1 - 0.18, zw + 0.005], [0, 0, 1], -1, 0.003, 0.006); }
+  for (const y of [Y1 - 0.18, Y1 - 0.15]) line([-0.2, y, zw + 0.005], [0.2, y, zw + 0.005], [0, 0, 1], -1, 0.003, 0.006);
+  k.pane(-0.17, 0.17, H0, Y1 - 0.18, zw, () => true, 0);
+  // the entablature: bands, a carved frieze, teeth and a cornice
+  const EH = 0.21;
+  for (const [y, o] of [[Y1, 0], [Y1 + 0.03, 0.005], [Y1 + 0.062, 0.01], [Y1 + 0.075, 0.022], [Y1 + 0.145, 0.008], [Y1 + 0.17, 0.04], [Y1 + 0.19, 0.075], [Y1 + EH, 0.085]]) rect(W + o, -L - o, L + o, y, -1, 0.0058, 0.1);
+  k.box(-W, W, Y1, Y1 + EH, -L, L, -1, 'xXzZ', null, 0.34);
+  for (let i = 0; i < 40; i++) { const x = -W + (2 * W * (i + 0.5)) / 40; line([x, Y1 + 0.148, L + 0.03], [x, Y1 + 0.168, L + 0.03], [0, 0, 1], -1, 0.003, 0.006); }
+  for (let i = 0; i < 78; i++) { const z = -L + (2 * L * (i + 0.5)) / 78; for (const s of [-1, 1]) line([s * (W + 0.03), Y1 + 0.148, z], [s * (W + 0.03), Y1 + 0.168, z], [s, 0, 0], -1, 0.003, 0.007); }
+  // the running leaf on the frieze, drawn as a wave
+  for (const s of [-1, 1]) for (let q = 0; q < 1700; q++) { const z = (rnd() * 2 - 1) * L, a = z * 26; add(s * (W + 0.012), Y1 + 0.11 + Math.sin(a) * 0.022, z, s, 0, 0, -1); }
+  // the pediments and the roof, its tiles in rows
+  const YR = Y1 + EH, PH = 0.3, wr = W + 0.085, rl = Math.hypot(wr, PH);
+  for (const s of [-1, 1]) {
+    const z = s * (L + 0.085);
+    for (const [e, st] of [[0, 0.0045], [0.035, 0.006]]) { for (const f of [-1, 1]) line([f * (wr - e * 3), YR + e * 0.55, z], [0, YR + PH - e * 1.15, z], [0, 0.2, s], -1, 0.003, st); line([-wr + e * 3, YR + e * 0.55, z], [wr - e * 3, YR + e * 0.55, z], [0, 0.2, s], -1, 0.003, st); }
+    k.tri([-wr, YR, s * L], [wr, YR, s * L], [0, YR + PH, s * L], [0, 0, s], -1);
+    for (let i = 0; i <= 26; i++) { const zz = -L - 0.085 + ((2 * L + 0.17) * i) / 26; line([s * wr, YR, zz], [0, YR + PH, zz], [(s * PH) / rl, wr / rl, 0], -1, 0.003, 0.014); }
+    line([s * wr, YR, -L - 0.085], [s * wr, YR, L + 0.085], [s, 0.4, 0], -1, 0.003, 0.0055);
   }
-  k.box(-0.98, 0.98, top + 0.05, top + 0.3, -1.9, 1.9, -1, 'xXzZ');
-  k.box(-0.98, 0.98, top + 0.05, top + 0.3, -1.9, 1.9, -1, 'y', null, 0.2);
-  k.box(-0.55, 0.55, -0.6, top, -1.3, 1.3, -1, 'xXzZ', null, 0.4);
-  const rl = Math.hypot(0.98, 0.32);
-  for (const sx of [-1, 1]) k.plane([sx * 0.98, top + 0.3, -1.9], [-sx * 0.98, 0.32, 0], [0, 0, 3.8], [(sx * 0.32) / rl, 0.98 / rl, 0], -1, 0.3);
-  for (const z of [-1.9, 1.9]) k.tri([-0.98, top + 0.3, z], [0.98, top + 0.3, z], [0, top + 0.62, z], [0, 0, Math.sign(z)], -1);
+  line([0, YR + PH, -L - 0.085], [0, YR + PH, L + 0.085], [0, 1, 0], -1, 0.003, 0.005);
+  gpuBase(k, { cx: 1.24, cz: 1.98, oz: 0.16, h: 0.13, px: 13, pz: 21, fanX: 0.8, fanZ: 0.55, end: 0.24, u: 1.2,
+    foot: (side) => (side === 'Z' ? L + 0.42 : side === 'z' ? L + 0.24 : W + 0.09) });
   return k.done(1);
 }
 
-// Palladio's Villa Rotonda: a cube under a low dome with a temple portico on each of
-// its four sides (groups 0..3: south, east, north, west).
-function rotondaPoints() {
-  const k = archKit(1570, 1900);
-  k.box(-1.35, 1.35, -0.95, -0.72, -1.35, 1.35, -1, 'xXzZY', null, 0.35);
-  const windows = (f, x, y, z) => {
-    const a = f === 'x' || f === 'X' ? z : x;
-    return y > -0.42 && y < -0.02 && (Math.abs(a - 0.68) < 0.1 || Math.abs(a + 0.68) < 0.1);
-  };
-  k.box(-1, 1, -0.72, 0.38, -1, 1, -1, 'xXzZ', windows, 0.55);
-  k.box(-1.06, 1.06, 0.38, 0.46, -1.06, 1.06, -1, 'xXzZ');
-  k.box(-1.06, 1.06, 0.38, 0.46, -1.06, 1.06, -1, 'Y', null, 0.25);
-  for (let i = 0; i < 900; i++) {
-    const t = k.rnd() * Math.PI * 2;
-    k.add(Math.cos(t) * 0.64, 0.46 + k.rnd() * 0.2, Math.sin(t) * 0.64, Math.cos(t), 0, Math.sin(t), -1);
+// Three tests: the three columns that still stand in the Roman Forum, on a GPU. Each column
+// is a test (groups 0..2), and together they carry the entablature (group 3): it lights
+// only when all three pass.
+function columnsPoints() {
+  const k = chipKit(484), { rnd, add, line, flow, circ } = k;
+  const S = 0.52, X = [-S, 0, S], y0 = 0.3, y1 = 1.92, R = 0.105, FL = 20;
+  const ring = (cx, r, y, g, n, up = 0.3) => { for (let q = 0; q < n; q++) { const t = ((q + rnd()) / n) * Math.PI * 2; add(cx + Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), up, Math.sin(t), g); } };
+  // the podium they stand on, in courses of cut stone; the light comes up through it
+  const PX = S + 0.24, PZ = 0.25;
+  for (const [ya, yb, o] of [[0, 0.055, 0.045], [0.055, 0.245, 0], [0.245, 0.3, 0.04]]) {
+    for (const s of [-1, 1]) for (const y of [ya, yb]) {
+      line([-PX - o, y, s * (PZ + o)], [PX + o, y, s * (PZ + o)], [0, 0.4, s], flow(0.3 + 0.1 * y), 0.004, 0.0075);
+      line([s * (PX + o), y, -PZ - o], [s * (PX + o), y, PZ + o], [s, 0.4, 0], flow(0.3 + 0.1 * y), 0.004, 0.0075);
+    }
+    k.box(-PX - o, PX + o, ya, yb, -PZ - o, PZ + o, flow(0.32), 'xXzZ', null, 0.24);
   }
-  k.dome(0, 0.66, 0, 0.66, 0.55, -1);
-  k.dome(0, 0.66, 0, 0.665, 0.55, -1);
-  k.column(0, 0, 0.1, 1.02, 1.16, -1, 8);
-  const sides = [[0, 1], [1, 0], [0, -1], [-1, 0]];
-  sides.forEach(([dx, dz], g) => {
-    // local frame: d = outward, a = along the facade
-    const ax = -dz, az = dx;
-    const P = (a, d, y) => [a * ax + d * dx, y, a * az + d * dz];
-    for (let i = 0; i < 6; i++) {
-      const [x, , z] = P(-0.62 + i * 0.248, 1.5, 0);
-      k.column(x, z, 0.055, -0.72, 0.26, g, 20);
+  line([-PX, 0.15, PZ], [PX, 0.15, PZ], [0, 0, 1], flow(0.33), 0.004, 0.011);
+  for (let i = 0; i < 11; i++) { const x = -PX + (2 * PX * (i + 0.5)) / 11, r = i % 2; line([x, r ? 0.055 : 0.15, PZ], [x, r ? 0.15 : 0.245, PZ], [0, 0, 1], flow(0.33), 0.004, 0.011); }
+  X.forEach((cx, i) => {
+    // the base: a square plinth and two round mouldings
+    k.box(cx - 0.15, cx + 0.15, y0, y0 + 0.035, -0.15, 0.15, i, 'xXzZ', null, 1.2);
+    for (const s of [-1, 1]) { line([cx - 0.15, y0 + 0.035, s * 0.15], [cx + 0.15, y0 + 0.035, s * 0.15], [0, 0.4, s], i, 0.003, 0.006); line([cx + s * 0.15, y0 + 0.035, -0.15], [cx + s * 0.15, y0 + 0.035, 0.15], [s, 0.4, 0], i, 0.003, 0.006); }
+    ring(cx, 0.135, y0 + 0.055, i, 150); ring(cx, 0.118, y0 + 0.078, i, 130); ring(cx, 0.13, y0 + 0.098, i, 140);
+    // the shaft: its flutes, a little thinner at the top, cut in four drums
+    const ya = y0 + 0.11, yb = y1 - 0.24, r = (y) => R * (1 - 0.13 * ((y - ya) / (yb - ya)) ** 1.6);
+    for (let f = 0; f < FL; f++) {
+      const t = ((f + 0.5) / FL) * Math.PI * 2;
+      for (let q = 0; q < 210; q++) { const y = ya + ((q + rnd()) / 210) * (yb - ya), rr = r(y); add(cx + Math.cos(t) * rr, y, Math.sin(t) * rr, Math.cos(t), 0, Math.sin(t), i); }
     }
-    for (let i = 0; i < 260; i++) {
-      const a = (k.rnd() - 0.5) * 0.36, y = -0.72 + k.rnd() * 0.6, [x, , z] = P(a, 1.005, 0);
-      k.add(x, y, z, dx, 0, dz, 10 + g);
+    for (const c of [0, 0.25, 0.5, 0.75, 1]) { const y = ya + (yb - ya) * c; ring(cx, r(y) + 0.004, y, i, 90); }
+    // the capital: two rows of acanthus leaves, four corner scrolls, a slab with hollow sides
+    const yc = yb + 0.01, hc = 0.19;
+    for (const [n, h, r0, r1, off] of [[8, 0.085, 0.094, 0.125, 0], [8, 0.135, 0.094, 0.14, 0.5]]) for (let l = 0; l < n; l++) {
+      const t0 = ((l + off) / n) * Math.PI * 2, w = 0.3;
+      for (let q = 0; q < 60; q++) {
+        const u = q / 59, a = t0 + (u - 0.5) * w * 2 * Math.sqrt(Math.max(0, 1 - Math.abs(2 * u - 1) * 0.35)), y = h * (1 - Math.abs(2 * u - 1) ** 2.2), rr = r0 + (r1 - r0) * (y / h) ** 2;
+        add(cx + Math.cos(a) * rr, yc + y, Math.sin(a) * rr, Math.cos(a), 0.3, Math.sin(a), i);
+      }
+      for (let q = 0; q < 14; q++) { const y = h * rnd(), rr = r0 + (r1 - r0) * (y / h) ** 2; add(cx + Math.cos(t0) * rr, yc + y, Math.sin(t0) * rr, Math.cos(t0), 0.2, Math.sin(t0), i); }
     }
-    const lo = P(-0.74, 1.0, 0), hi = P(0.74, 1.6, 0);
-    k.box(Math.min(lo[0], hi[0]), Math.max(lo[0], hi[0]), 0.26, 0.36, Math.min(lo[2], hi[2]), Math.max(lo[2], hi[2]), g, 'xXzZy');
-    k.tri(P(-0.74, 1.6, 0.36), P(0.74, 1.6, 0.36), P(0, 1.6, 0.66), [dx, 0, dz], g);
-    for (let s = 0; s < 6; s++) {
-      const d0 = 1.62 + s * 0.11, y = -0.75 - s * 0.035;
-      const a = P(-0.56, d0, 0), b = P(0.56, d0 + 0.11, 0);
-      k.box(Math.min(a[0], b[0]), Math.max(a[0], b[0]), y - 0.035, y, Math.min(a[2], b[2]), Math.max(a[2], b[2]), g, 'Y', null, 0.5);
+    for (let e = 0; e < 4; e++) {
+      const a = Math.PI / 4 + (e * Math.PI) / 2, ca = Math.cos(a), sa = Math.sin(a);
+      for (let q = 0; q < 46; q++) { const th = (q / 46) * Math.PI * 3.4, rr = 0.03 * (1 - q / 62); add(cx + ca * (0.148 + Math.cos(th) * rr), yc + 0.147 + Math.sin(th) * rr, sa * (0.148 + Math.cos(th) * rr), ca, 0.2, sa, i); }
+      const b = [cx + ca * 0.19, sa * 0.19], a2 = a + Math.PI / 2, d = [cx + Math.cos(a2) * 0.19, Math.sin(a2) * 0.19];
+      for (const y of [yc + hc - 0.012, yc + hc + 0.018]) for (let q = 0; q < 40; q++) {
+        const t = (q + rnd()) / 40, m = 1 - 0.34 * Math.sin(t * Math.PI), x = b[0] + (d[0] - b[0]) * t, z = b[1] + (d[1] - b[1]) * t;
+        add(cx + (x - cx) * m, y, z * m, x - cx, 0.3, z, i);
+      }
     }
   });
-  return k.done(1);
+  // the entablature: three bands, a frieze, dentils and a deep cornice
+  const E0 = y1 - 0.03, EX = S + 0.2, EZ = 0.13;
+  const band = (y, o, st = 0.0058) => { for (const s of [-1, 1]) { line([-EX - o, y, s * (EZ + o)], [EX + o, y, s * (EZ + o)], [0, 0.1, s], 3, 0.003, st); line([s * (EX + o), y, -EZ - o], [s * (EX + o), y, EZ + o], [s, 0.1, 0], 3, 0.003, st); } };
+  for (const [y, o] of [[E0, 0], [E0 + 0.05, 0.006], [E0 + 0.105, 0.012], [E0 + 0.165, 0.03], [E0 + 0.3, 0.012], [E0 + 0.35, 0.05], [E0 + 0.385, 0.1], [E0 + 0.42, 0.115]]) band(y, o);
+  k.box(-EX, EX, E0, E0 + 0.35, -EZ, EZ, 3, 'xXzZ', null, 0.26);
+  for (let i = 0; i < 27; i++) { const x = -EX + (2 * EX * (i + 0.5)) / 27; for (const s of [-1, 1]) for (const e of [-0.013, 0.013]) line([x + e, E0 + 0.31, s * (EZ + 0.03)], [x + e, E0 + 0.345, s * (EZ + 0.03)], [0, 0, s], 3, 0.002, 0.006); }
+  gpuBase(k, { cx: 1.16, cz: 0.82, px: 12, pz: 9, fanX: 0.5, fanZ: 0.62, foot: (side) => (side === 'X' || side === 'x' ? PX + 0.05 : PZ + 0.05) });
+  const g = k.done(1);
+  // where the labels go: on the podium under each column, and over the beam
+  return { ...g, feet: X.map((x) => g.place([x, 0.15, PZ + 0.05])), crown: g.place([0, E0 + 0.5, 0]) };
 }
+const threeColumns = once(columnsPoints);
 
-// A serliana, the Palladian window: a tall central arch between two lower openings,
-// on paired columns (groups 0, 1, 2: left, centre, right).
-function serlianaPoints() {
-  const k = archKit(1537, 5200);
-  const R = 0.42, imp = 0.12;
-  const hole = (f, x, y) => {
-    if (f !== 'z' && f !== 'Z') return false;
-    if (Math.abs(x) < R && (y < imp || Math.hypot(x, y - imp) < R)) return true;
-    return Math.abs(x) > 0.56 && Math.abs(x) < 1.02 && y < 0.02;
-  };
-  k.box(-1.42, 1.42, -1, 0.95, 0, 0.14, -1, 'zZxXY', hole, 0.5);
-  k.arch(0, imp, R, R + 0.09, 0.14, 0.22, 1);
-  for (const side of [-1, 1]) {
-    const g = side < 0 ? 0 : 2;
-    for (const x of [0.49, 0.95]) k.column(side * x, 0.24, 0.045, -1, 0.02, g, 16);
-    k.box(Math.min(side * 0.44, side * 1.02), Math.max(side * 0.44, side * 1.02), 0.02, imp, 0.14, 0.3, g, 'zZY');
-    k.box(Math.min(side * 0.56, side * 1.02), Math.max(side * 0.56, side * 1.02), -1, -0.97, 0, 0.3, g, 'Y');
-  }
-  k.box(-R, R, -1, -0.97, 0, 0.3, 1, 'Y');
-  k.pane(-R, R, -1, imp + R, 0.07, (x, y) => y < imp || Math.hypot(x, y - imp) < R, 1);
-  k.pane(-1.02, -0.56, -1, 0.02, 0.07, () => true, 0);
-  k.pane(0.56, 1.02, -1, 0.02, 0.07, () => true, 2);
-  k.box(-1.5, 1.5, 0.95, 1.03, -0.02, 0.2, -1, 'zZY');
-  return k.done(1);
-}
 
-// A trifora: three round-headed lights on slender columns inside a frame
-// (groups 0, 1, 2: left, centre, right light).
-function triforaPoints() {
-  const k = archKit(1340, 5600);
-  const r = 0.25, spring = 0.3, xs = [-0.6, 0, 0.6];
-  const hole = (f, x, y) => {
-    if (f !== 'z' && f !== 'Z') return false;
-    return xs.some((c) => Math.abs(x - c) < r && y > -0.72 && (y < spring || Math.hypot(x - c, y - spring) < r));
-  };
-  k.box(-1.08, 1.08, -1, 1, 0, 0.12, -1, 'zZxXY', hole, 0.5);
-  xs.forEach((c, g) => {
-    k.arch(c, spring, r, r + 0.06, 0.12, 0.18, g);
-    k.box(c - r, c + r, -0.75, -0.72, 0, 0.22, g, 'Y');
-    k.pane(c - r, c + r, -0.72, spring + r, 0.06, (x, y) => y < spring || Math.hypot(x - c, y - spring) < r, g);
-  });
-  for (const x of [-0.3, 0.3]) {
-    k.column(x, 0.15, 0.03, -0.72, spring - 0.04, -1, 12);
-    k.box(x - 0.06, x + 0.06, spring - 0.04, spring, 0.09, 0.21, -1, 'zZY');
-  }
-  k.box(-1.0, 1.0, -0.8, -0.75, -0.02, 0.24, -1, 'zZY', null, 0.5);
-  return k.done(1);
-}
+
 
 // The rules as tablets on a wall, the way Rome posted its laws: each version of the
 // method or of the sovereignty rule is a new tabula ansata (a tablet with a dovetail
-// handle on each side) with its name cut into it. Old tablets stay up beside the new
-// ones, and two blank outlines wait for the versions to come. stones: [{title, sub,
+// handle on each side) with its name cut into it, and pins on its edges like a chip. Old
+// tablets stay up beside the new ones, and a blank outline waits for the version to come. stones: [{title, sub,
 // motto, lit} or {ghost: true}]. Groups 0..7 are the tablets (a lit one is in force),
 // 10.. the glass of those to come; the letters are circuits a light reads (group 20).
 function stelaePoints(stones) {
   const k = archKit(1815, 2600);
   const { rnd, add } = k;
   const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
-  const W = 0.3, Y0 = 0.1, Y1 = 0.98, GAP = 1.0, n = stones.length, YM = (Y0 + Y1) / 2;
+  const W = 0.3, Y0 = 0.1, Y1 = 0.98, GAP = 0.92, n = stones.length, YM = (Y0 + Y1) / 2;
   // the letters of a tablet, drawn on a hidden canvas and read back as points in 0..1
   const letters = (s) => {
     if (typeof document === 'undefined') return [];
@@ -1389,14 +1493,14 @@ function stelaePoints(stones) {
     g.font = "600 52px Cinzel, Georgia, serif";
     g.fillText(s.title, cw / 2, 64, cw - 30);
     g.fillRect(cw * 0.3, 108, cw * 0.4, 3);
-    g.font = "500 27px Cinzel, Georgia, serif";
+    g.font = "600 30px Cinzel, Georgia, serif";
     g.fillText(s.sub.toUpperCase(), cw / 2, 150, cw - 30);
     const words = s.motto.toUpperCase().split(' '), lines = [];
     let ln = '';
     for (const w of words) { if ((ln + ' ' + w).trim().length > 14 && ln) { lines.push(ln); ln = w; } else ln = (ln + ' ' + w).trim(); }
     if (ln) lines.push(ln);
-    g.font = "500 30px Cinzel, Georgia, serif";
-    lines.forEach((l, i) => g.fillText(l, cw / 2, 232 + i * 50, cw - 30));
+    g.font = "600 35px Cinzel, Georgia, serif";
+    lines.forEach((l, i) => g.fillText(l, cw / 2, 236 + i * 56, cw - 20));
     const px = g.getImageData(0, 0, cw, ch).data, out = [];
     for (let y = 0; y < ch; y += 2) for (let x = 0; x < cw; x += 2) if (px[(y * cw + x) * 4 + 3] > 110) out.push([x / cw, y / ch]);
     return out;
@@ -1421,6 +1525,11 @@ function stelaePoints(stones) {
     // the outline of a tabula ansata: the tablet, and a dovetail handle on each side
     const shape = [[cx - W, Y0], [cx + W, Y0], [cx + W, YM - 0.17], [cx + W + 0.11, YM - 0.07], [cx + W + 0.11, YM + 0.07], [cx + W, YM + 0.17], [cx + W, Y1], [cx - W, Y1], [cx - W, YM + 0.17], [cx - W - 0.11, YM + 0.07], [cx - W - 0.11, YM - 0.07], [cx - W, YM - 0.17]];
     for (let j = 0; j < shape.length; j++) edge(shape[j], shape[(j + 1) % shape.length], Z + 0.004, g, !!s.ghost);
+    // the pins, above and below, bent towards the reader
+    for (let q = 0; q < 9; q++) for (const [ye, d] of [[Y1, 1], [Y0, -1]]) for (const w of [-0.007, 0.007]) {
+      const x = cx - W + 0.05 + ((2 * W - 0.1) * q) / 8 + w, pts = [[ye, Z * 0.6], [ye + d * 0.028, Z * 0.6], [ye + d * 0.04, Z + 0.03], [ye + d * 0.075, Z + 0.03]];
+      for (let j = 0; j < 3; j++) for (let m = 0; m < 9; m++) { const t = (m + rnd()) / 9; if (!s.ghost || m % 3 === 0) add(x, pts[j][0] + (pts[j + 1][0] - pts[j][0]) * t, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * t, 0, 0.3 * d, 1, s.ghost ? -1 : circ(d > 0 ? 0.01 : 0.97)); }
+    }
     if (s.ghost) {
       // a tablet to come: glass, dark until it is lit
       k.box(cx - W, cx + W, Y0, Y1, Z - 0.002, Z, 10 + i, 'Z', null, 0.6);
@@ -1446,135 +1555,11 @@ function stelaePoints(stones) {
     const cx = (i - (n - 1) / 2) * GAP, c = out.place([cx, YM, 0]), e = out.place([cx + W + 0.11, Y1, 0]);
     return { x: c[0], y: c[1], hw: e[0] - c[0], hh: e[1] - c[1] };
   });
+  out.half = (out.place([0, 1.2, 0])[1] - out.place([0, -0.14, 0])[1]) / 2;
   return out;
 }
 
-// Étienne-Louis Boullée's Royal Library (1785): a long nave under a coffered barrel
-// vault lit from a slit at its crown, lined on both sides by terraces of books with a
-// colonnade along the top, closed by a great arch. Groups 0..5 are six books on the
-// right-hand shelf, one per sealed fixing (the oldest farthest away); group 6 is the
-// light in the far arch.
-function libraryPoints() {
-  const k = archKit(1785, 1150);
-  const L0 = -6, L1 = 1, Wn = 1, tierH = 0.32, tierD = 0.26, tiers = 4;
-  k.box(-Wn, Wn, -0.01, 0, L0, L1, -1, 'Y', null, 0.15);
-  for (const side of [-1, 1]) {
-    for (let t = 0; t < tiers; t++) {
-      // the face of a tier is a wall of books: points gather on three shelf boards
-      const x = side * (Wn + t * tierD), y0 = t * tierH, n = Math.round((L1 - L0) * tierH * 1150 * 1.3);
-      for (let i = 0; i < n; i++) {
-        let y = y0 + k.rnd() * tierH;
-        if (k.rnd() < 0.3) y = y0 + Math.round(((y - y0) / tierH) * 3) * (tierH / 3);
-        k.add(x, y, L0 + k.rnd() * (L1 - L0), -side, 0, 0, -1);
-      }
-      const xa = side * (Wn + t * tierD), xb = side * (Wn + (t + 1) * tierD);
-      k.box(Math.min(xa, xb), Math.max(xa, xb), y0 + tierH, y0 + tierH + 0.004, L0, L1, -1, 'Y', null, 0.4);
-    }
-    const xc = side * (Wn + tiers * tierD + 0.04), yb = tiers * tierH;
-    for (let z = L0 + 0.2; z <= L1; z += 0.44) k.column(xc, z, 0.034, yb, yb + 0.86, -1, 12);
-    k.box(Math.min(xc - 0.07, xc + 0.07), Math.max(xc - 0.07, xc + 0.07), yb + 0.86, yb + 0.95, L0, L1, -1, 'xXy', null, 0.7);
-  }
-  // the barrel vault: coffers drawn by their ribs, open along the crown
-  const R = Wn + tiers * tierD + 0.04, cy = tiers * tierH + 0.95;
-  const nV = Math.round(Math.PI * R * (L1 - L0) * 1150 * 0.7);
-  for (let i = 0; i < nV; i++) {
-    const a = k.rnd() * Math.PI, z = L0 + k.rnd() * (L1 - L0);
-    if (Math.abs(a - Math.PI / 2) < 0.08) continue;
-    const onRib = Math.abs(((a / (Math.PI / 16)) % 1) - 0.5) > 0.4 || Math.abs((((z - L0) / 0.44) % 1) - 0.5) > 0.4;
-    if (!onRib && k.rnd() < 0.8) continue;
-    k.add(Math.cos(a) * R, cy + Math.sin(a) * R, z, -Math.cos(a), -Math.sin(a), 0, -1);
-  }
-  // the end wall and its great arch, with light behind it
-  const ar = 0.95, ay = 1.25;
-  const inArch = (x, y) => Math.abs(x) < ar && (y < ay || Math.hypot(x, y - ay) < ar);
-  k.box(-R, R, 0, cy + R, L0 - 0.02, L0, -1, 'Z', (f, x, y) => inArch(x, y) || Math.hypot(x, y - cy) > R + 0.02 && y > cy, 0.5);
-  k.arch(0, ay, ar, ar + 0.1, L0 - 0.06, L0, -1);
-  for (const x of [-ar - 0.05, ar + 0.05]) k.box(x - 0.05, x + 0.05, 0, ay, L0 - 0.06, L0, -1, 'zZxX');
-  for (let i = 0; i < 9000; i++) {
-    const x = (k.rnd() * 2 - 1) * ar, y = k.rnd() * (ay + ar);
-    if (inArch(x, y)) k.add(x, y, L0 - 0.3, 0, 0, 1, 16);
-  }
-  // six books, one per fixing, on the second tier at the reader's right hand
-  for (let b = 0; b < 6; b++) {
-    const z = -3.6 + b * 0.72, x = Wn + tierD - 0.014;
-    for (let i = 0; i < 260; i++) k.add(x, tierH + 0.03 + k.rnd() * 0.26, z + k.rnd() * 0.32, -1, 0, 0, b);
-  }
-  return k.done(1);
-}
 
-// An armillary sphere, the astronomers' instrument of rings, holding a sky of
-// providers. stars: [{key, lon, lat, group}] with lon and lat in radians (0, 0 faces
-// the reader); group 0 is a bright star, 1 a pale one, 2 a dark one. Returns the points
-// and, in `stars`, where each star sits once the sphere is scaled into -1..1.
-function armillaryPoints(stars) {
-  const k = archKit(1543, 2200);
-  const ring = (r, n, tilt, yOff = 0, width = 0.016) => {
-    // a circle of radius r around the y axis at height yOff, tilted about the x axis
-    const ct = Math.cos(tilt), st = Math.sin(tilt);
-    for (let i = 0; i < n; i++) {
-      const a = k.rnd() * Math.PI * 2, w = (k.rnd() - 0.5) * width;
-      const x = Math.cos(a) * r, z = Math.sin(a) * r, y = yOff + w;
-      k.add(x, y * ct - z * st, y * st + z * ct, Math.cos(a), 0, Math.sin(a), -1);
-    }
-  };
-  const meridian = (r, n, turn) => {
-    // a vertical circle through the poles, turned about the y axis
-    for (let i = 0; i < n; i++) {
-      const a = k.rnd() * Math.PI * 2, w = (k.rnd() - 0.5) * 0.016;
-      const x = Math.cos(a) * r, y = Math.sin(a) * r;
-      k.add(x * Math.cos(turn) + w * Math.sin(turn), y, -x * Math.sin(turn) + w * Math.cos(turn), Math.cos(a), Math.sin(a), 0, -1);
-    }
-  };
-  const eps = (23.44 * Math.PI) / 180;
-  ring(1, 1600, 0);                                   // equator
-  ring(1, 1600, eps, 0.035); ring(1, 1600, eps, -0.035); // the zodiac band
-  for (let s = 0; s < 12; s++) {                      // its twelve signs
-    const a = (s / 12) * Math.PI * 2;
-    for (let i = 0; i < 40; i++) {
-      const y = (k.rnd() - 0.5) * 0.07, x = Math.cos(a), z = Math.sin(a);
-      k.add(x, y * Math.cos(eps) - z * Math.sin(eps), y * Math.sin(eps) + z * Math.cos(eps), x, 0, z, -1);
-    }
-  }
-  ring(Math.cos(eps), 900, 0, Math.sin(eps)); ring(Math.cos(eps), 900, 0, -Math.sin(eps));             // tropics
-  ring(Math.sin(eps), 500, 0, Math.cos(eps)); ring(Math.sin(eps), 500, 0, -Math.cos(eps));             // polar circles
-  meridian(1, 1500, 0); meridian(1, 1500, Math.PI / 2);                                                // colures
-  meridian(1.16, 1900, Math.PI / 4); ring(1.16, 1900, 0, 0, 0.03);                                       // the fixed meridian and horizon
-  k.column(0, 0, 0.012, -1.16, 1.16, -1, 6);                                                            // the axis
-  // the earth at the centre, and the stand
-  for (let i = 0; i < 700; i++) {
-    const u = k.rnd() * 2 - 1, t = k.rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-    k.add(Math.cos(t) * r * 0.13, u * 0.13, Math.sin(t) * r * 0.13, Math.cos(t) * r, u, Math.sin(t) * r, -1);
-  }
-  k.column(0, 0, 0.05, -1.62, -1.16, -1, 10);
-  for (let s = 0; s < 3; s++) {
-    const r = 0.36 - s * 0.08, y = -1.62 + s * 0.035;
-    for (let i = 0; i < 520 - s * 120; i++) { const t = k.rnd() * Math.PI * 2, q = Math.sqrt(k.rnd()) * r; k.add(Math.cos(t) * q, y, Math.sin(t) * q, 0, 1, 0, -1); }
-  }
-  // the stars
-  const R = 0.9, centres = [];
-  for (const st of stars) {
-    const c = [Math.cos(st.lat) * Math.sin(st.lon) * R, Math.sin(st.lat) * R, Math.cos(st.lat) * Math.cos(st.lon) * R];
-    if (st.group === 2) {
-      // a star without a public price is an empty ring, facing out of the sphere
-      const nx = c[0] / R, ny = c[1] / R, nz = c[2] / R, ux = -nz, uz = nx, ul = Math.hypot(ux, uz) || 1;
-      const a1 = [ux / ul, 0, uz / ul], a2 = [ny * a1[2], nz * a1[0] - nx * a1[2], -ny * a1[0]];
-      for (let i = 0; i < 90; i++) {
-        const t = k.rnd() * Math.PI * 2, q = 0.03;
-        k.add(c[0] + (a1[0] * Math.cos(t) + a2[0] * Math.sin(t)) * q, c[1] + (a1[1] * Math.cos(t) + a2[1] * Math.sin(t)) * q, c[2] + (a1[2] * Math.cos(t) + a2[2] * Math.sin(t)) * q, nx, ny, nz, 2);
-      }
-    } else {
-      const n = st.group === 0 ? 150 : 80, rad = st.group === 0 ? 0.032 : 0.022;
-      for (let i = 0; i < n; i++) {
-        const u = k.rnd() * 2 - 1, t = k.rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), q = rad * Math.cbrt(k.rnd());
-        k.add(c[0] + Math.cos(t) * r * q, c[1] + u * q, c[2] + Math.sin(t) * r * q, 0, 0, 1, st.group);
-      }
-    }
-    centres.push({ key: st.key, at: c });
-  }
-  const out = k.done(1);
-  out.stars = centres.map((c) => ({ key: c.key, at: out.place(c.at) }));
-  return out;
-}
 
 const TESTS = [
   { n: 'I', title: 'Legal seat', text: 'The provider’s registered office is in the EU or Switzerland.' },
@@ -1649,14 +1634,14 @@ function exampleSteps() {
 }
 
 // The tablets: the sovereignty rule and each method version, oldest first; the newest of
-// each is in force. Two blank outlines wait for the versions to come.
-function stoneList() {
+// each is in force. A blank outline waits for the version to come. small: only those in force.
+function stoneList(small) {
   const vs = (D.versions || []).slice().sort((a, b) => (a.from < b.from ? -1 : 1));
   const cur = vs.length ? vs[vs.length - 1].id : null;
   const motto = { 'sovereignty/1': 'Seat, control, foreign reach', 'index/1': 'Sovereign providers only', 'index/2': 'Also those admitted by a recorded decision' };
   const list = [{ id: 'sovereignty/1', from: '2026-09-23', lit: true }].concat(vs.map((v) => ({ id: v.id, from: v.from, lit: v.id === cur })));
   return list.map((v) => ({ id: v.id, title: v.id.toUpperCase(), sub: 'From ' + day(v.from), motto: motto[v.id] || '', lit: v.lit }))
-    .concat([{ ghost: true }, { ghost: true }]);
+    .filter((v) => !small || v.lit).concat([{ ghost: true }]);
 }
 
 // Today's seal in Bitcoin (OpenTimestamps, see Methodology): in a block, waiting for one, or not made yet.
@@ -1673,13 +1658,10 @@ function btcProof() {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, step: 0, pick: 'scaleway', triAspect: 1.2, stoneHover: null };
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.state = { w: startWidth(), menu: false, step: 0, pick: 'scaleway', stoneHover: null };
     this.setRoot = rootRef(this);
     this.examples = exampleSteps();
-  }
-
-  componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   componentDidUpdate() {
@@ -1698,7 +1680,9 @@ class Component extends DCLogic {
     if (el === this.templeEl) return;
     if (this.temple) this.temple.stop();
     this.templeEl = el;
-    this.temple = el ? mountSculpture(el, { generate: templePoints, base: true, yaw: 0.62, pitch: 0.12, zoom: 1.22, size: 2.3, spin: 0.07, repel: 0, light: [0.75, 0.42, 0.52], calm: this.calm() }) : null;
+    this.temple = el ? mountStage(el, { generate: templePoints, sway: 0.14, parallax: 0.1, repel: 0.2, light: [0.5, 0.5, 0.7], calm: this.calm() },
+      (a, w) => ({ yaw: 0.62, pitch: 0.16, zoom: Math.min(1.1, 1.02 * a), size: w < 600 ? 1.4 : 2.1, alpha: w < 600 ? 0.45 : 0.72 }), () => null, null) : null;
+    if (this.temple) this.temple.lightGroups([0.35], null); // the door
   };
 
   // The rules as tablets, between the fixing and its versions: those in force are lit.
@@ -1706,11 +1690,13 @@ class Component extends DCLogic {
     if (el === this.stonesEl) return;
     if (this.stones) this.stones.stop();
     this.stonesEl = el;
-    const list = stoneList();
-    // the band is wide on a desk and narrow on a phone: fit the wall to its width
+    // the band is wide on a desk and narrow on a phone, where only the rules in force hang
+    const list = stoneList(!!el && el.clientWidth < 640);
+    this.stoneIds = list;
+    const fit = (a) => { o.zoom = 1.236 * Math.min(0.86 / ((this.stoneGeo || {}).half || 0.4), 0.92 * a); };
     const o = {
-      generate: () => (this.stoneGeo = stelaePoints(list)), yaw: 0, pitch: 0.04, sway: 0.035, zoom: 3, size: 0.8, repel: 0.4, light: [0.5, 0.55, 0.67], calm: this.calm(),
-      onAspect: (a) => { o.zoom = Math.max(1.2, Math.min(3, 0.92 * a)); },
+      generate: () => { this.stoneGeo = stelaePoints(list); fit(el.clientWidth / Math.max(1, el.clientHeight)); return this.stoneGeo; }, yaw: 0, pitch: 0.04, sway: 0.04, parallax: 0.06, zoom: 3, size: 1.15, alpha: 0.8, repel: 0.4, light: [0.4, 0.5, 0.75], calm: this.calm(),
+      onAspect: fit,
       // the tablet under the pointer lights up, and the band says what it holds
       onPoint: (x, y) => {
         const tabs = (this.stoneGeo && this.stoneGeo.tabs) || [];
@@ -1723,25 +1709,27 @@ class Component extends DCLogic {
     if (this.stones) this.stones.lightGroups(list.map((x) => (x.lit ? 1 : 0)));
   };
 
-  // The trifora: each light is one test, lit when the chosen provider passes it.
+  // Three columns, one for each test: a column lights when the chosen provider passes it, and
+  // the beam they carry lights only when all three do.
   setTrifora = (el) => {
     if (el === this.triEl) return;
     if (this.tri) this.tri.stop();
     this.triEl = el;
     this.lastPick = null;
-    this.tri = el ? mountSculpture(el, {
-      generate: triforaPoints, yaw: 0.2, pitch: 0.04, zoom: 1.1, size: 2.3, sway: 0.18, repel: 0, light: [0.75, 0.42, 0.52], calm: this.calm(),
-      onAspect: (a) => { if (Math.abs(a - this.state.triAspect) > 0.005) this.setState({ triAspect: a }); },
-    }) : null;
+    this.tri = el ? mountStage(el, { generate: threeColumns, rise: true, sway: 0.1, parallax: 0.1, repel: 0.2, hiColor: '#3987E5', light: [0.5, 0.5, 0.7], calm: this.calm() },
+      (a, w) => ({ yaw: 0.42, pitch: 0.12, zoom: Math.min(0.92, 0.9 * a), size: w < 600 ? 1.5 : 2, alpha: w < 600 ? 0.6 : 0.78 }),
+      () => this.triPins, (h, i) => { const m = threeColumns(); return put(h, i < 3 ? m.feet[i] : m.crown); }) : null;
     this.syncTri();
   };
+
+  setTriPins = (el) => { this.triPins = el; };
 
   syncTri() {
     if (!this.tri || this.lastPick === this.state.pick) return;
     this.lastPick = this.state.pick;
     const c = (PROV[this.state.pick] || {}).crit || {};
     const v = TEST_KEYS.map((k) => VERDICT[c[k]] || VERDICT.unknown);
-    this.tri.lightGroups(v.map((x) => x[2]), v.map((x) => x[3]));
+    this.tri.lightGroups(v.map((x) => x[2]).concat(v.every((x) => x[2] === 1 && !x[3]) ? 1 : 0), v.map((x) => x[3]).concat(0));
   }
 
   renderVals() {
@@ -1754,7 +1742,7 @@ class Component extends DCLogic {
       heroCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
       templeH: phone ? '320px' : narrow ? '440px' : '560px',
       triCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 6fr) minmax(0, 5fr)',
-      triH: phone ? '300px' : narrow ? '420px' : '480px',
+      triH: phone ? '330px' : narrow ? '480px' : '540px', triNum: phone ? '20px' : '28px',
       bandH: phone ? '260px' : narrow ? '340px' : '420px',
       h1: phone ? '48px' : narrow ? '66px' : '88px',
       testCols: narrow ? '1fr' : 'repeat(3, minmax(0, 1fr))',
@@ -1793,7 +1781,7 @@ class Component extends DCLogic {
     const versions = vs.map((v, i) => ({ key: v.id, id: v.id, when: 'From ' + day(v.from), text: texts[v.id] || '', dot: i === 0 ? C.goldL : C.bg }))
       .concat([{ key: 'rule', id: 'sovereignty/1', when: 'From 23 Sep 2026', text: 'The three tests of seat, control and foreign reach.', dot: C.bg }]);
     // the tablet under the pointer, in words
-    const sl = stoneList(), sh = s.stoneHover != null ? sl[s.stoneHover] : null;
+    const sl = this.stoneIds || [], sh = (s.stoneHover != null && sl[s.stoneHover]) || null;
     const sv = sh && !sh.ghost ? versions.find((v) => v.id === sh.id) : null;
     const stone = {
       has: !!sh,
@@ -1824,8 +1812,6 @@ class Component extends DCLogic {
     // The three tests for the chosen provider.
     const pp = PROV[s.pick] || D.providers[0], crit = pp.crit || {};
     const facts = [place(pp.ent[2], pp.ent[1]) + ' · ' + pp.ent[0], (pp.ctl[0] || 'Not disclosed') + (pp.ctl[1] && CC[pp.ctl[1]] ? ' · ' + CC[pp.ctl[1]] : ''), pp.us ? 'Its US parent answers to the CLOUD Act.' : crit.no_extraterritorial === 'pass' ? 'No company in its chain answers to a foreign disclosure law.' : 'Not settled: the facts are under review.'];
-    const PT = (x, y) => sculptProject(x, y, s.triAspect || 1.2, 1.1);
-    const xs = [-0.6, 0, 0.6].map((x) => x / 1.08);
     const tri = {
       chips: TRY.filter((id) => PROV[id]).map((id) => ({
         key: id, label: PROV[id].n, pressed: s.pick === id ? 'true' : 'false',
@@ -1836,18 +1822,19 @@ class Component extends DCLogic {
         const v = VERDICT[crit[TEST_KEYS[i]]] || VERDICT.unknown;
         return { key: i, n: t.n, title: t.title, text: t.text, fact: facts[i], verdict: v[0], color: v[1] };
       }),
-      marks: xs.map((x, i) => {
-        const v = VERDICT[crit[TEST_KEYS[i]]] || VERDICT.unknown, q = PT(x, -0.28);
-        return { key: i, n: TESTS[i].n, left: q[0].toFixed(2) + '%', top: q[1].toFixed(2) + '%', color: v[2] === 1 ? C.ink : C.text2, shadow: v[2] === 1 ? '0 0 18px rgba(226,194,125,0.9)' : 'none', mark: v[4], markColor: v[1] };
+      marks: TESTS.map((t, i) => {
+        const v = VERDICT[crit[TEST_KEYS[i]]] || VERDICT.unknown;
+        return { key: i, n: t.n, color: v[2] === 1 && !v[3] ? '#FFFFFF' : v[1], mark: v[4] };
       }),
+      beam: ST[pp.st].label, beamColor: pp.st === 'sovereign' ? C.sovL : pp.st === 'non_sovereign' ? C.usL : C.muted,
       result: pp.n + ': ' + (pp.st === 'sovereign' ? 'all three tests pass, so it is in the sovereign basket.' : pp.st === 'under_review' ? 'a test is not settled, so it is under review.' : 'a test fails, so it is shown for comparison only.'),
       dot: ST[pp.st].fill, ring: ST[pp.st].ring,
-      aria: 'A trifora with three lights, one per test, for ' + pp.n + ': ' + TESTS.map((t, i) => t.title + ' ' + (VERDICT[crit[TEST_KEYS[i]]] || VERDICT.unknown)[0].toLowerCase()).join(', ') + '.',
+      aria: 'Three Roman columns that carry one beam, on a GPU, one column for each test, for ' + pp.n + ': ' + TESTS.map((t, i) => t.title + ' ' + (VERDICT[crit[TEST_KEYS[i]]] || VERDICT.unknown)[0].toLowerCase()).join(', ') + '.',
     };
     return {
       ...base, L, tests: TESTS.map((t, i) => ({ ...t, key: i })), steps, step, versions, decisions, tri, proofs,
-      setTemple: this.setTemple, setTrifora: this.setTrifora, setStelae: this.setStelae, stone,
-      stoneAria: 'Tablets of law on a wall, drawn as points of light, one for each rule: ' + stoneList().filter((x) => !x.ghost).map((x) => x.id + ' ' + x.sub.toLowerCase() + (x.lit ? ', in force' : ', kept')).join('; ') + '. Two blank outlines wait for the next versions.',
+      setTemple: this.setTemple, setTrifora: this.setTrifora, setTriPins: this.setTriPins, setStelae: this.setStelae, stone,
+      stoneAria: 'Tablets of law on a wall, each with the pins of a chip, drawn as points of light, one for each rule: ' + stoneList().filter((x) => !x.ghost).map((x) => x.id + ' ' + x.sub.toLowerCase() + (x.lit ? ', in force' : ', kept')).join('; ') + '. A blank outline waits for the next versions.',
       methodFrom: day(cur.from), nProv: D.providers.filter((p) => p.prov).length,
     };
   }

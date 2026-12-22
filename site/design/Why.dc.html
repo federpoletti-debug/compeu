@@ -434,6 +434,9 @@ function changeOf(b) {
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
 
+// The page's width before the first drawing, so a phone never starts from the desktop page.
+const startWidth = () => document.documentElement.clientWidth || 1440;
+
 // A ref callback that keeps state.w equal to the root's width.
 function rootRef(self) {
   return (el) => {
@@ -1010,6 +1013,12 @@ function mountSculpture(canvas, opts) {
     if (st.morphTarget > 0.5) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
+      st.flat = true;
+    } else if (st.flat) {
+      // back from the data form: take up the pose again
+      st.yaw += wrap((opts.yaw || 0) - st.yaw) * k;
+      st.pitch += ((opts.pitch || 0) - st.pitch) * k;
+      st.flat = !st.drag && Math.abs((opts.pitch || 0) - st.pitch) > 0.004;
     } else if (st.turn != null) {
       st.yaw += wrap(st.turn - st.yaw) * k;
     } else if (!st.drag && !st.hold && !calm && now - st.idle > 2500) {
@@ -2117,7 +2126,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this.state = { w: 1440, menu: false, chain: 'aws-esc', mile: 0, ask: 'scaleway', owner: 'us', depHover: null };
+    this.state = { w: startWidth(), menu: false, chain: 'aws-esc', mile: 0, ask: 'scaleway', owner: 'us', depHover: null };
     this.setRoot = rootRef(this);
   }
 

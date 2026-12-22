@@ -31,9 +31,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 @keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
 @keyframes drift{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.tk{animation:none!important}.pulse{animation:none!important}.rise{animation:none!important}.trace{animation:none!important}.lg .c{animation:none!important}.mkr{animation:none!important}.mkhalo{animation:none!important}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes scanx{0%{left:-18%;opacity:0}12%{opacity:1}100%{left:100%;opacity:0}}
-@media (prefers-reduced-motion: reduce){.spin{animation:none!important}.sweep{animation:none!important;opacity:0!important}}
 @keyframes holo { 0%, 100% { filter: brightness(0.8) } 50% { filter: brightness(1.15) } }
 </style>
 </helmet>
@@ -122,120 +119,23 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 
 <sc-if value="{{mk.gl}}" hint-placeholder-val="{{true}}">
 <div style="position: relative; height: {{L.mkH}}">
-<div aria-hidden="true" style="display: {{L.dialDisplay}}; position: absolute; left: 50%; bottom: 2%; width: 88%; aspect-ratio: 1000 / 270; transform: translateX(-50%); pointer-events: none">
-<div style="position: absolute; left: 1%; top: 50%; width: 98%; aspect-ratio: 1; transform: translateY(-50%) scaleY(0.249)">
-<div class="spin" style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(57,135,229,0) 0deg, rgba(57,135,229,0) 300deg, rgba(143,188,243,0.16) 345deg, rgba(207,225,250,0.42) 359deg, rgba(57,135,229,0) 360deg); -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 34%, #000 70%, #000 98%, rgba(0,0,0,0) 100%); mask: radial-gradient(closest-side, rgba(0,0,0,0) 34%, #000 70%, #000 98%, rgba(0,0,0,0) 100%); animation: spin 14s linear infinite"></div>
-</div>
-<svg viewBox="0 0 1000 270" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
-<ellipse cx="500" cy="135" rx="490" ry="122" fill="none" stroke="#9C7F45" stroke-opacity="0.55" stroke-width="1"></ellipse>
-<ellipse cx="500" cy="135" rx="426" ry="106.1" fill="none" stroke="#3B4153" stroke-width="1"></ellipse>
-<ellipse cx="500" cy="135" rx="340" ry="84.7" fill="none" stroke="#2C3140" stroke-width="1" stroke-dasharray="2 6"></ellipse>
-<line x1="500.0" y1="21.5" x2="500.0" y2="13.0" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="541.2" y1="17.7" x2="542.7" y2="13.5" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="582.1" y1="19.1" x2="585.1" y2="14.9" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="622.4" y1="21.3" x2="626.8" y2="17.2" stroke="#C9A55C" stroke-opacity="0.26" stroke-width="1"></line>
-<line x1="661.7" y1="24.4" x2="667.6" y2="20.4" stroke="#C9A55C" stroke-opacity="0.27" stroke-width="1"></line>
-<line x1="699.8" y1="28.3" x2="707.1" y2="24.4" stroke="#C9A55C" stroke-opacity="0.28" stroke-width="1"></line>
-<line x1="727.9" y1="36.7" x2="745.0" y2="29.3" stroke="#C9A55C" stroke-opacity="0.29" stroke-width="1"></line>
-<line x1="771.2" y1="38.6" x2="781.1" y2="35.1" stroke="#C9A55C" stroke-opacity="0.3" stroke-width="1"></line>
-<line x1="803.9" y1="44.8" x2="815.0" y2="41.5" stroke="#C9A55C" stroke-opacity="0.32" stroke-width="1"></line>
-<line x1="834.4" y1="51.8" x2="846.5" y2="48.7" stroke="#C9A55C" stroke-opacity="0.34" stroke-width="1"></line>
-<line x1="862.2" y1="59.3" x2="875.4" y2="56.6" stroke="#C9A55C" stroke-opacity="0.36" stroke-width="1"></line>
-<line x1="887.3" y1="67.5" x2="901.4" y2="65.0" stroke="#C9A55C" stroke-opacity="0.38" stroke-width="1"></line>
-<line x1="894.6" y1="78.3" x2="924.4" y2="74.0" stroke="#C9A55C" stroke-opacity="0.4" stroke-width="1"></line>
-<line x1="928.5" y1="85.2" x2="944.1" y2="83.4" stroke="#C9A55C" stroke-opacity="0.42" stroke-width="1"></line>
-<line x1="944.3" y1="94.7" x2="960.4" y2="93.3" stroke="#C9A55C" stroke-opacity="0.45" stroke-width="1"></line>
-<line x1="956.7" y1="104.5" x2="973.3" y2="103.4" stroke="#C9A55C" stroke-opacity="0.47" stroke-width="1"></line>
-<line x1="965.7" y1="114.6" x2="982.6" y2="113.8" stroke="#C9A55C" stroke-opacity="0.5" stroke-width="1"></line>
-<line x1="971.1" y1="124.7" x2="988.1" y2="124.4" stroke="#C9A55C" stroke-opacity="0.52" stroke-width="1"></line>
-<line x1="955.7" y1="135.0" x2="990.0" y2="135.0" stroke="#C9A55C" stroke-opacity="0.55" stroke-width="1"></line>
-<line x1="971.1" y1="145.3" x2="988.1" y2="145.6" stroke="#C9A55C" stroke-opacity="0.58" stroke-width="1"></line>
-<line x1="965.7" y1="155.4" x2="982.6" y2="156.2" stroke="#C9A55C" stroke-opacity="0.6" stroke-width="1"></line>
-<line x1="956.7" y1="165.5" x2="973.3" y2="166.6" stroke="#C9A55C" stroke-opacity="0.63" stroke-width="1"></line>
-<line x1="944.3" y1="175.3" x2="960.4" y2="176.7" stroke="#C9A55C" stroke-opacity="0.65" stroke-width="1"></line>
-<line x1="928.5" y1="184.8" x2="944.1" y2="186.6" stroke="#C9A55C" stroke-opacity="0.68" stroke-width="1"></line>
-<line x1="894.6" y1="191.7" x2="924.4" y2="196.0" stroke="#C9A55C" stroke-opacity="0.7" stroke-width="1"></line>
-<line x1="887.3" y1="202.5" x2="901.4" y2="205.0" stroke="#C9A55C" stroke-opacity="0.72" stroke-width="1"></line>
-<line x1="862.2" y1="210.7" x2="875.4" y2="213.4" stroke="#C9A55C" stroke-opacity="0.74" stroke-width="1"></line>
-<line x1="834.4" y1="218.2" x2="846.5" y2="221.3" stroke="#C9A55C" stroke-opacity="0.76" stroke-width="1"></line>
-<line x1="803.9" y1="225.2" x2="815.0" y2="228.5" stroke="#C9A55C" stroke-opacity="0.78" stroke-width="1"></line>
-<line x1="771.2" y1="231.4" x2="781.1" y2="234.9" stroke="#C9A55C" stroke-opacity="0.8" stroke-width="1"></line>
-<line x1="727.9" y1="233.3" x2="745.0" y2="240.7" stroke="#C9A55C" stroke-opacity="0.81" stroke-width="1"></line>
-<line x1="699.8" y1="241.7" x2="707.1" y2="245.6" stroke="#C9A55C" stroke-opacity="0.82" stroke-width="1"></line>
-<line x1="661.7" y1="245.6" x2="667.6" y2="249.6" stroke="#C9A55C" stroke-opacity="0.83" stroke-width="1"></line>
-<line x1="622.4" y1="248.7" x2="626.8" y2="252.8" stroke="#C9A55C" stroke-opacity="0.84" stroke-width="1"></line>
-<line x1="582.1" y1="250.9" x2="585.1" y2="255.1" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="541.2" y1="252.3" x2="542.7" y2="256.5" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="500.0" y1="248.5" x2="500.0" y2="257.0" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="458.8" y1="252.3" x2="457.3" y2="256.5" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="417.9" y1="250.9" x2="414.9" y2="255.1" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="377.6" y1="248.7" x2="373.2" y2="252.8" stroke="#C9A55C" stroke-opacity="0.84" stroke-width="1"></line>
-<line x1="338.3" y1="245.6" x2="332.4" y2="249.6" stroke="#C9A55C" stroke-opacity="0.83" stroke-width="1"></line>
-<line x1="300.2" y1="241.7" x2="292.9" y2="245.6" stroke="#C9A55C" stroke-opacity="0.82" stroke-width="1"></line>
-<line x1="272.1" y1="233.3" x2="255.0" y2="240.7" stroke="#C9A55C" stroke-opacity="0.81" stroke-width="1"></line>
-<line x1="228.8" y1="231.4" x2="218.9" y2="234.9" stroke="#C9A55C" stroke-opacity="0.8" stroke-width="1"></line>
-<line x1="196.1" y1="225.2" x2="185.0" y2="228.5" stroke="#C9A55C" stroke-opacity="0.78" stroke-width="1"></line>
-<line x1="165.6" y1="218.2" x2="153.5" y2="221.3" stroke="#C9A55C" stroke-opacity="0.76" stroke-width="1"></line>
-<line x1="137.8" y1="210.7" x2="124.6" y2="213.4" stroke="#C9A55C" stroke-opacity="0.74" stroke-width="1"></line>
-<line x1="112.7" y1="202.5" x2="98.6" y2="205.0" stroke="#C9A55C" stroke-opacity="0.72" stroke-width="1"></line>
-<line x1="105.4" y1="191.7" x2="75.6" y2="196.0" stroke="#C9A55C" stroke-opacity="0.7" stroke-width="1"></line>
-<line x1="71.5" y1="184.8" x2="55.9" y2="186.6" stroke="#C9A55C" stroke-opacity="0.68" stroke-width="1"></line>
-<line x1="55.7" y1="175.3" x2="39.6" y2="176.7" stroke="#C9A55C" stroke-opacity="0.65" stroke-width="1"></line>
-<line x1="43.3" y1="165.5" x2="26.7" y2="166.6" stroke="#C9A55C" stroke-opacity="0.63" stroke-width="1"></line>
-<line x1="34.3" y1="155.4" x2="17.4" y2="156.2" stroke="#C9A55C" stroke-opacity="0.6" stroke-width="1"></line>
-<line x1="28.9" y1="145.3" x2="11.9" y2="145.6" stroke="#C9A55C" stroke-opacity="0.58" stroke-width="1"></line>
-<line x1="44.3" y1="135.0" x2="10.0" y2="135.0" stroke="#C9A55C" stroke-opacity="0.55" stroke-width="1"></line>
-<line x1="28.9" y1="124.7" x2="11.9" y2="124.4" stroke="#C9A55C" stroke-opacity="0.52" stroke-width="1"></line>
-<line x1="34.3" y1="114.6" x2="17.4" y2="113.8" stroke="#C9A55C" stroke-opacity="0.5" stroke-width="1"></line>
-<line x1="43.3" y1="104.5" x2="26.7" y2="103.4" stroke="#C9A55C" stroke-opacity="0.47" stroke-width="1"></line>
-<line x1="55.7" y1="94.7" x2="39.6" y2="93.3" stroke="#C9A55C" stroke-opacity="0.45" stroke-width="1"></line>
-<line x1="71.5" y1="85.2" x2="55.9" y2="83.4" stroke="#C9A55C" stroke-opacity="0.42" stroke-width="1"></line>
-<line x1="105.4" y1="78.3" x2="75.6" y2="74.0" stroke="#C9A55C" stroke-opacity="0.4" stroke-width="1"></line>
-<line x1="112.7" y1="67.5" x2="98.6" y2="65.0" stroke="#C9A55C" stroke-opacity="0.38" stroke-width="1"></line>
-<line x1="137.8" y1="59.3" x2="124.6" y2="56.6" stroke="#C9A55C" stroke-opacity="0.36" stroke-width="1"></line>
-<line x1="165.6" y1="51.8" x2="153.5" y2="48.7" stroke="#C9A55C" stroke-opacity="0.34" stroke-width="1"></line>
-<line x1="196.1" y1="44.8" x2="185.0" y2="41.5" stroke="#C9A55C" stroke-opacity="0.32" stroke-width="1"></line>
-<line x1="228.8" y1="38.6" x2="218.9" y2="35.1" stroke="#C9A55C" stroke-opacity="0.3" stroke-width="1"></line>
-<line x1="272.1" y1="36.7" x2="255.0" y2="29.3" stroke="#C9A55C" stroke-opacity="0.29" stroke-width="1"></line>
-<line x1="300.2" y1="28.3" x2="292.9" y2="24.4" stroke="#C9A55C" stroke-opacity="0.28" stroke-width="1"></line>
-<line x1="338.3" y1="24.4" x2="332.4" y2="20.4" stroke="#C9A55C" stroke-opacity="0.27" stroke-width="1"></line>
-<line x1="377.6" y1="21.3" x2="373.2" y2="17.2" stroke="#C9A55C" stroke-opacity="0.26" stroke-width="1"></line>
-<line x1="417.9" y1="19.1" x2="414.9" y2="14.9" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="458.8" y1="17.7" x2="457.3" y2="13.5" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<text x="500.0" y="33.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.42">N</text>
-<text x="798.0" y="64.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11.4" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.49">NE</text>
-<text x="921.4" y="139.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.67">E</text>
-<text x="798.0" y="214.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15.6" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.85">SE</text>
-<text x="500.0" y="245.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="16.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.92">S</text>
-<text x="202.0" y="214.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15.6" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.85">SW</text>
-<text x="78.6" y="139.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.67">W</text>
-<text x="202.0" y="64.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11.4" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.49">NW</text>
-</svg>
-</div>
-<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 12%; width: 74%; height: 76%; transform: translateX(-50%); background: linear-gradient(0deg, rgba(57,135,229,0.09), rgba(57,135,229,0) 80%); clip-path: polygon(36% 100%, 64% 100%, 100% 0, 0 0); pointer-events: none"></div>
 <canvas ref="{{setMarket}}" role="img" aria-label="{{mk.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{mk.cursor}}; touch-action: pan-y"></canvas>
-<sc-for list="{{mk.sweep}}" as="sw" hint-placeholder-count="1">
-<span aria-hidden="true" class="sweep" style="position: absolute; top: 4%; bottom: 14%; left: -18%; width: 18%; background: linear-gradient(90deg, rgba(57,135,229,0), rgba(143,188,243,0.14) 70%, rgba(207,225,250,0.55) 97%, rgba(57,135,229,0)); pointer-events: none; animation: scanx 1.2s cubic-bezier(.4,0,.2,1) both"></span>
-</sc-for>
-<span aria-hidden="true" style="position: absolute; left: 8px; top: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-top: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-top: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<div aria-hidden="true" style="position: absolute; left: 30px; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">Today’s market</span>
-<span style="display: {{L.hudMore}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #8C8678">One shop per cloud</span>
-<span style="display: {{L.hudMore}}; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #A39C8E">{{mk.readout}}</span>
+<span style="display: {{L.hudMore}}; font-size: 13px; color: #8C8678">One shop per cloud</span>
+<span style="display: {{L.hudMore}}; max-width: 200px; font-size: 13px; line-height: 1.45; color: #A39C8E">{{mk.readout}}</span>
 </div>
-<div style="display: {{L.legendDisplay}}; position: absolute; right: 30px; top: 12px; flex-direction: column; gap: 7px; font-size: 13px; color: #C8C1B3; pointer-events: none">
+<div style="display: {{L.legendDisplay}}; position: absolute; right: 0; top: 12px; flex-direction: {{L.legendDir}}; gap: {{L.legendGap}}; font-size: 13px; color: #C8C1B3; pointer-events: none">
 <span style="display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; background: #EBB65C; box-shadow: 0 0 10px rgba(235,182,92,0.9)"></span>Your shortlist</span>
 <span style="display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; box-sizing: border-box; border: 1px solid rgba(235,182,92,0.8); background: rgba(235,182,92,0.22)"></span>Public price</span>
 <span style="display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; box-sizing: border-box; border: 1px solid rgba(238,232,220,0.55)"></span>Price on request</span>
 </div>
+<div ref="{{setMarketPins}}" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
 <sc-for list="{{mk.marks}}" as="m" hint-placeholder-count="5">
-<span aria-hidden="true" style="position: absolute; left: {{m.left}}; top: {{m.top}}; transform: translate(-50%, -115%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{m.size}}; line-height: 1; color: #F3DFAE; text-shadow: 0 0 14px rgba(226,194,125,0.9); pointer-events: none; animation: fadein 0.5s ease both">{{m.n}}</span>
+<span aria-hidden="true" data-pin="{{m.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -115%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{m.size}}; line-height: 1; color: #F3DFAE; text-shadow: 0 0 14px rgba(226,194,125,0.9)">{{m.n}}</span>
 </sc-for>
 <sc-if value="{{mk.hasTip}}" hint-placeholder-val="{{false}}">
-<span style="position: absolute; left: {{mk.tip.left}}; top: {{mk.tip.top}}; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.94); border: 1px solid #3B4153; border-top: 1px solid #C9A55C; white-space: nowrap; pointer-events: none; z-index: 3">
+<span data-pin="{{mk.tip.pin}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.94); border: 1px solid #3B4153; border-top: 1px solid #C9A55C; white-space: nowrap; pointer-events: none; z-index: 3">
 <span style="font-size: 14px; font-weight: 600; color: #EEE8DC">{{mk.tip.name}}</span>
 <span style="font-size: 12.5px; color: #A39C8E">{{mk.tip.place}}</span>
 <span style="font-size: 13.5px; font-variant-numeric: tabular-nums; color: {{mk.tip.color}}">{{mk.tip.price}}</span>
@@ -244,7 +144,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </span>
 </sc-if>
 </div>
-<p style="margin: -6px 0 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Click a shop to add it to your shortlist.</p>
+</div>
+<p style="margin: -6px 0 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">One GPU, a shop for each cloud. Click a shop to add it to your shortlist.</p>
 </sc-if>
 
 <div role="list" aria-label="Your shortlist" style="display: grid; grid-template-columns: {{L.slotCols}}; gap: 1px; background: #20242F; border: 1px solid #20242F; border-top: 1px solid #C9A55C">
@@ -325,30 +226,39 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">An annex to your contract. We check each promise before you sign, and again with monitoring.</p>
 </div>
-<sc-if value="{{por.on}}" hint-placeholder-val="{{true}}">
-<figure style="margin: 0; display: grid; grid-template-columns: {{L.porCols}}; gap: 18px 56px; align-items: center">
-<div style="position: relative; min-width: 0">
-<div style="position: relative; height: {{L.porH}}">
-<canvas ref="{{setPortico}}" role="img" aria-label="{{por.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+<sc-if value="{{aq.on}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; height: {{L.aqH}}">
+<canvas ref="{{setAq}}" role="img" aria-label="{{aq.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
+<div ref="{{setAqPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{aq.arches}}" as="c" hint-placeholder-count="5">
+<span data-pin="{{c.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.aqNum}}; line-height: 1; color: {{c.pinColor}}; text-shadow: 0 0 12px #07080B, 0 0 5px #07080B; transition: color 0.3s">{{c.n}}</span>
+</sc-for>
+<span data-pin="5" style="position: absolute; left: 50%; top: 50%; transform: translate(0, calc(-100% - 8px)); font-family: 'Cinzel', Georgia, serif; font-size: {{L.aqCap}}; font-weight: 600; letter-spacing: 0.16em; color: #8FBCF3; white-space: nowrap">Your data</span>
+<span data-pin="6" style="position: absolute; left: 50%; top: 50%; transform: translate(0, -50%); font-family: 'Cinzel', Georgia, serif; font-size: {{L.aqCap}}; font-weight: 600; letter-spacing: 0.16em; color: {{aq.gpuColor}}; white-space: nowrap; transition: color 0.3s">The GPU</span>
 </div>
-<div role="group" aria-label="The five promises" style="position: relative; height: 52px">
-<sc-for list="{{por.labels}}" as="p" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{p.pressed}}" aria-label="{{p.aria}}" onClick="{{p.pick}}" style="position: absolute; left: {{p.left}}; top: 0; transform: translateX(-50%); appearance: none; cursor: pointer; font: inherit; margin: 0; padding: 6px 6px 4px; min-width: 44px; min-height: 44px; background: transparent; border: 0; border-top: 2px solid {{p.edge}}; display: flex; flex-direction: column; align-items: center; gap: 3px; color: {{p.color}}; transition: color 0.2s" style-hover="color: #EEE8DC">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1">{{p.n}}</span>
-<span style="display: {{L.porNames}}; font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap">{{p.name}}</span>
+</div>
+<div role="group" aria-label="The five promises" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #20242F">
+<sc-for list="{{aq.arches}}" as="c" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{c.pressed}}" aria-label="{{c.aria}}" onClick="{{c.pick}}" style="appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: {{L.aqTabAlign}}; margin: 0; padding: {{L.aqTab}}; min-height: 48px; background: {{c.tabBg}}; border: 0; border-top: 2px solid {{c.tabEdge}}; min-width: 0; transition: background 0.3s, border-color 0.3s">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1; color: {{c.numColor}}">{{c.n}}</span>
+<span style="display: {{L.aqNames}}; margin-left: 9px; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; color: {{c.nameColor}}">{{c.name}}</span>
 </button>
 </sc-for>
 </div>
+<div aria-live="polite" style="display: grid; grid-template-columns: {{L.introCols}}; gap: 12px 56px; align-items: start; min-height: {{L.aqPanel}}; padding-top: 10px">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: {{aq.headColor}}">{{aq.head}}</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-size: {{L.aqLine}}; line-height: 1.15; font-weight: 600; color: #EEE8DC; text-wrap: balance">{{aq.line}}</span>
 </div>
-<figcaption aria-live="polite" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: {{por.headColor}}">{{por.head}}</span>
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-size: 28px; line-height: 1.2; font-weight: 600; color: #EEE8DC">{{por.line}}</span>
-<span style="font-size: 15.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">{{por.text}}</span>
-<sc-if value="{{por.canBreak}}" hint-placeholder-val="{{false}}">
-<button type="button" aria-pressed="{{por.breakPressed}}" onClick="{{por.toggleBreak}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; margin: 6px 0 0; padding: 10px 16px; min-height: 44px; background: transparent; color: #F2A37F; border: 1px solid rgba(242,163,127,0.6)" style-hover="background: rgba(217,89,38,0.1)">{{por.breakLabel}}</button>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0">
+<span style="font-size: 16px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">{{aq.text}}</span>
+<sc-if value="{{aq.canBreak}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-pressed="{{aq.breakPressed}}" onClick="{{aq.toggleBreak}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; margin: 0; padding: 10px 16px; min-height: 44px; background: transparent; color: {{aq.breakColor}}; border: 1px solid {{aq.breakEdge}}" style-hover="background: rgba(217,89,38,0.1)">{{aq.breakLabel}}</button>
 </sc-if>
-</figcaption>
-</figure>
+</div>
+</div>
+</div>
 </sc-if>
 <div style="position: relative; padding: {{L.annexPad}}; border: 1px solid rgba(201,165,92,0.5); background: linear-gradient(180deg, rgba(57,135,229,0.07), rgba(7,8,11,0) 36%), #090B0F">
 <span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
@@ -726,28 +636,6 @@ const SLA = [
     check: 'Exit terms, notice periods and how your data comes back.' },
 ];
 
-// The five promises as columns of a temple: the chosen one lit, the others in stone.
-function slaVals(self) {
-  const cur = self.state.sla || 0;
-  return {
-    cols: SLA.map((x, i) => {
-      const on = i === cur;
-      return {
-        ...x, key: i, pressed: on ? 'true' : 'false',
-        pick: () => { if ((self.state.sla || 0) !== i) self.setState({ sla: i }); },
-        shaft: on ? 'linear-gradient(180deg, rgba(57,135,229,0.24), rgba(57,135,229,0.07) 70%, rgba(57,135,229,0.12))' : 'linear-gradient(180deg, #12151D, #0C0E13)',
-        glow: on ? '0 0 54px rgba(57,135,229,0.30), inset 0 0 0 1px rgba(143,188,243,0.6)' : 'inset 0 0 0 1px #2C3140',
-        flute: on ? 'rgba(143,188,243,0.16)' : 'rgba(201,165,92,0.07)',
-        beam: on ? 1 : 0,
-        cap: on ? C.goldL : C.goldD, echinus: on ? C.gold : '#5E4D2B',
-        numColor: on ? C.goldL : C.goldD, nameColor: on ? C.ink : C.text2, promColor: on ? C.ink : C.text,
-        rowBg: on ? 'rgba(57,135,229,0.07)' : 'transparent', rowEdge: on ? C.sovL : C.line,
-      };
-    }),
-    cur: SLA[cur],
-    frieze: self.state.w < 640 ? 'CHECKED · WATCHED' : 'CHECKED BEFORE YOU SIGN · WATCHED AFTER',
-  };
-}
 
 const eur = (v, d = 2) => (v == null ? '—' : '€' + Number(v).toFixed(d));
 const day = (iso) => { const [y, m, d] = String(iso).slice(0, 10).split('-'); return Number(d) + ' ' + MONTHS[Number(m) - 1] + ' ' + y; };
@@ -803,6 +691,9 @@ function changeOf(b) {
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
+
+// The page's width before the first drawing, so a phone never starts from the desktop page.
+const startWidth = () => document.documentElement.clientWidth || 1440;
 
 // A ref callback that keeps state.w equal to the root's width.
 function rootRef(self) {
@@ -1380,6 +1271,12 @@ function mountSculpture(canvas, opts) {
     if (st.morphTarget > 0.5) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
+      st.flat = true;
+    } else if (st.flat) {
+      // back from the data form: take up the pose again
+      st.yaw += wrap((opts.yaw || 0) - st.yaw) * k;
+      st.pitch += ((opts.pitch || 0) - st.pitch) * k;
+      st.flat = !st.drag && Math.abs((opts.pitch || 0) - st.pitch) > 0.004;
     } else if (st.turn != null) {
       st.yaw += wrap(st.turn - st.yaw) * k;
     } else if (!st.drag && !st.hold && !calm && now - st.idle > 2500) {
@@ -1614,57 +1511,151 @@ function archKit(seed, density) {
   return kit;
 }
 
-// Points that remember what they belong to: a tag each (the shop or the column) and a
-// kind (0 the stone round an opening, 1 the light inside it), so a page can light
-// other parts as the reader's choices change (mountSculpture's setGroups).
-function tagKit(seed) {
-  const k = archKit(seed, 1), TG = [], KD = [];
-  const put = (x, y, z, nx, ny, nz, tag = -1, kind = -1) => { k.add(x, y, z, nx, ny, nz, -1); TG.push(tag); KD.push(kind); };
-  // the faces of a box, `dens` points per unit of area
-  const box = (xa, xb, ya, yb, za, zb, faces, dens, tag = -1, kind = -1) => {
-    const F = {
-      x: [(u, v) => [xa, ya + u * (yb - ya), za + v * (zb - za)], [-1, 0, 0], (yb - ya) * (zb - za)],
-      X: [(u, v) => [xb, ya + u * (yb - ya), za + v * (zb - za)], [1, 0, 0], (yb - ya) * (zb - za)],
-      y: [(u, v) => [xa + u * (xb - xa), ya, za + v * (zb - za)], [0, -1, 0], (xb - xa) * (zb - za)],
-      Y: [(u, v) => [xa + u * (xb - xa), yb, za + v * (zb - za)], [0, 1, 0], (xb - xa) * (zb - za)],
-      z: [(u, v) => [xa + u * (xb - xa), ya + v * (yb - ya), za], [0, 0, -1], (xb - xa) * (yb - ya)],
-      Z: [(u, v) => [xa + u * (xb - xa), ya + v * (yb - ya), zb], [0, 0, 1], (xb - xa) * (yb - ya)],
-    };
-    for (const f of faces) {
-      const [at, nr, area] = F[f], m = Math.max(1, Math.round(area * dens));
-      for (let i = 0; i < m; i++) { const p = at(k.rnd(), k.rnd()); put(p[0], p[1], p[2], nr[0], nr[1], nr[2], tag, kind); }
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
     }
   };
+  return k;
+}
+// The GPU under a monument: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the monument's foot. foot(side, v) is how far the monument reaches
+// from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
+// it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
+// pf is the number of pins in front, and without wires the circuits are left to the monument.
+function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
+  const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'Y', (f, x, yy, z) => Math.abs(x - ox) < foot(x > ox ? 'X' : 'x', z - oz), top);
+  for (const [yy, up, st] of [[y, 1, 0.004], [y - h, 0, 0.006]]) {
+    for (const z of [z0, z1]) line([x0, yy, z], [x1, yy, z], [0, up, up ? 0 : Math.sign(z - oz)], -1, 0.003, st * U);
+    for (const x of [x0, x1]) line([x, yy, z0], [x, yy, z1], [up ? 0 : Math.sign(x - ox), up, 0], -1, 0.003, st * U);
+  }
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(x0 + 0.11 * U + Math.cos(t) * 0.036 * U, y + 0.001, z1 - 0.11 * U + Math.sin(t) * 0.036 * U, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, pf, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15 * U;
+    const at = (d, v, yy) => (n[0] ? [ox + n[0] * (edge - d), yy, oz + v] : [ox + v, yy, oz + n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045 * U;
+      for (const w of [-0.014 * U, 0, 0.014 * U]) {
+        const q = [at(0, u + w, py), at(-0.05 * U, u + w, py), at(-0.062 * U, u + w, fy), at(-0.115 * U, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006 * U);
+      }
+      if (!wires) continue;
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
+    }
+  }
+}
+// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+function mountStage(canvas, opts, fit, pins, at) {
+  const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
+  shape();
+  o.onAspect = shape;
+  const holo = mountSculpture(canvas, o), halt = holo.stop;
+  if (holo.project(0, 0, 0)[2] === 9) return holo; // no WebGL here: the text beside it says it all
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const host = pins(), r = canvas.getBoundingClientRect();
+    if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
+    for (const el of host.querySelectorAll('[data-pin]')) {
+      const p = at(holo, Number(el.dataset.pin));
+      if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
+    }
+    host.style.opacity = 1;
+  };
+  raf = requestAnimationFrame(frame);
+  holo.stop = () => { cancelAnimationFrame(raf); halt(); };
+  return holo;
+}
+const put = (holo, q) => holo.project(q[0], q[1], q[2]);
+// Whose stone a point is: its tag travels in the group, a hundred for each one, until the
+// model is done and readTags takes it out again.
+const tagged = (tag, g) => 100 * (tag + 1) + g;
+const readTags = (o) => {
+  o.tag = new Int16Array(o.group.length).fill(-1);
+  for (let i = 0; i < o.tag.length; i++) {
+    const t = Math.floor((o.group[i] + 2) / 100);
+    if (t > 0) { o.tag[i] = t - 1; o.group[i] -= 100 * t; }
+  }
+  return o;
+};
+const once = (make) => { let v; return () => v || (v = make()); };
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// A model whose parts belong to someone: a shop or a column for each cloud. `tag` says whose a
+// point is; its own group says what it is: -1 stone, 10 the light in an opening, 20+ a circuit.
+function tagKit(seed) {
+  const k = chipKit(seed, 1000);
+  const own = (tag, g) => (tag < 0 ? g : tagged(tag, g));
   return {
-    rnd: k.rnd, put, box,
-    done(scaleTo = 1) {
-      const o = k.done(scaleTo);
-      o.tag = Int16Array.from(TG);
-      o.kind = Int8Array.from(KD);
-      return o;
+    k, rnd: k.rnd,
+    put: (x, y, z, nx, ny, nz, tag = -1, g = -1) => k.add(x, y, z, nx, ny, nz, own(tag, g)),
+    // the faces of a box, `dens` points per unit of area
+    box: (xa, xb, ya, yb, za, zb, faces, dens, tag = -1, g = -1) => k.box(xa, xb, ya, yb, za, zb, own(tag, g), faces, null, dens / 1000),
+    // a circuit on the chip through the points [x, z], its light running from phase a to phase b
+    wire(pts, y, tag, a, b, pad = 0.02, step = 0.0075) {
+      const len = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), tot = len.reduce((x, v) => x + v, 0);
+      let acc = 0;
+      pts.slice(1).forEach((p, i) => {
+        const q = pts[i], from = acc;
+        k.line([q[0], y, q[1]], [p[0], y, p[1]], [0, 1, 0], (t) => own(tag, k.circ(a + ((b - a) * (from + len[i] * t)) / tot)), 0.006, step);
+        acc += len[i];
+      });
+      const e = pts[pts.length - 1];
+      for (let q = 0; q < 34; q++) { const r = pad * Math.sqrt(k.rnd()), t = k.rnd() * Math.PI * 2; k.add(e[0] + Math.cos(t) * r, y, e[1] + Math.sin(t) * r, 0, 1, 0, own(tag, k.circ(b))); }
     },
+    done: (scaleTo = 1) => readTags(k.done(scaleTo)),
   };
 }
-
-// Groups for setGroups: every point of tag t takes group grp[t] (its light, 10 + group,
-// for kind 1), and points of no tag stay unlit.
-function groupsOf(pts, grp) {
-  const G = new Float32Array(pts.tag.length);
+// The groups of a tagged model: grp[i] is the light of owner i, or -1 for none. An opening is
+// dark until its owner is lit; wire(g, own, i) says how point i of a circuit shows.
+function groupsOf(pts, grp, wire) {
+  const G = Float32Array.from(pts.group);
   for (let i = 0; i < G.length; i++) {
-    const t = pts.tag[i], g = t < 0 || grp[t] == null ? -1 : grp[t];
-    G[i] = g < 0 ? (pts.kind[i] === 1 ? 19 : -1) : pts.kind[i] === 1 ? 10 + g : g;
+    if (pts.tag[i] < 0) continue;
+    const g = grp[pts.tag[i]] == null ? -1 : grp[pts.tag[i]], own = pts.group[i];
+    G[i] = own >= 20 ? wire(g, own, i) : own >= 10 ? (g < 0 ? 19 : 10 + g) : g;
   }
   return G;
 }
 
-// The projector under a hologram: rings, a dial of hours and a slow sweep of light,
-// as an SVG behind the canvas (see the markup). Nothing to compute here.
 
-// ------------------------------------------------------------------ Trajan's Market
-// The Great Hemicycle of Trajan's Market in Rome (about AD 110): a curved front of
-// shops on two floors, drawn as points of light. Shop s sits in bay floor(s / 2), on
-// the ground floor when s is even. tag: the shop of each point; kind 0 is the stone
-// frame of its opening, 1 the light inside. slots: the centre of each opening and the
+// The Great Hemicycle of Trajan's Market in Rome (about AD 110): a curved front of shops on two
+// floors, on a GPU. Shop s sits in bay floor(s / 2), on the ground floor when s is even. From
+// the die in the court a circuit runs to every shop. slots: the centre of each opening and the
 // top of its frame, in the scaled units of the drawing.
 function marketPoints(nb) {
   const k = tagKit(110), rnd = k.rnd;
@@ -1694,19 +1685,19 @@ function marketPoints(nb) {
       const s = b * 2 + t, open = t === 0 ? door : win, y0 = t === 0 ? -0.95 : 0, y1 = t === 0 ? -0.32 : 0.46;
       for (let i = 0; i < 1500; i++) {
         const u = (rnd() * 2 - 1) * 0.15, y = y0 + rnd() * (y1 - y0);
-        if (!open(u, y) && near(open, u, y, 0.03)) wall(c + u / R, R - 0.03, y, s, 0);
+        if (!open(u, y) && near(open, u, y, 0.03)) wall(c + u / R, R - 0.03, y, s);
       }
       for (const [r, m] of [[R + 0.06, t === 0 ? 700 : 420], [R + 0.34, t === 0 ? 350 : 210]]) {
         for (let i = 0; i < m; i++) {
           const u = (rnd() * 2 - 1) * 0.12, y = y0 + rnd() * (y1 - y0);
-          if (open(u, y)) wall(c + u / r, r, y, s, 1);
+          if (open(u, y)) wall(c + u / r, r, y, s, 10);
         }
       }
       if (t === 1) {
         const tri = b % 2 === 0;
         for (let i = 0; i < 260; i++) {
           const f = rnd() * 2 - 1, y = rnd() < 0.55 ? (tri ? 0.47 + (1 - Math.abs(f)) * 0.075 : 0.47 + Math.sqrt(1 - f * f) * 0.055) : 0.47;
-          wall(c + (f * 0.13) / R, R - 0.035, y, s, 0);
+          wall(c + (f * 0.13) / R, R - 0.035, y, s);
         }
       }
     }
@@ -1737,13 +1728,19 @@ function marketPoints(nb) {
       k.put(p[0], p[1], p[2], sg * Math.cos(phi), 0, sg * Math.sin(phi));
     }
   }
-  // the paved hemicycle in front, its joints in rings
-  for (let i = 0; i < 5200; i++) {
-    const r = Math.sqrt(rnd()) * R, joint = Math.abs(((r / 0.25) % 1) - 0.5) > 0.42;
-    if (!joint && rnd() < 0.82) continue;
-    const p = P(-PHI + rnd() * 2 * PHI, r, -0.95);
-    k.put(p[0], p[1], p[2], 0, 1, 0);
+  // the court in front is the chip: a die in the middle, and from it a circuit to every shop
+  const Y = -0.95, y = Y + 0.003, E = 0.3, CZ = -0.12, { circ } = k.k;
+  for (let b = 0; b < nb; b++) for (let t = 0; t < 2; t++) {
+    const c = mid(b) + (t ? 0.055 : -0.055) / R, sx = Math.sin(c), cz = -Math.cos(c), m = Math.max(Math.abs(sx), Math.abs(cz));
+    const s = [(sx / m) * E, CZ + (cz / m) * E], e = P(c, R - 0.12, 0);
+    k.wire([s, [s[0] + sx * 0.42, s[1] + cz * 0.42], [e[0], e[2]]], y, b * 2 + t, 0.08, 0.7, 0.024, 0.011);
   }
+  for (const [e, st] of [[E, 0.005], [E * 0.86, 0.006], [E * 0.4, 0.005]]) for (const s of [-1, 1]) {
+    k.k.line([-e, y + 0.02, CZ + s * e], [e, y + 0.02, CZ + s * e], [0, 1, 0], circ(0.04), 0.003, st);
+    k.k.line([s * e, y + 0.02, CZ - e], [s * e, y + 0.02, CZ + e], [0, 1, 0], circ(0.04), 0.003, st);
+  }
+  k.box(-E, E, y, y + 0.02, CZ - E, CZ + E, 'Y', 3600, -1, circ(0.04));
+  gpuBase(k.k, { cx: 2.72, cz: 1.62, oz: -1.1, y: Y, h: 0.17, px: 0, pf: 17, pz: 9, u: 1.75, top: 0.2, foot: (side, v) => (v > 1 ? 0 : 2.4), wires: false });
   const out = k.done(1);
   out.slots = [];
   for (let s = 0; s < nb * 2; s++) {
@@ -1758,15 +1755,13 @@ const MK_REGIONS = [['all', 'EU and Switzerland'], ['eu', 'EU'], ['ch', 'Switzer
 const MK_SIZES = [8, 32, 128, 512];
 const MK_TERMS = [3, 12, 36];
 const MK_HOURS = 730;
-const MK_ZOOM = 1.45;
 const inRegion = (cc, r) => (r === 'ch' ? cc === 'CH' : r === 'eu' ? EU27.has(cc) : cc === 'CH' || EU27.has(cc));
 
 // The shops: every cloud rated sovereign, by country, the Swiss ones at the right end.
 const SHOPS = D.providers.filter((p) => p.st === 'sovereign' && !p.global)
   .sort((a, b) => (a.ent[1] === 'CH') - (b.ent[1] === 'CH') || String(a.ent[1]).localeCompare(String(b.ent[1])) || a.n.localeCompare(b.n));
 const NB = Math.max(1, Math.ceil(SHOPS.length / 2));
-let MARKET = null;
-const market = () => MARKET || (MARKET = marketPoints(NB));
+const market = once(() => { const m = marketPoints(NB), g = lift(m, 0.1), up = (q) => [q[0], q[1] + 0.1, q[2]]; return { ...g, slots: m.slots.map((s) => ({ c: up(s.c), top: up(s.top) })) }; });
 
 // What one cloud can do for a GPU in a region: a public price, a quote on request
 // (it has data centres there but lists no price), or nothing there.
@@ -1862,52 +1857,137 @@ const RQ_NEXT = [
   ['III', 'You choose.', 'We negotiate; you sign with the provider. Free for you.'],
 ];
 
-// The SLA as a portico: five columns, one per promise (groups 0..4), on three steps under
-// one architrave and pediment. The page lights the chosen column, or burns a broken one.
-function porticoPoints() {
-  const k = archKit(1919, 2400);
-  const X = [-1.04, -0.52, 0, 0.52, 1.04], foot = -0.51, top = 0.46;
-  for (let s = 0; s < 3; s++) {
-    // risers in full, treads only where the step above leaves them in sight
-    const g = 0.1 * (3 - s), gi = 0.1 * (2 - s), y1 = -0.61 + s * 0.05;
-    const under = s < 2 ? (f, x, y, z) => Math.abs(x) < 1.28 + gi && Math.abs(z) < 0.3 + gi : null;
-    k.box(-1.28 - g, 1.28 + g, y1 - 0.05, y1, -0.3 - g, 0.3 + g, -1, 'xXzZ', null, 0.7);
-    k.box(-1.28 - g, 1.28 + g, y1 - 0.05, y1, -0.3 - g, 0.3 + g, -1, 'Y', under, s === 2 ? 0.15 : 0.7);
+// ------------------------------------------------------------------ the SLA
+// The five promises: a Roman aqueduct on a graphics card. The light in its channel is the
+// client's data; it reaches the GPU at the far end on five great arches, one per promise
+// (groups 0..4: the stones; 10..14: the light that fills the arch). Take one away and
+// nothing gets across.
+function aqueductPoints() {
+  const k = chipKit(19), { rnd, add, line, flow, circ, led } = k;
+  const B = 0.74, PW = 0.15, D = 0.13, X0 = -2.05, N = 5, X1 = X0 + N * B;
+  // three tiers, each a little thinner: two of great arches, one of small ones under the channel
+  const T = [{ y0: 0, ys: 0.34, r: (B - PW) / 2, y1: 0.72, d: D }, { y0: 0.745, ys: 0.98, r: (B - PW * 0.86) / 2, y1: 1.345, d: D * 0.82 }], S = { y0: 1.37, ys: 1.45, r: 0.062, y1: 1.56, d: D * 0.64, n: 4 };
+  const ph = (x) => 0.1 + (0.62 * (x - X0)) / (X1 - X0);
+  const arcs = (cx, ys, y0, r, z, s, g, step, w = 0.004) => {
+    for (const e of [-1, 1]) line([cx + e * r, y0, z], [cx + e * r, ys, z], [0, 0, s], g, w, step);
+    for (let q = 0, n = Math.round((Math.PI * r) / step); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * r, ys + Math.sin(t) * r, z + (rnd() - 0.5) * w, 0, 0, s, g); }
+  };
+  for (const s of [1, -1]) {
+    const m = s > 0 ? 1 : 0.45, F = s > 0 ? 0.0078 : 0.017, nz = [0, 0, s];
+    T.forEach(({ y0, ys, r, y1, d }, ti) => {
+      const z = s * d;
+      for (let i = 0; i < N; i++) {
+        const cx = X0 + (i + 0.5) * B;
+        // the opening, and the ring of cut stones round its head
+        arcs(cx, ys, y0, r, z, s, i, F);
+        for (let q = 0, n = Math.round((Math.PI * (r + 0.055)) / F); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * (r + 0.055), ys + Math.sin(t) * (r + 0.055), z, 0, 0, s, i); }
+        for (let v = 0; v <= 15; v++) { const t = (v / 15) * Math.PI; line([cx + Math.cos(t) * r, ys + Math.sin(t) * r, z], [cx + Math.cos(t) * (r + 0.055), ys + Math.sin(t) * (r + 0.055), z], nz, i, 0.003, F * 1.4); }
+        if (s > 0) {
+          // the light that fills the arch when its promise is picked, and the vault behind it
+          for (let q = 0, n = ti ? 1500 : 2100; q < n; q++) { const x = (rnd() * 2 - 1) * r, y = y0 + rnd() * (ys + r - y0), ry = y - ys; if (ry < 0 || x * x + ry * ry < r * r) add(cx + x, y, 0, 0, 0, 1, 10 + i); }
+          for (let q = 0, n = Math.round(Math.PI * r * 2 * d * 2300 * 0.22); q < n; q++) { const t = rnd() * Math.PI; add(cx + Math.cos(t) * r, ys + Math.sin(t) * r, (rnd() * 2 - 1) * d, -Math.cos(t), -Math.sin(t), 0, i); }
+        }
+      }
+      // the wall between the openings, in courses of stone
+      const H = y1 - y0, rows = 9;
+      for (let c = 1; c < rows; c++) {
+        const y = y0 + (H * c) / rows;
+        for (let q = 0, n = Math.round((N * B + PW) / (F * 2)); q < n; q++) {
+          const x = X0 - PW / 2 + ((q + rnd()) / n) * (N * B + PW), u = ((x - X0) % B + B) % B - B / 2, ry = y - ys, rr = r + 0.055;
+          if (Math.abs(u) < (ry < 0 ? r : rr) && (ry < 0 || u * u + ry * ry < rr * rr)) continue;
+          add(x, y + (rnd() - 0.5) * 0.004, z, 0, 0, s, flow(ph(x)));
+        }
+      }
+      for (let q = 0, n = Math.round((N * B + PW) * H * 2300 * 0.2 * m); q < n; q++) {
+        const x = X0 - PW / 2 + rnd() * (N * B + PW), y = y0 + rnd() * H, u = ((x - X0) % B + B) % B - B / 2, ry = y - ys, rr = r + 0.055;
+        if (Math.abs(u) < (ry < 0 ? r : rr) && (ry < 0 || u * u + ry * ry < rr * rr)) continue;
+        add(x, y, z, 0, 0, s, flow(ph(x)));
+      }
+      for (const [y, o] of [[y1, 0.018], [y1 + 0.025, 0.018]]) line([X0 - PW / 2 - 0.02, y, z + s * o], [X1 + PW / 2 + 0.02, y, z + s * o], nz, flow(0.5), 0.004, F);
+      for (const x of [X0 - PW / 2, X1 + PW / 2]) line([x, y0, z], [x, y1, z], nz, flow(ph(x)), 0.004, F);
+    });
+    // the small arches, four over each great one
+    const zs = s * S.d, w = B / S.n;
+    for (let i = 0; i < N * S.n; i++) arcs(X0 + (i + 0.5) * w, S.ys, S.y0, S.r, zs, s, flow(ph(X0 + (i + 0.5) * w)), F * 1.1, 0.003);
+    for (const y of [S.y1, S.y1 + 0.05, S.y1 + 0.075]) line([X0 - PW / 2, y, zs], [X1 + PW / 2, y, zs], nz, flow(0.5), 0.004, F);
   }
-  X.forEach((x, i) => {
-    k.column(x, 0, 0.072, foot, top, i, 20);
-    k.box(x - 0.11, x + 0.11, top, top + 0.045, -0.11, 0.11, i, 'xXzZY');
-    k.box(x - 0.1, x + 0.1, foot, foot + 0.035, -0.1, 0.1, i, 'xXzZY');
-  });
-  k.box(-1.22, 1.22, top + 0.045, top + 0.25, -0.2, 0.2, -1, 'xXzZ');
-  k.box(-1.22, 1.22, top + 0.045, top + 0.25, -0.2, 0.2, -1, 'y', null, 0.2);
-  for (const z of [-0.2, 0.2]) k.tri([-1.22, top + 0.25, z], [1.22, top + 0.25, z], [0, top + 0.6, z], [0, 0, Math.sign(z)], -1);
-  const rl = Math.hypot(1.22, 0.35);
-  for (const sx of [-1, 1]) k.plane([sx * 1.22, top + 0.25, -0.2], [-sx * 1.22, 0.35, 0], [0, 0, 0.4], [(sx * 0.35) / rl, 1.22 / rl, 0], -1, 0.3);
-  const out = k.done(1);
-  // the foot of each column: its label goes straight below it
-  out.feet = X.map((x) => out.place([x, foot, 0]));
-  return out;
+  // the channel on top, and the data running along it, then down to the GPU
+  const yc = S.y1 + 0.03, xf = X1 + PW / 2, xg = xf + 0.4, yg = 0.075;
+  const drop = (t) => (t < 0.8 ? [X0 - PW / 2 + ((xf - X0 + PW / 2) * t) / 0.8, yc] : [xf + (xg - xf) * Math.sin((((t - 0.8) / 0.2) * Math.PI) / 2), yc - (yc - yg) * (1 - Math.cos((((t - 0.8) / 0.2) * Math.PI) / 2))]);
+  for (let q = 0; q < 2100; q++) {
+    const t = q % 3 ? rnd() * 0.8 : 0.8 + rnd() * 0.2, [x, y] = drop(t), sp = t < 0.8 ? 0.05 : 0.05 + 0.06 * (t - 0.8) * 5;
+    add(x + (rnd() - 0.5) * (t < 0.8 ? 0.006 : 0.034), y + (rnd() - 0.5) * (t < 0.8 ? 0.036 : 0.05), (rnd() * 2 - 1) * sp, 0, 1, 0.4, circ(t * 0.9));
+  }
+  // the GPU: a die of compute units between two rows of memory
+  const gx = xg + 0.14, DX = 0.29, DZ = 0.25;
+  k.box(gx - DX, gx + DX, 0.004, 0.06, -DZ, DZ, circ(0.93), 'xXzZ', null, 1.4);
+  for (let i = 0; i <= 8; i++) {
+    const x = gx - DX + (2 * DX * i) / 8, z = -DZ + (2 * DZ * i) / 8;
+    line([x, 0.061, -DZ], [x, 0.061, DZ], [0, 1, 0], circ(0.95), 0.003, 0.008); line([gx - DX, 0.061, z], [gx + DX, 0.061, z], [0, 1, 0], circ(0.95), 0.003, 0.008);
+  }
+  for (const sz of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const x = gx - 0.2 + i * 0.2, z0 = sz * 0.29, z1 = sz * 0.42, a = Math.min(z0, z1), b = Math.max(z0, z1);
+    k.box(x - 0.08, x + 0.08, 0.004, 0.045, a, b, circ(0.97), 'xXzZY', null, 1);
+    for (let j = 0; j < 4; j++) line([x - 0.08, 0.012 + j * 0.011, sz * 0.42], [x + 0.08, 0.012 + j * 0.011, sz * 0.42], [0, 0, sz], circ(0.97), 0.002, 0.005);
+  }
+  // the card under it: a long board, traces, chips at the feet of the piers, and the row of
+  // gold contacts along its front edge
+  const C0 = X0 - 0.42, C1 = gx + 0.5, CZ = 0.52, y = 0, h = 0.05;
+  k.box(C0, C1, -h, 0, -CZ, CZ, -1, 'xXzZ', null, 0.7);
+  for (const yy of [0, -h]) for (const s of [-1, 1]) { line([C0, yy, s * CZ], [C1, yy, s * CZ], [0, yy ? 0 : 1, yy ? s : 0], -1, 0.003, 0.007); line([s < 0 ? C0 : C1, yy, -CZ], [s < 0 ? C0 : C1, yy, CZ], [0, yy ? 0 : 1, yy ? s : 0], -1, 0.003, 0.007); }
+  k.box(C0, C1, -h, 0, -CZ, CZ, -1, 'Y', null, 0.08);
+  for (let i = 0; i <= N; i++) {
+    const px = X0 + i * B;
+    for (const s of [-1, 1]) for (let j = -2; j <= 2; j++) {
+      const x = px + j * 0.045, xe = x + (i < N ? 0.16 : -0.1) + j * 0.03, zj = s * (0.3 + 0.02 * Math.abs(j));
+      // the light runs out along each trace, one pier after the other
+      line([x, 0.002, s * (D + 0.01)], [x, 0.002, zj], [0, 1, 0], (t) => circ(0.12 * i + 0.1 * t), 0.004, 0.015);
+      line([x, 0.002, zj], [xe, 0.002, zj + s * Math.min(0.17, Math.abs(xe - x))], [0, 1, 0], (t) => circ(0.12 * i + 0.1 + 0.1 * t), 0.004, 0.015);
+    }
+  }
+  const cE0 = X0 + 0.1, cE1 = X1 - 0.55, nC = 34;
+  k.box(cE0, cE1, -h - 0.1, -h, CZ - 0.012, CZ + 0.012, -1, 'xX', null, 0.6);
+  for (let i = 0; i < nC; i++) {
+    const x = cE0 + ((cE1 - cE0) * (i + 0.5)) / nC;
+    if (i === 9 || i === 10) continue; // the notch of the connector
+    for (const w of [-0.018, -0.006, 0.006, 0.018]) line([x + w, -h - 0.1, CZ + 0.012], [x + w, -h - 0.008, CZ + 0.012], [0, 0.2, 1], 7, 0.003, 0.012);
+  }
+  const g = lift(k.done(1), 0.08);
+  // for the labels: the middle of each lower arch, where the data comes in, where it lands
+  const arches = Array.from({ length: N }, (_, i) => g.place([X0 + (i + 0.5) * B, 0.3, D]));
+  return { ...g, arches, from: g.place([X0 - PW / 2, S.y1 + 0.075, S.d]), to: g.place([xg + 0.08, 0.34, 0]) };
 }
-let PORTICO = null;
-const porticoOf = () => PORTICO || (PORTICO = porticoPoints());
+const AQUEDUCT = once(aqueductPoints);
+// With arch b gone the light stops where it stood: beyond it the channel is dry, the traces on
+// the card are dead and so is the GPU (group 15 is never lit, so its points stay unseen).
+function aqueductGroups(b) {
+  const A = AQUEDUCT(), G = Float32Array.from(A.group);
+  if (b == null) return G;
+  const x0 = A.arches[b][0], y0 = A.place([0, 0.07, 0])[1];
+  for (let i = 0; i < G.length; i++) {
+    if (G[i] === 10 + b) G[i] = 15;
+    else if (G[i] >= 20 && G[i] < 22 && A.pos[3 * i] > x0) G[i] = A.pos[3 * i + 1] > y0 ? 15 : -1;
+    else if (G[i] >= 40 && G[i] < 42 && A.pos[3 * i] > x0) G[i] = -1;
+  }
+  return G;
+}
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.state = {
-      w: 1440, menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, tick: 0, full: 0, aspect: 2.4, scan: 0,
-      nText: '', slaPick: null, slaBreak: false, porGL: true, porAt: null, porKey: '', rqStart: 'now', rqData: [], rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
+      w: startWidth(), menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, full: 0,
+      nText: '', slaPick: null, slaBreak: false, aqGL: true, rqStart: 'now', rqData: [], rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
     };
     this.setRoot = rootRef(this);
   }
 
   componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!window.WebGLRenderingContext) this.setState({ gl: false });
   }
 
-  componentDidUpdate() { this.syncMarket(); this.syncPortico(); }
+  componentDidUpdate() { this.syncMarket(); this.syncAq(); }
 
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
@@ -1916,7 +1996,7 @@ class Component extends DCLogic {
     clearTimeout(this.copyTimer);
     this.unbind();
     if (this.mk) this.mk.stop();
-    if (this.por) this.por.stop();
+    if (this.aq) this.aq.stop();
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -1956,43 +2036,42 @@ class Component extends DCLogic {
     else fallback();
   }
 
-  // ------------------------------------------------------------- the SLA portico
-  // Five columns, one per promise: the chosen one lights; "What if it breaks?" burns it.
-  setPortico = (el) => {
-    if (el === this.porEl) return;
-    if (this.por) this.por.stop();
-    this.porEl = el;
-    this.por = null;
-    this.porLit = null;
-    if (!el) return;
-    // as large as the height allows, never wider than the canvas: the zoom follows its shape
-    const fit = (a) => Math.min(1.42, 0.9 * a) / 0.809, small = el.clientWidth < 600;
-    const o = {
-      generate: porticoOf, base: true, yaw: 0, pitch: 0.12, zoom: fit(el.clientWidth / Math.max(1, el.clientHeight)), size: small ? 1.7 : 2.1,
-      spin: 0, parallax: 0, fixed: true, repel: 0.25, alpha: small ? 0.55 : 0.66, hiColor: '#EBB65C', light: [0.35, 0.55, 0.75], calm: this.calm(),
-      onAspect: (a) => { o.zoom = fit(a); this.placePortico(); },
-    };
-    this.por = mountSculpture(el, o);
+  // ------------------------------------------------------------- the SLA
+  // An aqueduct on a graphics card, one great arch per promise. Pick an arch to light it; with
+  // "What if it breaks?" the light stops there and the GPU goes dark.
+  setAq = (el) => {
+    if (el === this.aqEl) return;
+    if (this.aq) this.aq.stop();
+    this.aqEl = el;
+    this.aqLit = null;
+    this.aq = el ? mountStage(el, { generate: AQUEDUCT, rise: true, sway: 0.03, parallax: 0.08, repel: 0.3, light: [0.3, 0.5, 0.8], calm: this.calm() },
+      (a, w) => (w < 640 ? { yaw: -0.5, pitch: 0.24, zoom: Math.min(2.1, 1.06 * a), size: 1.5, alpha: 0.62 } : { yaw: -0.3, pitch: 0.2, zoom: Math.min(2.34, 0.97 * a), size: 1.9, alpha: 0.6 }),
+      () => this.aqPins, (h, i) => put(h, i < 5 ? AQUEDUCT().arches[i] : i === 5 ? AQUEDUCT().from : AQUEDUCT().to)) : null;
     // no WebGL here: the annex below says it all
-    if (this.por.project(0, 0, 0)[2] === 9) { this.por = null; this.setState({ porGL: false }); return; }
-    this.syncPortico();
+    if (this.aq && put(this.aq, [0, 0, 0])[2] === 9) { this.aq = null; this.setState({ aqGL: false }); return; }
+    if (el) el.onclick = this.clickArch;
+    this.syncAq();
   };
 
-  // each label under its column, wherever the canvas draws it
-  placePortico = () => {
-    if (!this.por) return;
-    const at = porticoOf().feet.map((q) => this.por.project(q[0], q[1], q[2])[0]);
-    const key = at.map((x) => x.toFixed(1)).join(' ');
-    if (key !== this.state.porKey) this.setState({ porKey: key, porAt: at });
+  setAqPins = (el) => { this.aqPins = el; };
+
+  pickArch(i) { this.setState({ slaPick: this.state.slaPick === i ? null : i, slaBreak: false }); }
+
+  // the arch nearest the click, within the stretch the five arches cover
+  clickArch = (e) => {
+    const r = this.aqEl.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 100, at = AQUEDUCT().arches.map((q) => put(this.aq, q)[0]);
+    const step = (at[4] - at[0]) / 4;
+    if (x > at[0] - step * 0.6 && x < at[4] + step * 0.6) this.pickArch(at.reduce((b, v, j) => (Math.abs(v - x) < Math.abs(at[b] - x) ? j : b), 0));
   };
 
-  syncPortico() {
-    if (!this.por) return;
+  syncAq() {
+    if (!this.aq) return;
     const p = this.state.slaPick, b = this.state.slaBreak && p != null, key = p + ':' + b;
-    if (this.porLit === key) return;
-    this.porLit = key;
-    this.por.lightGroups([0, 1, 2, 3, 4].map((i) => (p == null ? 0.3 : i === p ? 0 : 0.12)), [0, 1, 2, 3, 4].map((i) => (b && i === p ? 1 : 0)));
-    this.por.highlight(p != null && !b ? p : null);
+    if (this.aqLit === key) return;
+    this.aqLit = key;
+    this.aq.setGroups(aqueductGroups(b ? p : null));
+    // group 7: the card's gold contacts
+    this.aq.lightGroups([0, 1, 2, 3, 4].map((i) => (i === p ? 1 : 0)).concat([0, 0, 1]), [0, 1, 2, 3, 4].map((i) => (b && i === p ? 1 : 0)));
   }
 
   // ------------------------------------------------------------- the market
@@ -2005,14 +2084,10 @@ class Component extends DCLogic {
     this.lastKey = null;
     this.lastLit = null;
     if (!el) return;
-    // a phone sees the market through a narrow window: step back, and draw finer points
-    const small = el.clientWidth < 600, wide = el.clientWidth > 1.9 * el.clientHeight;
-    this.mk = mountSculpture(el, {
-      generate: market, base: true, yaw: 0, pitch: 0.34, zoom: wide ? MK_ZOOM : 1.2, size: small ? 1.7 : 2.1, spin: 0, repel: 0.3,
-      alpha: small ? 0.5 : 0.62, gain: 1.05, hiColor: '#EBB65C',
-      light: [0.35, 0.55, 0.75], calm: this.calm(),
-      onAspect: (a) => { if (Math.abs(a - this.state.aspect) > 0.01) this.setState({ aspect: a }); },
-    });
+    this.mk = mountStage(el, { generate: market, sway: 0.05, parallax: 0.08, repel: 0.3, gain: 1.05, hiColor: '#EBB65C', light: [0.35, 0.55, 0.75], calm: this.calm() },
+      (a, w) => ({ yaw: 0, pitch: 0.34, zoom: Math.min(1.72, 0.98 * a), size: w < 600 ? 1.5 : 2.1, alpha: w < 600 ? 0.5 : 0.62 }),
+      // a number over each shop on the shortlist; from 100 up, the card of the shop pointed at
+      () => this.mkPins, (h, i) => { const q = put(h, market().slots[i % 100].top); return i < 100 ? q : [clamp(q[0], 9, 91), q[1]]; });
     // no WebGL here: the list below the market does the work
     if (this.mk.project(0, 0, 0)[2] === 9) { this.mk = null; this.setState({ gl: false }); return; }
     el.addEventListener('pointermove', this.onMove);
@@ -2021,6 +2096,8 @@ class Component extends DCLogic {
     el.addEventListener('pointerup', this.onUp);
     this.syncMarket();
   };
+
+  setMarketPins = (el) => { this.mkPins = el; };
 
   unbind() {
     const el = this.mkEl;
@@ -2061,7 +2138,7 @@ class Component extends DCLogic {
     const d = this.down;
     this.down = null;
     if (!d) return;
-    if (Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) > 6) { this.setState({ tick: this.state.tick + 1 }); return; }
+    if (Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) > 6) return;
     const i = this.shopAt(e);
     if (i != null) this.toggle(SHOPS[i].id);
   };
@@ -2087,7 +2164,7 @@ class Component extends DCLogic {
   choose(patch) {
     const s = { ...this.state, ...patch }, v = marketView(s.g, s.r);
     const kept = this.state.picks ? this.state.picks.filter((id) => v.state[id] && v.state[id].st !== 'away') : null;
-    this.setState({ ...patch, picks: kept && kept.length ? kept : null, scan: this.state.scan + 1, hover: null });
+    this.setState({ ...patch, picks: kept && kept.length ? kept : null, hover: null });
   }
 
   // light the shops: the shortlist bright, public prices glowing, quotes on request faint
@@ -2098,7 +2175,8 @@ class Component extends DCLogic {
     if (key === this.lastKey) return;
     this.lastKey = key;
     const grp = SHOPS.map((p, i) => (i === s.hover ? 3 : picks.includes(p.id) ? 0 : v.state[p.id].st === 'priced' ? 1 : v.state[p.id].st === 'ask' ? 2 : -1));
-    this.mk.setGroups(groupsOf(market(), grp));
+    // a circuit runs from the GPU to each shop on the shortlist, and to the one pointed at
+    this.mk.setGroups(groupsOf(market(), grp, (g, own, i) => (g === 0 || g === 3 ? own : i % 4 ? 19 : -1)));
     const lit = [1, 0.2, 0, 1, 0, 0, 0, 0];
     if (this.lastLit === s.g + s.r) { this.mk.lightGroups(lit, null); return; }
     // a new GPU or region: the lights come up again, as the offers would
@@ -2126,8 +2204,8 @@ class Component extends DCLogic {
       audCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
       mkH: phone ? Math.round(Math.min(w, 640) / 1.5) + 'px' : narrow ? '440px' : '540px',
       legendDisplay: phone ? 'none' : 'flex',
-      hudMore: phone ? 'none' : 'block',
-      dialDisplay: phone ? 'none' : 'block',
+      hudMore: narrow ? 'none' : 'block',
+      legendDir: narrow ? 'row' : 'column', legendGap: narrow ? '20px' : '7px',
       slotCols: phone ? '1fr' : narrow ? 'repeat(3, minmax(0, 1fr))' : 'repeat(5, minmax(0, 1fr))',
       costSize: phone ? '25px' : '31px',
       listCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
@@ -2138,7 +2216,9 @@ class Component extends DCLogic {
       twoCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
       svcCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
       annexPad: phone ? '24px 18px 22px' : narrow ? '32px 30px 28px' : '40px 48px 34px',
-      porCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)', porH: phone ? '210px' : narrow ? '270px' : '340px', porNames: narrow ? 'none' : 'block',
+      aqH: phone ? '250px' : narrow ? '340px' : '440px', aqNum: phone ? '19px' : narrow ? '28px' : '36px', aqCap: phone ? '9.5px' : '12px',
+      aqTab: phone ? '10px 2px 11px' : narrow ? '14px 10px 16px' : '16px 18px 18px', aqTabAlign: phone ? 'center' : 'left', aqNames: phone ? 'none' : 'inline',
+      aqLine: phone ? '27px' : '33px', aqPanel: phone ? '300px' : narrow ? '230px' : '130px',
       annexHead: narrow ? 'none' : 'grid',
       annexCols: narrow ? '44px minmax(0, 1fr)' : '64px minmax(0, 1.05fr) minmax(0, 2fr) minmax(0, 1.35fr)',
       annexNumRow: narrow ? 'span 3' : 'auto',
@@ -2154,7 +2234,7 @@ class Component extends DCLogic {
     const pill = (on) => (on ? { bg: C.ink, fg: C.bg, bd: C.ink } : { bg: 'transparent', fg: C.text, bd: C.line3 });
 
     // the market
-    const v = marketView(s.g, s.r), picks = this.picks(), M = this.mk ? market() : null;
+    const v = marketView(s.g, s.r), picks = this.picks();
     const regionLabel = MK_REGIONS.find((x) => x[0] === s.r)[1];
     const gpus = GPU_TABS.map(([g, label]) => ({ key: g, label, pressed: s.g === g ? 'true' : 'false', ...pill(s.g === g), pick: () => this.choose({ g }) }));
     const regions = MK_REGIONS.map(([r, label]) => ({ key: r, label, pressed: s.r === r ? 'true' : 'false', ...pill(s.r === r), pick: () => this.choose({ r }) }));
@@ -2184,17 +2264,13 @@ class Component extends DCLogic {
     const names = picks.map((id) => PROV[id].n);
 
     // marks over the shortlist and the label of the shop under the pointer
-    const pc = (x) => x.toFixed(2) + '%';
-    const marks = M && s.gl ? picks.map((id, k) => {
-      const i = SHOPS.findIndex((p) => p.id === id), t = M.slots[i].top, q = this.mk.project(t[0], t[1], t[2]);
-      return { key: id, n: ROMAN[k + 1], left: pc(q[0]), top: pc(q[1]), size: phone ? '17px' : '22px' };
-    }) : [];
+    const marks = picks.map((id, k) => ({ key: SHOPS.findIndex((p) => p.id === id), n: ROMAN[k + 1], size: phone ? '17px' : '22px' }));
     const hv = s.hover != null ? SHOPS[s.hover] : null;
-    let tip = { left: '50%', top: '50%', name: '', place: '', price: '', color: C.text, hint: '' };
-    if (hv && M) {
-      const t = M.slots[s.hover].top, q = this.mk.project(t[0], t[1], t[2]), st = v.state[hv.id];
+    let tip = { pin: 100, name: '', place: '', price: '', color: C.text, hint: '' };
+    if (hv) {
+      const st = v.state[hv.id];
       tip = {
-        left: pc(clamp(q[0], 9, 91)), top: pc(q[1]), name: hv.n, place: st.where, price: priceOf(st),
+        pin: 100 + s.hover, name: hv.n, place: st.where, price: priceOf(st),
         color: st.st === 'priced' ? C.ink : st.st === 'ask' ? C.goldL : C.muted,
         hint: st.st === 'away' ? 'Try another region' : picks.includes(hv.id) ? 'Click to take it out' : 'Click to add it',
       };
@@ -2212,12 +2288,11 @@ class Component extends DCLogic {
     });
     const mk = {
       gl: s.gl, gpus, regions, sizes, terms, slots, cost, costNote, marks, list,
-      nShops: SHOPS.length, hasTip: !!hv && !!M, tip, hasFull: !!s.full,
+      nShops: SHOPS.length, hasTip: !!hv, tip, hasFull: !!s.full,
       cursor: hv ? 'pointer' : 'grab',
-      sweep: this.calm() ? [] : [{ key: 'scan' + s.scan }],
       readout: name + ' · ' + regionLabel + ' · ' + v.nPriced + ' priced · ' + v.nAsk + ' on request',
-      reset: () => this.setState({ picks: null, full: 0, scan: s.scan + 1 }),
-      aria: 'Trajan’s Market drawn as points of light: ' + SHOPS.length + ' shops, one for each cloud that Europe controls. For the ' + name + ' in ' + regionLabel + ', ' +
+      reset: () => this.setState({ picks: null, full: 0 }),
+      aria: 'Trajan’s Market drawn as points of light on a GPU: ' + SHOPS.length + ' shops, one for each cloud that Europe controls. A circuit runs from the chip to each cloud on your shortlist. For the ' + name + ' in ' + regionLabel + ', ' +
         v.nPriced + ' list a public price and ' + v.nAsk + ' would quote on request. Your shortlist: ' + (names.join(', ') || 'empty') + '.',
     };
 
@@ -2259,25 +2334,28 @@ class Component extends DCLogic {
       next: RQ_NEXT.map(([n, when, what], i) => ({ key: i, n, when, what })),
     };
     const pick = s.slaPick, P = pick != null ? SLA[pick] : null, brk = !!P && s.slaBreak;
-    const at = s.porAt || [14, 32, 50, 68, 86];
-    const por = {
-      on: s.gl && s.porGL,
-      aria: 'A portico of five columns, one for each promise of the SLA' + (P ? '. ' + P.n + ', ' + P.name + (brk ? ', shown broken.' : ', lit.') : '.'),
-      labels: SLA.map((x, i) => ({
-        key: i, n: x.n, name: x.name, aria: x.n + ', ' + x.name, left: at[i].toFixed(2) + '%', pressed: pick === i ? 'true' : 'false',
-        color: pick === i ? (brk ? C.usL : C.goldL) : C.text2, edge: pick === i ? (brk ? C.us : C.gold) : 'transparent',
-        pick: () => this.setState({ slaPick: pick === i ? null : i, slaBreak: false }),
-      })),
-      head: P ? P.n + ' · ' + P.name + (brk ? ' · broken' : '') : 'Five columns, five promises',
+    const aq = {
+      on: s.gl && s.aqGL,
+      aria: 'A Roman aqueduct drawn as points of light on a graphics card, with five great arches, one for each promise of the SLA. The light in its channel is your data: it runs along the top and falls onto the GPU' + (P ? '. ' + P.n + ', ' + P.name + (brk ? ', shown broken: the light stops there.' : ', lit.') : '.'),
+      gpuColor: brk ? C.muted : C.sovL,
+      arches: SLA.map((x, i) => {
+        const on = pick === i;
+        return {
+          key: i, n: x.n, name: x.name, aria: x.n + ', ' + x.name, pressed: on ? 'true' : 'false', pick: () => this.pickArch(i),
+          pinColor: on ? (brk ? C.usL : '#FFFFFF') : C.text, numColor: on ? (brk ? C.usL : C.goldL) : C.goldD, nameColor: on ? C.ink : C.text2,
+          tabBg: on ? 'linear-gradient(180deg, ' + (brk ? 'rgba(217,89,38,0.13), rgba(217,89,38,0)' : 'rgba(201,165,92,0.13), rgba(201,165,92,0)') + ')' : 'transparent', tabEdge: on ? (brk ? C.us : C.gold) : C.line2,
+        };
+      }),
+      head: P ? P.n + ' · ' + P.name + (brk ? ' · broken' : '') : 'Five arches, five promises',
       headColor: brk ? C.usL : C.gold,
-      line: !P ? 'Your contract stands on all five.' : brk ? 'Then you may leave.' : P.promise,
-      text: !P ? 'Pick a column to read its promise.' : brk ? 'End the contract without penalty and take your data back in an open format. With monitoring, we warn you first and find you a new provider, free.' : P.clause,
+      line: !P ? 'Your data crosses on all five.' : brk ? 'Nothing crosses, and you may leave.' : P.promise,
+      text: !P ? 'Pick an arch to read its promise, and what happens if it breaks.' : brk ? 'End the contract without penalty and take your data back in an open format. With monitoring, we warn you first and find you a new provider, free.' : P.clause,
       canBreak: !!P && P.name !== 'Exit',
-      breakLabel: brk ? 'Mend it' : 'What if it breaks?', breakPressed: brk ? 'true' : 'false',
+      breakLabel: brk ? 'Mend it' : 'What if it breaks?', breakPressed: brk ? 'true' : 'false', breakColor: brk ? C.sovL : C.usL, breakEdge: brk ? 'rgba(143,188,243,0.6)' : 'rgba(242,163,127,0.6)',
       toggleBreak: () => this.setState({ slaBreak: !this.state.slaBreak }),
     };
     return {
-      ...base, L, setMarket: this.setMarket, mk, setPortico: this.setPortico, por,
+      ...base, L, setMarket: this.setMarket, setMarketPins: this.setMarketPins, mk, setAq: this.setAq, setAqPins: this.setAqPins, aq,
       services: SERVICES.map((x, i) => ({ ...x, key: i })),
       questions: QUESTIONS_SIX.map(([q, a], i) => ({ key: i, n: ROMAN[i + 1], q, a })),
       fees: FEES.map((f, i) => ({ ...f, key: i })),

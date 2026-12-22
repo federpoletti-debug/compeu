@@ -31,9 +31,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 @keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
 @keyframes drift{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.tk{animation:none!important}.pulse{animation:none!important}.rise{animation:none!important}.trace{animation:none!important}.lg .c{animation:none!important}.mkr{animation:none!important}.mkhalo{animation:none!important}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes scanx{0%{left:-18%;opacity:0}12%{opacity:1}100%{left:100%;opacity:0}}
-@media (prefers-reduced-motion: reduce){.spin{animation:none!important}.sweep{animation:none!important;opacity:0!important}}
 @keyframes holo { 0%, 100% { filter: brightness(0.8) } 50% { filter: brightness(1.15) } }
 </style>
 </helmet>
@@ -89,108 +86,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <figure style="margin: 0; padding: {{L.figPad}}; display: flex; flex-direction: column; gap: 10px; min-width: 0">
 <sc-if value="{{pn.gl}}" hint-placeholder-val="{{true}}">
 <div style="position: relative; height: {{L.panH}}">
-<div aria-hidden="true" style="display: {{L.dialDisplay}}; position: absolute; left: 50%; bottom: 2%; width: 88%; aspect-ratio: 1000 / 270; transform: translateX(-50%); pointer-events: none">
-<div style="position: absolute; left: 1%; top: 50%; width: 98%; aspect-ratio: 1; transform: translateY(-50%) scaleY(0.249)">
-<div class="spin" style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(57,135,229,0) 0deg, rgba(57,135,229,0) 300deg, rgba(143,188,243,0.16) 345deg, rgba(207,225,250,0.42) 359deg, rgba(57,135,229,0) 360deg); -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 34%, #000 70%, #000 98%, rgba(0,0,0,0) 100%); mask: radial-gradient(closest-side, rgba(0,0,0,0) 34%, #000 70%, #000 98%, rgba(0,0,0,0) 100%); animation: spin 14s linear infinite"></div>
-</div>
-<svg viewBox="0 0 1000 270" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
-<ellipse cx="500" cy="135" rx="490" ry="122" fill="none" stroke="#9C7F45" stroke-opacity="0.55" stroke-width="1"></ellipse>
-<ellipse cx="500" cy="135" rx="426" ry="106.1" fill="none" stroke="#3B4153" stroke-width="1"></ellipse>
-<ellipse cx="500" cy="135" rx="340" ry="84.7" fill="none" stroke="#2C3140" stroke-width="1" stroke-dasharray="2 6"></ellipse>
-<line x1="500.0" y1="21.5" x2="500.0" y2="13.0" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="541.2" y1="17.7" x2="542.7" y2="13.5" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="582.1" y1="19.1" x2="585.1" y2="14.9" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="622.4" y1="21.3" x2="626.8" y2="17.2" stroke="#C9A55C" stroke-opacity="0.26" stroke-width="1"></line>
-<line x1="661.7" y1="24.4" x2="667.6" y2="20.4" stroke="#C9A55C" stroke-opacity="0.27" stroke-width="1"></line>
-<line x1="699.8" y1="28.3" x2="707.1" y2="24.4" stroke="#C9A55C" stroke-opacity="0.28" stroke-width="1"></line>
-<line x1="727.9" y1="36.7" x2="745.0" y2="29.3" stroke="#C9A55C" stroke-opacity="0.29" stroke-width="1"></line>
-<line x1="771.2" y1="38.6" x2="781.1" y2="35.1" stroke="#C9A55C" stroke-opacity="0.3" stroke-width="1"></line>
-<line x1="803.9" y1="44.8" x2="815.0" y2="41.5" stroke="#C9A55C" stroke-opacity="0.32" stroke-width="1"></line>
-<line x1="834.4" y1="51.8" x2="846.5" y2="48.7" stroke="#C9A55C" stroke-opacity="0.34" stroke-width="1"></line>
-<line x1="862.2" y1="59.3" x2="875.4" y2="56.6" stroke="#C9A55C" stroke-opacity="0.36" stroke-width="1"></line>
-<line x1="887.3" y1="67.5" x2="901.4" y2="65.0" stroke="#C9A55C" stroke-opacity="0.38" stroke-width="1"></line>
-<line x1="894.6" y1="78.3" x2="924.4" y2="74.0" stroke="#C9A55C" stroke-opacity="0.4" stroke-width="1"></line>
-<line x1="928.5" y1="85.2" x2="944.1" y2="83.4" stroke="#C9A55C" stroke-opacity="0.42" stroke-width="1"></line>
-<line x1="944.3" y1="94.7" x2="960.4" y2="93.3" stroke="#C9A55C" stroke-opacity="0.45" stroke-width="1"></line>
-<line x1="956.7" y1="104.5" x2="973.3" y2="103.4" stroke="#C9A55C" stroke-opacity="0.47" stroke-width="1"></line>
-<line x1="965.7" y1="114.6" x2="982.6" y2="113.8" stroke="#C9A55C" stroke-opacity="0.5" stroke-width="1"></line>
-<line x1="971.1" y1="124.7" x2="988.1" y2="124.4" stroke="#C9A55C" stroke-opacity="0.52" stroke-width="1"></line>
-<line x1="955.7" y1="135.0" x2="990.0" y2="135.0" stroke="#C9A55C" stroke-opacity="0.55" stroke-width="1"></line>
-<line x1="971.1" y1="145.3" x2="988.1" y2="145.6" stroke="#C9A55C" stroke-opacity="0.58" stroke-width="1"></line>
-<line x1="965.7" y1="155.4" x2="982.6" y2="156.2" stroke="#C9A55C" stroke-opacity="0.6" stroke-width="1"></line>
-<line x1="956.7" y1="165.5" x2="973.3" y2="166.6" stroke="#C9A55C" stroke-opacity="0.63" stroke-width="1"></line>
-<line x1="944.3" y1="175.3" x2="960.4" y2="176.7" stroke="#C9A55C" stroke-opacity="0.65" stroke-width="1"></line>
-<line x1="928.5" y1="184.8" x2="944.1" y2="186.6" stroke="#C9A55C" stroke-opacity="0.68" stroke-width="1"></line>
-<line x1="894.6" y1="191.7" x2="924.4" y2="196.0" stroke="#C9A55C" stroke-opacity="0.7" stroke-width="1"></line>
-<line x1="887.3" y1="202.5" x2="901.4" y2="205.0" stroke="#C9A55C" stroke-opacity="0.72" stroke-width="1"></line>
-<line x1="862.2" y1="210.7" x2="875.4" y2="213.4" stroke="#C9A55C" stroke-opacity="0.74" stroke-width="1"></line>
-<line x1="834.4" y1="218.2" x2="846.5" y2="221.3" stroke="#C9A55C" stroke-opacity="0.76" stroke-width="1"></line>
-<line x1="803.9" y1="225.2" x2="815.0" y2="228.5" stroke="#C9A55C" stroke-opacity="0.78" stroke-width="1"></line>
-<line x1="771.2" y1="231.4" x2="781.1" y2="234.9" stroke="#C9A55C" stroke-opacity="0.8" stroke-width="1"></line>
-<line x1="727.9" y1="233.3" x2="745.0" y2="240.7" stroke="#C9A55C" stroke-opacity="0.81" stroke-width="1"></line>
-<line x1="699.8" y1="241.7" x2="707.1" y2="245.6" stroke="#C9A55C" stroke-opacity="0.82" stroke-width="1"></line>
-<line x1="661.7" y1="245.6" x2="667.6" y2="249.6" stroke="#C9A55C" stroke-opacity="0.83" stroke-width="1"></line>
-<line x1="622.4" y1="248.7" x2="626.8" y2="252.8" stroke="#C9A55C" stroke-opacity="0.84" stroke-width="1"></line>
-<line x1="582.1" y1="250.9" x2="585.1" y2="255.1" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="541.2" y1="252.3" x2="542.7" y2="256.5" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="500.0" y1="248.5" x2="500.0" y2="257.0" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="458.8" y1="252.3" x2="457.3" y2="256.5" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="417.9" y1="250.9" x2="414.9" y2="255.1" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="377.6" y1="248.7" x2="373.2" y2="252.8" stroke="#C9A55C" stroke-opacity="0.84" stroke-width="1"></line>
-<line x1="338.3" y1="245.6" x2="332.4" y2="249.6" stroke="#C9A55C" stroke-opacity="0.83" stroke-width="1"></line>
-<line x1="300.2" y1="241.7" x2="292.9" y2="245.6" stroke="#C9A55C" stroke-opacity="0.82" stroke-width="1"></line>
-<line x1="272.1" y1="233.3" x2="255.0" y2="240.7" stroke="#C9A55C" stroke-opacity="0.81" stroke-width="1"></line>
-<line x1="228.8" y1="231.4" x2="218.9" y2="234.9" stroke="#C9A55C" stroke-opacity="0.8" stroke-width="1"></line>
-<line x1="196.1" y1="225.2" x2="185.0" y2="228.5" stroke="#C9A55C" stroke-opacity="0.78" stroke-width="1"></line>
-<line x1="165.6" y1="218.2" x2="153.5" y2="221.3" stroke="#C9A55C" stroke-opacity="0.76" stroke-width="1"></line>
-<line x1="137.8" y1="210.7" x2="124.6" y2="213.4" stroke="#C9A55C" stroke-opacity="0.74" stroke-width="1"></line>
-<line x1="112.7" y1="202.5" x2="98.6" y2="205.0" stroke="#C9A55C" stroke-opacity="0.72" stroke-width="1"></line>
-<line x1="105.4" y1="191.7" x2="75.6" y2="196.0" stroke="#C9A55C" stroke-opacity="0.7" stroke-width="1"></line>
-<line x1="71.5" y1="184.8" x2="55.9" y2="186.6" stroke="#C9A55C" stroke-opacity="0.68" stroke-width="1"></line>
-<line x1="55.7" y1="175.3" x2="39.6" y2="176.7" stroke="#C9A55C" stroke-opacity="0.65" stroke-width="1"></line>
-<line x1="43.3" y1="165.5" x2="26.7" y2="166.6" stroke="#C9A55C" stroke-opacity="0.63" stroke-width="1"></line>
-<line x1="34.3" y1="155.4" x2="17.4" y2="156.2" stroke="#C9A55C" stroke-opacity="0.6" stroke-width="1"></line>
-<line x1="28.9" y1="145.3" x2="11.9" y2="145.6" stroke="#C9A55C" stroke-opacity="0.58" stroke-width="1"></line>
-<line x1="44.3" y1="135.0" x2="10.0" y2="135.0" stroke="#C9A55C" stroke-opacity="0.55" stroke-width="1"></line>
-<line x1="28.9" y1="124.7" x2="11.9" y2="124.4" stroke="#C9A55C" stroke-opacity="0.52" stroke-width="1"></line>
-<line x1="34.3" y1="114.6" x2="17.4" y2="113.8" stroke="#C9A55C" stroke-opacity="0.5" stroke-width="1"></line>
-<line x1="43.3" y1="104.5" x2="26.7" y2="103.4" stroke="#C9A55C" stroke-opacity="0.47" stroke-width="1"></line>
-<line x1="55.7" y1="94.7" x2="39.6" y2="93.3" stroke="#C9A55C" stroke-opacity="0.45" stroke-width="1"></line>
-<line x1="71.5" y1="85.2" x2="55.9" y2="83.4" stroke="#C9A55C" stroke-opacity="0.42" stroke-width="1"></line>
-<line x1="105.4" y1="78.3" x2="75.6" y2="74.0" stroke="#C9A55C" stroke-opacity="0.4" stroke-width="1"></line>
-<line x1="112.7" y1="67.5" x2="98.6" y2="65.0" stroke="#C9A55C" stroke-opacity="0.38" stroke-width="1"></line>
-<line x1="137.8" y1="59.3" x2="124.6" y2="56.6" stroke="#C9A55C" stroke-opacity="0.36" stroke-width="1"></line>
-<line x1="165.6" y1="51.8" x2="153.5" y2="48.7" stroke="#C9A55C" stroke-opacity="0.34" stroke-width="1"></line>
-<line x1="196.1" y1="44.8" x2="185.0" y2="41.5" stroke="#C9A55C" stroke-opacity="0.32" stroke-width="1"></line>
-<line x1="228.8" y1="38.6" x2="218.9" y2="35.1" stroke="#C9A55C" stroke-opacity="0.3" stroke-width="1"></line>
-<line x1="272.1" y1="36.7" x2="255.0" y2="29.3" stroke="#C9A55C" stroke-opacity="0.29" stroke-width="1"></line>
-<line x1="300.2" y1="28.3" x2="292.9" y2="24.4" stroke="#C9A55C" stroke-opacity="0.28" stroke-width="1"></line>
-<line x1="338.3" y1="24.4" x2="332.4" y2="20.4" stroke="#C9A55C" stroke-opacity="0.27" stroke-width="1"></line>
-<line x1="377.6" y1="21.3" x2="373.2" y2="17.2" stroke="#C9A55C" stroke-opacity="0.26" stroke-width="1"></line>
-<line x1="417.9" y1="19.1" x2="414.9" y2="14.9" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="458.8" y1="17.7" x2="457.3" y2="13.5" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<text x="500.0" y="33.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.42">N</text>
-<text x="798.0" y="64.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11.4" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.49">NE</text>
-<text x="921.4" y="139.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.67">E</text>
-<text x="798.0" y="214.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15.6" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.85">SE</text>
-<text x="500.0" y="245.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="16.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.92">S</text>
-<text x="202.0" y="214.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15.6" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.85">SW</text>
-<text x="78.6" y="139.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.67">W</text>
-<text x="202.0" y="64.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11.4" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.49">NW</text>
-</svg>
-</div>
-<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 12%; width: 70%; height: 80%; transform: translateX(-50%); background: linear-gradient(0deg, rgba(57,135,229,0.09), rgba(57,135,229,0) 80%); clip-path: polygon(34% 100%, 66% 100%, 100% 0, 0 0); pointer-events: none"></div>
-<canvas ref="{{setPantheon}}" role="img" aria-label="The Pantheon in Rome drawn as points of light: a portico of columns before a round drum under a dome, with a beam of sunlight falling through the open oculus. Drag to turn it." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
-<span aria-hidden="true" style="position: absolute; left: 8px; top: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-top: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-top: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<div aria-hidden="true" style="position: absolute; left: 30px; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">Public compute</span>
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #A39C8E">{{pn.readout}}</span>
-</div>
+<canvas ref="{{setPantheon}}" role="img" aria-label="The Pantheon in Rome drawn as points of light on a GPU: a beam of sunlight falls through the opening in its dome onto a chip on the floor. Drag to turn it." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
 </div>
 </sc-if>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Public compute, free as daylight.</figcaption>
 </figure>
 </div>
 </section>
@@ -237,10 +136,12 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <sc-if value="{{cl.on}}" hint-placeholder-val="{{true}}">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <div style="position: relative; height: {{L.clH}}">
-<canvas ref="{{setClepsydra}}" role="img" aria-label="{{cl.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
-<sc-for list="{{cl.tags}}" as="t" hint-placeholder-count="3">
-<span aria-hidden="true" style="display: {{L.clTags}}; position: absolute; left: {{t.left}}; top: {{t.top}}; transform: {{t.shift}}; font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: {{t.color}}; white-space: nowrap; pointer-events: none; transition: color 0.3s">{{t.label}}</span>
+<canvas ref="{{setJar}}" role="img" aria-label="{{cl.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+<div ref="{{setJarPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{cl.tags}}" as="t" hint-placeholder-count="2">
+<span data-pin="{{t.key}}" style="position: absolute; left: 50%; top: 50%; transform: {{t.shift}}; font-family: 'Cinzel', Georgia, serif; font-size: {{L.clCap}}; font-weight: 600; letter-spacing: 0.16em; color: {{t.color}}; white-space: nowrap; transition: color 0.3s">{{t.label}}</span>
 </sc-for>
+</div>
 </div>
 <div role="group" aria-label="Three stages" style="display: flex; justify-content: center; gap: 18px">
 <sc-for list="{{cl.stages}}" as="p" hint-placeholder-count="3">
@@ -412,6 +313,9 @@ function changeOf(b) {
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
+
+// The page's width before the first drawing, so a phone never starts from the desktop page.
+const startWidth = () => document.documentElement.clientWidth || 1440;
 
 // A ref callback that keeps state.w equal to the root's width.
 function rootRef(self) {
@@ -989,6 +893,12 @@ function mountSculpture(canvas, opts) {
     if (st.morphTarget > 0.5) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
+      st.flat = true;
+    } else if (st.flat) {
+      // back from the data form: take up the pose again
+      st.yaw += wrap((opts.yaw || 0) - st.yaw) * k;
+      st.pitch += ((opts.pitch || 0) - st.pitch) * k;
+      st.flat = !st.drag && Math.abs((opts.pitch || 0) - st.pitch) > 0.004;
     } else if (st.turn != null) {
       st.yaw += wrap(st.turn - st.yaw) * k;
     } else if (!st.drag && !st.hold && !calm && now - st.idle > 2500) {
@@ -1223,282 +1133,286 @@ function archKit(seed, density) {
   return kit;
 }
 
-// ------------------------------------------------------------------ the Pantheon
-// The Pantheon in Rome (about AD 125): a portico of sixteen columns before a round drum
-// under a stepped dome, open to the sky through the oculus. Group 10 is the beam of
-// sunlight that falls through the oculus, and the disc it draws on the floor.
-function pantheonPoints() {
-  const k = archKit(125, 1500), rnd = k.rnd;
-  const R = 1, yb = -0.8, yt = 0.08, kd = 0.62, ro = 0.14;
-  const ring = (r, y0, h, n, out = 1) => {
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
     for (let i = 0; i < n; i++) {
-      const t = rnd() * Math.PI * 2;
-      k.add(Math.cos(t) * r, y0 + rnd() * h, Math.sin(t) * r, out * Math.cos(t), 0, out * Math.sin(t), -1);
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
     }
   };
-  // the drum, ringed by two cornices
-  ring(R, yb, yt - yb, 4400);
-  ring(R + 0.025, -0.34, 0.04, 2000);
-  ring(R + 0.045, yt - 0.06, 0.06, 2600);
-  // the stepped rings at the foot of the dome
-  for (let s = 0; s < 5; s++) {
-    const r = R - 0.02 - s * 0.045, y0 = yt + s * 0.035;
-    ring(r, y0, 0.035, 700);
-    for (let i = 0; i < 500; i++) { const t = rnd() * Math.PI * 2, rr = r - rnd() * 0.045; k.add(Math.cos(t) * rr, y0 + 0.035, Math.sin(t) * rr, 0, 1, 0, -1); }
+  return k;
+}
+// The GPU under a monument: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the monument's foot. foot(side, v) is how far the monument reaches
+// from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
+// it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
+// pf is the number of pins in front, and without wires the circuits are left to the monument.
+function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
+  const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'Y', (f, x, yy, z) => Math.abs(x - ox) < foot(x > ox ? 'X' : 'x', z - oz), top);
+  for (const [yy, up, st] of [[y, 1, 0.004], [y - h, 0, 0.006]]) {
+    for (const z of [z0, z1]) line([x0, yy, z], [x1, yy, z], [0, up, up ? 0 : Math.sign(z - oz)], -1, 0.003, st * U);
+    for (const x of [x0, x1]) line([x, yy, z0], [x, yy, z1], [up ? 0 : Math.sign(x - ox), up, 0], -1, 0.003, st * U);
   }
-  // the dome, open at the oculus
-  for (let i = 0; i < 11000; i++) {
-    const u = rnd(), t = rnd() * Math.PI * 2, rr = Math.sqrt(1 - u * u) * R, y = yt + u * R * kd;
-    if (rr < ro || y < yt + 0.17) continue;
-    k.add(Math.cos(t) * rr, y, Math.sin(t) * rr, Math.cos(t) * rr, u, Math.sin(t) * rr, -1);
-  }
-  const yo = yt + Math.sqrt(1 - ro * ro) * R * kd;
-  for (let i = 0; i < 900; i++) { const t = rnd() * Math.PI * 2, rr = ro + rnd() * 0.025; k.add(Math.cos(t) * rr, yo, Math.sin(t) * rr, 0, 1, 0, -1); }
-  // the block between drum and portico, with a second pediment above the first
-  k.box(-0.62, 0.62, yb, 0.16, 0.62, 1.08, -1, 'xXZY', null, 1.1);
-  for (let i = 0; i < 2; i++) k.tri([-0.62, 0.16, 1.08], [0.62, 0.16, 1.08], [0, 0.34, 1.08], [0, 0, 1], -1);
-  // the great door, a pane of bronze light
-  k.pane(-0.11, 0.11, yb, -0.42, 1.085, () => true, 1);
-  // the portico: eight columns in front, two rows of four behind the 1st, 3rd, 6th and 8th
-  const front = [-0.49, -0.35, -0.21, -0.07, 0.07, 0.21, 0.35, 0.49];
-  const cols = front.map((x) => [x, 1.64]).concat([-0.49, -0.21, 0.21, 0.49].flatMap((x) => [[x, 1.44], [x, 1.24]]));
-  const yc = yb + 0.5;
-  for (const [x, z] of cols) {
-    for (let i = 0; i < 3; i++) k.column(x, z, 0.032, yb + 0.03, yc - 0.03, -1, 16);
-    for (let i = 0; i < 140; i++) {
-      const t = rnd() * Math.PI * 2, f = rnd(), top = rnd() < 0.5;
-      const rr = top ? 0.032 + f * 0.024 : 0.044, y = top ? yc - 0.03 + f * 0.03 : yb + f * 0.03;
-      k.add(x + Math.cos(t) * rr, y, z + Math.sin(t) * rr, Math.cos(t), top ? 0.4 : 0, Math.sin(t), -1);
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(x0 + 0.11 * U + Math.cos(t) * 0.036 * U, y + 0.001, z1 - 0.11 * U + Math.sin(t) * 0.036 * U, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, pf, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15 * U;
+    const at = (d, v, yy) => (n[0] ? [ox + n[0] * (edge - d), yy, oz + v] : [ox + v, yy, oz + n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045 * U;
+      for (const w of [-0.014 * U, 0, 0.014 * U]) {
+        const q = [at(0, u + w, py), at(-0.05 * U, u + w, py), at(-0.062 * U, u + w, fy), at(-0.115 * U, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006 * U);
+      }
+      if (!wires) continue;
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
     }
   }
-  // entablature, pediment and roof
-  const x0 = -0.56, x1 = 0.56, za = 1.08, zf = 1.71, ye = yc + 0.12, ya = ye + 0.19;
-  k.box(x0, x1, yc, ye, za, zf, -1, 'xXZy', null, 2.4);
-  for (let i = 0; i < 2; i++) k.tri([x0, ye, zf], [x1, ye, zf], [0, ya, zf], [0, 0, 1], -1);
-  for (let i = 0; i < 700; i++) {
-    const f = rnd(), side = rnd() < 0.5 ? -1 : 1;
-    k.add(side * x1 * (1 - f), ye + (ya - ye) * f, zf + 0.012, 0, 0.6, 0.8, -1);
+}
+// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+function mountStage(canvas, opts, fit, pins, at) {
+  const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
+  shape();
+  o.onAspect = shape;
+  const holo = mountSculpture(canvas, o), halt = holo.stop;
+  if (holo.project(0, 0, 0)[2] === 9) return holo; // no WebGL here: the text beside it says it all
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const host = pins(), r = canvas.getBoundingClientRect();
+    if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
+    for (const el of host.querySelectorAll('[data-pin]')) {
+      const p = at(holo, Number(el.dataset.pin));
+      if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
+    }
+    host.style.opacity = 1;
+  };
+  raf = requestAnimationFrame(frame);
+  holo.stop = () => { cancelAnimationFrame(raf); halt(); };
+  return holo;
+}
+const put = (holo, q) => holo.project(q[0], q[1], q[2]);
+const once = (make) => { let v; return () => v || (v = make()); };
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// ------------------------------------------------------------------ the Pantheon
+// Public compute: the Pantheon in Rome on a GPU. Its roof is open to the sky, and the light
+// that falls through (group 0's glass) lands on the chip's die.
+function pantheonPoints() {
+  const k = chipKit(125, 1500), { rnd, add, line, circ } = k;
+  const R = 1, yb = -0.8, yt = 0.08, kd = 0.62, ro = 0.14, TAU = Math.PI * 2;
+  const ring = (r, y, step, ny = 0.2, g = -1, cx = 0, cz = 0) => { for (let q = 0, n = Math.round((TAU * r) / step); q < n; q++) { const t = ((q + rnd()) / n) * TAU; add(cx + Math.cos(t) * r, y + (rnd() - 0.5) * 0.003, cz + Math.sin(t) * r, Math.cos(t), ny, Math.sin(t), g); } };
+  const walls = (r, y0, y1, n) => { for (let q = 0; q < n; q++) { const t = rnd() * TAU; add(Math.cos(t) * r, y0 + rnd() * (y1 - y0), Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1); } };
+  // the drum: its three cornices, courses of brick between them
+  for (const [y, o, st] of [[yb, 0.02, 0.006], [yb + 0.035, 0.02, 0.006], [-0.5, 0, 0.007], [-0.47, 0.03, 0.005], [-0.44, 0.03, 0.005], [-0.2, 0, 0.007], [-0.17, 0.03, 0.005], [-0.14, 0.03, 0.005], [yt - 0.06, 0, 0.006], [yt - 0.03, 0.05, 0.0045], [yt, 0.05, 0.0045]]) ring(R + o, y, st);
+  for (let y = yb + 0.08; y < yt - 0.08; y += 0.042) ring(R, y, 0.024, 0);
+  walls(R, yb, yt, 2600);
+  // the steps at the foot of the dome, then the dome: rings and ribs up to the opening
+  let ys = yt, rs = R - 0.02;
+  for (let s = 0; s < 6; s++) { ring(rs, ys, 0.007, 0.6); ring(rs, ys + 0.032, 0.0055, 0.6); walls(rs, ys, ys + 0.032, 260); ys += 0.032; rs -= 0.03; }
+  const h = yt + kd - ys, S = (rs * rs + h * h) / (2 * h), y0 = yt + kd - S, a0 = Math.asin((ys - y0) / S), a1 = Math.acos(ro / S);
+  const at = (a) => [Math.cos(a) * S, y0 + Math.sin(a) * S];
+  for (let i = 0; i <= 9; i++) { const [r, y] = at(a0 + ((a1 - a0) * i) / 9); ring(r, y, i ? 0.013 : 0.007, 0.8); }
+  for (let v = 0; v < 28; v++) { const t = (v / 28) * TAU; for (let q = 0; q < 95; q++) { const a = a0 + (a1 - a0) * rnd(), [r, y] = at(a); add(Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t) * Math.cos(a), Math.sin(a), Math.sin(t) * Math.cos(a), -1); } }
+  for (let q = 0; q < 3000; q++) { const t = rnd() * TAU, a = Math.asin(Math.sin(a0) + rnd() * (Math.sin(a1) - Math.sin(a0))), [r, y] = at(a); add(Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t) * Math.cos(a), Math.sin(a), Math.sin(t) * Math.cos(a), -1); }
+  const yo = at(a1)[1];
+  for (const r of [ro, ro + 0.02]) ring(r, yo, 0.004, 1, 10);
+  // a box of cut stone: its edges, and a little marble on its faces
+  const block = (x0, x1, y0, y1, z0, z1, m = 0.3, st = 0.005) => {
+    for (const y of [y0, y1]) { for (const z of [z0, z1]) line([x0, y, z], [x1, y, z], [0, 0.2, z === z1 ? 1 : -1], -1, 0.003, st); for (const x of [x0, x1]) line([x, y, z0], [x, y, z1], [x === x1 ? 1 : -1, 0.2, 0], -1, 0.003, st); }
+    for (const x of [x0, x1]) for (const z of [z0, z1]) line([x, y0, z], [x, y1, z], [x === x1 ? 1 : -1, 0, 1], -1, 0.003, st);
+    k.box(x0, x1, y0, y1, z0, z1, -1, 'xXZ', null, m);
+  };
+  const gable = (x, y0, y1, z, o) => { for (const [e, s] of [[0, 0.005], [o, 0.0065]]) { const w = x - e * 3.2; for (const f of [-1, 1]) line([f * w, y0 + e * 0.9, z], [0, y1 - e * 1.1, z], [0, 0.3, 1], -1, 0.003, s); line([-w, y0 + e * 0.9, z], [w, y0 + e * 0.9, z], [0, 0.2, 1], -1, 0.003, s); } };
+  // the block between the drum and the porch, with its own gable behind the first
+  block(-0.62, 0.62, yb, 0.16, 0.74, 1.08, 0.35);
+  gable(0.62, 0.16, 0.36, 1.08, 0.03);
+  k.tri([-0.62, 0.16, 1.08], [0.62, 0.16, 1.08], [0, 0.34, 1.08], [0, 0, 1], -1);
+  // the porch: eight columns in front, two rows of four behind them
+  const yc = yb + 0.52, front = [-0.49, -0.35, -0.21, -0.07, 0.07, 0.21, 0.35, 0.49];
+  const cols = front.map((x) => [x, 1.64, 1]).concat([-0.49, -0.21, 0.21, 0.49].flatMap((x) => [[x, 1.44, 0], [x, 1.24, 0]]));
+  for (const [x, z, f] of cols) {
+    const fl = f ? 14 : 8;
+    for (let v = 0; v < fl; v++) { const t = (v / fl) * TAU; for (let q = 0; q < (f ? 70 : 34); q++) { const y = yb + 0.04 + rnd() * (yc - yb - 0.09), r = 0.034 * (1 - 0.12 * ((y - yb) / (yc - yb))); add(x + Math.cos(t) * r, y, z + Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1); } }
+    for (const [y, r] of [[yb + 0.005, 0.05], [yb + 0.03, 0.045], [yc - 0.055, 0.036], [yc - 0.03, 0.046], [yc - 0.005, 0.056]]) ring(r, y, f ? 0.004 : 0.008, 0.3, -1, x, z);
   }
+  const x1 = 0.57, za = 1.08, zf = 1.71, ye = yc + 0.12, ya = ye + 0.2;
+  block(-x1, x1, yc, ye, za, zf, 1.1);
+  for (const y of [yc + 0.035, yc + 0.1]) line([-x1, y, zf + 0.006], [x1, y, zf + 0.006], [0, 0, 1], -1, 0.003, 0.005);
+  gable(x1 + 0.03, ye, ya, zf + 0.02, 0.028);
+  k.tri([-x1, ye, zf], [x1, ye, zf], [0, ya, zf], [0, 0, 1], -1);
   const rl = Math.hypot(x1, ya - ye);
-  for (const sx of [-1, 1]) k.plane([sx * x1, ye, za], [-sx * x1, ya - ye, 0], [0, 0, zf - za], [(sx * (ya - ye)) / rl, x1 / rl, 0], -1, 0.6);
-  // the steps
-  for (let s = 0; s < 3; s++) {
-    const z = 1.71 + s * 0.07, y = yb - s * 0.04;
-    k.box(x0 - 0.03 - s * 0.04, x1 + 0.03 + s * 0.04, y - 0.04, y, z, z + 0.07, -1, 'ZY', null, 1.2);
+  for (const s of [-1, 1]) { k.plane([s * x1, ye, za], [-s * x1, ya - ye, 0], [0, 0, zf - za], [(s * (ya - ye)) / rl, x1 / rl, 0], -1, 0.45); line([s * x1, ye, za], [s * x1, ye, zf], [s, 0.5, 0], -1, 0.003, 0.006); }
+  line([0, ya, za], [0, ya, zf + 0.02], [0, 1, 0], -1, 0.003, 0.005);
+  // the great door behind the columns, open to the light inside
+  for (const [w, y] of [[0.115, -0.4], [0.14, -0.375]]) { for (const s of [-1, 1]) line([s * w, yb, 1.09], [s * w, y, 1.09], [0, 0, 1], 11, 0.003, 0.005); line([-w, y, 1.09], [w, y, 1.09], [0, 0, 1], 11, 0.003, 0.005); }
+  k.pane(-0.11, 0.11, yb, -0.4, 1.085, () => true, 1);
+  // three steps down to the chip
+  for (let s = 0; s < 3; s++) { const z = 1.73 + s * 0.06, w = x1 + 0.03 + s * 0.045, y = yb - s * 0.04; for (const yy of [y, y - 0.04]) { line([-w, yy, z], [w, yy, z], [0, 0.5, 1], -1, 0.003, 0.005); for (const f of [-1, 1]) line([f * w, yy, 1.05], [f * w, yy, z], [f, 0.4, 0], -1, 0.003, 0.007); } }
+  // the shaft of light, most of it on its skin, so that it reads from every side
+  const fx = 0.3, fz = -0.3;
+  for (let i = 0; i < 9500; i++) {
+    const f = rnd(), t = rnd() * TAU, rr = ro * 0.92 * (i % 5 < 3 ? 1 - rnd() * 0.06 : Math.pow(rnd(), 0.7)), nz = rnd() * 2 - 1, nt = rnd() * TAU, nr = Math.sqrt(1 - nz * nz);
+    add(fx * f + Math.cos(t) * rr, yo + (yb - yo) * f, fz * f + Math.sin(t) * rr, Math.cos(nt) * nr, nz, Math.sin(nt) * nr, 10);
   }
-  // the floor inside, a chequer of porphyry and marble
-  for (let i = 0; i < 2800; i++) {
-    const r = Math.sqrt(rnd()) * R * 0.98, t = rnd() * Math.PI * 2, x = Math.cos(t) * r, z = Math.sin(t) * r;
-    if ((Math.floor(x / 0.16) + Math.floor(z / 0.16)) % 2 && rnd() < 0.7) continue;
-    k.add(x, yb, z, 0, 1, 0, -1);
+  // where it lands: a GPU's die, and its circuits out to the wall of the drum
+  const E = 0.24, Y = yb + 0.004;
+  for (const e of [E, E * 0.86, E * 0.45]) for (const s of [-1, 1]) { line([fx - e, Y, fz + s * e], [fx + e, Y, fz + s * e], [0, 1, 0], 10, 0.003, 0.004); line([fx + s * e, Y, fz - e], [fx + s * e, Y, fz + e], [0, 1, 0], 10, 0.003, 0.004); }
+  for (let i = 0; i < 1500; i++) add(fx + (rnd() * 2 - 1) * E, Y, fz + (rnd() * 2 - 1) * E, 0, 1, 0, 10);
+  for (let i = 0; i < 32; i++) {
+    const s = Math.floor(i / 8), v = (((i % 8) + 0.5) / 8) * 2 * E - E, a = [s === 0 ? E : s === 1 ? -E : v, s === 2 ? E : s === 3 ? -E : v], d = [s === 0 ? 1 : s === 1 ? -1 : 0, s === 2 ? 1 : s === 3 ? -1 : 0];
+    let len = 0;
+    while (Math.hypot(fx + a[0] + d[0] * len, fz + a[1] + d[1] * len) < R - 0.05) len += 0.01;
+    line([fx + a[0], Y, fz + a[1]], [fx + a[0] + d[0] * len, Y, fz + a[1] + d[1] * len], [0, 1, 0], (t) => circ(0.95 - 0.5 * t), 0.004, 0.0085);
   }
-  // the beam of sunlight through the oculus, and the disc it draws on the floor
-  const fx = 0.3, fz = -0.36, len = Math.hypot(fx, fz), tilt = Math.hypot(fx, fz, yo - yb) / (yo - yb);
-  // most of the light on the skin of the beam, so it reads as a shaft from any side
-  for (let i = 0; i < 15000; i++) {
-    const f = rnd(), t = rnd() * Math.PI * 2, rr = ro * 0.92 * (i % 5 < 3 ? 1 - rnd() * 0.06 : Math.pow(rnd(), 0.7));
-    const nz = rnd() * 2 - 1, nt = rnd() * Math.PI * 2, nr = Math.sqrt(1 - nz * nz);
-    k.add(fx * f + Math.cos(t) * rr, yo + (yb - yo) * f, fz * f + Math.sin(t) * rr, Math.cos(nt) * nr, nz, Math.sin(nt) * nr, 10);
-  }
-  for (let i = 0; i < 1800; i++) {
-    const t = rnd() * Math.PI * 2, rr = ro * Math.sqrt(rnd()), a = Math.cos(t) * rr * tilt, b = Math.sin(t) * rr;
-    k.add(fx + (a * fx - b * fz) / len, yb + 0.004, fz + (a * fz + b * fx) / len, 0, 1, 0, 10);
-  }
+  // the chip it all stands on, its circuits running in to the steps and to the drum
+  gpuBase(k, { cx: 1.36, cz: 1.72, oz: 0.42, y: yb - 0.12, h: 0.13, px: 13, pz: 15, fanX: 0.8, fanZ: 0.62, end: 0.4, u: 1.25,
+    foot: (side, v) => (side === 'Z' ? 1.47 : side === 'z' ? 0.42 + Math.sqrt(Math.max(0, 1.04 - v * v)) : v > 0.34 ? 0.72 : Math.sqrt(Math.max(0.3, 1.08 - (v + 0.42) ** 2))) });
   return k.done(1);
 }
 
-// ------------------------------------------------------------- the water clock
-// A Roman water clock (clepsydra) for section II. A bowl of GPU hours stands on a beam
-// between two columns and drains through a spout into a tank of hours used, marked
-// with an hour scale. An aqueduct, the contract, brings water along the top beam and
-// can keep the bowl full. The water is redrawn per stage by clepsydraGroups: points
-// above the level are hidden (19), the water is lit lapis (0 bowl, 1 tank), its
-// surface ripples and the streams run (20..21, the fraction is the phase).
-function clepsydraPoints() {
-  const k = archKit(1600, 2000), { rnd, add } = k;
-  const CX = 0.55, G = -0.92, PT = -0.81, XC = 0.46;
-  const RB = 0.3, YB0 = 0.33, YB1 = 0.6, HB = 0.31;
-  const rB = (y) => RB * Math.sqrt(Math.max(0, 1 - ((YB1 - y) / HB) ** 2));
-  const RT = 0.29, YT0 = PT, YT1 = -0.22, SP = 0.11, YC0 = 0.8, YC1 = 0.9, YO = YC0 - 0.05;
-  const XA0 = CX - 1.82, XJ = CX - 0.52, KD = 8;
-  const discs = (y0, y1) => [...Array(KD)].map((_, i) => y0 + (i * (y1 - y0)) / (KD - 1));
-  const discsB = discs(YB0 + 0.015, YB1 - 0.035), discsT = discs(YT0 + 0.015, YT1 - 0.035);
-  const ring = (cx, cz, r, y0, h, n, g, w = 0) => {
-    for (let i = 0; i < n; i++) {
-      const t = rnd() * Math.PI * 2, rr = r + rnd() * w;
-      add(cx + Math.cos(t) * rr, y0 + rnd() * h, cz + Math.sin(t) * rr, Math.cos(t), 0, Math.sin(t), g);
-    }
-  };
-  const disc = (cx, y, R, n, g, up = 1) => {
-    for (let i = 0; i < n; i++) { const r = Math.sqrt(rnd()) * R, t = rnd() * Math.PI * 2; add(cx + Math.cos(t) * r, y, Math.sin(t) * r, 0, up, 0, g); }
-  };
-  // the plinth in two steps, two columns and the beam the bowl stands on
-  k.box(CX - 0.62, CX + 0.62, G, G + 0.06, -0.34, 0.34, -1, 'xXzZ', null, 0.45);
-  k.box(CX - 0.56, CX + 0.56, G + 0.06, PT, -0.28, 0.28, -1, 'xXzZ', null, 0.45);
-  k.box(CX - 0.62, CX + 0.62, G, G + 0.06, -0.34, 0.34, -1, 'Y', null, 0.12);
-  k.box(CX - 0.56, CX + 0.56, G + 0.06, PT, -0.28, 0.28, -1, 'Y', null, 0.12);
+// ------------------------------------------------------------------ the jar of GPU hours
+// When the free hours end: an amphora of GPU hours on a GPU. The hours run out through its foot
+// into the circuits of the chip; an aqueduct, the contract, can keep it full. jarGroups redraws
+// the light for a stage: points above the level are hidden, and with nothing left the chip
+// goes dark.
+const JAR = { C: 0.62, Y0: 0.09, FULL: 0.93, MOUTH: 1.36 };
+// the outline of the vessel: its radius at each height, from the foot to the lip
+const JAR_LINE = [[0, 0.15], [0.03, 0.15], [0.055, 0.1], [0.09, 0.075], [0.14, 0.12], [0.24, 0.215], [0.38, 0.31], [0.54, 0.375], [0.68, 0.395], [0.8, 0.375], [0.9, 0.315], [0.97, 0.23], [1.02, 0.15], [1.07, 0.122], [1.26, 0.115], [1.3, 0.155], [1.36, 0.16]];
+function jarR(y) {
+  let i = 1;
+  while (i < JAR_LINE.length - 1 && JAR_LINE[i][0] < y) i++;
+  const p = (j) => JAR_LINE[Math.max(0, Math.min(JAR_LINE.length - 1, j))], t = clamp((y - p(i - 1)[0]) / (p(i)[0] - p(i - 1)[0]), 0, 1);
+  const [a, b, c, d] = [p(i - 2)[1], p(i - 1)[1], p(i)[1], p(i + 1)[1]];
+  // a smooth line through the belly, straight steps at the foot and the lip
+  return y < 0.09 || y > 1.02 ? b + (c - b) * t : 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+}
+function jarPoints() {
+  const k = chipKit(79, 2000), { rnd, add, line, circ, flow } = k, { C, Y0, FULL, MOUTH } = JAR, TAU = Math.PI * 2;
+  const ring = (y, r, step, g = -1, ny = 0, t0 = 0, t1 = TAU) => { for (let q = 0, n = Math.max(8, Math.round((Math.abs(t1 - t0) * r) / step)); q < n; q++) { const t = t0 + ((t1 - t0) * (q + rnd())) / n; add(C + Math.cos(t) * r, y + (rnd() - 0.5) * 0.003, Math.sin(t) * r, Math.cos(t), ny, Math.sin(t), g); } };
+  // the vessel: its outline on eighteen sides, its rings, and a little clay between them
+  for (let v = 0; v < 18; v++) { const t = (v / 18) * TAU; for (let q = 0; q < 230; q++) { const y = (MOUTH * (q + rnd())) / 230, r = jarR(y); add(C + Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1); } }
+  for (const [y, st] of [[0, 0.004], [0.03, 0.004], [0.09, 0.005], [0.9, 0.006], [1.02, 0.0045], [1.055, 0.0045], [1.3, 0.004], [1.33, 0.004], [MOUTH, 0.0035]]) ring(y, jarR(y), st, -1, y === MOUTH ? 0.8 : 0.1);
+  for (let q = 0; q < 2600; q++) { const y = 0.1 + rnd() * 1.2, r = jarR(y), t = rnd() * TAU; add(C + Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1); }
+  // a Greek key round its shoulder, that is a circuit
+  const KY = 0.735, KH = 0.085, NK = 24;
+  for (const y of [KY - 0.022, KY + KH + 0.022]) ring(y, jarR(y) + 0.003, 0.0055);
+  for (let i = 0; i < NK; i++) {
+    const at = (u, v) => { const t = ((i + u) / NK) * TAU, y = KY + v * KH, r = jarR(y) + 0.004; return [C + Math.cos(t) * r, y, Math.sin(t) * r]; }, t = ((i + 0.5) / NK) * TAU, nr = [Math.cos(t), 0, Math.sin(t)];
+    const p = [[0, 0], [0.78, 0], [0.78, 0.68], [0.36, 0.68], [0.36, 0.36], [0.52, 0.36]], w = [[0, 0], [0, 1], [1, 1], [1, 0]];
+    for (let j = 0; j < 3; j++) line(at(...w[j]), at(...w[j + 1]), nr, circ(i / NK), 0.003, 0.0062);
+    for (let j = 1; j < 5; j++) line(at(p[j][0], p[j][1]), at(p[j + 1][0], p[j + 1][1]), nr, circ(i / NK), 0.003, 0.0075);
+  }
+  // two handles, from the shoulder up to the neck
+  for (const s of [-1, 1]) for (let q = 0; q < 1300; q++) {
+    const f = rnd(), a = Math.PI * (-0.42 + 0.92 * f), x = 0.2 + Math.cos(a) * 0.145, y = 1.07 + Math.sin(a) * 0.17, t = Math.floor(rnd() * 6) / 6 * TAU, w = 0.026;
+    add(C + s * (x + Math.cos(t) * w * Math.cos(a)), y + Math.cos(t) * w * Math.sin(a), Math.sin(t) * w, s * Math.cos(t), 0, Math.sin(t), -1);
+  }
+  // the hours in it: a wet wall, a little body, and a surface at each of 9 levels; codes
+  // 61 (body) and 70..79 (level + distance from the axis) until jarGroups draws them
+  const LV = 9, level = (i) => Y0 + 0.03 + ((FULL - Y0 - 0.03) * i) / (LV - 1);
+  for (let q = 0; q < 9500; q++) { const y = Y0 + rnd() * (FULL - Y0), r = jarR(y) - 0.02, t = rnd() * TAU, f = q % 3 ? 1 : Math.sqrt(rnd()); if (rnd() < r / 0.38) add(C + Math.cos(t) * r * f, y, Math.sin(t) * r * f, Math.cos(t), 0, Math.sin(t), 61); }
+  for (let i = 0; i < LV; i++) { const y = level(i), r = jarR(y) - 0.02; for (let q = 0, n = Math.round(Math.PI * r * r * 3400) + 60; q < n; q++) { const f = q % 4 ? Math.sqrt(rnd()) : 1, t = rnd() * TAU; add(C + Math.cos(t) * f * r, y, Math.sin(t) * f * r, 0, 1, 0, 70 + i + Math.min(0.999, f)); } }
+  // the aqueduct: two tiers of arches and a channel, up to the mouth of the jar
+  const X0 = -1.3, B = 0.4, N = 3, X1 = X0 + N * B, T = [{ y0: 0, ys: 0.42, r: 0.15, y1: 0.66 }, { y0: 0.7, ys: 1.12, r: 0.155, y1: 1.36 }], YC = 1.52, D = 0.075;
   for (const s of [-1, 1]) {
-    const x = CX + s * XC;
-    k.column(x, 0, 0.05, PT + 0.03, YC0 - 0.04, -1, 16);
-    k.box(x - 0.07, x + 0.07, PT, PT + 0.03, -0.07, 0.07, -1, 'xXzZY');
-    k.box(x - 0.075, x + 0.075, YC0 - 0.04, YC0, -0.075, 0.075, -1, 'xXzZy');
-  }
-  k.box(CX - XC, CX + XC, 0.19, 0.27, -0.085, 0.085, -1, 'zZyY', (f, x, y, z) => (x - CX) ** 2 + z * z < 0.0009, 0.7);
-  ring(CX, 0, 0.018, SP, 0.19 - SP, 90, -1);
-  ring(CX, 0, 0.026, SP, 0.012, 60, -1);
-  // the bowl on its foot: wall, floor and rim
-  ring(CX, 0, 0.075, 0.27, YB0 - 0.27, 160, -1);
-  const s0 = Math.acos((YB1 - YB0) / HB);
-  for (let i = 0; i < 2600; i++) {
-    const s = s0 + rnd() * (Math.PI / 2 - s0), r = RB * Math.sin(s), y = YB1 - HB * Math.cos(s);
-    if (rnd() > r / RB) continue;
-    const t = rnd() * Math.PI * 2, nr = HB * Math.sin(s), ny = -RB * Math.cos(s), l = Math.hypot(nr, ny);
-    add(CX + Math.cos(t) * r, y, Math.sin(t) * r, (Math.cos(t) * nr) / l, ny / l, (Math.sin(t) * nr) / l, -1);
-  }
-  disc(CX, YB0, rB(YB0), 150, -1, -1);
-  for (let i = 0; i < 700; i++) {
-    const t = rnd() * Math.PI * 2, rr = RB + rnd() * 0.028;
-    add(CX + Math.cos(t) * rr, YB1 + rnd() * 0.012, Math.sin(t) * rr, 0, 1, 0, -1);
-  }
-  // the tank: wall, foot, lip and the hour scale on the side that faces you
-  ring(CX, 0, RT, YT0, YT1 - YT0, 2100, -1);
-  ring(CX, 0, RT + 0.012, YT0, 0.03, 500, -1, 0.012);
-  for (let i = 0; i < 700; i++) {
-    const t = rnd() * Math.PI * 2, rr = RT + rnd() * 0.03;
-    add(CX + Math.cos(t) * rr, YT1 + rnd() * 0.012, Math.sin(t) * rr, 0, 1, 0, -1);
-  }
-  const mark = (y, t0, t1, n) => {
-    for (let i = 0; i < n; i++) {
-      const t = t0 + rnd() * (t1 - t0), r = RT + 0.006;
-      add(CX + Math.cos(t) * r, y + (rnd() - 0.5) * 0.006, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1);
-    }
-  };
-  discsT.forEach((y, d) => mark(y, 0.62, d % 2 ? 0.74 : 0.86, d % 2 ? 26 : 52));
-  for (let i = 0; i < 150; i++) mark(discsT[0] + rnd() * (discsT[KD - 1] - discsT[0]), 0.62, 0.63, 1);
-  // the water of the bowl and of the tank: a wet wall, a little body, and a surface at
-  // each of KD levels; codes 61..62 and 70..87 (disc + distance from the axis) for now
-  const water = (rOf, y0, ds, nWall, nBody, vol, surf) => {
-    const top = ds[KD - 1], R0 = rOf(top);
-    for (let i = 0; i < nWall; i++) {
-      const y = y0 + rnd() * (top - y0), r = rOf(y) - 0.016, t = rnd() * Math.PI * 2;
-      if (r > 0 && rnd() < r / R0) add(CX + Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), vol);
-    }
-    for (let i = 0; i < nBody; i++) {
-      const y = y0 + rnd() * (top - y0), R = rOf(y) - 0.02, r = Math.sqrt(rnd()) * R, t = rnd() * Math.PI * 2;
-      if (R > 0) add(CX + Math.cos(t) * r, y, Math.sin(t) * r, 0, 1, 0, vol);
-    }
-    ds.forEach((y, d) => {
-      const R = rOf(y) - 0.016, n = Math.round(Math.PI * R * R * 2600);
-      for (let i = 0; i < n; i++) {
-        const f = Math.sqrt(rnd()), t = rnd() * Math.PI * 2;
-        add(CX + Math.cos(t) * f * R, y, Math.sin(t) * f * R, 0, 1, 0, surf + d + Math.min(0.999, f));
+    const z = s * D, st = s > 0 ? 0.0036 : 0.009, nz = [0, 0, s];
+    T.forEach(({ y0, ys, r, y1 }) => {
+      for (let i = 0; i < N; i++) {
+        const cx = X0 + (i + 0.5) * B;
+        for (const e of [-1, 1]) line([cx + e * r, y0, z], [cx + e * r, ys, z], nz, -1, 0.003, st);
+        for (const rr of [r, r + 0.035]) for (let q = 0, n = Math.round((Math.PI * rr) / st); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * rr, ys + Math.sin(t) * rr, z, ...nz, -1); }
+        for (let v = 0; v <= 11; v++) { const t = (v / 11) * Math.PI; line([cx + Math.cos(t) * r, ys + Math.sin(t) * r, z], [cx + Math.cos(t) * (r + 0.035), ys + Math.sin(t) * (r + 0.035), z], nz, -1, 0.002, 0.008); }
       }
+      for (const y of [y1, y1 + 0.03]) line([X0 - 0.02, y, z + s * 0.012], [X1 + 0.02, y, z + s * 0.012], nz, -1, 0.003, st);
+      for (const x of [X0, X1]) line([x, y0, z], [x, y1, z], nz, -1, 0.003, st);
+      for (let c = 1; c < 9; c++) { const y = y0 + ((y1 - y0) * c) / 9; for (let q = 0; q < 120; q++) { const x = X0 + rnd() * N * B, u = ((x - X0) % B) - B / 2, rr = r + 0.035; if (Math.abs(u) < (y < ys ? r : rr) && (y < ys || u * u + (y - ys) ** 2 < rr * rr)) continue; add(x, y, z, ...nz, -1); } }
     });
-  };
-  water(rB, YB0 + 0.005, discsB, 1500, 500, 61, 70);
-  water(() => RT, YT0 + 0.005, discsT, 1600, 450, 62, 80);
-  // the stream from the spout to the floor of the tank (91 + its phase)
-  for (let i = 0; i < 620; i++) {
-    const f = rnd(), a = rnd() * Math.PI * 2, r = 0.004 + rnd() * 0.008;
-    add(CX + Math.cos(a) * r, SP - f * (SP - YT0 - 0.005), Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), 91 + Math.min(0.999, 0.5 * f));
+    // the channel, out over the jar on its last stone
+    for (const y of [YC - 0.09, YC - 0.03, YC + 0.045]) line([X0 - 0.02, y, z], [C + 0.03, y, z], nz, -1, 0.003, st);
+    line([C + 0.03, YC - 0.09, z], [C + 0.03, YC + 0.045, z], nz, -1, 0.003, st);
   }
-  // the aqueduct: two tiers of three arches, one over the other, as at Segovia
-  const wall = (x0, x1, y0, y1, z, open) => {
-    for (const zz of [-z, z]) {
-      const n = Math.round((x1 - x0) * (y1 - y0) * 900);
-      for (let i = 0; i < n; i++) {
-        const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0);
-        if (!open(x, y)) add(x, y, zz, 0, 0, Math.sign(zz), -1);
-      }
-    }
-  };
-  const tier = (cs, r, ys, y0, y1, z) => {
-    wall(XA0, XJ, y0, y1, z, (x, y) => cs.some((cx) => (y < ys ? Math.abs(x - cx) < r : (x - cx) ** 2 + (y - ys) ** 2 < r * r)));
-    // each opening drawn round its edge: the ring of the arch and the sides of the piers
-    for (const cx of cs) {
-      for (let i = 0; i < 2; i++) k.arch(cx, ys, r, r + 0.035, -z, z, -1);
-      for (const s of [-1, 1]) {
-        k.plane([cx + s * r, y0, -z], [0, ys - y0, 0], [0, 0, 2 * z], [-s, 0, 0], -1, 0.9);
-        for (const zz of [-z, z]) for (let i = 0; i < 70; i++) add(cx + s * r, y0 + rnd() * (ys - y0), zz, 0, 0, Math.sign(zz), -1);
-      }
-    }
-  };
-  const AC = [0, 1, 2].map((i) => XA0 + 0.25 + i * 0.4);
-  tier(AC, 0.15, -0.27, G, -0.04, 0.05);
-  k.box(XA0, XJ, -0.04, 0.0, -0.065, 0.065, -1, 'zZYy', null, 0.5);
-  tier(AC, 0.15, 0.5, 0.0, YC0, 0.05);
-  k.plane([XA0, G, -0.05], [0, YC0 - G, 0], [0, 0, 0.1], [-1, 0, 0], -1, 0.5);
-  // the channel along the top, open to the sky, and its outlet over the bowl
-  k.box(XA0, CX + 0.56, YC0, YC0 + 0.07, -0.1, 0.1, -1, 'xXzZy', null, 0.6);
-  for (const s of [-1, 1]) k.box(XA0, CX + 0.56, YC0 + 0.07, YC1, s > 0 ? 0.075 : -0.1, s > 0 ? 0.1 : -0.075, -1, 'zZY', null, 0.6);
-  ring(CX, 0, 0.022, YO, YC0 - YO, 70, -1);
-  // its water (92 + phase): along the channel, then down from the outlet into the bowl
-  for (let i = 0; i < 1300; i++) {
-    const f = rnd();
-    add(XA0 + f * (CX - XA0), YC0 + 0.082 + rnd() * 0.01, (rnd() * 2 - 1) * 0.068, 0, 1, 0, 92 + 0.75 * f);
+  for (const y of [YC - 0.09, YC + 0.045]) line([C + 0.03, y, -D], [C + 0.03, y, D], [1, 0, 0], -1, 0.003, 0.005);
+  // its water (92 + phase): along the channel, and down into the mouth
+  for (let q = 0; q < 1900; q++) { const f = rnd(); add(X0 + f * (C - X0), YC + 0.02 + rnd() * 0.01, (rnd() * 2 - 1) * D * 0.8, 0, 1, 0, 92 + 0.74 * f); }
+  for (let q = 0; q < 900; q++) { const f = rnd(), a = rnd() * TAU, r = 0.014 + rnd() * 0.022; add(C + Math.cos(a) * r, YC + 0.01 - f * (YC - Y0), Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), 92 + 0.75 + 0.24 * f); }
+  // the chip: its circuits start from the foot of the jar, where the hours come out
+  const y = 0.003, cx = 1.28, cz = 0.66, ox = -0.1, legs = 34;
+  gpuBase(k, { cx, cz, ox, h: 0.12, px: 15, pz: 8, u: 1.2, wires: false, foot: () => 0.2, top: 0.14 });
+  for (let i = 0; i < legs; i++) {
+    const t = ((i + 0.5) / legs) * TAU, dx = Math.cos(t), dz = Math.sin(t), a = [C + dx * 0.17, dz * 0.17], b = [C + dx * 0.34, dz * 0.34];
+    // out along the diagonal, then straight to the nearest edge of the chip
+    const side = Math.abs(dx) * 0.62 > Math.abs(dz) ? 'x' : 'z', e = side === 'x' ? [ox + Math.sign(dx) * (cx - 0.03), b[1] * 1.55] : [b[0] + (b[0] - C) * (dx < 0 ? 2.6 : 0.7), Math.sign(dz) * (cz - 0.03)];
+    const m = side === 'x' ? [b[0] + Math.sign(dx) * Math.abs(e[1] - b[1]), e[1]] : [e[0], b[1] + Math.sign(dz) * Math.min(Math.abs(e[0] - b[0]), Math.abs(e[1] - b[1]) * 0.7)];
+    const pts = [a, b, m, e], len = pts.slice(1).map((p, j) => Math.hypot(p[0] - pts[j][0], p[1] - pts[j][1])), tot = len[0] + len[1] + len[2];
+    let acc = 0;
+    len.forEach((l, j) => { const f0 = acc / tot, f1 = (acc + l) / tot; if (l > 1e-4) line([pts[j][0], y, pts[j][1]], [pts[j + 1][0], y, pts[j + 1][1]], [0, 1, 0], (u) => 93 + Math.min(0.999, 0.1 + 0.85 * (f0 + (f1 - f0) * u)), 0.005, 0.0075); acc += l; });
+    for (let q = 0; q < 24; q++) add(e[0] + (rnd() - 0.5) * 0.035, y, e[1] + (rnd() - 0.5) * 0.035, 0, 1, 0, 93.95);
   }
-  for (let i = 0; i < 360; i++) {
-    const f = rnd(), a = rnd() * Math.PI * 2, r = 0.004 + rnd() * 0.009;
-    add(CX + Math.cos(a) * r, YO - f * (YO - YB0), Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), 92 + 0.75 + 0.24 * f);
-  }
-  // nothing to see: room on the right for the names of the parts
-  add(CX + 1.0, 0, 0, 0, 0, 1, 19);
-  const out = k.done(1);
-  // keep the water points apart; until a stage draws them, they are hidden
-  const dyn = [], code = [];
-  for (let i = 0; i < out.group.length; i++) if (out.group[i] > 59.5) { dyn.push(i); code.push(out.group[i]); out.group[i] = 19; }
-  const ny = (y) => out.place([0, y, 0])[1];
-  out.dyn = dyn;
-  out.code = Float32Array.from(code);
-  out.discsB = discsB.map(ny);
-  out.discsT = discsT.map(ny);
-  out.floorB = ny(YB0 - 0.002);
-  out.floorT = ny(YT0 - 0.002);
-  out.sp = ny(SP);
-  out.outlet = ny(YO);
-  out.tags = [[XA0 + 0.65, YC1 + 0.08, 0], [CX + 0.68, (YB0 + YB1) / 2, 0], [CX + 0.68, (YT0 + YT1) / 2, 0]].map(out.place);
-  return out;
+  const o = k.done(1), ny = (v) => o.place([C, v, 0])[1];
+  // the light is redrawn for each stage: keep its points apart, hidden until then
+  o.dyn = [];
+  const code = [];
+  for (let i = 0; i < o.group.length; i++) if (o.group[i] > 59.5) { o.dyn.push(i); code.push(o.group[i]); o.group[i] = 19; }
+  o.code = Float32Array.from(code);
+  o.levels = Array.from({ length: LV }, (_, i) => ny(level(i)));
+  o.floor = ny(Y0);
+  o.spout = ny(YC);
+  // the names: over the aqueduct, beside the jar, and over the jar where there is no room beside it
+  o.tags = [[(X0 + X1) / 2, YC + 0.12, 0], [C + 0.46, 0.55, 0], [C + 0.08, YC + 0.12, 0]].map(o.place);
+  return o;
 }
-let CLEP = null;
-const clepsydraOf = () => CLEP || (CLEP = clepsydraPoints());
-// the height of the water when lv of the KD discs are full (fractions between them;
-// below 0 the vessel empties to its floor)
-function waterAt(ds, floor, lv) {
-  if (lv <= -1) return -9;
-  if (lv < 0) return floor + (ds[0] - floor) * (lv + 1);
-  const i = Math.min(ds.length - 2, Math.floor(lv)), f = lv - i;
-  return ds[i] + (ds[i + 1] - ds[i]) * f;
-}
-// the groups for a stage: lb and lt discs of water in the bowl and in the tank; on, the
-// aqueduct runs. A ripple starts on each surface where its stream reaches it.
-function clepsydraGroups(lb, lt, on) {
-  const W = clepsydraOf(), g = Float32Array.from(W.group);
-  const hb = waterAt(W.discsB, W.floorB, lb), ht = waterAt(W.discsT, W.floorT, lt);
-  const db = lb > -0.5 ? Math.round(lb) : -1, dt = lt > -0.5 ? Math.round(lt) : -1, runs = lb > -0.5;
-  const fr = (x) => x - Math.floor(x);
-  const hitT = 0.5 * clamp((W.sp - ht) / (W.sp - W.floorT), 0, 1);
-  const hitB = 0.75 + 0.24 * clamp((W.outlet - hb) / (W.outlet - W.floorB), 0, 1);
+// the groups of a stage: lv, how many of the levels are full (below 0, the jar is empty); on,
+// the aqueduct runs
+function jarGroups(lv, on) {
+  const W = jarOf(), g = Float32Array.from(W.group), n = W.levels.length;
+  const i = clamp(Math.floor(lv), 0, n - 2), y = lv < 0 ? -9 : W.levels[i] + (W.levels[i + 1] - W.levels[i]) * (lv - i), at = lv < 0 ? -1 : Math.round(lv);
   for (let j = 0; j < W.dyn.length; j++) {
-    const i = W.dyn[j], c = W.code[j], y = W.pos[3 * i + 1], d = Math.floor(c), f = c - d;
-    let v = 19;
-    if (d === 61) v = y <= hb ? 0 : 19;
-    else if (d === 62) v = y <= ht ? 1 : 19;
-    else if (d >= 70 && d < 80) v = d - 70 === db ? 20 + Math.min(0.999, on ? fr(hitB + 0.35 * f) : 0.35 * (1 - f)) : 19;
-    else if (d >= 80 && d < 90) v = d - 80 === dt ? (runs ? 20 + Math.min(0.999, fr(hitT + 0.35 * f)) : 1) : 19;
-    else if (d === 91) v = runs && y > ht ? 20 + f : 19;
-    else if (d === 92) v = on && y > hb ? 21 + f : 19;
-    g[i] = v;
+    const p = W.dyn[j], c = W.code[j], d = Math.floor(c), f = c - d, h = W.pos[3 * p + 1];
+    g[p] = d === 61 ? (h <= y ? 0 : 19) : d === 92 ? (on && h > y ? 20 + f : 19) : d === 93 ? (lv < 0 ? -1 : 20 + f) : d - 70 === at ? 20 + Math.min(0.999, 0.8 * (1 - f)) : 19;
   }
   return g;
 }
-// The three stages under the water clock: what each one says
-const CL_STAGES = [
-  ['Trial', 'A public call fills the bowl with free GPU hours.'],
-  ['Pilot', 'The hours run low. Ask for offers before the bowl is dry.'],
-  ['Production', 'A contract, the aqueduct, keeps the bowl full: 3 to 5 offers in two working days.'],
+const jarOf = once(jarPoints);
+
+// The three stages under the jar: the name, what it says, and how full the jar is (0 to 8)
+const JAR_STAGES = [
+  ['Trial', 'A public call fills the jar with free GPU hours.', 8],
+  ['Pilot', 'The hours run low. Ask for offers before the jar is dry.', 1],
+  ['Production', 'A contract, the aqueduct, keeps it full: 3 to 5 offers in two working days.', 8],
 ];
-// the water of each stage, in discs [bowl, tank]; the last is the rest pose
-const CL_LEVELS = [[7, 0], [1, 4], [7, 6], [4, 2]];
+const JAR_REST = 4;
 
 // Where to apply. Checked on 15 December 2026 against the EuroHPC, CORDIS and Cineca pages.
 const PROGS = [
@@ -1512,23 +1426,23 @@ const PROGS = [
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, gl: true, clPick: null, clGL: true, clAt: null, clKey: '', clWide: false };
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.state = { w: startWidth(), menu: false, gl: true, jarPick: null, jarGL: true };
     this.setRoot = rootRef(this);
   }
 
   componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!window.WebGLRenderingContext) this.setState({ gl: false });
   }
 
-  componentDidUpdate() { this.syncClepsydra(); }
+  componentDidUpdate() { this.syncJar(); }
 
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
     clearInterval(this.beat);
-    cancelAnimationFrame(this.clRaf);
+    cancelAnimationFrame(this.jarRaf);
     if (this.pan) this.pan.stop();
-    if (this.cl) this.cl.stop();
+    if (this.jar) this.jar.stop();
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -1539,68 +1453,50 @@ class Component extends DCLogic {
     if (this.pan) this.pan.stop();
     clearInterval(this.beat);
     this.panEl = el;
-    const small = !!el && el.clientWidth < 600;
-    this.pan = el ? mountSculpture(el, {
-      generate: pantheonPoints, base: true, yaw: -0.5, sway: 0.15, pitch: 0.22, zoom: 1.0, size: small ? 1.8 : 2.2, alpha: small ? 0.6 : 0.8, repel: 0.3,
-      light: [0.7, 0.55, 0.45], calm: this.calm(),
-    }) : null;
+    this.pan = el ? mountStage(el, { generate: pantheonPoints, sway: 0.12, parallax: 0.1, repel: 0.3, light: [0.5, 0.5, 0.7], calm: this.calm() },
+      (a, w) => ({ yaw: -0.42, pitch: 0.17, zoom: Math.min(1.12, 0.98 * a), size: w < 600 ? 1.5 : 2.1, alpha: w < 600 ? 0.6 : 0.8 }), () => null, null) : null;
     if (!this.pan) return;
-    this.pan.lightGroups([0.95, 0.55], null);
+    this.pan.lightGroups([0.9, 0.7], null);
     if (!this.calm()) {
       const t0 = performance.now();
-      this.beat = setInterval(() => { if (this.pan && !document.hidden) this.pan.lightGroups([0.86 + 0.14 * Math.sin((performance.now() - t0) / 1400), 0.55], null); }, 80);
+      this.beat = setInterval(() => { if (this.pan && !document.hidden) this.pan.lightGroups([0.86 + 0.14 * Math.sin((performance.now() - t0) / 1400), 0.7], null); }, 80);
     }
   };
 
-  // ------------------------------------------------------------- the water clock
-  // Pick a stage: the water in the bowl and in the tank flows to its level, and in
-  // production the aqueduct runs.
-  setClepsydra = (el) => {
-    if (el === this.clEl) return;
-    if (this.cl) this.cl.stop();
-    cancelAnimationFrame(this.clRaf);
-    this.clEl = el;
-    this.cl = null;
-    this.clLit = null;
-    this.clNow = null;
-    if (!el) return;
-    // as large as the frame allows: the zoom follows its shape
-    const fit = (a) => 3.4 / (2.75 / Math.min(1.3, 0.93 * a) + 0.3), small = el.clientWidth < 600;
-    const o = {
-      generate: clepsydraOf, base: false, yaw: -0.38, pitch: 0.2, zoom: fit(el.clientWidth / Math.max(1, el.clientHeight)), size: small ? 1.6 : 2,
-      spin: 0, parallax: 0, fixed: true, repel: 0.2, alpha: small ? 0.55 : 0.66, hiColor: '#3987E5', light: [0.4, 0.55, 0.72], calm: this.calm(),
-      onAspect: (a) => { o.zoom = fit(a); this.clAsp = a; this.placeClepsydra(); },
-    };
-    this.cl = mountSculpture(el, o);
+  // ------------------------------------------------------------- the jar
+  // Pick a stage: the light in the jar flows to its level, and in production the aqueduct runs.
+  setJar = (el) => {
+    if (el === this.jarEl) return;
+    if (this.jar) this.jar.stop();
+    cancelAnimationFrame(this.jarRaf);
+    this.jarEl = el;
+    this.jarLit = null;
+    this.jarNow = null;
+    this.jar = el ? mountStage(el, { generate: jarOf, sway: 0.05, parallax: 0.08, repel: 0.2, hiColor: '#3987E5', light: [0.4, 0.55, 0.72], calm: this.calm() },
+      (a, w) => ({ yaw: -0.34, pitch: 0.18, zoom: Math.min(1.26, 0.92 * a), size: w < 600 ? 1.5 : 2, alpha: w < 600 ? 0.55 : 0.72 }),
+      () => this.jarPins, (h, i) => put(h, jarOf().tags[i && el.clientWidth < 640 ? 2 : i])) : null;
     // no WebGL here: the text and the prices below say it all
-    if (this.cl.project(0, 0, 0)[2] === 9) { this.cl = null; this.setState({ clGL: false }); return; }
-    this.cl.lightGroups([0.85, 0.85], null);
-    this.syncClepsydra();
+    if (this.jar && put(this.jar, [0, 0, 0])[2] === 9) { this.jar = null; this.setState({ jarGL: false }); return; }
+    if (this.jar) this.jar.lightGroups([0.75], null);
+    this.syncJar();
   };
 
-  // the names of the parts beside them, wherever the canvas draws them; a frame too
-  // narrow for them leaves the naming to the captions
-  placeClepsydra = () => {
-    if (!this.cl) return;
-    const at = clepsydraOf().tags.map((q) => this.cl.project(q[0], q[1], q[2]).slice(0, 2));
-    const wide = (this.clAsp || 0) >= 1.45, key = wide + ' ' + at.map((q) => q.map((x) => x.toFixed(1)).join(',')).join(' ');
-    if (key !== this.state.clKey) this.setState({ clKey: key, clAt: at, clWide: wide });
-  };
+  setJarPins = (el) => { this.jarPins = el; };
 
-  syncClepsydra() {
-    if (!this.cl) return;
-    const p = this.state.clPick, key = String(p);
-    if (this.clLit === key) return;
-    this.clLit = key;
-    const to = CL_LEVELS[p == null ? 3 : p], on = p === 2, from = this.clNow || to;
-    cancelAnimationFrame(this.clRaf);
+  syncJar() {
+    if (!this.jar) return;
+    const p = this.state.jarPick, key = String(p);
+    if (this.jarLit === key) return;
+    this.jarLit = key;
+    const to = p == null ? JAR_REST : JAR_STAGES[p][2], on = p === 2, from = this.jarNow == null ? to : this.jarNow;
+    cancelAnimationFrame(this.jarRaf);
     const t0 = performance.now(), dur = this.calm() || from === to ? 0 : 1500;
     const step = () => {
-      if (!this.cl) return;
+      if (!this.jar) return;
       const f = dur ? Math.min(1, (performance.now() - t0) / dur) : 1, e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f);
-      this.clNow = f < 1 ? [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e] : to;
-      this.cl.setGroups(clepsydraGroups(this.clNow[0], this.clNow[1], on));
-      if (f < 1) this.clRaf = requestAnimationFrame(step);
+      this.jarNow = f < 1 ? from + (to - from) * e : to;
+      this.jar.setGroups(jarGroups(this.jarNow, on));
+      if (f < 1) this.jarRaf = requestAnimationFrame(step);
     };
     step();
   }
@@ -1616,37 +1512,32 @@ class Component extends DCLogic {
       bigNum: this.state.w < 520 ? '44px' : '58px',
       heroCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 6fr)',
       heroTextPad: narrow ? '56px 0 8px' : '72px 0 40px',
-      panH: phone ? '340px' : narrow ? '460px' : '580px',
+      panH: phone ? '330px' : narrow ? '500px' : '580px',
       figPad: narrow ? '28px 0 24px' : '36px 0 40px',
-      dialDisplay: phone ? 'none' : 'block',
       progCols: phone ? '1fr' : narrow ? 'minmax(0, 1fr) minmax(0, 1fr)' : 'minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1.1fr)',
       progHead: narrow ? 'none' : 'grid',
       clCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 7fr)',
-      clH: phone ? '250px' : narrow ? '400px' : '420px',
-      clTags: this.state.clWide ? 'block' : 'none',
+      clH: phone ? '270px' : narrow ? '440px' : '460px',
+      clCap: phone ? '10px' : '12px',
       bandCols: phone ? '1fr' : 'repeat(3, minmax(0, 1fr))',
     };
-    const sov = sovBoard('h100'), us = hypBoard('h100'), s = this.state, pc = (x) => x.toFixed(2) + '%';
-    const cp = s.clPick, at = s.clAt || [[24, 10], [80, 34], [80, 72]];
+    const sov = sovBoard('h100'), us = hypBoard('h100'), s = this.state, cp = s.jarPick;
     const cl = {
-      on: s.gl && s.clGL,
-      aria: 'A Roman water clock drawn as points of light: a bowl of GPU hours drains into a tank of hours used, and an aqueduct, the contract, can keep the bowl full' +
-        (cp != null ? '. Stage ' + ROMAN[cp + 1] + ', ' + CL_STAGES[cp][0] + ': ' + CL_STAGES[cp][1] : '.'),
-      // the aqueduct's name lights when it runs; the water's names are in its blue
-      tags: [['Contract', 'translate(-50%, -100%)'], ['GPU hours', 'translate(10px, -50%)'], ['Hours used', 'translate(10px, -50%)']].map(([label, shift], j) => ({
-        key: j, label, shift, left: pc(clamp(at[j][0], 4, 96)), top: pc(at[j][1]),
-        color: j ? C.sovL : cp === 2 ? C.goldL : C.muted,
-      })),
-      stages: CL_STAGES.map(([name], i) => ({
+      on: s.gl && s.jarGL,
+      aria: 'A Roman amphora drawn as points of light on a GPU: it holds free GPU hours, which run out through its foot into the chip, and an aqueduct, the contract, can keep it full' +
+        (cp != null ? '. Stage ' + ROMAN[cp + 1] + ', ' + JAR_STAGES[cp][0] + ': ' + JAR_STAGES[cp][1] : '.'),
+      // the aqueduct's name lights when it runs; the hours are in their own blue
+      tags: [['Contract', 'translate(-50%, -100%)'], ['GPU hours', phone ? 'translate(-50%, -100%)' : 'translate(8px, -50%)']].map(([label, shift], j) => ({ key: j, label, shift, color: j ? C.sovL : cp === 2 ? C.goldL : C.muted })),
+      stages: JAR_STAGES.map(([name], i) => ({
         key: i, n: ROMAN[i + 1], name, aria: 'Stage ' + ROMAN[i + 1] + ', ' + name, pressed: cp === i ? 'true' : 'false',
         color: cp === i ? C.goldL : C.text2, edge: cp === i ? C.gold : 'transparent',
-        pick: () => this.setState({ clPick: cp === i ? null : i }),
+        pick: () => this.setState({ jarPick: cp === i ? null : i }),
       })),
-      say: cp == null ? 'Free GPU hours fill the bowl, then run out. Pick a stage.' : ROMAN[cp + 1] + ' · ' + CL_STAGES[cp][1],
+      say: cp == null ? 'Free GPU hours fill the jar, then run out. Pick a stage.' : ROMAN[cp + 1] + ' · ' + JAR_STAGES[cp][1],
     };
     return {
-      ...base, L, setPantheon: this.setPantheon, setClepsydra: this.setClepsydra, cl,
-      pn: { gl: this.state.gl, readout: PROGS.length + ' public programmes · checked 15 Dec 2026' },
+      ...base, L, setPantheon: this.setPantheon, setJar: this.setJar, setJarPins: this.setJarPins, cl,
+      pn: { gl: this.state.gl },
       progs: PROGS.map((p, i) => ({ ...p, key: i })),
       price: { sov: sov && sov.v != null ? eur(sov.v) : '—', us: us && us.v != null ? eur(us.v) : '—' },
     };

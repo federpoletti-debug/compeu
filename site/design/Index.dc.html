@@ -99,15 +99,16 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
 <sc-if value="{{L.phone}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the tower shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
+<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the figure shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
 <sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
 </sc-for>
 </div></div>
 </sc-if>
 <div style="position: relative; height: {{L.statueH}}">
-<span aria-hidden="true" style="position: absolute; left: {{vn.plinth.left}}; width: {{vn.plinth.width}}; top: {{vn.plinth.top}}; height: 1px; background: linear-gradient(90deg, rgba(201,165,92,0), rgba(201,165,92,0.55) 18%, rgba(201,165,92,0.55) 82%, rgba(201,165,92,0))"></span>
+<span aria-hidden="true" style="position: absolute; left: {{vn.plinth.left}}; width: {{vn.plinth.width}}; top: {{vn.plinth.top}}; opacity: {{vn.plinth.op}}; transition: opacity 0.6s; height: 1px; background: linear-gradient(90deg, rgba(201,165,92,0), rgba(201,165,92,0.55) 18%, rgba(201,165,92,0.55) 82%, rgba(201,165,92,0))"></span>
 <canvas ref="{{setStatue}}" role="img" aria-label="{{vn.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{vn.cursor}}; touch-action: pan-y"></canvas>
+<div ref="{{setDialPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease"><span data-pin="0" style="position: absolute; left: 50%; top: 50%; transform: {{vn.mornShift}}; font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #E2C27D; white-space: nowrap; opacity: {{vn.mornOp}}; transition: opacity 0.4s">Today’s price</span></div>
 <sc-if value="{{vn.data}}" hint-placeholder-val="{{false}}">
 <sc-for list="{{vn.names}}" as="n" hint-placeholder-count="5">
 <span style="position: absolute; left: {{n.left}}; top: {{n.top}}; transform: translate(-50%, 8px); font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: {{n.color}}; white-space: nowrap; pointer-events: none; animation: fadein 0.6s ease 0.8s both">{{n.label}}</span>
@@ -120,7 +121,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </sc-if>
 <sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
-<div role="group" aria-label="What the tower shows" style="position: absolute; top: 0; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
+<div role="group" aria-label="What the figure shows" style="position: absolute; top: 0; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
 <sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
 </sc-for>
@@ -277,17 +278,44 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </div>
 <figure style="margin: 0 0 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="position: relative; height: {{L.gearH}}; border-top: 1px solid rgba(201,165,92,0.5); background: radial-gradient(60% 75% at 50% 62%, #10131B 0%, #07080B 74%)">
-<canvas ref="{{setGears}}" role="img" aria-label="{{gearAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
-<sc-if value="{{gt.has}}" hint-placeholder-val="{{false}}">
-<span style="position: absolute; left: {{gt.left}}; top: {{gt.top}}; transform: translate(-50%, calc(-100% - 8px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.95); border: 1px solid #3B4153; border-top: 1px solid {{gt.color}}; white-space: nowrap; pointer-events: none">
-<span style="font-size: 13.5px; font-weight: 600; color: #EEE8DC">{{gt.name}}</span>
-<span style="font-size: 12.5px; color: #C8C1B3; font-variant-numeric: tabular-nums">{{gt.val}}</span>
-<span style="font-size: 12px; color: #E2C27D">{{gt.mid}}</span>
+<div style="position: relative; height: {{L.archH}}; border-top: 1px solid rgba(201,165,92,0.5); background: radial-gradient(60% 75% at 50% 62%, #10131B 0%, #07080B 74%)">
+<sc-for list="{{ar.frames}}" as="fr" hint-placeholder-count="1">
+<div style="position: absolute; inset: 0">
+<canvas ref="{{setArch}}" role="img" aria-label="{{ar.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<div ref="{{setArchPins}}" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<div aria-hidden="true">
+<sc-for list="{{ar.stones}}" as="q" hint-placeholder-count="11">
+<span data-pin="{{q.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: {{L.archPrice}}; font-weight: 600; font-variant-numeric: tabular-nums; color: {{q.color}}; text-shadow: 0 0 6px #07080B, 0 0 3px #07080B, 0 0 10px #07080B">{{q.price}}</span>
+</sc-for>
+<sc-for list="{{ar.names}}" as="q" hint-placeholder-count="11">
+<span data-pin="{{q.key}}" style="position: absolute; left: 50%; top: 50%; transform: {{q.shift}}; font-size: 13px; color: {{q.color}}; white-space: nowrap; transition: color 0.2s">{{q.name}}</span>
+</sc-for>
+<sc-for list="{{ar.heads}}" as="q" hint-placeholder-count="2">
+<span data-pin="{{q.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; color: {{q.color}}">{{q.label}}</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{q.size}}; line-height: 1; color: {{q.color}}">{{q.value}}</span>
+<span style="font-size: 13px; color: #EEE8DC">{{q.name}}</span>
 </span>
-</sc-if>
+</sc-for>
+<sc-for list="{{ar.mouths}}" as="q" hint-placeholder-count="2">
+<span data-pin="{{q.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; white-space: nowrap">
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: {{q.size}}; font-weight: 600; letter-spacing: 0.14em; color: {{q.color}}">{{q.label}}</span>
+<span style="font-size: 13px; color: #A39C8E">{{q.count}}</span>
+</span>
+</sc-for>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance; max-width: 54em; margin: 0 auto">Each wheel is a quote. The gold one sets today’s price.</figcaption>
+<sc-for list="{{ar.tip}}" as="t" hint-placeholder-count="0">
+<span data-pin="{{t.pin}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-100% - 18px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.96); border: 1px solid #3B4153; border-top: 1px solid {{t.color}}; white-space: nowrap; z-index: 3">
+<span style="font-size: 13.5px; font-weight: 600; color: #EEE8DC">{{t.name}}</span>
+<span style="font-size: 12.5px; color: #C8C1B3; font-variant-numeric: tabular-nums">{{t.val}}</span>
+<span style="font-size: 12px; color: #E2C27D">{{t.mid}}</span>
+</span>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance; max-width: 54em; margin: 0 auto">Each stone is one cloud’s quote, from the lowest to the highest. The keystone is today’s price.</figcaption>
 </figure>
 <div style="display: grid; grid-template-columns: {{L.madeCols}}; gap: 24px">
 <sc-for list="{{made}}" as="m" hint-placeholder-count="2">
@@ -318,18 +346,18 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </section>
 
 <section id="coverage" aria-labelledby="cov-title" style="padding: {{L.sec}} {{L.gutter}} 0; background: radial-gradient(55% 70% at 72% 50%, #10131B 0%, #07080B 70%)">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.skyCols}}; gap: 28px 56px; align-items: center">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.wallCols}}; gap: 28px 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · The sky of sovereign clouds</p>
-<h2 id="cov-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance"><span style="color: #8FBCF3">{{cov.big}}</span> clouds in the sovereign basket shine with a public frontier price.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Each star is a cloud in the basket. More stars, a stronger index.</p>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · Coverage</p>
+<h2 id="cov-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance"><span style="color: #8FBCF3">{{cov.big}}</span> clouds in the sovereign basket publish a frontier GPU price.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">One shield for each cloud. Every shield that lights makes the index stronger.</p>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C8C1B3">
-<span style="display: inline-flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #8FBCF3; box-shadow: 0 0 10px #3987E5"></span>A public price for a frontier GPU</span>
-<span style="display: inline-flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(143,188,243,0.45)"></span>Public prices, no frontier GPU yet</span>
-<span style="display: inline-flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #9C7F45"></span>No public price yet</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 11px; height: 15px; border-radius: 3px; background: #8FBCF3; box-shadow: 0 0 10px #3987E5"></span>A public price for a frontier GPU</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 11px; height: 15px; border-radius: 3px; background: rgba(143,188,243,0.4)"></span>Public prices, no frontier GPU yet</span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span aria-hidden="true" style="box-sizing: border-box; width: 11px; height: 15px; border-radius: 3px; border: 1px solid #8C8678"></span>No public price yet</span>
 </div>
-<sc-if value="{{sky.hasSel}}" hint-placeholder-val="{{false}}">
-<sc-for list="{{sky.sel}}" as="pf" hint-placeholder-count="1">
+<sc-if value="{{wall.hasSel}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{wall.sel}}" as="pf" hint-placeholder-count="1">
 <article aria-label="{{pf.name}}, provider profile" style="background: #0C0E13; border: 1px solid #2C3140; box-shadow: inset 0 1px 0 rgba(201,165,92,0.35); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <div style="display: flex; align-items: flex-start; gap: 12px">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
@@ -392,16 +420,18 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<div style="position: relative; height: {{L.skyH}}">
-<canvas ref="{{setSky}}" role="img" aria-label="{{sky.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{sky.cursor}}; touch-action: pan-y"></canvas>
-<sc-if value="{{sky.hasTip}}" hint-placeholder-val="{{false}}">
-<span style="position: absolute; left: {{sky.tip.left}}; top: {{sky.tip.top}}; transform: translate(-50%, calc(-100% - 14px)); display: flex; flex-direction: column; gap: 1px; padding: 7px 11px; background: #0C0E13; border: 1px solid #3B4153; border-top: 1px solid #C9A55C; white-space: nowrap; pointer-events: none">
-<span style="font-size: 13.5px; font-weight: 600; color: #EEE8DC">{{sky.tip.name}}</span>
-<span style="font-size: 12.5px; color: {{sky.tip.color}}">{{sky.tip.text}}</span>
+<div style="position: relative; height: {{L.wallH}}">
+<canvas ref="{{setWall}}" role="img" aria-label="{{wall.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{wall.cursor}}; touch-action: pan-y"></canvas>
+<div ref="{{setWallPins}}" style="position: absolute; inset: 0; pointer-events: none">
+<sc-if value="{{wall.hasTip}}" hint-placeholder-val="{{false}}">
+<span data-pin="{{wall.tip.pin}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-100% - 14px)); display: flex; flex-direction: column; gap: 1px; padding: 7px 11px; background: #0C0E13; border: 1px solid #3B4153; border-top: 1px solid #C9A55C; white-space: nowrap; pointer-events: none">
+<span style="font-size: 13.5px; font-weight: 600; color: #EEE8DC">{{wall.tip.name}}</span>
+<span style="font-size: 12.5px; color: {{wall.tip.color}}">{{wall.tip.text}}</span>
 </span>
 </sc-if>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Each star is a sovereign cloud. Point at one.</figcaption>
+</div>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Each shield is a sovereign cloud. Point at one.</figcaption>
 </figure>
 </div>
 </section>
@@ -592,6 +622,9 @@ function changeOf(b) {
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
+
+// The page's width before the first drawing, so a phone never starts from the desktop page.
+const startWidth = () => document.documentElement.clientWidth || 1440;
 
 // A ref callback that keeps state.w equal to the root's width.
 function rootRef(self) {
@@ -1427,6 +1460,12 @@ function mountSculpture(canvas, opts) {
     if (st.morphTarget > 0.5) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
+      st.flat = true;
+    } else if (st.flat) {
+      // back from the data form: take up the pose again
+      st.yaw += wrap((opts.yaw || 0) - st.yaw) * k;
+      st.pitch += ((opts.pitch || 0) - st.pitch) * k;
+      st.flat = !st.drag && Math.abs((opts.pitch || 0) - st.pitch) > 0.004;
     } else if (st.turn != null) {
       st.yaw += wrap(st.turn - st.yaw) * k;
     } else if (!st.drag && !st.hold && !calm && now - st.idle > 2500) {
@@ -1661,213 +1700,275 @@ function archKit(seed, density) {
   return kit;
 }
 
-// The index hero: the Tower of the Winds in the Roman Agora of Athens (first century
-// BC), the market's public clock: an octagon of marble with a wind carved on each face,
-// sundials below them, a water clock inside and a vane on the roof. Here its sundial
-// lines are circuits that a light sweeps across like a shadow (group 20), and the clock
-// is a column of light rising inside (group 40).
-function towerPoints() {
-  const k = archKit(48, 4200);
-  const { rnd, add } = k;
-  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
-  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
-  const A = 0.6, Y0 = -0.82, Y1 = 0.62, T8 = Math.tan(Math.PI / 8), HW = A * T8;
-  // face i looks out along (sin, 0, cos) of i * 45 degrees; u runs along it
-  const frame = (i) => { const t = (i * Math.PI) / 4; return { n: [Math.sin(t), 0, Math.cos(t)], t: [Math.cos(t), 0, -Math.sin(t)] }; };
-  const at = (f, d, u, y) => [f.n[0] * d + f.t[0] * u, y, f.n[2] * d + f.t[2] * u];
-  // points on the band of face i between heights y0 and y1, at distance d from the axis
-  const band = (i, d, y0, y1, mult, skip, g = -1) => {
-    const f = frame(i), hw = d * T8, n = Math.round(2 * hw * (y1 - y0) * 4200 * mult);
-    for (let j = 0; j < n; j++) {
-      const u = (rnd() * 2 - 1) * hw, y = y0 + rnd() * (y1 - y0);
-      if (skip && skip(u, y)) continue;
-      const p = at(f, d, u, y);
-      add(p[0], p[1], p[2], f.n[0], 0, f.n[2], g);
-    }
-  };
-  // the flat top of an octagon between apothems d0 and d1, at height y
-  const ring = (d0, d1, y, mult) => {
-    const n = Math.round(8 * (d1 * d1 - d0 * d0) * T8 * 4200 * mult);
-    for (let j = 0; j < n; j++) {
-      const i = Math.floor(rnd() * 8), f = frame(i), d = Math.sqrt(d0 * d0 + rnd() * (d1 * d1 - d0 * d0)), u = (rnd() * 2 - 1) * d * T8;
-      const p = at(f, d, u, y);
-      add(p[0], p[1], p[2], 0, 1, 0, -1);
-    }
-  };
-  const line = (a, b, nrm, g, step = 0.004) => {
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
-    for (let j = 0; j < n; j++) {
-      const t = (j + rnd()) / n;
-      add(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
     }
   };
-  // three steps
-  for (let s = 0; s < 3; s++) {
-    const d = A + 0.075 * (3 - s), y1 = Y0 - 0.06 * (2 - s);
-    for (let i = 0; i < 8; i++) band(i, d, y1 - 0.06, y1, 0.8);
-    ring(d - 0.075, d, y1, 0.6);
+  return k;
+}
+// The GPU under a monument: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the monument's foot. foot(side, v) is how far the monument reaches
+// from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
+// it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
+// pf is the number of pins in front, and without wires the circuits are left to the monument.
+function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
+  const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'Y', (f, x, yy, z) => Math.abs(x - ox) < foot(x > ox ? 'X' : 'x', z - oz), top);
+  for (const [yy, up, st] of [[y, 1, 0.004], [y - h, 0, 0.006]]) {
+    for (const z of [z0, z1]) line([x0, yy, z], [x1, yy, z], [0, up, up ? 0 : Math.sign(z - oz)], -1, 0.003, st * U);
+    for (const x of [x0, x1]) line([x, yy, z0], [x, yy, z1], [up ? 0 : Math.sign(x - ox), up, 0], -1, 0.003, st * U);
   }
-  const PORCH = [3, 5], TANK = 0;
-  for (let i = 0; i < 8; i++) {
-    const door = PORCH.includes(i) ? (u, y) => Math.abs(u) < 0.095 && y < Y0 + 0.5 : null;
-    band(i, A, Y0, Y1, 1, door);
-    // the corner where this face meets the next, drawn as a crisp edge
-    const f = frame(i), c = at(f, A, HW, 0);
-    line([c[0], Y0, c[2]], [c[0], Y1, c[2]], [f.n[0], 0, f.n[2]], -1, 0.003);
-    // the frieze: a wind flies across each face, carved in relief
-    const dir = i % 2 ? 1 : -1;
-    // courses of stone, every few rows
-    for (let y = Y0 + 0.16; y < 0.34; y += 0.16) band(i, A + 0.002, y, y + 0.005, 2.2, door);
-    band(i, A + 0.02, 0.38, 0.56, 2.4, (u, y) => {
-      const v = (y - 0.47) / 0.09, w = (u * dir) / HW;
-      const body = Math.pow((w * 0.94 + v * 0.34) / 0.62, 2) + Math.pow((v * 0.94 - w * 0.34) / 0.42, 2) < 1;
-      const wing = v > 0 && v < 0.95 && w > -0.55 && w < 0.1 && v < 1.6 * (w + 0.55);
-      return !(body || wing);
-    });
-    band(i, A + 0.006, 0.36, 0.375, 3);
-    band(i, A + 0.006, 0.565, 0.58, 3);
-    // the cornice
-    band(i, A + 0.04, 0.58, 0.64, 1.6);
-  }
-  ring(A, A + 0.04, 0.64, 0.8);
-  // doors and porches on the north-east and north-west, two columns under a pediment
-  for (const i of PORCH) {
-    const f = frame(i), N = [f.n[0], 0, f.n[2]];
-    for (const u of [-0.095, 0.095]) { const a = at(f, A + 0.002, u, Y0), b = at(f, A + 0.002, u, Y0 + 0.5); line(a, b, N, -1, 0.0025); }
-    line(at(f, A + 0.002, -0.095, Y0 + 0.5), at(f, A + 0.002, 0.095, Y0 + 0.5), N, -1, 0.0025);
-    for (const u of [-0.17, 0.17]) { const p = at(f, A + 0.27, u, 0); k.column(p[0], p[2], 0.028, Y0, 0.16, -1, 16); }
-    const e0 = A, e1 = A + 0.31;
-    for (const d of [e0, e1]) band(i, d, 0.16, 0.24, 1.4, (u) => Math.abs(u) > 0.23);
-    for (let j = 0; j < 900; j++) { const u = (rnd() * 2 - 1) * 0.23, d = e0 + rnd() * (e1 - e0), p = at(f, d, u, 0.24); add(p[0], p[1], p[2], 0, 1, 0, -1); }
-    k.tri(at(f, e1, -0.23, 0.24), at(f, e1, 0.23, 0.24), at(f, e1, 0, 0.36), N, -1);
-    line(at(f, e1, -0.23, 0.24), at(f, e1, 0, 0.36), N, -1, 0.003);
-    line(at(f, e1, 0.23, 0.24), at(f, e1, 0, 0.36), N, -1, 0.003);
-  }
-  // the round tank on the south side, which fed the water clock
-  {
-    const f = frame(TANK), rc = 0.25, top = 0.08;
-    for (let j = 0, n = Math.round(Math.PI * rc * (top - Y0) * 4200); j < n; j++) {
-      const a = rnd() * Math.PI, y = Y0 + rnd() * (top - Y0), u = Math.cos(a) * rc, d = A + Math.sin(a) * rc, p = at(f, d, u, y);
-      add(p[0], p[1], p[2], f.n[0] * Math.sin(a) + f.t[0] * Math.cos(a), 0, f.n[2] * Math.sin(a) + f.t[2] * Math.cos(a), -1);
-    }
-    for (let j = 0; j < 1400; j++) {
-      const a = rnd() * Math.PI, r = Math.sqrt(rnd()) * (rc + 0.02), p = at(f, A + Math.sin(a) * r, Math.cos(a) * r, top);
-      add(p[0], p[1], p[2], 0, 1, 0, -1);
-    }
-  }
-  // sundials on the five free faces: hour lines fan down from the gnomon, and the light
-  // sweeps across them from morning to evening
-  for (const i of [1, 2, 4, 6, 7]) {
-    const f = frame(i), N = [f.n[0], 0, f.n[2]], g0 = [0, 0.3], d = A + 0.004;
-    for (let h = 0; h < 9; h++) {
-      const a = (-60 + h * 15) * (Math.PI / 180), L = 0.3 + 0.06 * Math.cos(a);
-      line(at(f, d, g0[0], g0[1]), at(f, d, g0[0] + Math.sin(a) * L, g0[1] - Math.cos(a) * L), N, (t) => circ(h / 9 + 0.03 * t), 0.004);
-    }
-    for (const r of [0.16, 0.25, 0.34]) {
-      for (let j = 0, n = Math.round((r * 2.1) / 0.004); j < n; j++) {
-        const t = (j + rnd()) / n, a = (-60 + t * 120) * (Math.PI / 180), p = at(f, d, g0[0] + Math.sin(a) * r, g0[1] - Math.cos(a) * r * 0.86);
-        add(p[0], p[1], p[2], N[0], 0, N[2], circ(t * (8 / 9)));
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(x0 + 0.11 * U + Math.cos(t) * 0.036 * U, y + 0.001, z1 - 0.11 * U + Math.sin(t) * 0.036 * U, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, pf, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15 * U;
+    const at = (d, v, yy) => (n[0] ? [ox + n[0] * (edge - d), yy, oz + v] : [ox + v, yy, oz + n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045 * U;
+      for (const w of [-0.014 * U, 0, 0.014 * U]) {
+        const q = [at(0, u + w, py), at(-0.05 * U, u + w, py), at(-0.062 * U, u + w, fy), at(-0.115 * U, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006 * U);
       }
+      if (!wires) continue;
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
     }
-    // the gnomon, a bronze rod standing out of the face
-    line(at(f, d, 0, 0.3), at(f, A + 0.09, 0, 0.27), N, -1, 0.0025);
   }
-  // the roof: eight sloping faces, 24 slabs meeting at the top
-  const RE = (A + 0.045) / Math.cos(Math.PI / 8), RY0 = 0.64, APEX = 0.97;
-  for (let i = 0; i < 8; i++) {
-    const a0 = (i * Math.PI) / 4 - Math.PI / 8, a1 = a0 + Math.PI / 4, am = (a0 + a1) / 2;
-    const p0 = [Math.sin(a0) * RE, RY0, Math.cos(a0) * RE], p1 = [Math.sin(a1) * RE, RY0, Math.cos(a1) * RE];
-    const sl = Math.atan2(APEX - RY0, A + 0.045), nrm = [Math.sin(am) * Math.sin(sl), Math.cos(sl), Math.cos(am) * Math.sin(sl)];
-    k.tri(p0, p1, [0, APEX, 0], nrm, -1);
-    for (let s = 0; s < 3; s++) {
-      const t = (s + 0.5) / 3, q = [p0[0] + (p1[0] - p0[0]) * t, RY0, p0[2] + (p1[2] - p0[2]) * t];
-      line(q, [0, APEX, 0], nrm, -1, 0.003);
+}
+// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+function mountStage(canvas, opts, fit, pins, at) {
+  const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
+  shape();
+  o.onAspect = shape;
+  const holo = mountSculpture(canvas, o), halt = holo.stop;
+  if (holo.project(0, 0, 0)[2] === 9) return holo; // no WebGL here: the text beside it says it all
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const host = pins(), r = canvas.getBoundingClientRect();
+    if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
+    for (const el of host.querySelectorAll('[data-pin]')) {
+      const p = at(holo, Number(el.dataset.pin));
+      if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
+    }
+    host.style.opacity = 1;
+  };
+  raf = requestAnimationFrame(frame);
+  holo.stop = () => { cancelAnimationFrame(raf); halt(); };
+  return holo;
+}
+const put = (holo, q) => holo.project(q[0], q[1], q[2]);
+// Whose stone a point is: its tag travels in the group, a hundred for each one, until the
+// model is done and readTags takes it out again.
+const tagged = (tag, g) => 100 * (tag + 1) + g;
+const readTags = (o) => {
+  o.tag = new Int16Array(o.group.length).fill(-1);
+  for (let i = 0; i < o.tag.length; i++) {
+    const t = Math.floor((o.group[i] + 2) / 100);
+    if (t > 0) { o.tag[i] = t - 1; o.group[i] -= 100 * t; }
+  }
+  return o;
+};
+const once = (make) => { let v; return () => v || (v = make()); };
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// The index: an obelisk that serves as a sundial, on a GPU. Twelve hour lines leave its foot
+// as circuits, each with its Roman number; the morning line (group 0) is the hour of the
+// daily fixing, and the obelisk's shadow (group 1) lies on it.
+function sundialPoints() {
+  const k = chipKit(10), { rnd, add, line, flow, circ } = k;
+  const OX = 0, OZ = -0.5, H = 1.34, P = 0.3, W0 = 0.105, W1 = 0.07;
+  // the pedestal
+  for (const [y0, y1, w] of [[0, 0.05, 0.225], [0.05, 0.255, 0.165], [0.255, 0.3, 0.2]]) {
+    for (const s of [-1, 1]) for (const y of [y0, y1]) { line([OX - w, y, OZ + s * w], [OX + w, y, OZ + s * w], [0, 0.4, s], flow(0.3 + 0.2 * y), 0.003, 0.0065); line([OX + s * w, y, OZ - w], [OX + s * w, y, OZ + w], [s, 0.4, 0], flow(0.3 + 0.2 * y), 0.003, 0.0065); }
+    k.box(OX - w, OX + w, y0, y1, OZ - w, OZ + w, flow(0.33), 'xXzZ', null, 0.6);
+  }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) line([OX + sx * 0.165, 0.05, OZ + sz * 0.165], [OX + sx * 0.165, 0.255, OZ + sz * 0.165], [sx, 0, sz], flow(0.33), 0.003, 0.0065);
+  // the shaft: four tapering edges, faces with a line of signs that are circuits, and the point
+  const w = (y) => W0 + (W1 - W0) * ((y - P) / H), Y1 = P + H, YT = Y1 + 0.17;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    line([OX + sx * W0, P, OZ + sz * W0], [OX + sx * W1, Y1, OZ + sz * W1], [sx, 0, sz], (t) => flow(0.36 + 0.5 * t), 0.003, 0.0045);
+    line([OX + sx * W1, Y1, OZ + sz * W1], [OX, YT, OZ], [sx, 0.6, sz], flow(0.9), 0.003, 0.0045);
+  }
+  for (const s of [-1, 1]) { line([OX - W1, Y1, OZ + s * W1], [OX + W1, Y1, OZ + s * W1], [0, 0, s], flow(0.88), 0.003, 0.005); line([OX + s * W1, Y1, OZ - W1], [OX + s * W1, Y1, OZ + W1], [s, 0, 0], flow(0.88), 0.003, 0.005); }
+  for (let q = 0; q < 4600; q++) { const y = P + rnd() * H, a = w(y), f = q % 4, u = (rnd() * 2 - 1) * a; add(OX + (f === 0 ? a : f === 1 ? -a : u), y, OZ + (f === 2 ? a : f === 3 ? -a : u), f === 0 ? 1 : f === 1 ? -1 : 0, 0, f === 2 ? 1 : f === 3 ? -1 : 0, flow(0.36 + 0.5 * ((y - P) / H))); }
+  for (const [ax, az] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
+    const at = (u, y) => { const a = w(y) + 0.002; return [OX + (ax ? ax * a : u), y, OZ + (az ? az * a : u)]; }, nr = [ax, 0, az], c = (y) => circ(0.36 + 0.5 * ((y - P) / H));
+    // a column of signs drawn as little circuits: a track, a step aside, a pad
+    let y = P + 0.09, i = 0;
+    while (y < Y1 - 0.12) {
+      const m = w(y) * 0.52, d = i % 2 ? 1 : -1, h = 0.075;
+      line(at(-d * m, y), at(d * m, y), nr, c(y), 0.002, 0.007); line(at(d * m, y), at(d * m, y + h * 0.5), nr, c(y), 0.002, 0.007); line(at(d * m, y + h * 0.5), at(0, y + h * 0.5), nr, c(y), 0.002, 0.007); line(at(0, y + h * 0.5), at(0, y + h), nr, c(y), 0.002, 0.007);
+      for (let q = 0; q < 12; q++) { const p = at(-d * m + (rnd() - 0.5) * 0.014, y + h * 0.55 + (rnd() - 0.5) * 0.014); add(p[0], p[1], p[2], ax, 0, az, c(y)); }
+      y += 0.118; i++;
     }
   }
-  // the finial and the vane
-  k.column(0, 0, 0.03, APEX - 0.02, APEX + 0.1, -1, 8);
-  line([-0.16, APEX + 0.12, 0], [0.16, APEX + 0.12, 0], [0, 0, 1], -1, 0.002);
-  k.tri([0.16, APEX + 0.16, 0], [0.16, APEX + 0.08, 0], [0.24, APEX + 0.12, 0], [0, 0, 1], -1);
-  // the water clock: a column of light that rises inside the tower
-  for (let j = 0; j < 1800; j++) {
-    const t = rnd(), a = rnd() * Math.PI * 2, r = 0.05 * Math.sqrt(rnd()), y = Y0 + t * (0.5 - Y0);
-    add(Math.cos(a) * r, y, Math.sin(a) * r, Math.cos(a), 0, Math.sin(a), flow(t));
+  // the globe and its spike, that cast the point of the shadow
+  for (let q = 0; q < 420; q++) { const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u); add(OX + Math.cos(t) * s * 0.034, YT + 0.035 + u * 0.034, OZ + Math.sin(t) * s * 0.034, Math.cos(t) * s, u, Math.sin(t) * s, 7); }
+  line([OX, YT + 0.07, OZ], [OX, YT + 0.15, OZ], [0, 0, 1], 7, 0.002, 0.004);
+  // the hour lines: circuits that fan out from the foot to an arc of twelve pads
+  const N = 12, R0 = 0.33, R1 = 1.2, y = 0.003, A = (i) => Math.PI * (0.055 + (0.89 * i) / (N - 1)), dir = (i) => [-Math.cos(A(i)), Math.sin(A(i))];
+  const num = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'], ST = { I: [[[0, 0], [0, 1]]], V: [[[-0.3, 1], [0, 0]], [[0, 0], [0.3, 1]]], X: [[[-0.3, 0], [0.3, 1]], [[-0.3, 1], [0.3, 0]]] }, WD = { I: 0.26, V: 0.74, X: 0.74 };
+  for (let i = 0; i < N; i++) {
+    const [dx, dz] = dir(i), g = i === 1 ? 0 : (t) => circ(0.3 + 0.4 * t), at = (r, s = 0) => [OX + dx * r - dz * s, y, OZ + dz * r + dx * s];
+    for (const s of i === 1 ? [-0.006, 0, 0.006] : [0]) line(at(R0, s), at(R1, s), [0, 1, 0], g, 0.003, i === 1 ? 0.005 : 0.0062);
+    for (let q = 0; q < 40; q++) { const a = rnd() * Math.PI * 2, r = 0.018 * Math.sqrt(rnd()), p = at(R1 + Math.cos(a) * r, Math.sin(a) * r); add(p[0], y, p[2], 0, 1, 0, i === 1 ? 0 : circ(0.7)); }
+    // its number, upright for a reader in front of the chip
+    const wd = [...num[i]].reduce((m, ch) => m + WD[ch], 0), sz = 0.105, c0 = at(R1 + 0.115);
+    let x = -wd / 2;
+    for (const ch of num[i]) { for (const [p, q] of ST[ch]) line([c0[0] + (x + WD[ch] / 2 + p[0]) * sz, y, c0[2] + (0.5 - p[1]) * sz], [c0[0] + (x + WD[ch] / 2 + q[0]) * sz, y, c0[2] + (0.5 - q[1]) * sz], [0, 1, 0], i === 1 ? 0 : -1, 0.004, 0.0052); x += WD[ch]; }
   }
-  return k.done(0.9);
+  for (const r of [0.62, 0.91, R1]) for (let q = 0, n = Math.round(r * 420); q < n; q++) { const a = A(0) + (A(N - 1) - A(0)) * ((q + rnd()) / n); add(OX - Math.cos(a) * r, y, OZ + Math.sin(a) * r, 0, 1, 0, circ(0.3 + 0.35 * r)); }
+  // the shadow on the morning line, as long as the obelisk makes it
+  const [dx, dz] = dir(1);
+  for (let q = 0; q < 2600; q++) { const t = Math.sqrt(rnd()), r = 0.2 + 0.94 * rnd(), wd = 0.052 * (1 - (r - 0.2) / 1.35), s = (rnd() * 2 - 1) * wd * (0.4 + 0.6 * t); add(OX + dx * r - dz * s, y - 0.001, OZ + dz * r + dx * s, 0, 1, 0, 11); }
+  gpuBase(k, { cx: 1.42, cz: 1.16, px: 15, pz: 12, fanX: 0.97, fanZ: 0.97, end: 0.05, foot: (side) => (side === 'z' ? 0.98 : side === 'Z' ? 1.02 : 1.29) });
+  const g = k.done(1);
+  return { ...g, morning: g.place([OX + dx * (R1 + 0.115), 0, OZ + dz * (R1 + 0.115)]), tip: g.place([OX, YT + 0.15, OZ]) };
 }
 
-// An armillary sphere, the astronomers' instrument of rings, holding a sky of
-// providers. stars: [{key, lon, lat, group}] with lon and lat in radians (0, 0 faces
-// the reader); group 0 is a bright star, 1 a pale one, 2 a dark one. Returns the points
-// and, in `stars`, where each star sits once the sphere is scaled into -1..1.
-function armillaryPoints(stars) {
-  const k = archKit(1543, 2200);
-  const ring = (r, n, tilt, yOff = 0, width = 0.016) => {
-    // a circle of radius r around the y axis at height yOff, tilted about the x axis
-    const ct = Math.cos(tilt), st = Math.sin(tilt);
-    for (let i = 0; i < n; i++) {
-      const a = k.rnd() * Math.PI * 2, w = (k.rnd() - 0.5) * width;
-      const x = Math.cos(a) * r, z = Math.sin(a) * r, y = yOff + w;
-      k.add(x, y * ct - z * st, y * st + z * ct, Math.cos(a), 0, Math.sin(a), -1);
-    }
-  };
-  const meridian = (r, n, turn) => {
-    // a vertical circle through the poles, turned about the y axis
-    for (let i = 0; i < n; i++) {
-      const a = k.rnd() * Math.PI * 2, w = (k.rnd() - 0.5) * 0.016;
-      const x = Math.cos(a) * r, y = Math.sin(a) * r;
-      k.add(x * Math.cos(turn) + w * Math.sin(turn), y, -x * Math.sin(turn) + w * Math.cos(turn), Math.cos(a), Math.sin(a), 0, -1);
-    }
-  };
-  const eps = (23.44 * Math.PI) / 180;
-  ring(1, 1600, 0);                                   // equator
-  ring(1, 1600, eps, 0.035); ring(1, 1600, eps, -0.035); // the zodiac band
-  for (let s = 0; s < 12; s++) {                      // its twelve signs
-    const a = (s / 12) * Math.PI * 2;
-    for (let i = 0; i < 40; i++) {
-      const y = (k.rnd() - 0.5) * 0.07, x = Math.cos(a), z = Math.sin(a);
-      k.add(x, y * Math.cos(eps) - z * Math.sin(eps), y * Math.sin(eps) + z * Math.cos(eps), x, 0, z, -1);
-    }
-  }
-  ring(Math.cos(eps), 900, 0, Math.sin(eps)); ring(Math.cos(eps), 900, 0, -Math.sin(eps));             // tropics
-  ring(Math.sin(eps), 500, 0, Math.cos(eps)); ring(Math.sin(eps), 500, 0, -Math.cos(eps));             // polar circles
-  meridian(1, 1500, 0); meridian(1, 1500, Math.PI / 2);                                                // colures
-  meridian(1.16, 1900, Math.PI / 4); ring(1.16, 1900, 0, 0, 0.03);                                       // the fixed meridian and horizon
-  k.column(0, 0, 0.012, -1.16, 1.16, -1, 6);                                                            // the axis
-  // the earth at the centre, and the stand
-  for (let i = 0; i < 700; i++) {
-    const u = k.rnd() * 2 - 1, t = k.rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-    k.add(Math.cos(t) * r * 0.13, u * 0.13, Math.sin(t) * r * 0.13, Math.cos(t) * r, u, Math.sin(t) * r, -1);
-  }
-  k.column(0, 0, 0.05, -1.62, -1.16, -1, 10);
-  for (let s = 0; s < 3; s++) {
-    const r = 0.36 - s * 0.08, y = -1.62 + s * 0.035;
-    for (let i = 0; i < 520 - s * 120; i++) { const t = k.rnd() * Math.PI * 2, q = Math.sqrt(k.rnd()) * r; k.add(Math.cos(t) * q, y, Math.sin(t) * q, 0, 1, 0, -1); }
-  }
-  // the stars
-  const R = 0.9, centres = [];
-  for (const st of stars) {
-    const c = [Math.cos(st.lat) * Math.sin(st.lon) * R, Math.sin(st.lat) * R, Math.cos(st.lat) * Math.cos(st.lon) * R];
-    if (st.group === 2) {
-      // a star without a public price is an empty ring, facing out of the sphere
-      const nx = c[0] / R, ny = c[1] / R, nz = c[2] / R, ux = -nz, uz = nx, ul = Math.hypot(ux, uz) || 1;
-      const a1 = [ux / ul, 0, uz / ul], a2 = [ny * a1[2], nz * a1[0] - nx * a1[2], -ny * a1[0]];
-      for (let i = 0; i < 90; i++) {
-        const t = k.rnd() * Math.PI * 2, q = 0.03;
-        k.add(c[0] + (a1[0] * Math.cos(t) + a2[0] * Math.sin(t)) * q, c[1] + (a1[1] * Math.cos(t) + a2[1] * Math.sin(t)) * q, c[2] + (a1[2] * Math.cos(t) + a2[2] * Math.sin(t)) * q, nx, ny, nz, 2);
+// Today's price, quote by quote: a Roman arch on a GPU. Each stone is one cloud's quote, from
+// the lowest on the left to the highest on the right. The keystone, in the middle, is today's
+// price: with an even number of quotes there is no middle one, so it is a stone of its own.
+// A smaller arch holds the m quotes of the US clouds. Groups: 7 the keystone, 2 and 3 the US
+// arch, 1 the stone under the pointer; `tag` says which stone a point belongs to.
+function quotePoints(n, m) {
+  const k = chipKit(2012, 2300), { rnd, add, flow, circ } = k;
+  const W = 0.3, T = 0.36, D = 0.15, P = 0.44, GAP = 0.86;
+  const size = (q) => { const N = q % 2 ? q : q + 1, R = Math.max(0.33, (N * W) / Math.PI); return { q, N, mid: (N - 1) / 2, r0: R - T / 2, r1: R + T / 2 }; };
+  const S = size(n), U = m ? size(m) : null, wide = 2 * S.r1 + (U ? GAP + 2 * U.r1 : 0);
+  S.x = -wide / 2 + S.r1;
+  if (U) U.x = wide / 2 - U.r1;
+  // a wide model is drawn smaller: fewer points then, and larger pins, so that it stays crisp
+  const all = wide + 0.68, E = Math.max(1, all / 2.9), U0 = clamp(all / 2.2, 1, 2), spots = [];
+  const line = (a, b, nrm, g, w, st) => k.line(a, b, nrm, g, w, st * E);
+  for (const A of U ? [S, U] : [S]) {
+    const us = A === U, at = (r, a, z) => [A.x - Math.cos(a) * r, P + Math.sin(a) * r, z];
+    // the two piers, in three courses, with the moulding the arch springs from; the light climbs them
+    for (const s of [-1, 1]) {
+      const xa = A.x + s * A.r0, xb = A.x + s * A.r1, x0 = Math.min(xa, xb), x1 = Math.max(xa, xb);
+      const ph = (y) => 0.3 + 0.3 * (y / P), edge = (y) => (us ? 2 : circ(ph(y)));
+      k.box(x0, x1, 0, P - 0.05, -D, D, us ? -1 : flow(0.4), 'xXzZ', null, 0.42);
+      for (const y of [0, 0.145, 0.29]) {
+        for (const z of [-D, D]) line([x0, y, z], [x1, y, z], [0, 0, Math.sign(z)], edge(y), 0.003, 0.0055);
+        for (const x of [x0, x1]) line([x, y, -D], [x, y, D], [Math.sign(x - (x0 + x1) / 2), 0, 0], edge(y), 0.003, 0.0055);
       }
-    } else {
-      const n = st.group === 0 ? 150 : 80, rad = st.group === 0 ? 0.032 : 0.022;
-      for (let i = 0; i < n; i++) {
-        const u = k.rnd() * 2 - 1, t = k.rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), q = rad * Math.cbrt(k.rnd());
-        k.add(c[0] + Math.cos(t) * r * q, c[1] + u * q, c[2] + Math.sin(t) * r * q, 0, 0, 1, st.group);
-      }
+      for (const x of [x0, x1]) for (const z of [-D, D]) line([x, 0, z], [x, P - 0.05, z], [Math.sign(x - (x0 + x1) / 2), 0, Math.sign(z)], (t) => edge(t * P), 0.003, 0.0045);
+      const o = 0.03;
+      k.box(x0 - o, x1 + o, P - 0.05, P, -D - o, D + o, us ? -1 : flow(0.6), 'xXzZyY', null, 0.7);
+      for (const y of [P - 0.05, P]) { for (const z of [-D - o, D + o]) line([x0 - o, y, z], [x1 + o, y, z], [0, 0.2, Math.sign(z)], edge(y), 0.003, 0.005); for (const x of [x0 - o, x1 + o]) line([x, y, -D - o], [x, y, D + o], [Math.sign(x - A.x), 0.2, 0], edge(y), 0.003, 0.005); }
     }
-    centres.push({ key: st.key, at: c });
+    // the stones, each a wedge with a hair of space round it; the keystone stands proud
+    for (let i = 0; i < A.N; i++) {
+      const key = i === A.mid, g = 0.0045 / A.r0, a0 = (Math.PI * i) / A.N + g, a1 = (Math.PI * (i + 1)) / A.N - g, am = (a0 + a1) / 2;
+      const r0 = A.r0 - (key ? 0.025 : 0), r1 = A.r1 + (key ? 0.075 : 0), d = D + (key ? 0.035 : 0);
+      const up = 0.6 + 0.35 * (1 - Math.abs(i - A.mid) / Math.max(1, A.mid)), own = (g) => tagged(spots.length, g);
+      const ink = own(key ? (us ? 3 : 7) : us ? 2 : circ(up)), fill = own(key ? (us ? 3 : 7) : us ? 2 : flow(up));
+      for (const z of [-d, d]) {
+        const nz = [0, 0, Math.sign(z)];
+        for (const [r, st] of [[r0, 0.0045], [r1, 0.0055]]) for (let q = 0, c = Math.round((r * (a1 - a0)) / (st * E)); q < c; q++) { const p = at(r, a0 + ((a1 - a0) * (q + rnd())) / c, z); add(p[0], p[1], p[2], ...nz, ink); }
+        for (const a of [a0, a1]) line(at(r0, a, z), at(r1, a, z), nz, ink, 0.003, 0.0045);
+        for (let q = 0, c = Math.round((a1 - a0) * ((r1 * r1 - r0 * r0) * (key ? 1500 : us ? 260 : 620)) / E); q < c; q++) { const p = at(Math.sqrt(r0 * r0 + rnd() * (r1 * r1 - r0 * r0)), a0 + rnd() * (a1 - a0), z); add(p[0], p[1], p[2], ...nz, fill); }
+      }
+      for (const [r, s] of [[r0, 1], [r1, -1]]) {
+        for (const a of [a0, a1]) line(at(r, a, -d), at(r, a, d), [s * Math.cos(a), -s * Math.sin(a), 0], ink, 0.003, 0.006);
+        for (let q = 0, c = Math.round(((a1 - a0) * r * 2 * d * (us ? 420 : 820)) / E); q < c; q++) { const a = a0 + rnd() * (a1 - a0), p = at(r, a, (rnd() * 2 - 1) * d); add(p[0], p[1], p[2], s * Math.cos(a), -s * Math.sin(a), 0, fill); }
+      }
+      spots.push({ us, key, c: at((r0 + r1) / 2, am, d + 0.004), out: at(r1 + 0.045, am, d), a: am });
+    }
   }
-  const out = k.done(1);
-  out.stars = centres.map((c) => ({ key: c.key, at: out.place(c.at) }));
-  return out;
+  gpuBase(k, { cx: wide / 2 + 0.34, cz: 0.52, px: Math.round((all * 6) / U0), pz: Math.round(8 / U0), u: U0, tie: 0.006 * E, h: 0.11 * Math.sqrt(U0), fanX: 0.9, fanZ: 0.4, end: 0.3, foot: (side) => (side === 'X' || side === 'x' ? wide / 2 + 0.03 : D + 0.03) });
+  const g = readTags(k.done(1));
+  g.spots = spots.map((q) => ({ ...q, c: g.place(q.c), out: g.place(q.out) }));
+  // the opening of each arch, for its name; the middle of the model and half its height, to frame it
+  g.mouths = (U ? [S, U] : [S]).map((A) => g.place([A.x, P + A.r0 * (A.q > 8 ? 0.3 : 0.12), 0]));
+  const top = g.place([0, P + S.r1 + 0.1, 0])[1], low = g.place([0, -0.16, 0])[1];
+  g.mid = (top + low) / 2;
+  g.half = (top - low) / 2;
+  return g;
+}
+
+// One shield for each cloud, locked together as a legion locked its own: a first row upright,
+// the others over it as a roof, on a GPU. A shield is a curved Roman one, with a chip as its
+// boss and circuits for its lightning. `tag` says whose it is; group 0 is
+// its boss and group 1 its circuits, which stay out of sight on a shield that is not lit.
+function shieldPoints(n) {
+  const k = chipKit(9, 2300), { rnd, add, line, flow, circ } = k;
+  const PER = 8, W = 0.272, H = 0.46, BULGE = 0.055, DX = 0.288, LEAN = 1.02, spots = [];
+  // a shield's own space: u across, v up, w out of its face; each row has its place and its lean
+  const row = (r) => (r === 0 ? { y: 0.02, z: 0.56, lean: 0 } : { y: 0.5 + (r - 1) * (H + 0.016) * Math.cos(LEAN), z: 0.55 - (r - 1) * (H + 0.016) * Math.sin(LEAN), lean: LEAN });
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / PER), c = i % PER, inRow = Math.min(PER, n - r * PER), cx = (c - (inRow - 1) / 2) * DX, R = row(r), cl = Math.cos(R.lean), sl = Math.sin(R.lean);
+    const bow = (u) => BULGE * (1 - (2 * u / W) ** 2);
+    const put = (u, v, w, g, nu = 0, nv = 0, nw = 1) => {
+      const ww = bow(u) + w;
+      add(cx + u, R.y + v * cl + ww * sl, R.z - v * sl + ww * cl, nu, nv * cl + nw * sl, -nv * sl + nw * cl, tagged(i, g));
+    };
+    const nu = (u) => u * 5.2, stroke = (a, b, w, st, g) => { const m = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / st)); for (let q = 0; q < m; q++) { const t = (q + rnd()) / m, u = a[0] + (b[0] - a[0]) * t; put(u, a[1] + (b[1] - a[1]) * t, w, g, nu(u)); } };
+    // the rim, doubled, its corners cut round
+    const rim = (o, st, g) => { const a = W / 2 - o, b = H - o, q = 0.032; for (const [p, s] of [[[-a + q, o], [a - q, o]], [[-a + q, b], [a - q, b]], [[-a, o + q], [-a, b - q]], [[a, o + q], [a, b - q]], [[-a, o + q], [-a + q, o]], [[a - q, o], [a, o + q]], [[-a, b - q], [-a + q, b]], [[a - q, b], [a, b - q]]]) stroke(p, s, 0.002, st, g); };
+    rim(0, 0.0042, -1); rim(0.016, 0.0075, -1);
+    // its face, a little marble
+    for (let q = 0; q < 210; q++) { const u = (rnd() - 0.5) * W * 0.96; put(u, rnd() * H, 0, -1, nu(u)); }
+    // the boss: a chip, with its pins and a bright die
+    const vm = H / 2, B = 0.043, z = 0.024;
+    for (const [e, st] of [[B, 0.0042], [B * 0.62, 0.005]]) for (const [p, s] of [[[-e, -e], [e, -e]], [[-e, e], [e, e]], [[-e, -e], [-e, e]], [[e, -e], [e, e]]]) stroke([p[0], vm + p[1]], [s[0], vm + s[1]], z, st, 0);
+    for (let q = 0; q < 90; q++) put((rnd() - 0.5) * B * 1.2, vm + (rnd() - 0.5) * B * 1.2, z, 0);
+    for (let q = 0; q < 26; q++) { const t = (Math.floor(rnd() * 4) - 1.5) * 0.017, e = B + 0.004 + rnd() * 0.012, s = rnd() < 0.5 ? -1 : 1; if (rnd() < 0.5) put(s * e, vm + t, z * 0.6, 0); else put(t, vm + s * e, z * 0.6, 0); }
+    // the lightning: two bolts up and two down, and a wing on each side, all circuits
+    for (const s of [-1, 1]) for (const d of [-1, 1]) {
+      const pts = [[s * 0.017, vm + d * (B + 0.016)], [s * 0.017, vm + d * 0.09], [s * 0.052, vm + d * 0.118], [s * 0.03, vm + d * 0.145], [s * 0.066, vm + d * 0.18]];
+      for (let j = 0; j < 4; j++) stroke(pts[j], pts[j + 1], 0.004, 0.0044, 1);
+      stroke([s * 0.066 - s * 0.02, vm + d * 0.176], [s * 0.069, vm + d * 0.183], 0.004, 0.004, 1); stroke([s * 0.069, vm + d * 0.183], [s * 0.07, vm + d * 0.16], 0.004, 0.004, 1);
+      stroke([s * (B + 0.016), vm + d * 0.016], [s * 0.112, vm + d * 0.016], 0.004, 0.005, 1);
+    }
+    const mid = (v, w) => [cx, R.y + v * cl + (BULGE + w) * sl, R.z - v * sl + (BULGE + w) * cl];
+    spots.push({ c: mid(vm, 0.02), top: mid(H * 0.9, 0.02), r });
+  }
+  // the chip: a circuit from the front pins to the foot of each shield, and round the sides
+  const cz = 0.86, half = (PER * DX) / 2;
+  gpuBase(k, { cx: half + 0.26, cz, px: 16, pz: 11, fanX: 0.86, fanZ: 0.9, end: 0.5, foot: (side) => (side === 'X' || side === 'x' ? half + 0.03 : side === 'Z' ? 0.6 : 0.62) });
+  const g = readTags(k.done(1));
+  g.spots = spots.map((q) => ({ ...q, c: g.place(q.c), top: g.place(q.top) }));
+  return g;
+}
+// The groups of the shields: grp[i] is the light of shield i (0..7), or -1 for one that is dark.
+function shieldGroups(pts, grp) {
+  const G = Float32Array.from(pts.group);
+  for (let i = 0; i < G.length; i++) if (pts.tag[i] >= 0 && G[i] >= 0) { const g = grp[pts.tag[i]]; G[i] = g >= 0 ? g : G[i] === 0 ? -1 : 19; }
+  return G;
 }
 
 const MX_GPUS = ['b300', 'b200', 'h200', 'h100', 'mi300x', 'a100', 'rtx-pro-6000', 'l40s', 'l4'];
@@ -1902,9 +2003,10 @@ function basketOf(b, label) {
   };
 }
 
-// The header tower's data form: today's fixings for the five GPUs, the sovereign
+// The other form of the header's figure: today's fixings for the five GPUs, the sovereign
 // column in blue beside the US one in orange.
-const IX_ZOOM = 1;
+const IX_ZOOM = 0.95;
+const sundial = once(sundialPoints);
 let ixMemo = null;
 function ixSpec() {
   if (ixMemo) return ixMemo;
@@ -1923,22 +2025,15 @@ function ixSpec() {
   return ixMemo;
 }
 
-// The sky: each sovereign cloud is a star set where its home is, bright when it
-// publishes a frontier GPU price, pale when its prices list no frontier GPU, dark
-// when it has no public price.
-let skyMemo = null;
-function skyOf() {
-  if (skyMemo) return skyMemo;
-  const seen = {};
-  const stars = Object.entries(D.covList || {}).map(([pid, list]) => {
-    const p = PROV[pid] || {}, hq = p.hq || [0, 0], k = Math.round(hq[0] / 40) + ':' + Math.round(hq[1] / 40);
-    const nth = (seen[k] = (seen[k] || 0) + 1) - 1;
-    return { key: pid, lon: hq[0] / 1700 + nth * 0.09, lat: Math.max(-1.1, Math.min(1.1, hq[1] / 1500)) + nth * 0.05, group: Array.isArray(list) ? (list.length ? 0 : 1) : 2, list };
-  });
-  const g = armillaryPoints(stars);
-  skyMemo = { g, stars: stars.map((st, i) => ({ ...st, at: g.stars[i].at })) };
-  return skyMemo;
-}
+// The wall: a shield for each cloud in the sovereign basket. rank 0 publishes a frontier GPU
+// price, 1 has public prices without a frontier GPU, 2 has no public price; the first stand in
+// the front row.
+const wallOf = once(() => {
+  const nm = (id) => (PROV[id] || { n: id }).n;
+  const clouds = Object.entries(D.covList || {}).map(([key, list]) => ({ key, list, rank: Array.isArray(list) ? (list.length ? 0 : 1) : 2 }))
+    .sort((a, b) => a.rank - b.rank || nm(a.key).localeCompare(nm(b.key)));
+  return { ...lift(shieldPoints(clouds.length), 0.02), clouds };
+});
 
 // The market: every index as a line of daily fixings, the price of one GPU-hour in
 // euro. The scale starts at zero, so under each fixing a column of light rises as tall
@@ -2090,254 +2185,32 @@ function marketVals(self) {
   };
 }
 
-// The Antikythera mechanism, Greek, about 2,100 years old: the oldest known computer.
-// Here it computes a fixing. Each wheel is one cloud's quote, its area the price, the
-// wheels of a train sorted from the cheapest; the gold wheel in the middle (or the gold
-// pair) is the median, and a thread of light runs from every wheel to its price on the
-// scale above.
-function gearTrains(g) {
+// The quotes behind today's price, the lowest first; mid marks the median, or the middle pair.
+function quotesOf(g) {
   return [[sovBoard(g), 'sov'], [hypBoard(g), 'us']].filter(([b]) => b && b.c && b.c.length).map(([b, k]) => {
     const qs = b.c.slice().sort((x, y) => x[1] - y[1]), n = qs.length;
     const mids = b.v == null ? [] : n % 2 ? [Math.floor(n / 2)] : [n / 2 - 1, n / 2];
     return {
-      key: k, id: b.id, v: b.v, sov: k === 'sov', label: k === 'sov' ? 'SOVEREIGN CLOUDS' : 'US HYPERSCALERS', short: k === 'sov' ? 'SOVEREIGN' : 'US CLOUDS', pair: mids.length === 2,
-      wheels: qs.map((c, i) => ({ key: k + ':' + c[0], name: (PROV[c[0]] || { n: c[0] }).n, q: c[1], native: c[2], mid: mids.includes(i) })),
+      key: k, id: b.id, v: b.v, sov: k === 'sov', label: k === 'sov' ? 'Sovereign clouds' : 'US hyperscalers',
+      quotes: qs.map((c, i) => ({ key: k + ':' + c[0], name: (PROV[c[0]] || { n: c[0] }).n, q: c[1], native: c[2], mid: mids.includes(i) })),
     };
   });
 }
-
-function mountGears(el, o) {
-  const ctx = el.getContext('2d');
-  const st = { W: 0, H: 0, dpr: 1, trains: [], wheels: {}, R: null, hover: null, t: 0, turn: 0, drag: null, seen: true, raf: 0, alive: true, last: performance.now() };
-  const RGB = { sov: '143,188,243', us: '242,163,127', gold: '226,194,125' };
-  const FONT = "'Geist', 'Helvetica Neue', Arial, sans-serif";
-  const TAU = Math.PI * 2;
-
-  function layout() {
-    const { W, H } = st;
-    if (!W || !H) return;
-    const narrow = W < 640;
-    const xL = narrow ? 16 : 30, xR = W - (narrow ? 16 : 30), ry = narrow ? 46 : 52;
-    const top = Math.max(1, ...st.trains.flatMap((t) => t.wheels.map((w) => w.q)));
-    const step = niceStep(top * 1.08, narrow ? 4 : 7), max = Math.ceil((top * 1.08) / step) * step;
-    st.R = { xL, xR, y: ry, max, step, x: (v) => xL + (v / max) * (xR - xL) };
-    // the chains at unit scale: radius = square root of the price, centres in a
-    // zigzag so that neighbours mesh
-    const gap = narrow ? 24 : 56, y0 = ry + (narrow ? 64 : 78), y1 = H - (narrow ? 40 : 46);
-    const chains = st.trains.map((t) => {
-      const r = t.wheels.map((w) => Math.sqrt(w.q));
-      const d = r.length > 1 ? (narrow ? 0.44 : 0.3) * Math.min(...r.slice(1).map((x, i) => x + r[i])) : 0;
-      const xs = [r[0] || 0];
-      for (let i = 1; i < r.length; i++) xs.push(xs[i - 1] + Math.sqrt(Math.max(0, (r[i - 1] + r[i]) ** 2 - (2 * d) ** 2)));
-      return { t, r, d, xs, len: r.length ? xs[xs.length - 1] + r[r.length - 1] : 0, maxR: Math.max(0, ...r) };
-    });
-    const total = chains.reduce((a, c) => a + c.len, 0), gaps = gap * Math.max(0, chains.length - 1);
-    let k = total ? (xR - xL - gaps) / total : 1;
-    k = Math.min(k, (y1 - y0) / Math.max(1, ...chains.map((c) => 2 * (c.d + c.maxR) + 1)));
-    let x0 = xL + (xR - xL - total * k - gaps) / 2;
-    const cy = (y0 + y1) / 2, want = {};
-    chains.forEach((c) => {
-      c.t.wheels.forEach((w, i) => { want[w.key] = { x: x0 + c.xs[i] * k, y: cy + (i % 2 ? 1 : -1) * c.d * k, r: c.r[i] * k, w, train: c.t, dir: i % 2 ? -1 : 1, i }; });
-      c.t.cx = x0 + (c.len * k) / 2;
-      x0 += c.len * k + gap;
-    });
-    // the wheels that stay move, the new ones grow, the ones that go shrink away
-    for (const key in st.wheels) if (!want[key]) st.wheels[key].tr = 0;
-    for (const key in want) {
-      const g = want[key], cur = st.wheels[key];
-      if (cur) Object.assign(cur, { tx: g.x, ty: g.y, tr: g.r, w: g.w, train: g.train, dir: g.dir });
-      else st.wheels[key] = { x: g.x, y: g.y, r: 0, tx: g.x, ty: g.y, tr: g.r, w: g.w, train: g.train, dir: g.dir, ph: (g.i * 0.61) % TAU };
-    }
-  }
-
-  const dot = (x, y, s) => ctx.fillRect(x - s / 2, y - s / 2, s, s);
-  const tone = (g) => (g.w.mid ? RGB.gold : g.train.sov ? RGB.sov : RGB.us);
-
-  function draw(now) {
-    if (!st.alive) return;
-    st.raf = requestAnimationFrame(draw);
-    const dt = Math.min(0.05, (now - st.last) / 1000);
-    st.last = now;
-    if (!st.seen || !st.W || !st.R) return;
-    if (!o.calm && !st.drag) st.t += dt * 0.3;
-    const { W, H, dpr, R } = st, turn = st.t + st.turn;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'source-over';
-    // the scale in euro, an engraved rule
-    ctx.fillStyle = 'rgba(201,165,92,0.6)';
-    ctx.fillRect(R.xL, R.y, R.xR - R.xL, 1);
-    ctx.fillStyle = 'rgba(201,165,92,0.25)';
-    ctx.fillRect(R.xL, R.y + 3, R.xR - R.xL, 1);
-    ctx.font = '500 11px ' + FONT;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    for (let v = 0; v <= R.max + 1e-9; v += R.step) {
-      const x = R.x(v);
-      ctx.fillStyle = 'rgba(201,165,92,0.6)';
-      ctx.fillRect(Math.round(x), R.y - 4, 1, 8);
-      ctx.fillStyle = '#8C8678';
-      ctx.fillText(euroTick(v), x, R.y + 9);
-    }
-    for (const key of Object.keys(st.wheels)) {
-      const g = st.wheels[key];
-      g.x += (g.tx - g.x) * 0.12;
-      g.y += (g.ty - g.y) * 0.12;
-      g.r += (g.tr - g.r) * 0.12;
-      if (g.tr === 0 && g.r < 0.4) delete st.wheels[key];
-    }
-    const ws = Object.entries(st.wheels);
-    ctx.globalCompositeOperation = 'lighter';
-    // threads of light, from each wheel to its price on the scale
-    for (const [key, g] of ws) {
-      if (g.r < 1) continue;
-      const hot = st.hover === key, c = tone(g), a = hot ? 0.9 : g.w.mid ? 0.65 : 0.26;
-      const xt = R.x(g.w.q), yb = g.y - g.r - 4;
-      const grad = ctx.createLinearGradient(0, yb, 0, R.y);
-      grad.addColorStop(0, 'rgba(' + c + ',' + (a * 0.15).toFixed(3) + ')');
-      grad.addColorStop(1, 'rgba(' + c + ',' + a + ')');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = hot || g.w.mid ? 1.3 : 0.8;
-      ctx.beginPath();
-      ctx.moveTo(g.x, yb);
-      ctx.lineTo(xt, R.y + 4);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(' + c + ',' + (hot || g.w.mid ? 1 : 0.75) + ')';
-      dot(xt, R.y + 0.5, hot || g.w.mid ? 4.5 : 3);
-    }
-    // the wheels: rim, teeth, four spokes and the hub, in points of light
-    for (const [key, g] of ws) {
-      if (g.r < 1) continue;
-      const hot = st.hover === key, c = tone(g);
-      const th = g.ph + g.dir * turn * (22 / Math.max(5, g.r));
-      if (hot || g.w.mid) {
-        const halo = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r * 1.7);
-        halo.addColorStop(0, 'rgba(' + c + ',' + (hot ? 0.2 : 0.13) + ')');
-        halo.addColorStop(1, 'rgba(' + c + ',0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(g.x, g.y, g.r * 1.7, 0, TAU);
-        ctx.fill();
-      }
-      ctx.fillStyle = 'rgba(' + c + ',' + (hot ? 1 : g.w.mid ? 0.95 : 0.72) + ')';
-      const sz = g.r > 22 ? 1.9 : 1.5, rim = g.r * 0.8, nRim = Math.max(16, Math.round((TAU * rim) / 3.3));
-      for (let i = 0; i < nRim; i++) { const a = th + (i / nRim) * TAU; dot(g.x + Math.cos(a) * rim, g.y + Math.sin(a) * rim, sz); }
-      const teeth = Math.max(12, Math.round((TAU * g.r) / 6.2)), depth = Math.max(1.6, Math.min(3.4, g.r * 0.13));
-      for (let i = 0; i < teeth; i++) {
-        const a = th + (i / teeth) * TAU, ca = Math.cos(a), sa = Math.sin(a);
-        dot(g.x + ca * (g.r - depth * 0.4), g.y + sa * (g.r - depth * 0.4), sz);
-        dot(g.x + ca * (g.r + depth * 0.6), g.y + sa * (g.r + depth * 0.6), sz);
-      }
-      for (let i = 0; i < 4; i++) {
-        const a = th + i * (TAU / 4), ca = Math.cos(a), sa = Math.sin(a);
-        for (let q = g.r * 0.24; q < rim - 2.5; q += 3.4) dot(g.x + ca * q, g.y + sa * q, sz * 0.9);
-      }
-      const hub = Math.max(2.5, g.r * 0.17), nHub = Math.max(8, Math.round((TAU * hub) / 2.8));
-      for (let i = 0; i < nHub; i++) { const a = th + (i / nHub) * TAU; dot(g.x + Math.cos(a) * hub, g.y + Math.sin(a) * hub, sz); }
-    }
-    // the names: each train below, each median on the scale and under its wheel
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.textBaseline = 'alphabetic';
-    const labels = [];
-    for (const t of st.trains) {
-      ctx.font = '600 10.5px Cinzel, Georgia, serif';
-      ctx.fillStyle = t.sov ? 'rgba(143,188,243,0.85)' : 'rgba(242,163,127,0.85)';
-      ctx.textAlign = 'center';
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
-      if (t.cx != null) { const lb = W < 640 ? t.short : t.label, lw = ctx.measureText(lb).width; ctx.fillText(lb, Math.min(W - lw / 2 - 6, Math.max(lw / 2 + 6, t.cx)), H - 12); }
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-      if (t.v == null) continue;
-      const x = R.x(t.v);
-      ctx.save();
-      ctx.translate(x, R.y + 0.5);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = t.sov ? '#E2C27D' : '#F2A37F';
-      ctx.fillRect(-4, -4, 8, 8);
-      ctx.restore();
-      labels.push({ x, text: t.id + '  ' + eur(t.v), color: t.sov ? '#E2C27D' : '#F2A37F' });
-    }
-    ctx.font = '600 12.5px ' + FONT;
-    labels.sort((a, b) => a.x - b.x);
-    let lastEnd = -1e9, lift = 0;
-    for (const l of labels) {
-      const w = ctx.measureText(l.text).width, x = Math.min(R.xR - w / 2, Math.max(R.xL + w / 2, l.x));
-      lift = x - w / 2 < lastEnd + 10 ? lift + 15 : 0;
-      ctx.fillStyle = l.color;
-      ctx.textAlign = 'center';
-      ctx.fillText(l.text, x, R.y - 12 - lift);
-      lastEnd = x + w / 2;
-    }
-    ctx.font = (W < 640 ? '500 10.5px ' : '500 11.5px ') + FONT;
-    ctx.textAlign = 'center';
-    for (const [, g] of ws) {
-      if (!g.w.mid || g.r < 6) continue;
-      const nw = ctx.measureText(g.w.name).width;
-      ctx.fillStyle = '#E2C27D';
-      ctx.fillText(g.w.name, Math.min(W - nw / 2 - 4, Math.max(nw / 2 + 4, g.x)), g.y + g.r + (W < 640 ? 14 : 17));
-    }
-  }
-
-  const at = (e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const pick = (x, y) => {
-    let best = null, bd = 1e9;
-    for (const [key, g] of Object.entries(st.wheels)) { const d = Math.hypot(x - g.x, y - g.y); if (d < g.r + 6 && d < bd) { bd = d; best = key; } }
-    return best;
-  };
-  const tell = (key) => {
-    if (key === st.hover) return;
-    st.hover = key;
-    const g = key && st.wheels[key];
-    el.style.cursor = key ? 'pointer' : 'grab';
-    if (o.onHover) o.onHover(g ? { key, name: g.w.name, q: g.w.q, native: g.w.native, mid: g.w.mid, pair: g.train.pair, sov: g.train.sov, id: g.train.id, left: (g.tx / st.W) * 100, top: ((g.ty - g.tr - 6) / st.H) * 100 } : null);
-  };
-  const onMove = (e) => {
-    const [x, y] = at(e);
-    if (st.drag) { if (Math.abs(x - st.drag.x) > 4) st.drag.moved = true; st.turn = st.drag.turn + (x - st.drag.x) * 0.03; return; }
-    if (e.pointerType === 'mouse') tell(pick(x, y));
-  };
-  const onDown = (e) => { const [x, y] = at(e); st.drag = { x, y, turn: st.turn, moved: false }; el.style.cursor = 'grabbing'; };
-  const onUp = (e) => {
-    const d = st.drag;
-    st.drag = null;
-    el.style.cursor = st.hover ? 'pointer' : 'grab';
-    if (d && !d.moved && e.type === 'pointerup') { const [x, y] = at(e); const key = pick(x, y); tell(key === st.hover && e.pointerType !== 'mouse' ? null : key); }
-  };
-  const onLeave = () => { st.drag = null; tell(null); };
-  el.addEventListener('pointermove', onMove);
-  el.addEventListener('pointerdown', onDown);
-  el.addEventListener('pointerup', onUp);
-  el.addEventListener('pointercancel', onUp);
-  el.addEventListener('pointerleave', onLeave);
-  const size = () => {
-    const r = el.getBoundingClientRect();
-    st.dpr = Math.min(2, window.devicePixelRatio || 1);
-    st.W = r.width;
-    st.H = r.height;
-    el.width = Math.max(1, Math.round(r.width * st.dpr));
-    el.height = Math.max(1, Math.round(r.height * st.dpr));
-    layout();
-  };
-  const ro = new ResizeObserver(size);
-  ro.observe(el);
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { st.seen = es[es.length - 1].isIntersecting; }) : null;
-  if (io) io.observe(el);
-  size();
-  st.raf = requestAnimationFrame(draw);
-  return {
-    set(trains) { st.trains = trains; layout(); },
-    stop() {
-      st.alive = false;
-      cancelAnimationFrame(st.raf);
-      ro.disconnect();
-      if (io) io.disconnect();
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerdown', onDown);
-      el.removeEventListener('pointerup', onUp);
-      el.removeEventListener('pointercancel', onUp);
-      el.removeEventListener('pointerleave', onLeave);
-    },
-  };
+// They stand as an arch: a stone for each quote, the US arch beside it when it has a fixing and
+// there is room. With an even number of quotes the keystone is no one's: it is their middle.
+const ARCHES = {};
+function archOf(g, both) {
+  const key = g + both;
+  if (ARCHES[key]) return ARCHES[key];
+  const T = quotesOf(g), sov = T.find((t) => t.sov) || { sov: true, id: '', v: null, label: 'Sovereign clouds', quotes: [] }, us = both ? T.find((t) => !t.sov && t.v != null) : null;
+  const raw = quotePoints(sov.quotes.length, us ? us.quotes.length : 0), dy = -raw.mid - 0.1 * raw.half, up = (q) => [q[0], q[1] + dy, q[2]], at = [0, 0];
+  const stones = raw.spots.map((s) => {
+    const t = s.us ? us : sov, i = at[s.us ? 1 : 0]++, n = t.quotes.length, mid = n / 2;
+    return { us: s.us, keystone: s.key, a: s.a, c: up(s.c), out: up(s.out), of: t, quote: n % 2 || i < mid ? t.quotes[i] : i > mid ? t.quotes[i - 1] : null };
+  });
+  return (ARCHES[key] = { g: { ...lift(raw, dy), spots: stones }, stones, mouths: raw.mouths.map(up), half: raw.half, trains: us ? [sov, us] : [sov] });
 }
+
 
 // Today's seal in Bitcoin (OpenTimestamps, see Methodology): in a block, waiting for one, or not made yet.
 function btcProof() {
@@ -2353,97 +2226,116 @@ function btcProof() {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, gpu: 'h100', qtip: null, hx: null, histTable: false, sel: null, vData: false, vAspect: 0.9, vHover: null, star: null, starAt: null, starSel: null, inst: 'CSX-H100', mkRange: 'all', compare: true, mkHx: null, gear: null };
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.state = { w: startWidth(), menu: false, gpu: 'h100', qtip: null, hx: null, histTable: false, sel: null, vData: false, vAspect: 0.9, vHover: null, cloud: null, cloudSel: null, inst: 'CSX-H100', mkRange: 'all', compare: true, mkHx: null, stone: null };
     this.setRoot = rootRef(this);
   }
 
-  componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
-
   componentDidUpdate() {
-    if (this.statue && this.lastData !== this.state.vData) { this.lastData = this.state.vData; this.statue.setMorph(this.state.vData); }
-    if (this.gears && this.gearsFor !== this.state.gpu) { this.gearsFor = this.state.gpu; this.gears.set(gearTrains(this.state.gpu)); }
+    if (this.statue && this.lastData !== this.state.vData) { this.lastData = this.state.vData; this.statue.setMorph(this.state.vData); this.lightDial(); }
+    this.syncArch();
+    this.syncWall();
   }
 
   componentWillUnmount() {
     if (this.statue) this.statue.stop();
-    clearTimeout(this.skyDrop);
-    this.dropSky();
-    clearTimeout(this.gearDrop);
-    this.dropGears();
+    if (this.wall) this.wall.stop();
+    if (this.arch) this.arch.stop();
     if (this.rro) this.rro.disconnect();
   }
 
-  // The Antikythera mechanism: today's quotes as gear trains.
-  setGears = (el) => {
-    if (el && el === this.gearEl) { clearTimeout(this.gearDrop); return; }
-    if (!el) { clearTimeout(this.gearDrop); this.gearDrop = setTimeout(this.dropGears, 0); return; }
-    this.dropGears();
-    this.gearEl = el;
-    this.gears = mountGears(el, {
-      calm: this.reduce || this.props.ambient === false,
-      onHover: (h) => { if ((h && h.key) !== (this.state.gear && this.state.gear.key)) this.setState({ gear: h }); },
-    });
-    this.gearsFor = this.state.gpu;
-    this.gears.set(gearTrains(this.state.gpu));
+  // The arch of quotes. Its canvas is made anew for each GPU, so the ref brings a new one.
+  setArch = (el) => {
+    if (el === this.archEl) return;
+    if (this.state.stone != null) this.setState({ stone: null });
+    if (this.arch) this.arch.stop();
+    this.archEl = el;
+    this.arch = null;
+    if (!el) return;
+    // the arch that this drawing's labels are for
+    const A = (this.archNow = archOf(...this.archFor));
+    this.arch = mountStage(el, { generate: () => A.g, rise: true, sway: 0.05, parallax: 0.08, repel: 0.2, light: [0.4, 0.5, 0.75], calm: this.calm() },
+      (a, w) => ({ yaw: 0.16, pitch: 0.13, zoom: 1.236 * Math.min((w < 640 ? 0.84 : 0.7) * a, 0.65 / A.half), size: w < 640 ? 1.5 : 2, alpha: w < 640 ? 0.55 : 0.66 }),
+      () => this.archPins, (h, i) => {
+        const q = i < 300 ? A.stones[i % 100] : A.mouths[i - 300];
+        return q ? put(h, i < 100 ? q.c : i < 300 ? q.out : q) : null;
+      });
+    // the keystone gold, the US arch orange; without a fixing no keystone is lit
+    this.arch.lightGroups([0, 0.45, 0.5, 1, 0, 0, 0, A.trains[0].v == null ? 0 : 1], [0, 0, 1, 1, 0, 0, 0, 0]);
+    el.onpointermove = el.onpointerdown = this.archMove;
+    el.onpointerleave = (e) => { if (e.pointerType === 'mouse') this.pickStone(null); };
+    this.stoneLit = undefined;
   };
 
-  dropGears = () => {
-    if (this.gears) this.gears.stop();
-    this.gears = null;
-    this.gearEl = null;
+  setArchPins = (el) => { this.archPins = el; };
+
+  // the stone under the pointer: it lights, and a card tells its quote
+  archMove = (e) => {
+    if (!this.arch || (e.type === 'pointermove' && e.buttons)) return;
+    const r = this.archEl.getBoundingClientRect(), S = this.archNow.stones;
+    let best = r.width < 640 ? 26 : 38, hit = null;
+    S.forEach((s, i) => { const q = put(this.arch, s.c), d = Math.hypot((q[0] / 100) * r.width - (e.clientX - r.left), (q[1] / 100) * r.height - (e.clientY - r.top)); if (d < best) { best = d; hit = i; } });
+    this.pickStone(hit);
   };
 
-  // The armillary sphere: the stars are the sovereign clouds.
-  setSky = (el) => {
-    // a re-render can hand the same canvas back after a null: keep the sphere then
-    if (el && el === this.skyEl) { clearTimeout(this.skyDrop); return; }
-    if (!el) { clearTimeout(this.skyDrop); this.skyDrop = setTimeout(this.dropSky, 0); return; }
-    this.dropSky();
-    this.skyEl = el;
-    const sk = skyOf();
-    this.sky = mountSculpture(el, {
-      generate: () => sk.g, yaw: 0.25, pitch: 0.16, zoom: 1.04, size: 2.1, spin: 0.07, repel: 0,
-      marble: '#D9B36A', hiColor: '#8FBCF3', light: [0.4, 0.6, 0.7], calm: this.reduce || this.props.ambient === false,
-    });
-    this.sky.lightGroups([1, 0.4, 0]);
-    el.addEventListener('pointermove', this.skyMove);
-    el.addEventListener('pointerleave', this.skyLeave);
-    el.addEventListener('click', this.skyClick);
+  pickStone(i) {
+    if (this.arch) this.arch.hold(i != null);
+    if (i !== this.state.stone) this.setState({ stone: i });
+  }
+
+  syncArch() {
+    const i = this.state.stone;
+    if (!this.arch || this.stoneLit === i) return;
+    this.stoneLit = i;
+    const A = this.archNow, G = Float32Array.from(A.g.group);
+    if (i != null && A.stones[i] && !A.stones[i].keystone) for (let j = 0; j < G.length; j++) if (A.g.tag[j] === i) G[j] = A.stones[i].us ? 3 : 1;
+    this.arch.setGroups(G);
+  }
+
+  // The wall of shields: one for each cloud in the sovereign basket.
+  setWall = (el) => {
+    if (el === this.wallEl) return;
+    if (this.wall) this.wall.stop();
+    this.wallEl = el;
+    this.wallLit = undefined;
+    const W = el && wallOf();
+    this.wall = el ? mountStage(el, { generate: wallOf, rise: true, sway: 0.08, parallax: 0.1, repel: 0.2, hiColor: '#3987E5', light: [0.4, 0.6, 0.7], calm: this.calm() },
+      (a, w) => (w < 640 ? { yaw: 0.3, pitch: 0.4, zoom: Math.min(1.1, 0.97 * a), size: 1.6, alpha: 0.6 } : { yaw: 0.32, pitch: 0.36, zoom: Math.min(1.18, 0.96 * a), size: 2.1, alpha: 0.8 }),
+      () => this.wallPins, (h, i) => { const q = put(h, W.spots[i].top); return [clamp(q[0], 14, 86), q[1]]; }) : null;
+    if (!el) return;
+    this.wall.lightGroups([1, 0.35, 0.8], null);
+    el.onpointermove = el.onpointerdown = this.wallMove;
+    el.onpointerleave = (e) => { if (e.pointerType === 'mouse') this.pickCloud(null); };
+    el.onclick = () => { if (this.state.cloud != null) this.setState({ cloudSel: W.clouds[this.state.cloud].key }); };
+    this.syncWall();
   };
 
-  dropSky = () => {
-    if (this.sky) this.sky.stop();
-    if (this.skyEl) {
-      this.skyEl.removeEventListener('pointermove', this.skyMove);
-      this.skyEl.removeEventListener('pointerleave', this.skyLeave);
-      this.skyEl.removeEventListener('click', this.skyClick);
-    }
-    this.sky = null;
-    this.skyEl = null;
+  setWallPins = (el) => { this.wallPins = el; };
+
+  wallMove = (e) => {
+    if (!this.wall || (e.type === 'pointermove' && e.buttons)) return;
+    const r = this.wallEl.getBoundingClientRect(), W = wallOf();
+    let best = r.width < 640 ? 24 : 36, hit = null;
+    W.spots.forEach((s, i) => { const q = put(this.wall, s.c), d = Math.hypot((q[0] / 100) * r.width - (e.clientX - r.left), (q[1] / 100) * r.height - (e.clientY - r.top)); if (d < best) { best = d; hit = i; } });
+    this.pickCloud(hit);
   };
 
-  // the star under the pointer, among those on the near side of the sphere
-  skyMove = (e) => {
-    if (!this.sky || !this.skyEl) return;
-    const r = this.skyEl.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-    let best = 18, hit = null, at = null;
-    for (const st of skyOf().stars) {
-      const q = this.sky.project(st.at[0], st.at[1], st.at[2]);
-      if (q[2] > 3.4 / 1.04) continue;
-      const d = Math.hypot((q[0] / 100) * r.width - mx, (q[1] / 100) * r.height - my);
-      if (d < best) { best = d; hit = st.key; at = q; }
-    }
-    this.sky.hold(!!hit);
-    if (hit !== this.state.star) this.setState({ star: hit, starAt: at });
-  };
+  pickCloud(i) {
+    if (this.wall) this.wall.hold(i != null);
+    if (i !== this.state.cloud) this.setState({ cloud: i });
+  }
 
-  skyLeave = () => { if (this.sky) this.sky.hold(false); if (this.state.star) this.setState({ star: null }); };
+  syncWall() {
+    const i = this.state.cloud;
+    if (!this.wall || this.wallLit === i) return;
+    this.wallLit = i;
+    const W = wallOf();
+    this.wall.setGroups(shieldGroups(W, W.clouds.map((c, j) => (j === i && c.rank ? 2 : c.rank === 2 ? -1 : c.rank))));
+  }
 
-  skyClick = () => { if (this.state.star) this.setState({ starSel: this.state.star }); };
+  calm() { return this.reduce || this.props.ambient === false; }
 
-  // The Tower of the Winds; a click turns it into today's fixings.
+  // The sundial; a click turns it into today's fixings.
   setStatue = (el) => {
     if (el && el === this.statueEl) { clearTimeout(this.statueDrop); return; }
     if (!el) {
@@ -2454,19 +2346,27 @@ class Component extends DCLogic {
     if (this.statue) this.statue.stop();
     this.statueEl = el;
     this.lastData = null;
-    this.statue = el ? mountSculpture(el, {
-      generate: towerPoints, base: true, yaw: 0.5, pitch: 0.12, zoom: IX_ZOOM, size: 2.1, gain: 1.15, light: [0.75, 0.42, 0.52], spin: 0.1, calm: this.reduce || this.props.ambient === false,
+    this.statue = mountStage(el, {
+      generate: sundial, sway: 0.16, parallax: 0.1, light: [0.6, 0.6, 0.6], gain: 1.15, calm: this.calm(),
       onClick: () => this.setState({ vData: !this.state.vData, vHover: null }),
-      onAspect: (a) => { if (Math.abs(a - this.state.vAspect) > 0.005) this.setState({ vAspect: a }); },
       onPoint: (x, y) => {
         let hit = null;
         const sp = this.state.vData && x != null ? ixSpec() : null;
         if (sp) sp.cols.forEach((c, i) => { if (Math.abs(x - c.x) < sp.half && y > sp.spec.y0 - 0.06 && y < sp.spec.y0 + c.h + 0.1) hit = i; });
         if (hit !== this.state.vHover) this.setState({ vHover: hit });
       },
-    }) : null;
-    if (this.statue) this.statue.setColumns(ixSpec().spec);
+    }, (a, w) => {
+      if (Math.abs(a - this.state.vAspect) > 0.005) this.setState({ vAspect: a });
+      return { yaw: 0.3, pitch: 0.34, zoom: IX_ZOOM, size: w < 600 ? 1.7 : 2.3, alpha: 0.95 };
+    }, () => this.dialPins, (h) => put(h, sundial().morning));
+    this.statue.setColumns(ixSpec().spec);
+    this.lightDial();
   };
+
+  setDialPins = (el) => { this.dialPins = el; };
+
+  // the morning line, the obelisk's shadow on it and the globe; the fixings keep their own colours
+  lightDial() { this.statue.lightGroups(this.state.vData ? [0] : [1, 1, 0, 0, 0, 0, 0, 1], null); }
 
   renderVals() {
     const s = this.state, w = s.w;
@@ -2486,7 +2386,7 @@ class Component extends DCLogic {
       ixCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 6fr) minmax(0, 5fr)',
       statueH: phone ? '420px' : narrow ? '520px' : '600px',
       madeCols: narrow ? '1fr' : 'repeat(2, minmax(0, 1fr))',
-      skyCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
+      wallCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
       mkHeadAlign: narrow ? 'flex-start' : 'flex-end',
       mkCols: narrow ? 'minmax(0, 1fr)' : '270px minmax(0, 1fr)',
       wlDir: narrow ? 'row' : 'column',
@@ -2494,25 +2394,41 @@ class Component extends DCLogic {
       wlBorderB: narrow ? '1px solid #20242F' : '0',
       wlItemW: narrow ? '170px' : '0',
       mkH: phone ? '300px' : narrow ? '380px' : '440px',
-      gearH: phone ? '380px' : narrow ? '380px' : '420px',
-      skyH: phone ? '380px' : narrow ? '520px' : '620px',
+      archH: phone ? '360px' : narrow ? '420px' : '520px', archPrice: phone ? '11px' : '14px',
+      wallH: phone ? '350px' : narrow ? '540px' : '560px',
     };
     const g = s.gpu, name = gpuName(g);
     const chips = GPU_TABS.map(([id, label]) => ({
       key: id, label, pressed: g === id ? 'true' : 'false',
       bg: g === id ? C.ink : 'transparent', fg: g === id ? C.bg : C.text, bd: g === id ? C.ink : C.line3,
-      pick: () => this.setState({ gpu: id, inst: (mkSov(this.state.inst) ? 'CSX-' : 'CHX-') + id.toUpperCase() }),
+      pick: () => this.setState({ gpu: id, stone: null, inst: (mkSov(this.state.inst) ? 'CSX-' : 'CHX-') + id.toUpperCase() }),
     }));
 
     const made = [basketOf(sovBoard(g), 'Sovereign basket'), basketOf(hypBoard(g), 'US hyperscalers')].filter(Boolean);
-    const gh = s.gear;
-    const gt = {
-      has: !!gh,
-      left: gh ? Math.min(90, Math.max(10, gh.left)).toFixed(2) + '%' : '0%', top: gh ? Math.max(4, gh.top).toFixed(2) + '%' : '0%',
-      name: gh ? gh.name : '', val: gh ? eur(gh.q) + ' per GPU-hour · listed ' + gh.native : '',
-      mid: gh && gh.mid ? (gh.pair ? 'One of the middle two: their average sets ' : 'The median: it sets ') + gh.id : '', color: gh && gh.sov ? C.sovL : C.usL,
+    this.archFor = [g, !phone];
+    const A = archOf(g, !phone), hot = (s.stone != null && A.stones[s.stone]) || null, two = (n) => n + (n === 1 ? ' quote' : ' quotes');
+    const ar = {
+      frames: [{ key: g + (phone ? ':phone' : '') }],
+      stones: A.stones.map((q, i) => ({ key: i, price: q.quote ? q.quote.q.toFixed(2) : q.of.v == null ? '' : q.of.v.toFixed(2), color: '#FFFFFF' })),
+      // outside its stone, each name leans away from the arch
+      names: phone ? [] : A.stones.map((q, i) => ({ q, i })).filter((x) => x.q.quote && !x.q.keystone).map(({ q, i }) => ({
+        key: 100 + i, name: q.quote.name, color: hot === q ? C.ink : C.text2,
+        shift: 'translate(' + (Math.cos(q.a) > 0 ? -100 : 0) + '%, ' + (-50 - 50 * Math.sin(q.a)).toFixed(1) + '%)',
+      })),
+      heads: A.stones.map((q, i) => ({ q, i })).filter((x) => x.q.keystone).map(({ q, i }) => ({
+        key: 200 + i, label: q.us ? 'US hyperscalers' : 'Today’s price', value: q.of.v == null ? 'No fixing' : eur(q.of.v), size: phone ? '27px' : '34px',
+        color: q.us ? C.usL : q.of.v == null ? C.muted : C.goldL, name: q.quote ? q.quote.name : q.of.v == null ? '' : 'the middle of two',
+      })),
+      // the small US arch has no room for its name inside: its price carries it
+      mouths: A.trains.filter((t) => t.sov).map((t) => ({ key: 300, label: phone || t.quotes.length < 9 ? 'Sovereign' : t.label, count: two(t.quotes.length), color: C.sovL, size: phone ? '10.5px' : '12.5px' })),
+      tip: hot ? [{
+        key: s.stone, pin: s.stone, color: hot.keystone && !hot.us ? C.gold : hot.us ? C.usL : C.sovL,
+        name: hot.quote ? hot.quote.name : 'The middle of the two',
+        val: hot.quote ? eur(hot.quote.q) + ' per GPU-hour · listed ' + hot.quote.native : hot.of.v == null ? '' : eur(hot.of.v) + ' per GPU-hour',
+        mid: hot.keystone && hot.of.v != null ? (hot.quote ? 'The median: it sets ' : 'Their average sets ') + hot.of.id : hot.quote && hot.quote.mid ? 'One of the middle two' : '',
+      }] : [],
+      aria: 'Today’s ' + name + ' quotes as a Roman arch on a GPU, one stone for each cloud and the median as its keystone: ' + quotesOf(g).map((t) => t.label + ', ' + t.quotes.map((q) => q.name + ' ' + eur(q.q)).join(', ') + (t.v != null ? '; median ' + eur(t.v) : '')).join('. ') + '.',
     };
-    const gearAria = 'Today’s ' + name + ' quotes as gear trains, each wheel as large as its price: ' + gearTrains(g).map((t) => t.label.toLowerCase() + ', ' + t.wheels.map((w) => w.name + ' ' + eur(w.q)).join(', ') + (t.v != null ? '; median ' + eur(t.v) : '')).join('. ') + '.';
     const noHyp = !hypBoard(g);
 
     const selProfile = s.sel && PROV[s.sel] ? [profileOf(s.sel, () => this.setState({ sel: null }))] : [];
@@ -2566,22 +2482,21 @@ class Component extends DCLogic {
       }),
     };
 
-    // The sky: who is under the pointer, and the profile of the star picked.
-    const hovered = s.star && skyOf().stars.find((x) => x.key === s.star);
-    const skySel = s.starSel && PROV[s.starSel] ? [profileOf(s.starSel, () => this.setState({ starSel: null }))] : [];
-    const sky = {
-      hasTip: !!hovered, cursor: hovered ? 'pointer' : 'grab',
+    // The wall: the cloud under the pointer, and the profile of the one picked.
+    const W = wallOf(), hov = s.cloud != null ? W.clouds[s.cloud] : null;
+    const sel = s.cloudSel && PROV[s.cloudSel] ? [profileOf(s.cloudSel, () => this.setState({ cloudSel: null }))] : [];
+    const wall = {
+      hasTip: !!hov, cursor: hov ? 'pointer' : 'grab',
       tip: {
-        left: (s.starAt ? s.starAt[0] : 0).toFixed(2) + '%', top: (s.starAt ? s.starAt[1] : 0).toFixed(2) + '%',
-        name: hovered ? (PROV[hovered.key] || {}).n || hovered.key : '',
-        text: !hovered ? '' : hovered.group === 0 ? 'Public price: ' + hovered.list.map(GPU_LABEL).join(', ') : hovered.group === 1 ? 'Public prices, no frontier GPU' : 'No public price yet',
-        color: hovered && hovered.group === 0 ? C.sovL : C.text2,
+        pin: s.cloud || 0, name: hov ? (PROV[hov.key] || {}).n || hov.key : '',
+        text: !hov ? '' : hov.rank === 0 ? 'Public price: ' + hov.list.map(GPU_LABEL).join(', ') : hov.rank === 1 ? 'Public prices, no frontier GPU' : 'No public price yet',
+        color: hov && hov.rank === 0 ? C.sovL : C.text2,
       },
-      sel: skySel, hasSel: skySel.length > 0,
-      aria: 'An armillary sphere whose stars are the ' + skyOf().stars.length + ' sovereign clouds; ' + skyOf().stars.filter((x) => x.group === 0).length + ' shine with a public frontier GPU price.',
+      sel, hasSel: sel.length > 0,
+      aria: 'Roman shields locked together on a GPU, one for each of the ' + W.clouds.length + ' clouds in the sovereign basket; ' + W.clouds.filter((c) => c.rank === 0).length + ' are lit, with a public frontier GPU price.',
     };
 
-    // The tower, or today's fixings it turns into.
+    // The sundial, or today's fixings it turns into.
     const sp = ixSpec(), vData = !!s.vData;
     const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.9, IX_ZOOM), pc = (v) => v.toFixed(2) + '%';
     const p0 = PJ(-1.0, -1.0), p1 = PJ(1.0, -1.0);
@@ -2589,8 +2504,9 @@ class Component extends DCLogic {
     const tAt = tc ? PJ(tc.x, sp.spec.y0 + tc.h + 0.04) : [0, 0];
     const vn = {
       data: vData, cursor: vData ? 'pointer' : 'grab',
-      plinth: { left: pc(Math.max(0, p0[0])), width: pc(Math.min(100, p1[0]) - Math.max(0, p0[0])), top: pc(p0[1]) },
-      modes: [[false, 'Tower'], [true, 'Fixings']].map(([on, label]) => ({
+      plinth: { left: pc(Math.max(0, p0[0])), width: pc(Math.min(100, p1[0]) - Math.max(0, p0[0])), top: pc(p0[1]), op: vData ? 1 : 0 },
+      mornOp: vData ? 0 : 1, mornShift: phone ? 'translate(-30%, 12px)' : 'translate(-60%, 14px)',
+      modes: [[false, 'Sundial'], [true, 'Fixings']].map(([on, label]) => ({
         key: label, label, pressed: vData === on ? 'true' : 'false',
         bg: vData === on ? C.ink : 'transparent', fg: vData === on ? C.bg : C.text,
         pick: () => this.setState({ vData: on, vHover: null }),
@@ -2598,15 +2514,15 @@ class Component extends DCLogic {
       names: sp.groups.map((x, i) => { const q = PJ(x.xc, -1.0); return { key: i, label: x.label, left: pc(q[0]), top: pc(q[1]), color: x.g === g ? C.ink : C.text2 }; }),
       hasTip: !!tc,
       tip: { left: pc(tAt[0]), top: pc(tAt[1]), name: tc ? tc.b.id : '', val: tc ? eur(tc.b.v) + ' per GPU-hour' : '' },
-      caption: vData ? 'Today’s fixings. Blue: sovereign. Orange: US hyperscalers.' : 'Drag to turn it. Click it for today’s fixings.',
+      caption: vData ? 'Today’s fixings. Blue: sovereign. Orange: US hyperscalers.' : 'One price each morning. Click for today’s fixings.',
       aria: vData
-        ? 'The tower turned into today’s fixings: ' + sp.cols.map((c) => c.b.id + ' ' + eur(c.b.v)).join(', ') + '.'
-        : 'The Tower of the Winds, the public clock of the market of ancient Athens, drawn as points of light: an octagon with sundials on its faces and a column of light rising inside. Drag to turn it; click to see today’s fixings.',
+        ? 'The sundial turned into today’s fixings: ' + sp.cols.map((c) => c.b.id + ' ' + eur(c.b.v)).join(', ') + '.'
+        : 'A Roman sundial drawn as points of light on a GPU: an obelisk casts its shadow on the morning line, the hour of the daily price. Drag to turn it; click to see today’s fixings.',
     };
 
     return {
-      ...base, L, chips, gpuLabel: name, gpuA: aGpu(g), vn, setStatue: this.setStatue, setSky: this.setSky, sky,
-      mk: marketVals(this), setGears: this.setGears, gt, gearAria,
+      ...base, L, chips, gpuLabel: name, gpuA: aGpu(g), vn, setStatue: this.setStatue, setDialPins: this.setDialPins, setWall: this.setWall, setWallPins: this.setWallPins, wall,
+      mk: marketVals(this), setArch: this.setArch, setArchPins: this.setArchPins, ar,
       made, noHyp, hasHypNote: noHyp,
       hypNote: 'There is no US hyperscaler index for the ' + name + ' yet: the US clouds list too few of them in Europe.',
       selProfile, hasSelProfile: selProfile.length > 0,

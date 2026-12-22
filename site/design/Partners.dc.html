@@ -31,9 +31,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 @keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.2);opacity:0}}
 @keyframes drift{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.tk{animation:none!important}.pulse{animation:none!important}.rise{animation:none!important}.trace{animation:none!important}.lg .c{animation:none!important}.mkr{animation:none!important}.mkhalo{animation:none!important}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes scanx{0%{left:-18%;opacity:0}12%{opacity:1}100%{left:100%;opacity:0}}
-@media (prefers-reduced-motion: reduce){.spin{animation:none!important}.sweep{animation:none!important;opacity:0!important}}
 @keyframes holo { 0%, 100% { filter: brightness(0.8) } 50% { filter: brightness(1.15) } }
 </style>
 </helmet>
@@ -89,108 +86,15 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <figure style="margin: 0; padding: {{L.figPad}}; display: flex; flex-direction: column; gap: 12px; min-width: 0">
 <sc-if value="{{st.gl}}" hint-placeholder-val="{{true}}">
 <div style="position: relative; height: {{L.stoaH}}">
-<div aria-hidden="true" style="display: {{L.dialDisplay}}; position: absolute; left: 50%; bottom: 2%; width: 88%; aspect-ratio: 1000 / 270; transform: translateX(-50%); pointer-events: none">
-<div style="position: absolute; left: 1%; top: 50%; width: 98%; aspect-ratio: 1; transform: translateY(-50%) scaleY(0.249)">
-<div class="spin" style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(57,135,229,0) 0deg, rgba(57,135,229,0) 300deg, rgba(143,188,243,0.16) 345deg, rgba(207,225,250,0.42) 359deg, rgba(57,135,229,0) 360deg); -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 34%, #000 70%, #000 98%, rgba(0,0,0,0) 100%); mask: radial-gradient(closest-side, rgba(0,0,0,0) 34%, #000 70%, #000 98%, rgba(0,0,0,0) 100%); animation: spin 14s linear infinite"></div>
-</div>
-<svg viewBox="0 0 1000 270" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
-<ellipse cx="500" cy="135" rx="490" ry="122" fill="none" stroke="#9C7F45" stroke-opacity="0.55" stroke-width="1"></ellipse>
-<ellipse cx="500" cy="135" rx="426" ry="106.1" fill="none" stroke="#3B4153" stroke-width="1"></ellipse>
-<ellipse cx="500" cy="135" rx="340" ry="84.7" fill="none" stroke="#2C3140" stroke-width="1" stroke-dasharray="2 6"></ellipse>
-<line x1="500.0" y1="21.5" x2="500.0" y2="13.0" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="541.2" y1="17.7" x2="542.7" y2="13.5" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="582.1" y1="19.1" x2="585.1" y2="14.9" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="622.4" y1="21.3" x2="626.8" y2="17.2" stroke="#C9A55C" stroke-opacity="0.26" stroke-width="1"></line>
-<line x1="661.7" y1="24.4" x2="667.6" y2="20.4" stroke="#C9A55C" stroke-opacity="0.27" stroke-width="1"></line>
-<line x1="699.8" y1="28.3" x2="707.1" y2="24.4" stroke="#C9A55C" stroke-opacity="0.28" stroke-width="1"></line>
-<line x1="727.9" y1="36.7" x2="745.0" y2="29.3" stroke="#C9A55C" stroke-opacity="0.29" stroke-width="1"></line>
-<line x1="771.2" y1="38.6" x2="781.1" y2="35.1" stroke="#C9A55C" stroke-opacity="0.3" stroke-width="1"></line>
-<line x1="803.9" y1="44.8" x2="815.0" y2="41.5" stroke="#C9A55C" stroke-opacity="0.32" stroke-width="1"></line>
-<line x1="834.4" y1="51.8" x2="846.5" y2="48.7" stroke="#C9A55C" stroke-opacity="0.34" stroke-width="1"></line>
-<line x1="862.2" y1="59.3" x2="875.4" y2="56.6" stroke="#C9A55C" stroke-opacity="0.36" stroke-width="1"></line>
-<line x1="887.3" y1="67.5" x2="901.4" y2="65.0" stroke="#C9A55C" stroke-opacity="0.38" stroke-width="1"></line>
-<line x1="894.6" y1="78.3" x2="924.4" y2="74.0" stroke="#C9A55C" stroke-opacity="0.4" stroke-width="1"></line>
-<line x1="928.5" y1="85.2" x2="944.1" y2="83.4" stroke="#C9A55C" stroke-opacity="0.42" stroke-width="1"></line>
-<line x1="944.3" y1="94.7" x2="960.4" y2="93.3" stroke="#C9A55C" stroke-opacity="0.45" stroke-width="1"></line>
-<line x1="956.7" y1="104.5" x2="973.3" y2="103.4" stroke="#C9A55C" stroke-opacity="0.47" stroke-width="1"></line>
-<line x1="965.7" y1="114.6" x2="982.6" y2="113.8" stroke="#C9A55C" stroke-opacity="0.5" stroke-width="1"></line>
-<line x1="971.1" y1="124.7" x2="988.1" y2="124.4" stroke="#C9A55C" stroke-opacity="0.52" stroke-width="1"></line>
-<line x1="955.7" y1="135.0" x2="990.0" y2="135.0" stroke="#C9A55C" stroke-opacity="0.55" stroke-width="1"></line>
-<line x1="971.1" y1="145.3" x2="988.1" y2="145.6" stroke="#C9A55C" stroke-opacity="0.58" stroke-width="1"></line>
-<line x1="965.7" y1="155.4" x2="982.6" y2="156.2" stroke="#C9A55C" stroke-opacity="0.6" stroke-width="1"></line>
-<line x1="956.7" y1="165.5" x2="973.3" y2="166.6" stroke="#C9A55C" stroke-opacity="0.63" stroke-width="1"></line>
-<line x1="944.3" y1="175.3" x2="960.4" y2="176.7" stroke="#C9A55C" stroke-opacity="0.65" stroke-width="1"></line>
-<line x1="928.5" y1="184.8" x2="944.1" y2="186.6" stroke="#C9A55C" stroke-opacity="0.68" stroke-width="1"></line>
-<line x1="894.6" y1="191.7" x2="924.4" y2="196.0" stroke="#C9A55C" stroke-opacity="0.7" stroke-width="1"></line>
-<line x1="887.3" y1="202.5" x2="901.4" y2="205.0" stroke="#C9A55C" stroke-opacity="0.72" stroke-width="1"></line>
-<line x1="862.2" y1="210.7" x2="875.4" y2="213.4" stroke="#C9A55C" stroke-opacity="0.74" stroke-width="1"></line>
-<line x1="834.4" y1="218.2" x2="846.5" y2="221.3" stroke="#C9A55C" stroke-opacity="0.76" stroke-width="1"></line>
-<line x1="803.9" y1="225.2" x2="815.0" y2="228.5" stroke="#C9A55C" stroke-opacity="0.78" stroke-width="1"></line>
-<line x1="771.2" y1="231.4" x2="781.1" y2="234.9" stroke="#C9A55C" stroke-opacity="0.8" stroke-width="1"></line>
-<line x1="727.9" y1="233.3" x2="745.0" y2="240.7" stroke="#C9A55C" stroke-opacity="0.81" stroke-width="1"></line>
-<line x1="699.8" y1="241.7" x2="707.1" y2="245.6" stroke="#C9A55C" stroke-opacity="0.82" stroke-width="1"></line>
-<line x1="661.7" y1="245.6" x2="667.6" y2="249.6" stroke="#C9A55C" stroke-opacity="0.83" stroke-width="1"></line>
-<line x1="622.4" y1="248.7" x2="626.8" y2="252.8" stroke="#C9A55C" stroke-opacity="0.84" stroke-width="1"></line>
-<line x1="582.1" y1="250.9" x2="585.1" y2="255.1" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="541.2" y1="252.3" x2="542.7" y2="256.5" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="500.0" y1="248.5" x2="500.0" y2="257.0" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="458.8" y1="252.3" x2="457.3" y2="256.5" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="417.9" y1="250.9" x2="414.9" y2="255.1" stroke="#C9A55C" stroke-opacity="0.85" stroke-width="1"></line>
-<line x1="377.6" y1="248.7" x2="373.2" y2="252.8" stroke="#C9A55C" stroke-opacity="0.84" stroke-width="1"></line>
-<line x1="338.3" y1="245.6" x2="332.4" y2="249.6" stroke="#C9A55C" stroke-opacity="0.83" stroke-width="1"></line>
-<line x1="300.2" y1="241.7" x2="292.9" y2="245.6" stroke="#C9A55C" stroke-opacity="0.82" stroke-width="1"></line>
-<line x1="272.1" y1="233.3" x2="255.0" y2="240.7" stroke="#C9A55C" stroke-opacity="0.81" stroke-width="1"></line>
-<line x1="228.8" y1="231.4" x2="218.9" y2="234.9" stroke="#C9A55C" stroke-opacity="0.8" stroke-width="1"></line>
-<line x1="196.1" y1="225.2" x2="185.0" y2="228.5" stroke="#C9A55C" stroke-opacity="0.78" stroke-width="1"></line>
-<line x1="165.6" y1="218.2" x2="153.5" y2="221.3" stroke="#C9A55C" stroke-opacity="0.76" stroke-width="1"></line>
-<line x1="137.8" y1="210.7" x2="124.6" y2="213.4" stroke="#C9A55C" stroke-opacity="0.74" stroke-width="1"></line>
-<line x1="112.7" y1="202.5" x2="98.6" y2="205.0" stroke="#C9A55C" stroke-opacity="0.72" stroke-width="1"></line>
-<line x1="105.4" y1="191.7" x2="75.6" y2="196.0" stroke="#C9A55C" stroke-opacity="0.7" stroke-width="1"></line>
-<line x1="71.5" y1="184.8" x2="55.9" y2="186.6" stroke="#C9A55C" stroke-opacity="0.68" stroke-width="1"></line>
-<line x1="55.7" y1="175.3" x2="39.6" y2="176.7" stroke="#C9A55C" stroke-opacity="0.65" stroke-width="1"></line>
-<line x1="43.3" y1="165.5" x2="26.7" y2="166.6" stroke="#C9A55C" stroke-opacity="0.63" stroke-width="1"></line>
-<line x1="34.3" y1="155.4" x2="17.4" y2="156.2" stroke="#C9A55C" stroke-opacity="0.6" stroke-width="1"></line>
-<line x1="28.9" y1="145.3" x2="11.9" y2="145.6" stroke="#C9A55C" stroke-opacity="0.58" stroke-width="1"></line>
-<line x1="44.3" y1="135.0" x2="10.0" y2="135.0" stroke="#C9A55C" stroke-opacity="0.55" stroke-width="1"></line>
-<line x1="28.9" y1="124.7" x2="11.9" y2="124.4" stroke="#C9A55C" stroke-opacity="0.52" stroke-width="1"></line>
-<line x1="34.3" y1="114.6" x2="17.4" y2="113.8" stroke="#C9A55C" stroke-opacity="0.5" stroke-width="1"></line>
-<line x1="43.3" y1="104.5" x2="26.7" y2="103.4" stroke="#C9A55C" stroke-opacity="0.47" stroke-width="1"></line>
-<line x1="55.7" y1="94.7" x2="39.6" y2="93.3" stroke="#C9A55C" stroke-opacity="0.45" stroke-width="1"></line>
-<line x1="71.5" y1="85.2" x2="55.9" y2="83.4" stroke="#C9A55C" stroke-opacity="0.42" stroke-width="1"></line>
-<line x1="105.4" y1="78.3" x2="75.6" y2="74.0" stroke="#C9A55C" stroke-opacity="0.4" stroke-width="1"></line>
-<line x1="112.7" y1="67.5" x2="98.6" y2="65.0" stroke="#C9A55C" stroke-opacity="0.38" stroke-width="1"></line>
-<line x1="137.8" y1="59.3" x2="124.6" y2="56.6" stroke="#C9A55C" stroke-opacity="0.36" stroke-width="1"></line>
-<line x1="165.6" y1="51.8" x2="153.5" y2="48.7" stroke="#C9A55C" stroke-opacity="0.34" stroke-width="1"></line>
-<line x1="196.1" y1="44.8" x2="185.0" y2="41.5" stroke="#C9A55C" stroke-opacity="0.32" stroke-width="1"></line>
-<line x1="228.8" y1="38.6" x2="218.9" y2="35.1" stroke="#C9A55C" stroke-opacity="0.3" stroke-width="1"></line>
-<line x1="272.1" y1="36.7" x2="255.0" y2="29.3" stroke="#C9A55C" stroke-opacity="0.29" stroke-width="1"></line>
-<line x1="300.2" y1="28.3" x2="292.9" y2="24.4" stroke="#C9A55C" stroke-opacity="0.28" stroke-width="1"></line>
-<line x1="338.3" y1="24.4" x2="332.4" y2="20.4" stroke="#C9A55C" stroke-opacity="0.27" stroke-width="1"></line>
-<line x1="377.6" y1="21.3" x2="373.2" y2="17.2" stroke="#C9A55C" stroke-opacity="0.26" stroke-width="1"></line>
-<line x1="417.9" y1="19.1" x2="414.9" y2="14.9" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<line x1="458.8" y1="17.7" x2="457.3" y2="13.5" stroke="#C9A55C" stroke-opacity="0.25" stroke-width="1"></line>
-<text x="500.0" y="33.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="10.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.42">N</text>
-<text x="798.0" y="64.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11.4" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.49">NE</text>
-<text x="921.4" y="139.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.67">E</text>
-<text x="798.0" y="214.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15.6" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.85">SE</text>
-<text x="500.0" y="245.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="16.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.92">S</text>
-<text x="202.0" y="214.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15.6" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.85">SW</text>
-<text x="78.6" y="139.7" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.67">W</text>
-<text x="202.0" y="64.8" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="11.4" font-weight="600" letter-spacing="2.5" fill="#C9A55C" fill-opacity="0.49">NW</text>
-</svg>
-</div>
 <canvas ref="{{setStoa}}" role="img" aria-label="{{st.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{st.cursor}}; touch-action: pan-y"></canvas>
-<span aria-hidden="true" style="position: absolute; left: 8px; top: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-top: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; right: 8px; top: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-top: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; left: 8px; bottom: 8px; width: 22px; height: 22px; border-left: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<span aria-hidden="true" style="position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-right: 1px solid #C9A55C; border-bottom: 1px solid #C9A55C; opacity: 0.85; pointer-events: none"></span>
-<div aria-hidden="true" style="position: absolute; left: 30px; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">The registry</span>
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #8C8678">One column per cloud</span>
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #A39C8E">{{st.readout}}</span>
+<span style="display: {{L.regLines}}; font-size: 13px; color: #8C8678">One column per cloud</span>
+<span style="display: {{L.regLines}}; font-size: 13px; color: #A39C8E">{{st.readout}}</span>
 </div>
+<div ref="{{setStoaPins}}" style="position: absolute; inset: 0; pointer-events: none">
 <sc-if value="{{st.hasTip}}" hint-placeholder-val="{{false}}">
-<span style="position: absolute; left: {{st.tip.left}}; top: {{st.tip.top}}; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.94); border: 1px solid #3B4153; border-top: 1px solid {{st.tip.edge}}; white-space: nowrap; pointer-events: none; z-index: 3">
+<span data-pin="{{st.tip.pin}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.94); border: 1px solid #3B4153; border-top: 1px solid {{st.tip.edge}}; white-space: nowrap; pointer-events: none; z-index: 3">
 <span style="font-size: 14px; font-weight: 600; color: #EEE8DC">{{st.tip.name}}</span>
 <span style="font-size: 12.5px; color: {{st.tip.color}}">{{st.tip.status}}</span>
 <span style="font-size: 12px; color: #8C8678">{{st.tip.hint}}</span>
@@ -198,13 +102,14 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </span>
 </sc-if>
 </div>
+</div>
 </sc-if>
 <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px">
 <sc-for list="{{st.legend}}" as="g" hint-placeholder-count="3">
 <span style="display: inline-flex; align-items: baseline; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: {{g.fill}}; box-shadow: {{g.ring}}; transform: translateY(1px)"></span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1; color: #EEE8DC">{{g.n}}</span><span style="font-size: 14px; color: #C8C1B3">{{g.label}}</span></span>
 </sc-for>
 </div>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">Click a column to open its profile.</figcaption>
+<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">One GPU carries every cloud. Click a column to open its profile.</figcaption>
 </figure>
 </div>
 <sc-for list="{{st.sel}}" as="pf" hint-placeholder-count="1">
@@ -283,15 +188,17 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <div style="position: relative; height: {{L.brH}}">
 <canvas ref="{{setBridge}}" role="img" aria-label="{{br.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+<div ref="{{setBrPins}}" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
 <sc-for list="{{br.ends}}" as="e" hint-placeholder-count="2">
-<span aria-hidden="true" style="position: absolute; left: {{e.left}}; top: {{e.top}}; transform: translate(-50%, -100%); font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: {{e.color}}; white-space: nowrap; pointer-events: none; transition: color 0.3s">{{e.label}}</span>
+<span aria-hidden="true" data-pin="{{e.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); font-family: 'Cinzel', Georgia, serif; font-size: {{L.brCap}}; font-weight: 600; letter-spacing: 0.18em; color: {{e.color}}; white-space: nowrap; transition: color 0.3s">{{e.label}}</span>
 </sc-for>
 </div>
-<div role="group" aria-label="The three steps" style="position: relative; height: 52px">
+</div>
+<div ref="{{setBrTabs}}" role="group" aria-label="The three steps" style="position: relative; height: 52px">
 <sc-for list="{{br.labels}}" as="p" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{p.pressed}}" aria-label="{{p.aria}}" onClick="{{p.pick}}" style="position: absolute; left: {{p.left}}; top: 0; transform: translateX(-50%); appearance: none; cursor: pointer; font: inherit; margin: 0; padding: 6px 6px 4px; min-width: 44px; min-height: 44px; background: transparent; border: 0; border-top: 2px solid {{p.edge}}; display: flex; flex-direction: column; align-items: center; gap: 3px; color: {{p.color}}; transition: color 0.2s" style-hover="color: #EEE8DC">
+<button type="button" aria-pressed="{{p.pressed}}" aria-label="{{p.aria}}" data-arch="{{p.key}}" onClick="{{p.pick}}" style="position: absolute; left: {{p.left}}; top: 0; transform: translateX(-50%); appearance: none; cursor: pointer; font: inherit; margin: 0; padding: 6px 6px 4px; min-width: 44px; min-height: 44px; background: transparent; border: 0; border-top: 2px solid {{p.edge}}; display: flex; flex-direction: column; align-items: center; gap: 3px; color: {{p.color}}; transition: color 0.2s" style-hover="color: #EEE8DC">
 <span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1">{{p.n}}</span>
-<span style="display: {{L.brNames}}; font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap">{{p.name}}</span>
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap">{{p.name}}</span>
 </button>
 </sc-for>
 </div>
@@ -511,6 +418,9 @@ function changeOf(b) {
   if (b.b === 'sovereign' && methodDays.has(FIX_DAY)) return { text: txt + ' · basket widened', color: C.goldL, arrow: pct >= 0 ? '▲' : '▼' };
   return { text: txt, color: C.ink, arrow: pct >= 0 ? '▲' : '▼' };
 }
+
+// The page's width before the first drawing, so a phone never starts from the desktop page.
+const startWidth = () => document.documentElement.clientWidth || 1440;
 
 // A ref callback that keeps state.w equal to the root's width.
 function rootRef(self) {
@@ -1088,6 +998,12 @@ function mountSculpture(canvas, opts) {
     if (st.morphTarget > 0.5) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
+      st.flat = true;
+    } else if (st.flat) {
+      // back from the data form: take up the pose again
+      st.yaw += wrap((opts.yaw || 0) - st.yaw) * k;
+      st.pitch += ((opts.pitch || 0) - st.pitch) * k;
+      st.flat = !st.drag && Math.abs((opts.pitch || 0) - st.pitch) > 0.004;
     } else if (st.turn != null) {
       st.yaw += wrap(st.turn - st.yaw) * k;
     } else if (!st.drag && !st.hold && !calm && now - st.idle > 2500) {
@@ -1322,58 +1238,151 @@ function archKit(seed, density) {
   return kit;
 }
 
-// Points that remember what they belong to: a tag each (the shop or the column) and a
-// kind (0 the stone round an opening, 1 the light inside it), so a page can light
-// other parts as the reader's choices change (mountSculpture's setGroups).
-function tagKit(seed) {
-  const k = archKit(seed, 1), TG = [], KD = [];
-  const put = (x, y, z, nx, ny, nz, tag = -1, kind = -1) => { k.add(x, y, z, nx, ny, nz, -1); TG.push(tag); KD.push(kind); };
-  // the faces of a box, `dens` points per unit of area
-  const box = (xa, xb, ya, yb, za, zb, faces, dens, tag = -1, kind = -1) => {
-    const F = {
-      x: [(u, v) => [xa, ya + u * (yb - ya), za + v * (zb - za)], [-1, 0, 0], (yb - ya) * (zb - za)],
-      X: [(u, v) => [xb, ya + u * (yb - ya), za + v * (zb - za)], [1, 0, 0], (yb - ya) * (zb - za)],
-      y: [(u, v) => [xa + u * (xb - xa), ya, za + v * (zb - za)], [0, -1, 0], (xb - xa) * (zb - za)],
-      Y: [(u, v) => [xa + u * (xb - xa), yb, za + v * (zb - za)], [0, 1, 0], (xb - xa) * (zb - za)],
-      z: [(u, v) => [xa + u * (xb - xa), ya + v * (yb - ya), za], [0, 0, -1], (xb - xa) * (yb - ya)],
-      Z: [(u, v) => [xa + u * (xb - xa), ya + v * (yb - ya), zb], [0, 0, 1], (xb - xa) * (yb - ya)],
-    };
-    for (const f of faces) {
-      const [at, nr, area] = F[f], m = Math.max(1, Math.round(area * dens));
-      for (let i = 0; i < m; i++) { const p = at(k.rnd(), k.rnd()); put(p[0], p[1], p[2], nr[0], nr[1], nr[2], tag, kind); }
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
     }
   };
+  return k;
+}
+// The GPU under a monument: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the monument's foot. foot(side, v) is how far the monument reaches
+// from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
+// it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
+// pf is the number of pins in front, and without wires the circuits are left to the monument.
+function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
+  const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'Y', (f, x, yy, z) => Math.abs(x - ox) < foot(x > ox ? 'X' : 'x', z - oz), top);
+  for (const [yy, up, st] of [[y, 1, 0.004], [y - h, 0, 0.006]]) {
+    for (const z of [z0, z1]) line([x0, yy, z], [x1, yy, z], [0, up, up ? 0 : Math.sign(z - oz)], -1, 0.003, st * U);
+    for (const x of [x0, x1]) line([x, yy, z0], [x, yy, z1], [up ? 0 : Math.sign(x - ox), up, 0], -1, 0.003, st * U);
+  }
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(x0 + 0.11 * U + Math.cos(t) * 0.036 * U, y + 0.001, z1 - 0.11 * U + Math.sin(t) * 0.036 * U, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, pf, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15 * U;
+    const at = (d, v, yy) => (n[0] ? [ox + n[0] * (edge - d), yy, oz + v] : [ox + v, yy, oz + n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045 * U;
+      for (const w of [-0.014 * U, 0, 0.014 * U]) {
+        const q = [at(0, u + w, py), at(-0.05 * U, u + w, py), at(-0.062 * U, u + w, fy), at(-0.115 * U, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006 * U);
+      }
+      if (!wires) continue;
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
+    }
+  }
+}
+// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+function mountStage(canvas, opts, fit, pins, at) {
+  const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
+  shape();
+  o.onAspect = shape;
+  const holo = mountSculpture(canvas, o), halt = holo.stop;
+  if (holo.project(0, 0, 0)[2] === 9) return holo; // no WebGL here: the text beside it says it all
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const host = pins(), r = canvas.getBoundingClientRect();
+    if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
+    for (const el of host.querySelectorAll('[data-pin]')) {
+      const p = at(holo, Number(el.dataset.pin));
+      if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
+    }
+    host.style.opacity = 1;
+  };
+  raf = requestAnimationFrame(frame);
+  holo.stop = () => { cancelAnimationFrame(raf); halt(); };
+  return holo;
+}
+const put = (holo, q) => holo.project(q[0], q[1], q[2]);
+// Whose stone a point is: its tag travels in the group, a hundred for each one, until the
+// model is done and readTags takes it out again.
+const tagged = (tag, g) => 100 * (tag + 1) + g;
+const readTags = (o) => {
+  o.tag = new Int16Array(o.group.length).fill(-1);
+  for (let i = 0; i < o.tag.length; i++) {
+    const t = Math.floor((o.group[i] + 2) / 100);
+    if (t > 0) { o.tag[i] = t - 1; o.group[i] -= 100 * t; }
+  }
+  return o;
+};
+const once = (make) => { let v; return () => v || (v = make()); };
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// A model whose parts belong to someone: a shop or a column for each cloud. `tag` says whose a
+// point is; its own group says what it is: -1 stone, 10 the light in an opening, 20+ a circuit.
+function tagKit(seed) {
+  const k = chipKit(seed, 1000);
+  const own = (tag, g) => (tag < 0 ? g : tagged(tag, g));
   return {
-    rnd: k.rnd, put, box,
-    done(scaleTo = 1) {
-      const o = k.done(scaleTo);
-      o.tag = Int16Array.from(TG);
-      o.kind = Int8Array.from(KD);
-      return o;
+    k, rnd: k.rnd,
+    put: (x, y, z, nx, ny, nz, tag = -1, g = -1) => k.add(x, y, z, nx, ny, nz, own(tag, g)),
+    // the faces of a box, `dens` points per unit of area
+    box: (xa, xb, ya, yb, za, zb, faces, dens, tag = -1, g = -1) => k.box(xa, xb, ya, yb, za, zb, own(tag, g), faces, null, dens / 1000),
+    // a circuit on the chip through the points [x, z], its light running from phase a to phase b
+    wire(pts, y, tag, a, b, pad = 0.02, step = 0.0075) {
+      const len = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), tot = len.reduce((x, v) => x + v, 0);
+      let acc = 0;
+      pts.slice(1).forEach((p, i) => {
+        const q = pts[i], from = acc;
+        k.line([q[0], y, q[1]], [p[0], y, p[1]], [0, 1, 0], (t) => own(tag, k.circ(a + ((b - a) * (from + len[i] * t)) / tot)), 0.006, step);
+        acc += len[i];
+      });
+      const e = pts[pts.length - 1];
+      for (let q = 0; q < 34; q++) { const r = pad * Math.sqrt(k.rnd()), t = k.rnd() * Math.PI * 2; k.add(e[0] + Math.cos(t) * r, y, e[1] + Math.sin(t) * r, 0, 1, 0, own(tag, k.circ(b))); }
     },
+    done: (scaleTo = 1) => readTags(k.done(scaleTo)),
   };
 }
-
-// Groups for setGroups: every point of tag t takes group grp[t] (its light, 10 + group,
-// for kind 1), and points of no tag stay unlit.
-function groupsOf(pts, grp) {
-  const G = new Float32Array(pts.tag.length);
+// The groups of a tagged model: grp[i] is the light of owner i, or -1 for none. An opening is
+// dark until its owner is lit; wire(g, own, i) says how point i of a circuit shows.
+function groupsOf(pts, grp, wire) {
+  const G = Float32Array.from(pts.group);
   for (let i = 0; i < G.length; i++) {
-    const t = pts.tag[i], g = t < 0 || grp[t] == null ? -1 : grp[t];
-    G[i] = g < 0 ? (pts.kind[i] === 1 ? 19 : -1) : pts.kind[i] === 1 ? 10 + g : g;
+    if (pts.tag[i] < 0) continue;
+    const g = grp[pts.tag[i]] == null ? -1 : grp[pts.tag[i]], own = pts.group[i];
+    G[i] = own >= 20 ? wire(g, own, i) : own >= 10 ? (g < 0 ? 19 : 10 + g) : g;
   }
   return G;
 }
 
-// The projector under a hologram: rings, a dial of hours and a slow sweep of light,
-// as an SVG behind the canvas (see the markup). Nothing to compute here.
 
-// ------------------------------------------------------------------ the Stoa of Attalos
-// The Stoa of Attalos in the Agora of Athens (about 150 BC): a portico of two storeys,
-// Doric columns below and Ionic above, with shops behind, drawn as points of light.
-// One outer column for each cloud in the registry: column c stands on the ground floor
-// when c < half, upstairs otherwise. tag: the column of each point. cols: the middle
-// and the top of each column, in the scaled units of the drawing.
+// A portico of two floors, Doric below and Ionic above, on a GPU: column c stands on the ground
+// floor for the first half and above it for the rest. Each has its own pin on the edge of the
+// chip and a circuit from it. cols: the middle of each column and the top of its entablature.
 function stoaPoints(n) {
   const k = tagKit(150), rnd = k.rnd, nf = Math.max(1, Math.ceil(n / 2));
   const S = 0.34, L = (nf - 1) * S, X = (i) => -L / 2 + i * S, zf = 0.5, zb = -0.7, DEN = 1000;
@@ -1455,6 +1464,14 @@ function stoaPoints(n) {
     const za = zf + 0.15 + s * 0.11, ya = y0 - (s + 1) * 0.05;
     k.box(xa - 0.05 * (s + 1), xb + 0.05 * (s + 1), ya, ya + 0.05, za, za + 0.11, 'ZY', 900);
   }
+  // the chip it stands on: one pin in front for each cloud, and its circuit up to the steps
+  // under its column (a pair to each place: the one below and the one above it)
+  const Y = y0 - 0.15, zs = zf + 0.48, cz = 1.55, oz = 0.5, cx = xb + 0.5, z1 = oz + cz, y = Y + 0.003;
+  gpuBase(k.k, { cx, cz, oz, y: Y, h: 0.2, px: 0, pf: 2 * nf, pz: 9, fanX: 0.7, u: 2.1, top: 0.14, wires: false });
+  for (let c = 0; c < n; c++) {
+    const i = (c % nf) * 2 + (c >= nf ? 1 : 0), u = -(cx - 0.315) + (2 * (cx - 0.315) * i) / (2 * nf - 1), x = X(c % nf) + (c >= nf ? 0.07 : -0.07), jog = Math.abs(u - x);
+    k.wire([[u, z1], [u, z1 - 0.16], [x, z1 - 0.16 - jog], [x, zs]], y, c, 0.02, 0.6, 0.03, 0.013);
+  }
   const out = k.done(1);
   out.cols = cols.map((q) => ({ c: out.place(q.c), top: out.place(q.top) }));
   return out;
@@ -1464,9 +1481,7 @@ function stoaPoints(n) {
 // not sovereign, each by name.
 const ORDER_ST = { sovereign: 0, under_review: 1, non_sovereign: 2 };
 const COLS = D.providers.slice().sort((a, b) => ORDER_ST[a.st] - ORDER_ST[b.st] || a.n.localeCompare(b.n));
-let STOA = null;
-const stoa = () => STOA || (STOA = stoaPoints(COLS.length));
-const STOA_ZOOM = 1.3;
+const stoa = once(() => { const m = stoaPoints(COLS.length), g = lift(m, 0.07), up = (q) => [q[0], q[1] + 0.07, q[2]]; return { ...g, cols: m.cols.map((q) => ({ c: up(q.c), top: up(q.top) })) }; });
 
 const PT_STEPS = [
   ['Introduce the client', 'One email, or a first call together.'],
@@ -1487,73 +1502,70 @@ const BR_STEPS = [
   ['Fee', 'The fee comes back: the provider pays it, and you share it.'],
 ];
 
-// A Roman bridge of three arches over a river, one arch per step of a partnership
-// (groups 0..2), your bank on the left (3) and the cloud's on the right (4). Light runs
-// along the road and the parapets (groups 40..41), out to the cloud; bridgeGroups(true)
-// sends it home, the way the fee comes back.
+// The way from the client to the cloud: a Roman bridge of three arches, one per step, with a
+// gate at each end, over a GPU whose circuits run under it like a river. Groups 0..2 are the
+// arches, 3 and 4 the two ends; 40..41 is the light that crosses.
 function bridgePoints() {
-  const k = archKit(2027, 2000);
-  const { rnd, add } = k;
-  const C = [-0.92, 0, 0.92], r0 = 0.34, r1 = 0.43, sp = -0.14, deck = 0.3, wat = -0.6, zf = 0.16;
-  const X0 = -1.52, X1 = 1.52, BX = 2.12, PX = 1.82;
-  const flow = (x) => 40 + Math.min(0.999, Math.max(0, (x + BX) / (2 * BX)));
-  const open = (x, y) => C.some((cx) => (y < sp ? Math.abs(x - cx) < r0 : (x - cx) ** 2 + (y - sp) ** 2 < r1 * r1));
-  // the two faces of the bridge, with the openings and the rings left out
-  for (const z of [-zf, zf]) {
-    const n = Math.round((X1 - X0) * (deck - wat) * 1000);
-    for (let i = 0; i < n; i++) {
-      const x = X0 + rnd() * (X1 - X0), y = wat + rnd() * (deck - wat);
-      if (!open(x, y)) add(x, y, z, 0, 0, Math.sign(z), -1);
-    }
-  }
-  C.forEach((cx, i) => {
-    // the ring, the vault under it, the piers down to the water and a keystone
-    k.arch(cx, sp, r0, r1, -zf, zf, i);
-    for (const s of [-1, 1]) k.plane([cx + s * r0, wat, -zf], [0, sp - wat, 0], [0, 0, 2 * zf], [-s, 0, 0], i, 0.8);
-    k.box(cx - 0.035, cx + 0.035, sp + r0 - 0.01, sp + r1 + 0.03, -zf - 0.012, zf + 0.012, i, 'zZY', null, 1.4);
-  });
-  // cutwaters on both faces of the two piers
-  for (const px of [(C[0] + C[1]) / 2, (C[1] + C[2]) / 2]) {
-    for (const s of [-1, 1]) {
-      const z0 = s * zf, tip = s * (zf + 0.15), top = -0.3, w = 0.12, l = Math.hypot(w, 0.15);
-      for (const e of [-1, 1]) k.plane([px + e * w, wat, z0], [-e * w, 0, tip - z0], [0, top - wat, 0], [(e * 0.15) / l, 0, (s * w) / l], -1, 0.7);
-      k.tri([px - w, top, z0], [px + w, top, z0], [px, top, tip], [0, 1, 0], -1);
-    }
-  }
-  // the parapets, with the light along their tops, and the road between them
+  const k = chipKit(2027, 2000), { rnd, add, line, circ } = k;
+  const C = [-0.92, 0, 0.92], r = 0.35, sp = -0.14, deck = 0.34, wat = -0.6, zf = 0.17, X1 = 1.5, BX = 2.2, GX = 1.86;
+  const flow = (x) => k.flow((x + BX) / (2 * BX));
+  const inArch = (x, y, rr) => C.some((cx) => (y < sp ? Math.abs(x - cx) < r : (x - cx) ** 2 + (y - sp) ** 2 < rr * rr));
   for (const s of [-1, 1]) {
-    const zo = s * zf, zi = s * (zf - 0.028);
-    k.box(X0, X1, deck, deck + 0.07, Math.min(zo, zi), Math.max(zo, zi), -1, 'zZ', null, 0.35);
-    for (let i = 0; i < 260; i++) {
-      const x = X0 + rnd() * (X1 - X0);
-      add(x, deck + 0.07, (zo + zi) / 2 + (rnd() - 0.5) * 0.006, 0, 1, 0, flow(x));
+    const z = s * zf, nz = [0, 0, s], st = s > 0 ? 0.0055 : 0.011;
+    // the face between the arches: courses of stone, and a little marble
+    for (let c = 1; c < 9; c++) {
+      const y = wat + ((deck - wat) * c) / 9;
+      for (let q = 0, n = Math.round((2 * X1) / (st * 1.9)); q < n; q++) { const x = -X1 + ((q + rnd()) / n) * 2 * X1; if (!inArch(x, y, r + 0.085)) add(x, y + (rnd() - 0.5) * 0.004, z, ...nz, -1); }
+    }
+    for (let q = 0; q < (s > 0 ? 1500 : 600); q++) { const x = (rnd() * 2 - 1) * X1, y = wat + rnd() * (deck - wat); if (!inArch(x, y, r + 0.085)) add(x, y, z, ...nz, -1); }
+    // the edge of the road and the parapet, with the light running along its top
+    for (const [y, o] of [[deck, 0.02], [deck + 0.022, 0.02]]) line([-BX, y, z + s * o], [BX, y, z + s * o], nz, -1, 0.003, st);
+    line([-X1, deck + 0.1, z], [X1, deck + 0.1, z], [0, 1, 0], (t) => flow(-X1 + 2 * X1 * t), 0.004, 0.005);
+    for (let i = 0; i <= 26; i++) { const x = -X1 + (2 * X1 * i) / 26; line([x, deck + 0.022, z], [x, deck + 0.1, z], nz, -1, 0.003, 0.01); }
+    C.forEach((cx, i) => {
+      // the opening, its ring of cut stones, and the keystone
+      for (const e of [-1, 1]) line([cx + e * r, wat, z], [cx + e * r, sp, z], nz, i, 0.004, st);
+      for (const rr of [r, r + 0.085]) for (let q = 0, n = Math.round((Math.PI * rr) / st); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * rr, sp + Math.sin(t) * rr, z, ...nz, i); }
+      for (let v = 0; v <= 15; v++) { const t = (v / 15) * Math.PI; line([cx + Math.cos(t) * r, sp + Math.sin(t) * r, z], [cx + Math.cos(t) * (r + 0.085), sp + Math.sin(t) * (r + 0.085), z], nz, i, 0.003, st * 1.3); }
+      for (let q = 0; q < (s > 0 ? 420 : 160); q++) { const t = rnd() * Math.PI, rr = r + rnd() * 0.085; add(cx + Math.cos(t) * rr, sp + Math.sin(t) * rr, z, ...nz, i); }
+    });
+    // the breakwaters at the foot of the two piers
+    for (const px of [(C[0] + C[1]) / 2, (C[1] + C[2]) / 2]) {
+      const w = 0.105, tip = [px, s * (zf + 0.15)], top = -0.3;
+      for (const e of [-1, 1]) {
+        line([px + e * w, wat, z], [tip[0], wat, tip[1]], [e, 0, s], -1, 0.003, st); line([px + e * w, top, z], [tip[0], top, tip[1]], [e, 0.3, s], -1, 0.003, st);
+        k.plane([px + e * w, wat, z], [-e * w, 0, tip[1] - z], [0, top - wat, 0], [e * 0.8, 0, s * 0.6], -1, 0.35);
+      }
+      line([tip[0], wat, tip[1]], [tip[0], top, tip[1]], nz, -1, 0.003, st);
     }
   }
-  for (let i = 0; i < 520; i++) {
-    const x = -BX + rnd() * 2 * BX;
-    add(x, deck, (rnd() * 2 - 1) * (zf - 0.03), 0, 1, 0, flow(x));
-  }
-  // the two banks, their faces to the river only beside the bridge
-  for (const [b0, b1, g, outer, river] of [[-BX, X0, 3, 'x', 'X'], [X1, BX, 4, 'X', 'x']]) {
-    k.box(b0, b1, wat, deck, -0.34, 0.34, g, outer + 'zY', null, 0.2);
-    k.box(b0, b1, wat, deck, -0.34, 0.34, g, 'Z', null, 0.3);
-    k.box(b0, b1, wat, deck, -0.34, 0.34, g, river, (f, x, y, z) => Math.abs(z) < zf + 0.01, 0.3);
-  }
-  // a pair of gateposts at each end of the bridge
-  for (const [x, g] of [[-PX, 3], [PX, 4]]) {
-    for (const z of [-0.26, 0.26]) {
-      k.column(x, z, 0.036, deck, deck + 0.34, g, 12);
-      k.box(x - 0.058, x + 0.058, deck + 0.34, deck + 0.372, z - 0.058, z + 0.058, g, 'xXzZY');
-      k.box(x - 0.055, x + 0.055, deck, deck + 0.028, z - 0.055, z + 0.055, g, 'xXzZY');
+  // the vaults under the road
+  C.forEach((cx, i) => { for (let q = 0; q < 900; q++) { const t = rnd() * Math.PI; add(cx + Math.cos(t) * r, sp + Math.sin(t) * r, (rnd() * 2 - 1) * zf, -Math.cos(t), -Math.sin(t), 0, i); } });
+  // the light on the road
+  for (let q = 0; q < 1500; q++) { const x = (rnd() * 2 - 1) * BX; add(x, deck + 0.004, (q % 3 ? (q % 2 ? 1 : -1) * 0.07 + (rnd() - 0.5) * 0.012 : (rnd() * 2 - 1) * (zf - 0.03)), 0, 1, 0, flow(x)); }
+  // the two banks, and on each a gate the road goes through
+  for (const [s, g] of [[-1, 3], [1, 4]]) {
+    const x0 = Math.min(s * X1, s * BX), x1 = Math.max(s * X1, s * BX), zb = 0.36;
+    for (let c = 0; c <= 6; c++) { const y = wat + ((deck - wat) * c) / 6; for (const z of [-zb, zb]) line([x0, y, z], [x1, y, z], [0, 0, Math.sign(z)], g, 0.003, z > 0 ? 0.0065 : 0.013); line([s * BX, y, -zb], [s * BX, y, zb], [s, 0, 0], g, 0.003, 0.0075); if (c % 6 === 0) line([s * X1, y, -zb], [s * X1, y, zb], [-s, 0, 0], g, 0.003, 0.0075); }
+    for (const x of [x0, x1]) for (const z of [-zb, zb]) line([x, wat, z], [x, deck, z], [Math.sign(x), 0, Math.sign(z)], g, 0.003, 0.006);
+    k.box(x0, x1, wat, deck, -zb, zb, g, 'zZ' + (s < 0 ? 'x' : 'X'), null, 0.16);
+    k.box(x0, x1, deck, deck + 0.001, -zb, zb, g, 'Y', null, 0.12);
+    const gx = s * GX, d = 0.075, ri = 0.13, pw = 0.1, ys = deck + 0.34, yt = ys + ri + 0.1;
+    for (const e of [-1, 1]) {
+      const x = gx + e * d, nx = [e, 0, 0];
+      for (const f of [-1, 1]) { for (const w of [0, pw]) line([x, deck, f * (ri + w)], [x, w ? yt : ys, f * (ri + w)], nx, g, 0.003, 0.005); for (const y of [deck, deck + 0.05, ys]) line([x, y, f * ri], [x, y, f * (ri + pw)], nx, g, 0.003, 0.006); }
+      for (const rr of [ri, ri + 0.04]) for (let q = 0; q < 110; q++) { const t = ((q + rnd()) / 110) * Math.PI; add(x, ys + Math.sin(t) * rr, Math.cos(t) * rr, e, 0, 0, g); }
+      for (const [y, o] of [[yt, 0], [yt + 0.025, 0.02], [yt + 0.13, 0], [yt + 0.155, 0.02]]) line([x + e * o, y, -ri - pw - o], [x + e * o, y, ri + pw + o], nx, g, 0.003, 0.005);
+      for (let q = 0; q < 420; q++) { const z = (rnd() * 2 - 1) * (ri + pw), y = deck + rnd() * (yt + 0.13 - deck); if (Math.abs(z) < ri && (y < ys || z * z + (y - ys) ** 2 < ri * ri)) continue; add(x, y, z, e, 0, 0, g); }
     }
+    for (const f of [-1, 1]) { const z = f * (ri + pw); for (const y of [deck, yt, yt + 0.025, yt + 0.13, yt + 0.155]) line([gx - d, y, z], [gx + d, y, z], [0, 0, f], g, 0.003, 0.006); for (const e of [-1, 1]) line([gx + e * d, yt, z], [gx + e * d, yt + 0.13, z], [e, 0, f], g, 0.003, 0.006); k.box(gx - d, gx + d, deck, yt + 0.13, z - 0.001, z, g, 'Z', null, 0.5); }
   }
-  // the river, faint
-  k.plane([X0, wat, -0.6], [X1 - X0, 0, 0], [0, 0, 1.2], [0, 1, 0], -1, 0.1);
-  const out = k.done(1);
-  // where the labels go: under each arch at the water, and over each pair of gateposts
-  out.arches = C.map((cx) => out.place([cx, wat, zf]));
-  out.ends = [-PX, PX].map((x) => out.place([x, deck + 0.44, 0]));
-  return out;
+  // the river: the circuits of the chip, that pass under the arches and stop at the banks
+  gpuBase(k, { cx: 2.5, cz: 0.92, y: wat, h: 0.15, px: 25, pz: 7, fanX: 0.5, fanZ: 0.96, end: 0.9, u: 1.45, tie: 0.007,
+    foot: (side, v) => (side === 'X' || side === 'x' ? BX + 0.03 : Math.abs(v) > X1 - 0.04 ? 0.39 : C.some((cx) => Math.abs(v - cx) < r - 0.02) ? 0 : 0.2) });
+  const g = k.done(1);
+  // where the labels go: under each arch, and over each gate
+  return { ...g, arches: C.map((cx) => g.place([cx, wat, zf])), ends: [-GX, GX].map((x) => g.place([x, deck + 0.8, 0])) };
 }
 let BRIDGE = null;
 const bridgeOf = () => BRIDGE || (BRIDGE = bridgePoints());
@@ -1567,12 +1579,12 @@ function bridgeGroups(back) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, gl: true, hover: null, sel: null, tick: 0, brPick: null, brGL: true, brAt: null, brEnds: null, brKey: '' };
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.state = { w: startWidth(), menu: false, gl: true, hover: null, sel: null, brPick: null, brGL: true };
     this.setRoot = rootRef(this);
   }
 
   componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!window.WebGLRenderingContext) this.setState({ gl: false });
   }
 
@@ -1595,11 +1607,9 @@ class Component extends DCLogic {
     this.st = null;
     this.lastKey = null;
     if (!el) return;
-    const small = el.clientWidth < 600;
-    this.st = mountSculpture(el, {
-      generate: stoa, base: true, yaw: 0.62, pitch: 0.16, zoom: STOA_ZOOM, size: small ? 1.8 : 2.2, alpha: small ? 0.55 : 0.8, sway: 0.1, repel: 0.25,
-      hiColor: '#3987E5', light: [0.6, 0.5, 0.7], calm: this.calm(),
-    });
+    this.st = mountStage(el, { generate: stoa, sway: 0.05, parallax: 0.08, repel: 0.25, hiColor: '#3987E5', light: [0.35, 0.55, 0.75], calm: this.calm() },
+      (a, w) => ({ yaw: 0.24, pitch: 0.24, zoom: Math.min(1.8, 0.98 * a), size: w < 600 ? 1.4 : 2, alpha: w < 600 ? 0.36 : 0.5 }),
+      () => this.stPins, (h, i) => { const q = put(h, stoa().cols[i].top); return [clamp(q[0], 10, 90), q[1]]; });
     if (this.st.project(0, 0, 0)[2] === 9) { this.st = null; this.setState({ gl: false }); return; }
     el.addEventListener('pointermove', this.onMove);
     el.addEventListener('pointerleave', this.onLeave);
@@ -1607,6 +1617,8 @@ class Component extends DCLogic {
     el.addEventListener('pointerup', this.onUp);
     this.syncStoa();
   };
+
+  setStoaPins = (el) => { this.stPins = el; };
 
   unbind() {
     const el = this.stEl;
@@ -1648,7 +1660,7 @@ class Component extends DCLogic {
     const d = this.down;
     this.down = null;
     if (!d) return;
-    if (Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) > 6) { this.setState({ tick: this.state.tick + 1 }); return; }
+    if (Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) > 6) return;
     const i = this.colAt(e);
     if (i != null) this.setState({ sel: COLS[i].id === this.state.sel ? null : COLS[i].id });
   };
@@ -1662,36 +1674,29 @@ class Component extends DCLogic {
     this.br = null;
     this.brLit = null;
     if (!el) return;
-    // as large as the frame allows, the near end included: the zoom follows its shape
-    const fit = (a) => 3.4 / (2.75 / Math.min(2.5, 0.8 * a) + 0.2), small = el.clientWidth < 600;
-    const o = {
-      generate: bridgeOf, base: false, yaw: 0.12, pitch: 0.17, zoom: fit(el.clientWidth / Math.max(1, el.clientHeight)), size: small ? 1.6 : 2,
-      spin: 0, parallax: 0, fixed: true, repel: 0.2, alpha: small ? 0.55 : 0.66, hiColor: '#EBB65C', light: [0.4, 0.55, 0.72], calm: this.calm(),
-      onAspect: (a) => { o.zoom = fit(a); this.placeBridge(); },
-    };
-    this.br = mountSculpture(el, o);
+    this.br = mountStage(el, { generate: bridgeOf, sway: 0.03, parallax: 0.06, repel: 0.2, hiColor: '#EBB65C', light: [0.3, 0.5, 0.75], calm: this.calm() },
+      (a, w) => (w < 640 ? { yaw: 0.3, pitch: 0.28, zoom: Math.min(1.7, 0.98 * a), size: 1.3, alpha: 0.42 } : { yaw: 0.24, pitch: 0.24, zoom: Math.min(1.8, 0.99 * a), size: 1.8, alpha: 0.44 }),
+      () => this.brPins, (h, i) => { if (el.clientWidth >= 640) this.placeTabs(h); return put(h, bridgeOf().ends[i]); });
     // no WebGL here: the three steps below say it all
-    if (this.br.project(0, 0, 0)[2] === 9) { this.br = null; this.setState({ brGL: false }); return; }
+    if (put(this.br, [0, 0, 0])[2] === 9) { this.br = null; this.setState({ brGL: false }); return; }
     this.syncBridge();
   };
 
-  // each label under its arch and over its gateposts, wherever the canvas draws them
-  placeBridge = () => {
-    if (!this.br) return;
-    const B = bridgeOf(), at = B.arches.map((q) => this.br.project(q[0], q[1], q[2])[0]);
-    const ends = B.ends.map((q) => this.br.project(q[0], q[1], q[2]).slice(0, 2));
-    const key = at.concat(...ends).map((x) => x.toFixed(1)).join(' ');
-    if (key !== this.state.brKey) this.setState({ brKey: key, brAt: at, brEnds: ends });
-  };
+  setBrPins = (el) => { this.brPins = el; };
+  setBrTabs = (el) => { this.brTabs = el; };
+
+  // each button stays under its arch while the bridge turns; a phone spreads them for the thumb
+  placeTabs(h) {
+    if (this.brTabs) for (const el of this.brTabs.children) el.style.left = put(h, bridgeOf().arches[Number(el.dataset.arch)])[0].toFixed(2) + '%';
+  }
 
   syncBridge() {
     if (!this.br) return;
     const p = this.state.brPick, key = String(p);
     if (this.brLit === key) return;
     this.brLit = key;
-    const banks = p == null ? [0.3, 0.3] : p === 0 ? [0.85, 0.08] : p === 1 ? [0.15, 0.15] : [0.85, 0.5];
-    this.br.lightGroups([0, 1, 2].map((i) => (p == null ? 0.22 : i === p ? 0 : 0.1)).concat(banks), null);
-    this.br.highlight(p);
+    const banks = p == null ? [0.3, 0.3] : p === 0 ? [0.85, 0] : p === 1 ? [0.12, 0.12] : [0.85, 0.5];
+    this.br.lightGroups([0, 1, 2].map((i) => (p == null ? 0.3 : i === p ? 1 : 0)).concat(banks), null);
     this.br.setGroups(bridgeGroups(p === 2));
   }
 
@@ -1707,7 +1712,8 @@ class Component extends DCLogic {
       if (i === s.hover || p.id === s.sel) return 3;
       return p.st === 'sovereign' ? 0 : 1;
     });
-    this.st.setGroups(groupsOf(stoa(), grp));
+    // lit circuits: the sovereign clouds and the open one; a dead trace for the rest, orange for the clouds that fail
+    this.st.setGroups(groupsOf(stoa(), grp, (g, own, i) => (g === 2 ? (i % 2 ? 19 : 2) : g === 0 || g === 3 ? own : i % 4 ? 19 : -1)));
     this.st.lightGroups([0.8, 0.3, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0]);
   }
 
@@ -1721,56 +1727,52 @@ class Component extends DCLogic {
       lede: phone ? '17px' : '19px',
       heroCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 7fr)',
       heroTextPad: narrow ? '56px 0 8px' : '72px 0 40px',
-      stoaH: phone ? '300px' : narrow ? '440px' : '540px',
+      stoaH: phone ? '230px' : narrow ? '410px' : '450px', regLines: phone ? 'none' : 'inline',
       figPad: narrow ? '28px 0 24px' : '36px 0 40px',
-      dialDisplay: phone ? 'none' : 'block',
       twoCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
       provCols: phone ? '1fr' : 'repeat(2, minmax(0, 1fr))',
       stepCols: phone ? '1fr' : 'repeat(3, minmax(0, 1fr))',
-      brCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 7fr)', brH: phone ? '170px' : narrow ? '230px' : '260px', brNames: phone ? 'none' : 'block',
-    };
-    const S = this.st ? stoa() : null, pc = (x) => x.toFixed(2) + '%';
-    const counts = { sovereign: 0, under_review: 0, non_sovereign: 0 };
+      brCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 7fr)', brH: phone ? '220px' : narrow ? '380px' : '400px', brCap: phone ? '10px' : '12px',     };
+        const counts = { sovereign: 0, under_review: 0, non_sovereign: 0 };
     for (const p of COLS) counts[p.st]++;
     const hv = s.hover != null ? COLS[s.hover] : null;
-    let tip = { left: '50%', top: '50%', name: '', status: '', color: C.text, edge: C.gold, hint: '' };
-    if (hv && S) {
-      const t = S.cols[s.hover].top, q = this.st.project(t[0], t[1], t[2]);
+    let tip = { pin: 0, name: '', status: '', color: C.text, edge: C.gold, hint: '' };
+    if (hv) {
       tip = {
-        left: pc(clamp(q[0], 10, 90)), top: pc(q[1]), name: hv.n, status: statusLine(hv),
+        pin: s.hover, name: hv.n, status: statusLine(hv),
         color: ST[hv.st].ink, edge: ST[hv.st].color, hint: hv.id === s.sel ? 'Click to close its profile' : 'Click to open its profile',
       };
     }
     const sel = s.sel && PROV[s.sel] ? [profileOf(s.sel, () => this.setState({ sel: null }))] : [];
     const email = (D.site && D.site.contact) || '';
     const body = 'Hello CompEU,\n\nWe are (integrator, agency, adviser or provider):\nCompany and website:\nWhat we would like to do together:\n';
-    const bp = s.brPick, at = s.brAt || [24, 50, 76], ends = s.brEnds || [[9, 30], [91, 30]];
+    const bp = s.brPick;
     const br = {
       on: s.gl && s.brGL,
-      aria: 'A Roman bridge of three arches over a river, from your bank to the cloud’s, one arch for each step' +
+      aria: 'A Roman bridge of three arches drawn as points of light on a GPU, from your gate to the cloud’s, one arch for each step' +
         (bp != null ? '. Arch ' + ROMAN[bp + 1] + ', ' + PT_STEPS[bp][0] + ', lit.' : '.'),
       labels: PT_STEPS.map(([title], i) => ({
-        key: i, n: ROMAN[i + 1], name: BR_STEPS[i][0], aria: ROMAN[i + 1] + ', ' + title, left: pc(at[i]), pressed: bp === i ? 'true' : 'false',
+        key: i, n: ROMAN[i + 1], name: BR_STEPS[i][0], aria: ROMAN[i + 1] + ', ' + title, left: [24, 50, 76][i] + '%', pressed: bp === i ? 'true' : 'false',
         color: bp === i ? C.goldL : C.text2, edge: bp === i ? C.gold : 'transparent',
         pick: () => this.setState({ brPick: bp === i ? null : i }),
       })),
       ends: ['You', 'The cloud'].map((label, j) => ({
-        key: j, label, left: pc(clamp(ends[j][0], 6, 94)), top: pc(ends[j][1]),
+        key: j, label,
         color: bp == null || (j === 0 ? bp !== 1 : bp === 2) ? C.goldL : C.muted,
       })),
       say: bp == null ? 'Pick an arch to follow a step.' : ROMAN[bp + 1] + ' · ' + BR_STEPS[bp][1],
     };
     return {
-      ...base, L, setStoa: this.setStoa, setBridge: this.setBridge, br,
+      ...base, L, setStoa: this.setStoa, setStoaPins: this.setStoaPins, setBridge: this.setBridge, setBrPins: this.setBrPins, setBrTabs: this.setBrTabs, br,
       st: {
-        gl: s.gl, hasTip: !!hv && !!S, tip, sel, cursor: hv ? 'pointer' : 'grab',
+        gl: s.gl, hasTip: !!hv, tip, sel, cursor: hv ? 'pointer' : 'grab',
         readout: COLS.length + ' clouds in the registry',
         legend: [
           { key: 's', n: counts.sovereign, label: 'sovereign', fill: C.sov, ring: 'none' },
           { key: 'r', n: counts.under_review, label: 'under review', fill: 'transparent', ring: 'inset 0 0 0 2px ' + C.sov },
           { key: 'n', n: counts.non_sovereign, label: 'not sovereign', fill: C.us, ring: 'none' },
         ],
-        aria: 'The Stoa of Attalos drawn as points of light, with one column for each of the ' + COLS.length + ' clouds in the CompEU registry: ' +
+        aria: 'A portico of two floors drawn as points of light on a GPU, with one column for each of the ' + COLS.length + ' clouds in the CompEU registry: ' +
           counts.sovereign + ' sovereign in blue, ' + counts.under_review + ' under review, ' + counts.non_sovereign + ' not sovereign in orange. Point at a column to name it; click to open its profile.',
       },
       steps: PT_STEPS.map(([title, text], i) => ({
