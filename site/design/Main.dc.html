@@ -32,9 +32,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 @keyframes drift{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.tk{animation:none!important}.pulse{animation:none!important}.rise{animation:none!important}.trace{animation:none!important}.lg .c{animation:none!important}.mkr{animation:none!important}.mkhalo{animation:none!important}}
 @keyframes holo { 0%, 100% { filter: brightness(0.8) } 50% { filter: brightness(1.15) } }
-@keyframes scanup{0%{transform:translateY(300%)}100%{transform:translateY(-100%)}}
-.scan{animation:scanup 3.4s cubic-bezier(.45,.05,.55,.95) infinite}.beam{animation:holo 4.2s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.scan{animation:none!important;display:none}.beam{animation:none!important}}
 </style>
 </helmet>
 <div ref="{{setRoot}}" style="font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #EEE8DC; background: #07080B; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility">
@@ -107,7 +104,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div></div>
 </sc-if>
 <div style="position: relative; height: {{L.statueH}}">
-<span aria-hidden="true" style="position: absolute; left: {{vn.niche.left}}; width: {{vn.niche.width}}; top: {{vn.niche.top}}; height: {{vn.niche.height}}; background: radial-gradient(44% 78% at 50% 100%, rgba(57,135,229,0.2), rgba(57,135,229,0.07) 46%, rgba(57,135,229,0) 74%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; animation: holo 5.5s ease-in-out infinite; pointer-events: none"></span>
+<span class="pulse" aria-hidden="true" style="position: absolute; left: {{vn.niche.left}}; width: {{vn.niche.width}}; top: {{vn.niche.top}}; height: {{vn.niche.height}}; background: radial-gradient(44% 78% at 50% 100%, rgba(57,135,229,0.2), rgba(57,135,229,0.07) 46%, rgba(57,135,229,0) 74%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; animation: holo 5.5s ease-in-out infinite; pointer-events: none"></span>
 <span aria-hidden="true" style="position: absolute; left: calc({{vn.niche.left}} + {{vn.niche.width}} * 0.14); width: calc({{vn.niche.width}} * 0.72); top: {{vn.plinth.top}}; height: 34px; transform: translateY(-55%); background: radial-gradient(50% 50% at 50% 50%, rgba(120,175,245,0.34), rgba(57,135,229,0.12) 45%, rgba(57,135,229,0) 72%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; pointer-events: none"></span>
 <canvas ref="{{setVenus}}" role="img" aria-label="{{vn.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{vn.cursor}}; touch-action: pan-y"></canvas>
 <sc-if value="{{vn.data}}" hint-placeholder-val="{{false}}">
@@ -175,42 +172,33 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">The provider signs them with you. We check each one before you sign, and tell you if a provider changes a word.</p>
 </div>
-<div style="display: flex; flex-direction: column">
-<div aria-hidden="true" style="position: relative; height: {{L.pedH}}; margin: 0 -1.5%">
-<div style="position: absolute; inset: 0; clip-path: polygon(0 100%, 50% 0, 100% 100%); background: linear-gradient(180deg, rgba(57,135,229,0.26) 0%, rgba(57,135,229,0.07) 62%, rgba(57,135,229,0.03) 100%)"></div>
-<svg viewBox="0 0 1000 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible">
-<path d="M0 100L500 0L1000 100" fill="none" stroke="#C9A55C" stroke-width="1.4" vector-effect="non-scaling-stroke"></path>
-<path d="M80 92L500 16L920 92Z" fill="none" stroke="rgba(201,165,92,0.4)" stroke-width="1" vector-effect="non-scaling-stroke"></path>
-</svg>
-<span class="pedglow" style="position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); font-family: 'Cinzel', Georgia, serif; font-size: {{L.pedFont}}; font-weight: 600; letter-spacing: 0.34em; color: #E2C27D; white-space: nowrap; text-shadow: 0 0 22px rgba(57,135,229,0.7)">SOVEREIGNTY · SLA</span>
-</div>
-<div aria-hidden="true" style="height: 10px; background: #C9A55C; opacity: 0.85; margin: 0 -1.5%"></div>
-<div aria-hidden="true" style="height: {{L.friezeH}}; border-left: 1px solid #9C7F45; border-right: 1px solid #9C7F45; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', Georgia, serif; font-size: {{L.friezeFont}}; font-weight: 600; letter-spacing: 0.3em; color: #A39C8E; white-space: nowrap; overflow: hidden">{{sla.frieze}}</div>
-<div aria-hidden="true" style="height: 6px; background: #9C7F45"></div>
-<sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
-<div role="group" aria-label="The five promises" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: {{L.slaGap}}; padding: 0 1.4%">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="position: relative; height: {{L.aqH}}">
+<canvas ref="{{setAq}}" role="img" aria-label="{{sla.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
+<div ref="{{setAqPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
 <sc-for list="{{sla.cols}}" as="c" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" onMouseEnter="{{c.pick}}" onFocus="{{c.pick}}" style="appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: center; padding: 0; margin: 0; background: transparent; border: 0; display: flex; flex-direction: column; align-items: center; min-width: 0">
-<span aria-hidden="true" style="width: 114%; height: 8px; background: {{c.cap}}; transition: background 0.4s"></span>
-<span aria-hidden="true" style="width: 100%; height: 8px; background: {{c.echinus}}; border-radius: 0 0 50% 50%; transition: background 0.4s"></span>
-<span style="position: relative; box-sizing: border-box; width: 84%; min-height: {{L.slaShaftH}}; padding: 30px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: {{c.shaft}}; box-shadow: {{c.glow}}; transition: background 0.45s, box-shadow 0.45s; overflow: hidden">
-<span aria-hidden="true" style="position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 9px, {{c.flute}} 9px, {{c.flute}} 10px); pointer-events: none"></span>
-<span aria-hidden="true" class="beam" style="position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: linear-gradient(0deg, rgba(57,135,229,0.36), rgba(57,135,229,0) 78%); opacity: {{c.beam}}; transition: opacity 0.5s; pointer-events: none"></span>
-<span aria-hidden="true" class="scan" style="position: absolute; left: 0; right: 0; top: 0; height: 34%; background: linear-gradient(0deg, rgba(143,188,243,0) 0%, rgba(143,188,243,0.22) 50%, rgba(143,188,243,0) 100%); opacity: {{c.beam}}; transition: opacity 0.5s; pointer-events: none"></span>
-<span style="position: relative; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.slaNum}}; line-height: 1; color: {{c.numColor}}; transition: color 0.4s">{{c.n}}</span>
-<span style="position: relative; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em; color: {{c.nameColor}}">{{c.name}}</span>
-<span style="position: relative; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 500; font-size: {{L.slaProm}}; line-height: 1.2; min-height: {{L.slaPromH}}; color: {{c.promColor}}; text-wrap: balance">{{c.promise}}</span>
-</span>
-<span aria-hidden="true" style="width: 100%; height: 7px; background: {{c.echinus}}; border-radius: 4px; transition: background 0.4s"></span>
-<span aria-hidden="true" style="width: 114%; height: 7px; background: {{c.cap}}; transition: background 0.4s"></span>
+<span data-pin="{{c.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.aqNum}}; line-height: 1; color: {{c.pinColor}}; text-shadow: 0 0 12px #07080B, 0 0 5px #07080B; transition: color 0.3s">{{c.n}}</span>
+</sc-for>
+<span data-pin="5" style="position: absolute; left: 50%; top: 50%; transform: translate(0, calc(-100% - 8px)); font-family: 'Cinzel', Georgia, serif; font-size: {{L.aqCap}}; font-weight: 600; letter-spacing: 0.16em; color: #8FBCF3; white-space: nowrap">Your data</span>
+<span data-pin="6" style="position: absolute; left: 50%; top: 50%; transform: translate(0, -50%); font-family: 'Cinzel', Georgia, serif; font-size: {{L.aqCap}}; font-weight: 600; letter-spacing: 0.16em; color: #8FBCF3; white-space: nowrap">The GPU</span>
+</div>
+</div>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">Your data reaches the GPU on five arches. Take one away, and nothing gets across.</figcaption>
+</figure>
+<sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="The five promises" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #20242F">
+<sc-for list="{{sla.cols}}" as="c" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" onMouseEnter="{{c.pick}}" onFocus="{{c.pick}}" style="appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: left; margin: 0; padding: {{L.slaTab}}; background: {{c.tabBg}}; border: 0; border-top: 2px solid {{c.tabEdge}}; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: background 0.3s, border-color 0.3s">
+<span style="display: flex; align-items: baseline; gap: 10px; min-width: 0"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1; color: {{c.numColor}}">{{c.n}}</span><span style="font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; color: {{c.nameColor}}">{{c.name}}</span></span>
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 500; font-size: {{L.slaProm}}; line-height: 1.2; color: {{c.promColor}}; text-wrap: balance">{{c.promise}}</span>
 </button>
 </sc-for>
 </div>
 </sc-if>
 <sc-if value="{{L.phone}}" hint-placeholder-val="{{false}}">
-<ol aria-label="The five promises" style="list-style: none; margin: 0; padding: 12px 2% 12px; display: flex; flex-direction: column; gap: 10px">
+<ol aria-label="The five promises" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #2C3140">
 <sc-for list="{{sla.cols}}" as="c" hint-placeholder-count="5">
-<li style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 18px 16px 18px 14px; background: linear-gradient(90deg, rgba(57,135,229,0.12), rgba(57,135,229,0.02)); border-left: 2px solid #C9A55C; box-shadow: inset 0 0 0 1px #20242F">
+<li style="display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid #20242F">
 <span style="grid-row: span 3; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1; color: #E2C27D">{{c.n}}</span>
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #A39C8E">{{c.name}}</span>
 <strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.2; color: #EEE8DC">{{c.promise}}</strong>
@@ -219,10 +207,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </ol>
 </sc-if>
-<div aria-hidden="true" style="height: 9px; background: #2C3140; margin: 0 -1%"></div>
-<div aria-hidden="true" style="height: 9px; background: #232733; margin: 0 -2%"></div>
-<div aria-hidden="true" style="height: 9px; background: #1A1D26; margin: 0 -3%"></div>
-</div>
 <sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
 <div aria-live="polite" style="display: grid; grid-template-columns: {{L.slaPanel}}; gap: 18px 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
@@ -232,7 +216,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-left: 22px; border-left: 1px solid #2C3140">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8C8678">How we check it</span>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #C8C1B3">{{sla.cur.check}}</p>
-<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #8C8678">Pick a column to read its clause.</p>
 </div>
 </div>
 </sc-if>
@@ -244,15 +227,18 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="how" aria-labelledby="how-title" style="padding: {{L.secHalf}} {{L.gutter}} 0; margin-top: {{L.sec}}; border-top: 1px solid #20242F; background: radial-gradient(70% 60% at 30% 52%, #11141C 0%, #07080B 70%)">
+<section id="how" aria-labelledby="how-title" style="padding: {{L.secHalf}} {{L.gutter}} 0; margin-top: {{L.sec}}; border-top: 1px solid #20242F; background: radial-gradient(70% 60% at 30% 52%, #0E1118 0%, #07080B 70%)">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.howCols}}; gap: 28px 64px; align-items: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
 <div style="position: relative; height: {{L.rotH}}">
-<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 22%; width: 84%; height: 12%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(201,165,92,0.13), rgba(201,165,92,0))"></span>
 <canvas ref="{{setGate}}" role="img" aria-label="{{how.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
-<span aria-live="polite" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em; color: #E2C27D; white-space: nowrap">{{how.tag}}</span>
+<div ref="{{setGatePins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{how.steps}}" as="st" hint-placeholder-count="4">
+<span data-pin="{{st.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-100%, -50%); display: flex; align-items: center; gap: 7px; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.gateNum}}; line-height: 1; color: {{st.pinColor}}; text-shadow: 0 0 9px #07080B, 0 0 4px #07080B, 0 0 2px #07080B; transition: color 0.3s; white-space: nowrap">{{st.n}}<span style="width: {{L.gateTick}}; height: 1px; background: {{st.pinColor}}; transition: background 0.3s"></span></span>
+</sc-for>
 </div>
-<figcaption style="font-size: 13.5px; line-height: 1.55; color: #8C8678; text-align: center; text-wrap: balance">{{how.legend}}</figcaption>
+</div>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">{{how.legend}}</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · How it works</p>
@@ -296,19 +282,10 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </div>
 </div>
-<div id="map" style="position: relative; height: {{L.mapH}}; margin-top: 10px; background: radial-gradient(60% 70% at 50% 46%, #10131B 0%, #07080B 72%)">
+<div id="map" style="position: relative; height: {{L.mapH}}; margin-top: 10px; background: radial-gradient(60% 70% at 50% 50%, #0C1018 0%, #07080B 74%)">
 <canvas ref="{{setMap}}" role="img" aria-label="{{mp.aria}}" style="display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y"></canvas>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 60px; pointer-events: none; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; background: linear-gradient(0deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
-<div style="position: absolute; bottom: 20px; {{L.legendPos}}; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; pointer-events: none; max-width: 520px">
-<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #A39C8E; text-align: right">{{mp.caption}}</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; font-size: 12.5px; color: #C8C1B3">
-<span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #3987E5"></span>Sovereign</span>
-<span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px #3987E5"></span>Under review</span>
-<span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #D95926"></span>Not sovereign</span>
-<span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 12px; height: 7px; background: #3B3A36"></span>EU and Switzerland</span>
-</div>
-</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none; background: linear-gradient(0deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
 <sc-if value="{{mp.selWide}}" hint-placeholder-val="{{false}}">
 <div style="position: absolute; top: 16px; right: {{L.gutter}}; width: 384px; max-height: calc(100% - 32px); overflow-y: auto; z-index: 5">
 <sc-for list="{{mp.sel}}" as="pf" hint-placeholder-count="1">
@@ -374,6 +351,15 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </div>
 </sc-if>
+</div>
+<div style="max-width: 1320px; margin: 6px auto 0; padding: 0 {{L.gutter}}; display: flex; flex-direction: {{L.twoCol}}; justify-content: space-between; gap: 12px 40px">
+<p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #A39C8E; max-width: 46em">{{mp.caption}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 13px; color: #C8C1B3">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; background: #CFE1FA; border: 3px solid #0D2442; box-shadow: 0 0 0 1px #8FBCF3, 0 0 10px rgba(57,135,229,0.8)"></span>Sovereign</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; box-shadow: 0 0 0 1px #3987E5"></span>Under review</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; background: #D95926; border: 3px solid #1C100B; box-shadow: 0 0 0 1px #D95926"></span>Not sovereign</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 14px; height: 8px; background: #484740"></span>EU and Switzerland</span>
+</div>
 </div>
 <sc-if value="{{mp.selNarrow}}" hint-placeholder-val="{{false}}">
 <div style="padding: 0 {{L.gutter}} 8px">
@@ -456,46 +442,35 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <h2 id="demand-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">AI is now part of daily work. <em style="font-style: italic; font-weight: 500; color: #8FBCF3">Sensitive data needs sovereign compute.</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Every AI task runs on a GPU. With sensitive data, that GPU must answer to European law.</p>
 <ol aria-label="From daily AI to sovereign compute" style="list-style: none; margin: 4px 0 0; padding: 0; border-left: 1px solid #9C7F45">
-<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 4px 20px; align-items: baseline; padding: 14px 0 14px 22px">
+<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 6px 20px; align-items: end; padding: 14px 0 14px 22px">
 <span aria-hidden="true" style="position: absolute; left: -4px; top: 25px; width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg)"></span>
 <span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Companies</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #EEE8DC; white-space: nowrap">1 in 3</span></span>
-<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">EU companies used AI in 2026. In 2024: 1 in 7.</span>
+<span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3; padding-bottom: 5px">EU companies used AI in 2026. In 2024: 1 in 7.</span>
 </li>
-<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 4px 20px; align-items: baseline; padding: 14px 0 14px 22px">
+<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 6px 20px; align-items: end; padding: 14px 0 14px 22px">
 <span aria-hidden="true" style="position: absolute; left: -4px; top: 25px; width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg)"></span>
 <span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Compute</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #EEE8DC; white-space: nowrap">2/3</span></span>
-<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">of AI compute in 2026 goes to models at work (forecast).</span>
+<span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3; padding-bottom: 5px">of AI compute in 2026 goes to models at work (forecast).</span>
 </li>
-<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 4px 20px; align-items: baseline; padding: 14px 0 14px 22px">
+<li style="position: relative; display: grid; grid-template-columns: {{L.demChainCols}}; gap: 6px 20px; align-items: end; padding: 14px 0 14px 22px">
 <span aria-hidden="true" style="position: absolute; left: -4px; top: 25px; width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg)"></span>
 <span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Sovereignty</span><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #8FBCF3; white-space: nowrap">55%</span></span>
-<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">of EU firms holding back from AI cite data protection.</span>
+<span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3; padding-bottom: 5px">of EU firms holding back from AI cite data protection.</span>
 </li>
 </ol>
 <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8C8678">Sources: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 15 December 2026</a> · <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">Eurostat, AI in enterprises</a> · <a href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/compute-power-ai.html">Deloitte, TMT Predictions 2026</a>, a forecast.</p>
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <div aria-live="polite" style="display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.demBig}}; line-height: 1; color: #EEE8DC; font-variant-numeric: tabular-nums">{{dem.val}}</span><span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3; max-width: 24em">{{dem.text}}</span></div>
-<div ref="{{setDemand}}">
-<div style="height: 10px; background: #C9A55C; margin: 0 -1.5%; opacity: 0.85"></div>
-<div style="height: 38px; border-left: 1px solid #9C7F45; border-right: 1px solid #9C7F45; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3em; color: #E2C27D; overflow: hidden; white-space: nowrap">{{dem.title}}</div>
-<div style="height: 6px; background: #9C7F45"></div>
-<div role="img" aria-label="{{dem.aria}}" style="display: flex; gap: {{L.demGap}}; align-items: stretch; height: {{L.demColH}}; padding: 0 1.2%">
-<sc-for list="{{dem.cols}}" as="c" hint-placeholder-count="20">
-<div class="rise" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; animation: {{c.anim}}">
-<div style="width: 116%; height: 6px; background: {{c.capT}}; flex: none"></div>
-<div style="width: 100%; height: 6px; background: {{c.echT}}; border-radius: 0 0 50% 50%; flex: none"></div>
-<div style="flex: 1; width: 80%; background: {{c.shaft}}"></div>
-<div style="width: 100%; height: 5px; background: {{c.echB}}; border-radius: 3px; flex: none"></div>
-<div style="width: 114%; height: 5px; background: {{c.capB}}; flex: none"></div>
-</div>
+<div ref="{{setDemand}}" style="position: relative; height: {{L.demH}}">
+<canvas ref="{{setColumn}}" role="img" aria-label="{{dem.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<div ref="{{setColumnPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{dem.marks}}" as="m" hint-placeholder-count="2">
+<span data-pin="{{m.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(0, -50%); display: flex; align-items: center; gap: 10px; white-space: nowrap"><span style="width: {{L.demTick}}; height: 1px; background: {{m.color}}"></span><span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: {{m.size}}; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; color: {{m.color}}">{{m.val}}</strong><span style="font-size: 12.5px; line-height: 1.3; color: #A39C8E">{{m.label}}</span></span></span>
 </sc-for>
 </div>
-<div style="height: 9px; background: #2C3140; margin: 0 -1%"></div>
-<div style="height: 9px; background: #232733; margin: 0 -2%"></div>
-<div style="height: 9px; background: #1A1D26; margin: 0 -3%"></div>
 </div>
-<div role="group" aria-label="Year" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<div role="group" aria-label="Year" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px">
 <sc-for list="{{dem.years}}" as="y" hint-placeholder-count="4">
 <button type="button" aria-pressed="{{y.pressed}}" onClick="{{y.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; min-height: 38px; padding: 7px 14px; background: {{y.bg}}; color: {{y.fg}}; border: 1px solid {{y.bd}}" style-hover="border-color: #EEE8DC">{{y.label}}</button>
 </sc-for>
@@ -505,18 +480,36 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="ledger" aria-labelledby="ledger-title" style="margin-top: {{L.sec}}; position: relative; background: #07080B">
-<div style="position: relative; height: {{L.libH}}; overflow: hidden">
-<canvas ref="{{setLibrary}}" role="img" aria-label="{{rec.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
-<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0) 16%, rgba(7,8,11,0) 60%, #07080B 100%)"></div>
+<section id="ledger" aria-labelledby="ledger-title" style="padding: {{L.sec}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 30px">
+<div style="display: grid; grid-template-columns: {{L.recCols}}; gap: 28px 64px; align-items: center">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="position: relative; height: {{L.archH}}">
+<canvas ref="{{setArch}}" role="img" aria-label="{{rec.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<div ref="{{setArchPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{rec.tablets}}" as="t" hint-placeholder-count="6">
+<span data-pin="{{t.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.archNum}}; line-height: 1; color: #EEE8DC; text-shadow: 0 0 8px #07080B, 0 0 3px #07080B">{{t.n}}</span>
+</sc-for>
 </div>
-<div style="position: relative; padding: 0 {{L.gutter}}; margin-top: {{L.libPull}}">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 800px">
+</div>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">{{rec.legend}}</figcaption>
+</figure>
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · The record</p>
 <h2 id="ledger-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Every price, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">sealed in public.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{rec.msgColor}}">{{rec.msg}}</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #8C8678">Next: the closing prices of real deals, published only aggregated, anonymous and delayed.</p>
+<p aria-live="polite" style="margin: 0; font-size: 17px; line-height: 1.6; color: {{rec.msgColor}}; text-wrap: pretty">{{rec.msg}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 6px 0 4px">
+<sc-if value="{{rec.intact}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{rec.alter}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; border: 1px solid #D95926; padding: 12px 18px" style-hover="background: #1A0F0B">Try to change a past price</button>
+</sc-if>
+<sc-if value="{{rec.altered}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{rec.restore}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; border: 1px solid #3B4153; padding: 12px 18px" style-hover="border-color: #C9A55C">Put it back</button>
+</sc-if>
+<button type="button" onClick="{{rec.verify}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; border: 1px solid #EEE8DC; padding: 12px 18px" style-hover="background: #FFFFFF">Check every seal</button>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A39C8E">Each day’s seal is also written into Bitcoin, so no one, us included, can rewrite it. <a href="Methodology.dc.html#proof" style="color: {{rec.btcColor}}; text-decoration: none; white-space: nowrap" style-hover="color: #EEE8DC"><span class="pulse" aria-hidden="true" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; vertical-align: middle; margin: 0 8px 2px 0; background: {{rec.btcColor}}; box-shadow: 0 0 8px {{rec.btcColor}}; animation: {{rec.btcAnim}}"></span>{{rec.btc}}</a></p>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8C8678">{{rec.nFix}} fixings and {{rec.obs}} prices sealed so far. Next: the closing prices of real deals, published only aggregated, anonymous and delayed.</p>
+</div>
 </div>
 <sc-if value="{{L.phone}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column">
@@ -525,7 +518,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span aria-hidden="true" style="flex: none; align-self: center; height: 18px; display: flex; align-items: center; color: {{t.linkColor}}; font-size: 10px; line-height: 1">{{t.linkMark}}</span>
 </sc-if>
 <div style="border: 1px solid {{t.bd}}; background: {{t.bg}}; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; align-items: baseline">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #A39C8E">{{t.code}}</span>
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #A39C8E"><span style="color: #E2C27D">{{t.n}}</span> · {{t.code}}</span>
 <span style="justify-self: end; font-size: 16.5px; font-variant-numeric: tabular-nums; color: #EEE8DC; white-space: nowrap">{{t.value}}</span>
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; color: #C8C1B3; white-space: nowrap">seal {{t.hash}}</span>
 <span style="justify-self: end; font-size: 12px; color: {{t.tickColor}}; white-space: nowrap">{{t.tick}}</span>
@@ -541,7 +534,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <span aria-hidden="true" style="flex: none; align-self: center; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; color: {{t.linkColor}}; font-size: 13px">{{t.linkMark}}</span>
 </sc-if>
 <div style="flex: 1 1 0; min-width: 0; border: 1px solid {{t.bd}}; background: {{t.bg}}; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #A39C8E">{{t.code}}</span>
+<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; color: #A39C8E"><span style="color: #E2C27D">{{t.n}}</span> · {{t.code}}</span>
 <span style="font-size: 18px; font-variant-numeric: tabular-nums; color: #EEE8DC">{{t.value}}</span>
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: #C8C1B3">seal {{t.hash}}</span>
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; color: {{t.prevColor}}">linked to {{t.prev}}</span>
@@ -550,18 +543,6 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </div>
 </sc-if>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
-<sc-if value="{{rec.intact}}" hint-placeholder-val="{{true}}">
-<button type="button" onClick="{{rec.alter}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; border: 1px solid #D95926; padding: 12px 18px" style-hover="background: #1A0F0B">Try to change a past price</button>
-</sc-if>
-<sc-if value="{{rec.altered}}" hint-placeholder-val="{{false}}">
-<button type="button" onClick="{{rec.restore}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; border: 1px solid #3B4153; padding: 12px 18px" style-hover="border-color: #C9A55C">Put it back</button>
-</sc-if>
-<button type="button" onClick="{{rec.verify}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; border: 1px solid #EEE8DC; padding: 12px 18px" style-hover="background: #FFFFFF">Check every seal</button>
-<span style="font-size: 13.5px; color: #8C8678">{{rec.nFix}} fixings and {{rec.obs}} prices sealed so far · chain head <span style="font-family: 'Geist Mono', ui-monospace, monospace">{{rec.fixHead}}</span></span>
-</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A39C8E">Each day’s seal is also written into Bitcoin, so no one, us included, can rewrite it. <a href="Methodology.dc.html#proof" style="color: {{rec.btcColor}}; text-decoration: none; white-space: nowrap" style-hover="color: #EEE8DC"><span class="pulse" aria-hidden="true" style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; vertical-align: middle; margin: 0 8px 2px 0; background: {{rec.btcColor}}; box-shadow: 0 0 8px {{rec.btcColor}}; animation: {{rec.btcAnim}}"></span>{{rec.btc}}</a></p>
-</div>
 </div>
 </section>
 <section id="contact" aria-labelledby="contact-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
@@ -703,7 +684,7 @@ const SLA = [
     check: 'Exit terms, notice periods and how your data comes back.' },
 ];
 
-// The five promises as columns of a temple: the chosen one lit, the others in stone.
+// The five promises, as the arches of the aqueduct and the tabs under it.
 function slaVals(self) {
   const cur = self.state.sla || 0;
   return {
@@ -712,17 +693,12 @@ function slaVals(self) {
       return {
         ...x, key: i, pressed: on ? 'true' : 'false',
         pick: () => { if ((self.state.sla || 0) !== i) self.setState({ sla: i }); },
-        shaft: on ? 'linear-gradient(180deg, rgba(57,135,229,0.24), rgba(57,135,229,0.07) 70%, rgba(57,135,229,0.12))' : 'linear-gradient(180deg, #12151D, #0C0E13)',
-        glow: on ? '0 0 54px rgba(57,135,229,0.30), inset 0 0 0 1px rgba(143,188,243,0.6)' : 'inset 0 0 0 1px #2C3140',
-        flute: on ? 'rgba(143,188,243,0.16)' : 'rgba(201,165,92,0.07)',
-        beam: on ? 1 : 0,
-        cap: on ? C.goldL : C.goldD, echinus: on ? C.gold : '#5E4D2B',
-        numColor: on ? C.goldL : C.goldD, nameColor: on ? C.ink : C.text2, promColor: on ? C.ink : C.text,
-        rowBg: on ? 'rgba(57,135,229,0.07)' : 'transparent', rowEdge: on ? C.sovL : C.line,
+        pinColor: on ? '#FFFFFF' : C.text, numColor: on ? C.goldL : C.goldD, nameColor: on ? C.ink : C.text2, promColor: on ? C.ink : C.text,
+        tabBg: on ? 'linear-gradient(180deg, rgba(201,165,92,0.13), rgba(201,165,92,0))' : 'transparent', tabEdge: on ? C.gold : C.line2,
       };
     }),
     cur: SLA[cur],
-    frieze: self.state.w < 640 ? 'CHECKED · WATCHED' : 'CHECKED BEFORE YOU SIGN · WATCHED AFTER',
+    aria: 'A Roman aqueduct drawn as points of light on a graphics card. Its five great arches are the five promises: ' + SLA.map((x) => x.name).join(', ') + '. The light in its channel is your data: it runs along the top and falls onto the GPU. Pick an arch to read its clause.',
   };
 }
 
@@ -1849,33 +1825,6 @@ function archKit(seed, density) {
   return kit;
 }
 
-// A Doric peripteral temple, six columns by eleven, on three steps (after Paestum).
-function templePoints() {
-  const k = archKit(1778, 2600);
-  const W = 1.0, L = 1.95, top = 0.55;
-  for (let s = 0; s < 3; s++) {
-    // risers in full, treads only where the step above leaves them in sight
-    const g = 0.12 * (3 - s), gi = 0.12 * (2 - s), y1 = -0.7 + s * 0.05;
-    const under = s < 2 ? (f, x, y, z) => Math.abs(x) < W + gi && Math.abs(z) < L + gi : null;
-    k.box(-W - g, W + g, y1 - 0.05, y1, -L - g, L + g, -1, 'xXzZ', null, 0.7);
-    k.box(-W - g, W + g, y1 - 0.05, y1, -L - g, L + g, -1, 'Y', under, s === 2 ? 0.1 : 0.7);
-  }
-  const cols = [];
-  for (let i = 0; i < 6; i++) { const x = -0.85 + i * 0.34; cols.push([x, -1.78], [x, 1.78]); }
-  for (let i = 1; i < 10; i++) { const z = -1.78 + i * 0.356; cols.push([-0.85, z], [0.85, z]); }
-  for (const [x, z] of cols) {
-    k.column(x, z, 0.075, -0.6, top, -1, 20);
-    k.box(x - 0.12, x + 0.12, top, top + 0.05, z - 0.12, z + 0.12, -1, 'xXzZY');
-  }
-  k.box(-0.98, 0.98, top + 0.05, top + 0.3, -1.9, 1.9, -1, 'xXzZ');
-  k.box(-0.98, 0.98, top + 0.05, top + 0.3, -1.9, 1.9, -1, 'y', null, 0.2);
-  k.box(-0.55, 0.55, -0.6, top, -1.3, 1.3, -1, 'xXzZ', null, 0.4);
-  const rl = Math.hypot(0.98, 0.32);
-  for (const sx of [-1, 1]) k.plane([sx * 0.98, top + 0.3, -1.9], [-sx * 0.98, 0.32, 0], [0, 0, 3.8], [(sx * 0.32) / rl, 0.98 / rl, 0], -1, 0.3);
-  for (const z of [-1.9, 1.9]) k.tri([-0.98, top + 0.3, z], [0.98, top + 0.3, z], [0, top + 0.62, z], [0, 0, Math.sign(z)], -1);
-  return k.done(1);
-}
-
 // Roman capitals drawn as strokes, for inscriptions on the buildings: for each letter, its
 // width (in letter heights) and its strokes, each a polyline in a unit box (0..1 across the
 // width, 0..1 up the height) with a weight (thick 1, thin 0.45), as cut with a broad chisel.
@@ -2106,437 +2055,543 @@ function computeTemplePoints() {
   return k.done(1);
 }
 
-// How it works: a walled Roman city seen from the road to its gate. Inside the walls
-// stand the clouds under European control, one block of racks per cloud, in the
-// projection blue; outside stand the clouds that are not, one per cloud. Each step lights
-// its own part: 0 the road and its milestone (Ask); 1 the gate and its towers, with light
-// filling its passages (Check); 2 the offers inside (Compare); 3 the chosen offer (Compare
-// and Sign), both as shells of light (glass 12 and 13) round blue racks; 6 the panel over the gate, where the contract is written (Sign). Group 4 is
-// the walls, lit once the contract is signed; group 5 the clouds outside, marked orange
-// from the check on. A light runs from the road through the gate to the chosen offer,
-// then on through the city.
-const GATE_YAW = [-0.12, -0.22, -0.42, -0.52];
-function gatePoints() {
-  const sov = D.providers.filter((p) => p.st === 'sovereign').length;
-  const nIn = Math.max(6, Math.min(60, sov || 30)), nOut = Math.max(0, Math.min(30, D.providers.length - sov));
-  const k = archKit(476, 2600);
-  const { rnd, add } = k;
-  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
-  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
-  const line = (a, b, nrm, g, width = 0.003, step = 0.0035) => {
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
     for (let i = 0; i < n; i++) {
-      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width;
-      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + (rnd() - 0.5) * width, a[2] + (b[2] - a[2]) * t - j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
     }
   };
-  const X = 1.42, ZF = 0.4, ZB = -0.98, T = 0.034, WH = 0.21, W = 4, GX = 0.3;
+  return k;
+}
 
-  // ---- the ground, faint, and the streets inside the walls
-  k.plane([-1.6, 0, -1.12], [3.2, 0, 0], [0, 0, 2.44], [0, 1, 0], -1, 0.03);
-  k.plane([-X, 0.001, ZB], [2 * X, 0, 0], [0, 0, ZF - ZB], [0, 1, 0], -1, 0.03);
-  for (const s of [-1, 1]) line([s * 0.1, 0.003, ZF - 0.12], [s * 0.1, 0.003, ZB + 0.04], [0, 1, 0], -1, 0.003, 0.006);
-  for (const z of [-0.3, -0.34]) line([-X + 0.04, 0.003, z], [X - 0.04, 0.003, z], [0, 1, 0], -1, 0.003, 0.006);
-
-  // ---- the walls: crenellated, with square towers at the corners and along the sides
-  const wall = (x0, z0, x1, z1) => {
-    const len = Math.hypot(x1 - x0, z1 - z0), u = [(x1 - x0) / len, (z1 - z0) / len], n = [-u[1], u[0]];
-    for (const s of [-1, 1]) for (let i = 0, m = Math.round(len * WH * 2600 * (s > 0 ? 0.6 : 0.3)); i < m; i++) {
-      const t = rnd() * len, y = rnd() * WH;
-      add(x0 + u[0] * t + n[0] * T * s, y, z0 + u[1] * t + n[1] * T * s, n[0] * s, 0, n[1] * s, W);
-    }
-    for (let i = 0, m = Math.round(len * 2 * T * 2600 * 0.6); i < m; i++) {
-      const t = rnd() * len, q = (rnd() * 2 - 1) * T;
-      add(x0 + u[0] * t + n[0] * q, WH, z0 + u[1] * t + n[1] * q, 0, 1, 0, W);
-    }
-    // merlons on the outer edge of the wall walk
-    for (let t = 0.04; t < len - 0.05; t += 0.07) {
-      for (let i = 0; i < 26; i++) {
-        const tt = t + rnd() * 0.034, y = WH + rnd() * 0.032;
-        add(x0 + u[0] * tt + n[0] * T, y, z0 + u[1] * tt + n[1] * T, n[0], 0, n[1], W);
+// The GPU under a monument: a chip with pins on its four sides, the round mark of pin 1, and
+// a circuit from every pin to the monument's foot. foot(side, v) is how far the monument
+// reaches from the centre towards that side ('X', 'x', 'Z', 'z'), at the offset v along it.
+function gpuBase(k, { cx, cz, y = 0, h = 0.11, px = 11, pz = 11, fanX = 0.6, fanZ = 0.6, foot, end = 0.28, top = 0.12, tie = 0.006 }) {
+  const { rnd, add, line, circ } = k;
+  k.box(-cx, cx, y - h, y, -cz, cz, -1, 'xXzZ', null, 0.6);
+  k.box(-cx, cx, y - h, y, -cz, cz, -1, 'Y', (f, x, yy, z) => Math.abs(x) < foot(x > 0 ? 'X' : 'x', z), top);
+  for (const s of [-1, 1]) { line([-cx, y, s * cz], [cx, y, s * cz], [0, 1, 0], -1, 0.003); line([s * cx, y, -cz], [s * cx, y, cz], [0, 1, 0], -1, 0.003); }
+  for (const s of [-1, 1]) { line([-cx, y - h, s * cz], [cx, y - h, s * cz], [0, 0, s], -1, 0.003, 0.006); line([s * cx, y - h, -cz], [s * cx, y - h, cz], [s, 0, 0], -1, 0.003, 0.006); }
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(-cx + 0.11 + Math.cos(t) * 0.036, y + 0.001, cz - 0.11 + Math.sin(t) * 0.036, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, px, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15;
+    const at = (d, v, yy) => (n[0] ? [n[0] * (edge - d), yy, v] : [v, yy, n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045;
+      for (const w of [-0.014, 0, 0.014]) {
+        const q = [at(0, u + w, py), at(-0.05, u + w, py), at(-0.062, u + w, fy), at(-0.115, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006);
       }
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
     }
-    line([x0 + n[0] * T, WH, z0 + n[1] * T], [x1 + n[0] * T, WH, z1 + n[1] * T], [n[0], 0, n[1]], W, 0.003, 0.004);
-    line([x0 + n[0] * T, 0.002, z0 + n[1] * T], [x1 + n[0] * T, 0.002, z1 + n[1] * T], [n[0], 0, n[1]], W, 0.003, 0.006);
+  }
+}
+
+// A wall that follows an ellipse, for the round monuments: at(s, y, out) is the point at the
+// distance s along it, pushed out by out, with its outward normal; len is its whole length.
+function ellipseWall(a, b) {
+  const M = 720, th = [0], S = [0];
+  for (let i = 1; i <= M; i++) {
+    const t0 = ((i - 1) / M) * Math.PI * 2, t1 = (i / M) * Math.PI * 2;
+    S.push(S[i - 1] + Math.hypot(a * (Math.cos(t1) - Math.cos(t0)), b * (Math.sin(t1) - Math.sin(t0))));
+    th.push(t1);
+  }
+  const len = S[M];
+  const angle = (s) => {
+    let v = ((s % len) + len) % len, lo = 0, hi = M;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= v) lo = m; else hi = m; }
+    return th[lo] + ((v - S[lo]) / (S[hi] - S[lo])) * (th[hi] - th[lo]);
   };
-  wall(-X, ZF, -GX - 0.2, ZF);
-  wall(GX + 0.2, ZF, X, ZF);
-  wall(X, ZF, X, ZB);
-  wall(X, ZB, -X, ZB);
-  wall(-X, ZB, -X, ZF);
-  const tower = (cx, cz, h, g) => {
-    const r = 0.07;
-    k.box(cx - r, cx + r, 0, h, cz - r, cz + r, g, 'xXzZ', null, 0.6);
-    k.box(cx - r, cx + r, 0, h, cz - r, cz + r, g, 'Y', null, 0.5);
-    for (const [ax, az, bx, bz] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) {
-      for (let m = 0; m < 3; m++) {
-        for (let i = 0; i < 20; i++) {
-          const t = (m + 0.15) / 3 + rnd() * 0.17;
-          add(cx + r * (ax + (bx - ax) * t), h + rnd() * 0.032, cz + r * (az + (bz - az) * t), ax === bx ? ax : 0, 0, az === bz ? az : 0, g);
+  const at = (s, y, out = 0) => {
+    const t = angle(s), nx = Math.cos(t) / a, nz = Math.sin(t) / b, l = Math.hypot(nx, nz);
+    return [a * Math.cos(t) + (nx / l) * out, y, b * Math.sin(t) + (nz / l) * out, nx / l, nz / l];
+  };
+  return { len, at, angle };
+}
+
+// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+function mountStage(canvas, opts, fit, pins, at) {
+  const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
+  shape();
+  o.onAspect = shape;
+  const holo = mountSculpture(canvas, o), halt = holo.stop;
+  if (holo.project(0, 0, 0)[2] === 9) return holo; // no WebGL here: the text beside it says it all
+  let raf = 0;
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
+    const host = pins(), r = canvas.getBoundingClientRect();
+    if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
+    for (const el of host.querySelectorAll('[data-pin]')) {
+      const p = at(holo, Number(el.dataset.pin));
+      if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
+    }
+    host.style.opacity = 1;
+  };
+  raf = requestAnimationFrame(frame);
+  holo.stop = () => { cancelAnimationFrame(raf); halt(); };
+  return holo;
+}
+const put = (holo, q) => holo.project(q[0], q[1], q[2]);
+// of some points of a model, the one drawn furthest to the right (dir 1) or to the left (-1)
+const edgeOf = (holo, pts, dir) => pts.map((q) => put(holo, q)).reduce((a, b) => (dir * b[0] > dir * a[0] ? b : a));
+const once = (make) => { let v; return () => v || (v = make()); };
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// The digits and letters of a seal, in the same Roman hand as the capitals above.
+Object.assign(CAPITALS, (() => {
+  const P = Math.PI, arc = (cx, cy, rx, ry, a0, a1, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  const stem = [[[0.12, 0], [0.12, 1]], 1], foot = [[[0, 0], [0.26, 0]], 0.4], head = [[[0, 1], [0.26, 1]], 0.4];
+  return {
+    0: [0.68, [[arc(0.5, 0.5, 0.44, 0.5, 0, 2 * P, 32), 0.75]]],
+    1: [0.42, [[[[0.5, 0], [0.5, 1]], 1], [[[0.5, 1], [0.12, 0.82]], 0.45], [[[0.2, 0], [0.8, 0]], 0.4]]],
+    2: [0.6, [[[...arc(0.5, 0.72, 0.4, 0.28, P * 0.95, -P * 0.14), [0.08, 0]], 0.7], [[[0.08, 0], [0.96, 0]], 0.6]]],
+    3: [0.58, [[arc(0.46, 0.74, 0.38, 0.26, P * 0.88, -P / 2), 0.7], [arc(0.46, 0.27, 0.44, 0.27, P * 0.42, -P * 0.88), 0.8]]],
+    4: [0.68, [[[[0.7, 0], [0.7, 1]], 1], [[[0.7, 1], [0.04, 0.3]], 0.45], [[[0.04, 0.3], [0.98, 0.3]], 0.5]]],
+    5: [0.58, [[[[0.88, 1], [0.2, 1]], 0.55], [[[0.2, 1], [0.15, 0.56]], 0.5], [arc(0.44, 0.32, 0.46, 0.32, P * 0.72, -P * 0.86), 0.8]]],
+    6: [0.64, [[arc(0.5, 0.3, 0.42, 0.3, 0, 2 * P, 26), 0.75], [arc(0.94, 0.3, 0.86, 0.7, P, P * 0.56), 0.6]]],
+    7: [0.58, [[[[0.04, 1], [0.96, 1]], 0.55], [[[0.96, 1], [0.34, 0]], 0.9]]],
+    8: [0.6, [[arc(0.5, 0.75, 0.34, 0.25, 0, 2 * P, 24), 0.65], [arc(0.5, 0.26, 0.44, 0.26, 0, 2 * P, 26), 0.75]]],
+    9: [0.64, [[arc(0.5, 0.7, 0.42, 0.3, 0, 2 * P, 26), 0.75], [arc(0.06, 0.7, 0.86, 0.7, 0, -P * 0.44), 0.6]]],
+    B: [0.66, [stem, foot, head, [[[0.12, 1], [0.5, 1], ...arc(0.5, 0.76, 0.3, 0.24, P / 2, -P / 2), [0.12, 0.52]], 0.7], [[[0.5, 0.52], ...arc(0.52, 0.26, 0.4, 0.26, P / 2, -P / 2), [0.12, 0]], 0.7]]],
+    C: [0.78, [[arc(0.54, 0.5, 0.48, 0.5, P * 0.27, P * 1.73, 34), 0.75]]],
+    D: [0.8, [stem, foot, head, [[[0.12, 1], [0.44, 1], ...arc(0.44, 0.5, 0.48, 0.5, P / 2, -P / 2, 30), [0.12, 0]], 0.75]]],
+    F: [0.56, [stem, foot, head, [[[0.12, 1], [0.94, 1]], 0.5], [[[0.12, 0.52], [0.76, 0.52]], 0.45]]],
+  };
+})());
+
+// A draped standing figure, h high, for the tops of columns and attics.
+function figure(k, x, y, z, h, g, n = 260) {
+  const { rnd, add } = k, prof = [[0, 0.15], [0.08, 0.13], [0.45, 0.15], [0.62, 0.17], [0.76, 0.19], [0.82, 0.1], [0.85, 0.05], [0.88, 0.07], [0.94, 0.085], [1, 0.02]];
+  for (let i = 0; i < n; i++) {
+    const v = rnd();
+    let q = 1;
+    while (q < prof.length - 1 && prof[q][0] < v) q++;
+    const [v0, r0] = prof[q - 1], [v1, r1] = prof[q], r = h * (r0 + ((r1 - r0) * (v - v0)) / (v1 - v0));
+    const t = v < 0.76 ? (Math.floor(rnd() * 9) / 9) * Math.PI * 2 + (rnd() - 0.5) * 0.16 : rnd() * Math.PI * 2;
+    add(x + Math.cos(t) * r, y + v * h, z + Math.sin(t) * r * 0.75, Math.cos(t), 0.1, Math.sin(t), g);
+  }
+}
+
+// The five promises: a Roman aqueduct on a graphics card. The light in its channel is the
+// client's data; it reaches the GPU at the far end on five great arches, one per promise
+// (groups 0..4: the stones; 10..14: the light that fills the arch). Take one away and
+// nothing gets across.
+function aqueductPoints() {
+  const k = chipKit(19), { rnd, add, line, flow, circ, led } = k;
+  const B = 0.74, PW = 0.15, D = 0.13, X0 = -2.05, N = 5, X1 = X0 + N * B;
+  // three tiers, each a little thinner: two of great arches, one of small ones under the channel
+  const T = [{ y0: 0, ys: 0.34, r: (B - PW) / 2, y1: 0.72, d: D }, { y0: 0.745, ys: 0.98, r: (B - PW * 0.86) / 2, y1: 1.345, d: D * 0.82 }], S = { y0: 1.37, ys: 1.45, r: 0.062, y1: 1.56, d: D * 0.64, n: 4 };
+  const ph = (x) => 0.1 + (0.62 * (x - X0)) / (X1 - X0);
+  const arcs = (cx, ys, y0, r, z, s, g, step, w = 0.004) => {
+    for (const e of [-1, 1]) line([cx + e * r, y0, z], [cx + e * r, ys, z], [0, 0, s], g, w, step);
+    for (let q = 0, n = Math.round((Math.PI * r) / step); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * r, ys + Math.sin(t) * r, z + (rnd() - 0.5) * w, 0, 0, s, g); }
+  };
+  for (const s of [1, -1]) {
+    const m = s > 0 ? 1 : 0.45, F = s > 0 ? 0.0078 : 0.017, nz = [0, 0, s];
+    T.forEach(({ y0, ys, r, y1, d }, ti) => {
+      const z = s * d;
+      for (let i = 0; i < N; i++) {
+        const cx = X0 + (i + 0.5) * B;
+        // the opening, and the ring of cut stones round its head
+        arcs(cx, ys, y0, r, z, s, i, F);
+        for (let q = 0, n = Math.round((Math.PI * (r + 0.055)) / F); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * (r + 0.055), ys + Math.sin(t) * (r + 0.055), z, 0, 0, s, i); }
+        for (let v = 0; v <= 15; v++) { const t = (v / 15) * Math.PI; line([cx + Math.cos(t) * r, ys + Math.sin(t) * r, z], [cx + Math.cos(t) * (r + 0.055), ys + Math.sin(t) * (r + 0.055), z], nz, i, 0.003, F * 1.4); }
+        if (s > 0) {
+          // the light that fills the arch when its promise is picked, and the vault behind it
+          for (let q = 0, n = ti ? 1500 : 2100; q < n; q++) { const x = (rnd() * 2 - 1) * r, y = y0 + rnd() * (ys + r - y0), ry = y - ys; if (ry < 0 || x * x + ry * ry < r * r) add(cx + x, y, 0, 0, 0, 1, 10 + i); }
+          for (let q = 0, n = Math.round(Math.PI * r * 2 * d * 2300 * 0.22); q < n; q++) { const t = rnd() * Math.PI; add(cx + Math.cos(t) * r, ys + Math.sin(t) * r, (rnd() * 2 - 1) * d, -Math.cos(t), -Math.sin(t), 0, i); }
         }
       }
-    }
-    // a slit on each face
-    for (const [nx, nz] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
-      for (let i = 0; i < 16; i++) {
-        const y = h * 0.55 + rnd() * h * 0.22;
-        add(cx + nx * (r + 0.002) + (nz ? (rnd() - 0.5) * 0.008 : 0), y, cz + nz * (r + 0.002) + (nx ? (rnd() - 0.5) * 0.008 : 0), nx, 0, nz, g);
+      // the wall between the openings, in courses of stone
+      const H = y1 - y0, rows = 9;
+      for (let c = 1; c < rows; c++) {
+        const y = y0 + (H * c) / rows;
+        for (let q = 0, n = Math.round((N * B + PW) / (F * 2)); q < n; q++) {
+          const x = X0 - PW / 2 + ((q + rnd()) / n) * (N * B + PW), u = ((x - X0) % B + B) % B - B / 2, ry = y - ys, rr = r + 0.055;
+          if (Math.abs(u) < (ry < 0 ? r : rr) && (ry < 0 || u * u + ry * ry < rr * rr)) continue;
+          add(x, y + (rnd() - 0.5) * 0.004, z, 0, 0, s, flow(ph(x)));
+        }
       }
-    }
-  };
-  for (const [cx, cz] of [[-X, ZF], [X, ZF], [-X, ZB], [X, ZB], [-X, (ZF + ZB) / 2], [X, (ZF + ZB) / 2], [0, ZB], [-0.88, ZF], [0.88, ZF], [-0.7, ZB], [0.7, ZB]]) tower(cx, cz, 0.29, W);
-
-  // ---- the gate: two arched passages, a gallery of arched windows over them, the panel
-  // that will carry the contract, and two towers rounded toward the road
-  const G = 1, GZ0 = ZF - 0.1, GZ1 = ZF + 0.1, GH = 0.44;
-  const pass = [-0.1, 0.1], pr = 0.066, ps = 0.15;
-  const inPass = (x, y) => pass.some((c) => Math.abs(x - c) < pr && (y < ps || Math.hypot(x - c, y - ps) < pr));
-  const win = [-0.21, -0.07, 0.07, 0.21], wr = 0.026, ws = 0.31;
-  const inWin = (x, y) => y > 0.27 && win.some((c) => Math.abs(x - c) < wr && (y < ws || Math.hypot(x - c, y - ws) < wr));
-  k.box(-GX, GX, 0, GH, GZ0, GZ1, G, 'Z', (f, x, y) => inPass(x, y) || inWin(x, y), 0.62);
-  k.box(-GX, GX, 0, GH, GZ0, GZ1, G, 'z', (f, x, y) => inPass(x, y) || inWin(x, y), 0.3);
-  k.box(-GX, GX, 0, GH, GZ0, GZ1, G, 'Y', null, 0.6);
-  for (const c of pass) {
-    k.arch(c, ps, pr, pr + 0.016, GZ0, GZ1, G);
-    k.box(c - pr - 0.001, c - pr, 0, ps, GZ0, GZ1, G, 'X', null, 1.1);
-    k.box(c + pr, c + pr + 0.001, 0, ps, GZ0, GZ1, G, 'x', null, 1.1);
-    // light that fills the passage when the gate checks: the check itself
-    for (const z of [GZ1, GZ1 - 0.05, (GZ0 + GZ1) / 2, GZ0 + 0.05, GZ0]) for (let r = 0; r < 2; r++) k.pane(c - pr, c + pr, 0, ps + pr, z, (x, y) => y < ps || Math.hypot(x - c, y - ps) < pr, G);
-  }
-  for (const c of win) for (let i = 0; i < 70; i++) {
-    const t = rnd() * Math.PI;
-    add(c + Math.cos(t) * (wr + 0.004), ws + Math.sin(t) * (wr + 0.004), GZ1 + 0.002, 0, 0, 1, G);
-  }
-  for (const y of [0.245, 0.375, GH]) line([-GX - 0.012, y, GZ1 + 0.004], [GX + 0.012, y, GZ1 + 0.004], [0, 0, 1], G, 0.003, 0.0028);
-  // the panel over the gate: a tabula ansata, blank until the contract is signed
-  const P = 6, py0 = 0.388, py1 = 0.43, px = 0.115, pz = GZ1 + 0.006, pm = (py0 + py1) / 2;
-  for (const [a, b] of [[[-px, py0], [px, py0]], [[-px, py1], [px, py1]], [[-px, py0], [-px, py1]], [[px, py0], [px, py1]]]) line([a[0], a[1], pz], [b[0], b[1], pz], [0, 0, 1], P, 0.002, 0.0022);
-  for (const s of [-1, 1]) for (const y of [py0, py1]) line([s * px, y, pz], [s * (px + 0.03), pm, pz], [0, 0, 1], P, 0.002, 0.0022);
-  for (const [y, w] of [[pm + 0.009, 0.085], [pm - 0.009, 0.06]]) {
-    for (let x = -w; x < w; x += 0.0016) if ((x * 97 + 50) % 1 < 0.8) add(x, y + (rnd() - 0.5) * 0.004, pz, 0, 0, 1, P);
-  }
-  const TR = 0.095, TH = 0.5;
-  for (const s of [-1, 1]) {
-    const cx = s * (GX + TR - 0.01), cz = ZF + 0.02;
-    for (let i = 0, m = Math.round(Math.PI * TR * TH * 2600 * 1.1); i < m; i++) {
-      const t = rnd() * Math.PI, y = rnd() * TH, x = cx + Math.cos(t) * TR, z = cz + Math.sin(t) * TR;
-      // two storeys of arched windows facing the road
-      const off = Math.abs(t - Math.PI / 2 + s * 0.25);
-      if (off < 0.2 && ((y > 0.2 && y < 0.26) || (y > 0.32 && y < 0.38))) continue;
-      add(x, y, z, Math.cos(t), 0, Math.sin(t), G);
-    }
-    k.box(cx - TR, cx + TR, 0, TH, GZ0, cz, G, 'xXz', null, 0.7);
-    for (let i = 0; i < 300; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * TR; if (Math.sin(t) * r + cz > GZ0) add(cx + Math.cos(t) * r, TH, cz + Math.sin(t) * r, 0, 1, 0, G); }
-    for (let m = 0; m < 9; m++) {
-      const t0 = (m / 8) * Math.PI;
-      for (let i = 0; i < 18; i++) { const t = t0 + (rnd() - 0.5) * 0.18; add(cx + Math.cos(t) * TR, TH + rnd() * 0.032, cz + Math.sin(t) * TR, Math.cos(t), 0, Math.sin(t), G); }
-    }
-    line([cx - TR, 0.245, GZ0], [cx - TR, 0.245, cz], [s, 0, 0], G, 0.002, 0.004);
-  }
-
-  // ---- the road to the gate, paved, with a milestone where it starts
-  const RZ = 1.36, RW = 0.15;
-  for (let i = 0, m = Math.round(2 * RW * (RZ - GZ1) * 2600 * 0.22); i < m; i++) add((rnd() * 2 - 1) * RW, 0.002, GZ1 + rnd() * (RZ - GZ1), 0, 1, 0, 0);
-  for (const s of [-1, 1]) line([s * RW, 0.006, GZ1], [s * RW, 0.006, RZ], [0, 1, 0], 0, 0.004, 0.0045);
-  const mx = RW + 0.07, mz = RZ - 0.14;
-  k.column(mx, mz, 0.02, 0.012, 0.1, 0, 10);
-  k.box(mx - 0.03, mx + 0.03, 0, 0.012, mz - 0.03, mz + 0.03, 0, 'xXzZY', null, 1.5);
-  for (let i = 0; i < 90; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.024; add(mx + Math.cos(t) * r, 0.1, mz + Math.sin(t) * r, 0, 1, 0, 0); }
-
-  // ---- the clouds: a block of racks for each
-  const rack = (cx, cz, g, base, h = 0.1, big = 1) => {
-    const hw = 0.034 * big, hd = 0.028 * big;
-    k.box(cx - hw, cx + hw, 0, h, cz - hd, cz + hd, g, 'xXzZ', null, 0.55);
-    k.box(cx - hw, cx + hw, 0, h, cz - hd, cz + hd, g, 'Y', null, 0.5);
-    // the units of the rack, as lines across its face
-    for (let u = 1; u < 6; u++) line([cx - hw, (h * u) / 6, cz + hd + 0.001], [cx + hw, (h * u) / 6, cz + hd + 0.001], [0, 0, 1], g, 0.0015, 0.0045);
-    if (base != null) for (let i = 0; i < 90; i++) add(cx + (rnd() * 2 - 1) * (hw + 0.012), 0.004, cz + (rnd() * 2 - 1) * (hd + 0.012), 0, 1, 0, base);
-  };
-  // inside: the offers stand in a row on the square behind the gate; the others fill the
-  // city from its centre out
-  const offers = [[-0.33, -0.34, 2], [-0.11, -0.34, 2], [0.11, -0.34, 3], [0.33, -0.34, 2]];
-  const slots = [];
-  for (const z of [0.18, 0.02, -0.16, -0.5, -0.66, -0.84]) for (let x = 0.17; x < X - 0.1; x += 0.15) for (const s of [-1, 1]) {
-    if (x < 0.52 && z < 0.1 && z > -0.58) continue;
-    if (Math.abs(x - 0.88) < 0.06 && z > 0.1) continue;
-    slots.push([s * x, z]);
-  }
-  slots.sort((a, b) => Math.hypot(a[0], (a[1] + 0.3) * 1.6) - Math.hypot(b[0], (b[1] + 0.3) * 1.6));
-  const gate = [0.1, GZ0];
-  const far = Math.hypot(X, ZB - GZ0);
-  const phIn = (x, z) => 0.43 + 0.52 * Math.min(1, Math.hypot(x - gate[0], z - gate[1]) / far);
-  // the square where the offers stand, paved and edged
-  for (const [a, b] of [[[-0.46, -0.16], [0.46, -0.16]], [[-0.46, -0.52], [0.46, -0.52]], [[-0.46, -0.16], [-0.46, -0.52]], [[0.46, -0.16], [0.46, -0.52]]]) line([a[0], 0.004, a[1]], [b[0], 0.004, b[1]], [0, 1, 0], -1, 0.003, 0.005);
-  // an offer is a cloud like the others, in blue, inside a shell of light that only shows
-  // at its step (glass 12, and 13 for the chosen one, with a ring on the ground round it)
-  for (const [x, z, g] of offers) {
-    const h = g === 3 ? 0.2 : 0.15;
-    rack(x, z, circ(phIn(x, z)), null, h, 1.6);
-    for (let r = 0; r < 2; r++) rack(x, z, 10 + g, null, h + 0.012, 1.85);
-    if (g === 3) for (let i = 0; i < 420; i++) { const t = rnd() * Math.PI * 2, rr = 0.1 + rnd() * 0.012; add(x + Math.cos(t) * rr, 0.004, z + Math.sin(t) * rr * 0.9, 0, 1, 0, 13); }
-  }
-  for (const [x, z] of slots.slice(0, Math.max(0, nIn - offers.length))) rack(x, z, circ(phIn(x, z)));
-  // outside: along the road, kept out by the walls
-  const outs = [];
-  for (const z of [0.66, 0.86, 1.06, 1.24]) for (let x = 0.42; x < X; x += 0.17) for (const s of [-1, 1]) outs.push([s * (x + (z * 7 % 1) * 0.05), z]);
-  for (let i = outs.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [outs[i], outs[j]] = [outs[j], outs[i]]; }
-  const left = outs.filter((p) => p[0] < 0), right = outs.filter((p) => p[0] > 0);
-  for (let i = 0; i < nOut; i++) { const p = (i % 2 ? right : left)[Math.floor(i / 2)]; if (p) rack(p[0], p[1], 5, null); }
-
-  // ---- the light: along the road, through the right passage, up the main street to the chosen offer
-  const path = [[0, 0.008, RZ], [0, 0.008, GZ1 + 0.12], [0.1, 0.008, GZ1], [0.1, 0.008, GZ0], [0.11, 0.008, -0.34 + 0.07]];
-  const segs = path.slice(1).map((b, i) => [path[i], b, Math.hypot(b[0] - path[i][0], b[2] - path[i][2])]);
-  const total = segs.reduce((t, s) => t + s[2], 0);
-  let acc = 0;
-  for (const [a, b, len] of segs) {
-    for (let i = 0, m = Math.round(len / 0.0022); i < m; i++) {
-      const t = (i + rnd()) / m, ph = ((acc + t * len) / total) * 0.62;
-      add(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * 0.012, a[1] + (rnd() - 0.5) * 0.006, a[2] + (b[2] - a[2]) * t + (rnd() - 0.5) * 0.012, 0, 1, 0, flow(ph));
-    }
-    acc += len;
-  }
-  return k.done(1);
-}
-
-// A serliana, the Palladian window: a tall central arch between two lower openings,
-// on paired columns (groups 0, 1, 2: left, centre, right).
-function serlianaPoints() {
-  const k = archKit(1537, 5200);
-  const R = 0.42, imp = 0.12;
-  const hole = (f, x, y) => {
-    if (f !== 'z' && f !== 'Z') return false;
-    if (Math.abs(x) < R && (y < imp || Math.hypot(x, y - imp) < R)) return true;
-    return Math.abs(x) > 0.56 && Math.abs(x) < 1.02 && y < 0.02;
-  };
-  k.box(-1.42, 1.42, -1, 0.95, 0, 0.14, -1, 'zZxXY', hole, 0.5);
-  k.arch(0, imp, R, R + 0.09, 0.14, 0.22, 1);
-  for (const side of [-1, 1]) {
-    const g = side < 0 ? 0 : 2;
-    for (const x of [0.49, 0.95]) k.column(side * x, 0.24, 0.045, -1, 0.02, g, 16);
-    k.box(Math.min(side * 0.44, side * 1.02), Math.max(side * 0.44, side * 1.02), 0.02, imp, 0.14, 0.3, g, 'zZY');
-    k.box(Math.min(side * 0.56, side * 1.02), Math.max(side * 0.56, side * 1.02), -1, -0.97, 0, 0.3, g, 'Y');
-  }
-  k.box(-R, R, -1, -0.97, 0, 0.3, 1, 'Y');
-  k.pane(-R, R, -1, imp + R, 0.07, (x, y) => y < imp || Math.hypot(x, y - imp) < R, 1);
-  k.pane(-1.02, -0.56, -1, 0.02, 0.07, () => true, 0);
-  k.pane(0.56, 1.02, -1, 0.02, 0.07, () => true, 2);
-  k.box(-1.5, 1.5, 0.95, 1.03, -0.02, 0.2, -1, 'zZY');
-  return k.done(1);
-}
-
-// A trifora: three round-headed lights on slender columns inside a frame
-// (groups 0, 1, 2: left, centre, right light).
-function triforaPoints() {
-  const k = archKit(1340, 5600);
-  const r = 0.25, spring = 0.3, xs = [-0.6, 0, 0.6];
-  const hole = (f, x, y) => {
-    if (f !== 'z' && f !== 'Z') return false;
-    return xs.some((c) => Math.abs(x - c) < r && y > -0.72 && (y < spring || Math.hypot(x - c, y - spring) < r));
-  };
-  k.box(-1.08, 1.08, -1, 1, 0, 0.12, -1, 'zZxXY', hole, 0.5);
-  xs.forEach((c, g) => {
-    k.arch(c, spring, r, r + 0.06, 0.12, 0.18, g);
-    k.box(c - r, c + r, -0.75, -0.72, 0, 0.22, g, 'Y');
-    k.pane(c - r, c + r, -0.72, spring + r, 0.06, (x, y) => y < spring || Math.hypot(x - c, y - spring) < r, g);
-  });
-  for (const x of [-0.3, 0.3]) {
-    k.column(x, 0.15, 0.03, -0.72, spring - 0.04, -1, 12);
-    k.box(x - 0.06, x + 0.06, spring - 0.04, spring, 0.09, 0.21, -1, 'zZY');
-  }
-  k.box(-1.0, 1.0, -0.8, -0.75, -0.02, 0.24, -1, 'zZY', null, 0.5);
-  return k.done(1);
-}
-
-// The record: six bronze tablets hung in the arches of a Roman record office, as Rome
-// posted its laws for all to read. Each tablet is one of the last six fixings (groups
-// 0..5, oldest on the left); one cord runs through the seals at their feet, as each
-// day's seal is chained to the day before, and a light runs along it.
-// Group 16 is the light in the arches behind the tablets.
-function tabletsPoints() {
-  const k = archKit(451, 2000);
-  const { rnd, add } = k;
-  const flow = (ph) => 40 + Math.min(0.999, Math.max(0, ph));
-  const line = (a, b, g, width = 0.003, step = 0.003) => {
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
-    for (let i = 0; i < n; i++) {
-      const t = (i + rnd()) / n;
-      add(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * width, a[1] + (b[1] - a[1]) * t + (rnd() - 0.5) * width, a[2] + (b[2] - a[2]) * t, 0, 0, 1, typeof g === 'function' ? g(t) : g);
-    }
-  };
-  const ring = (cx, cy, z, r, g, n) => { for (let i = 0; i < n; i++) { const t = rnd() * Math.PI * 2, rr = r * (0.92 + rnd() * 0.08); add(cx + Math.cos(t) * rr, cy + Math.sin(t) * rr, z, 0, 0, 1, g); } };
-
-  // ---- the arcade: seven arches on piers, each framed by Doric half-columns under an entablature
-  const BAY = 0.62, NB = 6, AW = 0.23, SPR = 0.36, Y0 = -0.62, ZW = -0.16;
-  const xs = Array.from({ length: NB + 1 }, (_, i) => (i - NB / 2) * BAY);
-  const inArch = (x, y) => xs.slice(0, NB).some((p, i) => {
-    const c = p + BAY / 2;
-    return Math.abs(x - c) < AW && (y < SPR || Math.hypot(x - c, y - SPR) < AW);
-  });
-  const XW = xs[NB] + 0.16, TOP = 0.86;
-  k.box(-XW, XW, Y0, TOP, ZW - 0.06, ZW, -1, 'Z', (f, x, y) => inArch(x, y), 0.32);
-  for (let i = 0; i < NB; i++) {
-    const c = xs[i] + BAY / 2;
-    k.arch(c, SPR, AW, AW + 0.035, ZW - 0.06, ZW, -1);
-    k.box(c - AW - 0.001, c - AW, Y0, SPR, ZW - 0.06, ZW, -1, 'X', null, 0.9);
-    k.box(c + AW, c + AW + 0.001, Y0, SPR, ZW - 0.06, ZW, -1, 'x', null, 0.9);
-    // the light in the arch, behind the tablet
-    for (let r = 0; r < 3; r++) k.pane(c - AW, c + AW, Y0, SPR + AW, ZW - 0.07 - r * 0.02, (x, y) => y < SPR || Math.hypot(x - c, y - SPR) < AW, 6);
-    // the impost: a moulding where the arch springs
-    line([c - AW - 0.03, SPR, ZW + 0.002], [c - AW, SPR, ZW + 0.002], -1, 0.006, 0.003);
-    line([c + AW, SPR, ZW + 0.002], [c + AW + 0.03, SPR, ZW + 0.002], -1, 0.006, 0.003);
-  }
-  // half-columns on the piers, and the entablature they carry
-  for (const x of xs) {
-    const r = 0.042, n = Math.round(Math.PI * r * (0.66 - Y0) * 2000 * 1.6);
-    for (let i = 0; i < n; i++) {
-      const t = rnd() * Math.PI, y = Y0 + rnd() * (0.66 - Y0);
-      add(x + Math.cos(t) * r, y, ZW + Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), -1);
-    }
-    k.box(x - 0.06, x + 0.06, 0.66, 0.69, ZW, ZW + 0.06, -1, 'xXZY', null, 1.2);
-    k.box(x - 0.07, x + 0.07, Y0, Y0 + 0.05, ZW, ZW + 0.07, -1, 'xXZY', null, 1.0);
-  }
-  for (const [y, d] of [[0.69, 0.065], [0.75, 0.065], [0.8, 0.08], [0.835, 0.09]]) line([-XW, y, ZW + d], [XW, y, ZW + d], -1, 0.004, 0.0035);
-  k.box(-XW, XW, 0.69, 0.8, ZW, ZW + 0.065, -1, 'Z', null, 0.35);
-
-  // ---- the tablets, one per fixing, each with its seal tied to the next
-  const TW = 0.4, TH = 0.56, ZT = 0.02;
-  const seals = [];
-  for (let b = 0; b < NB; b++) {
-    const c = xs[b] + BAY / 2, xa = c - TW / 2, xb = c + TW / 2, ya = -0.28, yb = ya + TH;
-    // the bronze plate, its raised rim and an inner frame
-    k.box(xa, xb, ya, yb, ZT - 0.012, ZT, b, 'Z', null, 0.2);
-    k.box(xa, xb, ya, yb, ZT - 0.012, ZT, b, 'xXyY', null, 0.8);
-    for (const [ia, d, st] of [[0, 0.004, 0.0036], [0.022, 0.0024, 0.006]]) {
-      const x0 = xa + ia, x1 = xb - ia, y0 = ya + ia, y1 = yb - ia;
-      for (const [p, q] of [[[x0, y0], [x1, y0]], [[x1, y0], [x1, y1]], [[x1, y1], [x0, y1]], [[x0, y1], [x0, y0]]]) line([p[0], p[1], ZT + 0.002], [q[0], q[1], ZT + 0.002], b, d, st);
-    }
-    // the heading, and ten lines of text, set as words
-    const lx0 = xa + 0.05, lx1 = xb - 0.05;
-    line([lx0 + 0.04, yb - 0.065, ZT + 0.002], [lx1 - 0.04, yb - 0.065, ZT + 0.002], b, 0.007, 0.004);
-    for (let l = 0; l < 9; l++) {
-      const y = yb - 0.12 - l * 0.036, end = l === 8 ? lx0 + (lx1 - lx0) * 0.45 : lx1;
-      let x = lx0;
-      while (x < end) {
-        const w = Math.min(end - x, 0.025 + rnd() * 0.05);
-        line([x, y, ZT + 0.002], [x + w, y, ZT + 0.002], b, 0.003, 0.006);
-        x += w + 0.016;
+      for (let q = 0, n = Math.round((N * B + PW) * H * 2300 * 0.2 * m); q < n; q++) {
+        const x = X0 - PW / 2 + rnd() * (N * B + PW), y = y0 + rnd() * H, u = ((x - X0) % B + B) % B - B / 2, ry = y - ys, rr = r + 0.055;
+        if (Math.abs(u) < (ry < 0 ? r : rr) && (ry < 0 || u * u + ry * ry < rr * rr)) continue;
+        add(x, y, z, 0, 0, s, flow(ph(x)));
       }
-    }
-    // the seal at the foot, on a short cord
-    const sx = xb - 0.075, sy = ya + 0.045;
-    ring(sx, sy, ZT + 0.012, 0.03, b, 150);
-    ring(sx, sy, ZT + 0.012, 0.018, b, 70);
-    for (let i = 0; i < 40; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.012; add(sx + Math.cos(t) * r, sy + Math.sin(t) * r, ZT + 0.012, 0, 0, 1, b); }
-    seals.push([sx, sy]);
+      for (const [y, o] of [[y1, 0.018], [y1 + 0.025, 0.018]]) line([X0 - PW / 2 - 0.02, y, z + s * o], [X1 + PW / 2 + 0.02, y, z + s * o], nz, flow(0.5), 0.004, F);
+      for (const x of [X0 - PW / 2, X1 + PW / 2]) line([x, y0, z], [x, y1, z], nz, flow(ph(x)), 0.004, F);
+    });
+    // the small arches, four over each great one
+    const zs = s * S.d, w = B / S.n;
+    for (let i = 0; i < N * S.n; i++) arcs(X0 + (i + 0.5) * w, S.ys, S.y0, S.r, zs, s, flow(ph(X0 + (i + 0.5) * w)), F * 1.1, 0.003);
+    for (const y of [S.y1, S.y1 + 0.05, S.y1 + 0.075]) line([X0 - PW / 2, y, zs], [X1 + PW / 2, y, zs], nz, flow(0.5), 0.004, F);
   }
-  // the chain: one cord through the six seals, hanging a little between the tablets, with
-  // the light running along it from the oldest to the newest
-  const sag = (t) => 0.07 * Math.sin(Math.PI * t);
-  for (let b = 0; b + 1 < NB; b++) {
-    const [ax, ay] = seals[b], [bx, by] = seals[b + 1], m = Math.round((bx - ax) / 0.0016);
-    for (let j = 0; j < m; j++) {
-      const t = (j + rnd()) / m;
-      add(ax + (bx - ax) * t, ay + (by - ay) * t - sag(t) + (rnd() - 0.5) * 0.004, ZT + 0.014, 0, 0, 1, flow((b + t) / (NB - 1)));
+  // the channel on top, and the data running along it, then down to the GPU
+  const yc = S.y1 + 0.03, xf = X1 + PW / 2, xg = xf + 0.4, yg = 0.075;
+  const drop = (t) => (t < 0.8 ? [X0 - PW / 2 + ((xf - X0 + PW / 2) * t) / 0.8, yc] : [xf + (xg - xf) * Math.sin((((t - 0.8) / 0.2) * Math.PI) / 2), yc - (yc - yg) * (1 - Math.cos((((t - 0.8) / 0.2) * Math.PI) / 2))]);
+  for (let q = 0; q < 2100; q++) {
+    const t = q % 3 ? rnd() * 0.8 : 0.8 + rnd() * 0.2, [x, y] = drop(t), sp = t < 0.8 ? 0.05 : 0.05 + 0.06 * (t - 0.8) * 5;
+    add(x + (rnd() - 0.5) * (t < 0.8 ? 0.006 : 0.034), y + (rnd() - 0.5) * (t < 0.8 ? 0.036 : 0.05), (rnd() * 2 - 1) * sp, 0, 1, 0.4, circ(t * 0.9));
+  }
+  // the GPU: a die of compute units between two rows of memory
+  const gx = xg + 0.14, DX = 0.29, DZ = 0.25;
+  k.box(gx - DX, gx + DX, 0.004, 0.06, -DZ, DZ, circ(0.93), 'xXzZ', null, 1.4);
+  for (let i = 0; i <= 8; i++) {
+    const x = gx - DX + (2 * DX * i) / 8, z = -DZ + (2 * DZ * i) / 8;
+    line([x, 0.061, -DZ], [x, 0.061, DZ], [0, 1, 0], circ(0.95), 0.003, 0.008); line([gx - DX, 0.061, z], [gx + DX, 0.061, z], [0, 1, 0], circ(0.95), 0.003, 0.008);
+  }
+  for (const sz of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const x = gx - 0.2 + i * 0.2, z0 = sz * 0.29, z1 = sz * 0.42, a = Math.min(z0, z1), b = Math.max(z0, z1);
+    k.box(x - 0.08, x + 0.08, 0.004, 0.045, a, b, circ(0.97), 'xXzZY', null, 1);
+    for (let j = 0; j < 4; j++) line([x - 0.08, 0.012 + j * 0.011, sz * 0.42], [x + 0.08, 0.012 + j * 0.011, sz * 0.42], [0, 0, sz], circ(0.97), 0.002, 0.005);
+  }
+  // the card under it: a long board, traces, chips at the feet of the piers, and the row of
+  // gold contacts along its front edge
+  const C0 = X0 - 0.42, C1 = gx + 0.5, CZ = 0.52, y = 0, h = 0.05;
+  k.box(C0, C1, -h, 0, -CZ, CZ, -1, 'xXzZ', null, 0.7);
+  for (const yy of [0, -h]) for (const s of [-1, 1]) { line([C0, yy, s * CZ], [C1, yy, s * CZ], [0, yy ? 0 : 1, yy ? s : 0], -1, 0.003, 0.007); line([s < 0 ? C0 : C1, yy, -CZ], [s < 0 ? C0 : C1, yy, CZ], [0, yy ? 0 : 1, yy ? s : 0], -1, 0.003, 0.007); }
+  k.box(C0, C1, -h, 0, -CZ, CZ, -1, 'Y', null, 0.08);
+  for (let i = 0; i <= N; i++) {
+    const px = X0 + i * B;
+    for (const s of [-1, 1]) for (let j = -2; j <= 2; j++) {
+      const x = px + j * 0.045, xe = x + (i < N ? 0.16 : -0.1) + j * 0.03, zj = s * (0.3 + 0.02 * Math.abs(j));
+      // the light runs out along each trace, one pier after the other
+      line([x, 0.002, s * (D + 0.01)], [x, 0.002, zj], [0, 1, 0], (t) => circ(0.12 * i + 0.1 * t), 0.004, 0.015);
+      line([x, 0.002, zj], [xe, 0.002, zj + s * Math.min(0.17, Math.abs(xe - x))], [0, 1, 0], (t) => circ(0.12 * i + 0.1 + 0.1 * t), 0.004, 0.015);
     }
   }
-  return k.done(1);
+  const cE0 = X0 + 0.1, cE1 = X1 - 0.55, nC = 34;
+  k.box(cE0, cE1, -h - 0.1, -h, CZ - 0.012, CZ + 0.012, -1, 'xX', null, 0.6);
+  for (let i = 0; i < nC; i++) {
+    const x = cE0 + ((cE1 - cE0) * (i + 0.5)) / nC;
+    if (i === 9 || i === 10) continue; // the notch of the connector
+    for (const w of [-0.018, -0.006, 0.006, 0.018]) line([x + w, -h - 0.1, CZ + 0.012], [x + w, -h - 0.008, CZ + 0.012], [0, 0.2, 1], 7, 0.003, 0.012);
+  }
+  const g = lift(k.done(1), 0.08);
+  // for the labels: the middle of each lower arch, where the data comes in, where it lands
+  const arches = Array.from({ length: N }, (_, i) => g.place([X0 + (i + 0.5) * B, 0.3, D]));
+  return { ...g, arches, from: g.place([X0 - PW / 2, S.y1 + 0.075, S.d]), to: g.place([xg + 0.08, 0.34, 0]) };
 }
 
-// An armillary sphere, the astronomers' instrument of rings, holding a sky of
-// providers. stars: [{key, lon, lat, group}] with lon and lat in radians (0, 0 faces
-// the reader); group 0 is a bright star, 1 a pale one, 2 a dark one. Returns the points
-// and, in `stars`, where each star sits once the sphere is scaled into -1..1.
-function armillaryPoints(stars) {
-  const k = archKit(1543, 2200);
-  const ring = (r, n, tilt, yOff = 0, width = 0.016) => {
-    // a circle of radius r around the y axis at height yOff, tilted about the x axis
-    const ct = Math.cos(tilt), st = Math.sin(tilt);
-    for (let i = 0; i < n; i++) {
-      const a = k.rnd() * Math.PI * 2, w = (k.rnd() - 0.5) * width;
-      const x = Math.cos(a) * r, z = Math.sin(a) * r, y = yOff + w;
-      k.add(x, y * ct - z * st, y * st + z * ct, Math.cos(a), 0, Math.sin(a), -1);
-    }
-  };
-  const meridian = (r, n, turn) => {
-    // a vertical circle through the poles, turned about the y axis
-    for (let i = 0; i < n; i++) {
-      const a = k.rnd() * Math.PI * 2, w = (k.rnd() - 0.5) * 0.016;
-      const x = Math.cos(a) * r, y = Math.sin(a) * r;
-      k.add(x * Math.cos(turn) + w * Math.sin(turn), y, -x * Math.sin(turn) + w * Math.cos(turn), Math.cos(a), Math.sin(a), 0, -1);
-    }
-  };
-  const eps = (23.44 * Math.PI) / 180;
-  ring(1, 1600, 0);                                   // equator
-  ring(1, 1600, eps, 0.035); ring(1, 1600, eps, -0.035); // the zodiac band
-  for (let s = 0; s < 12; s++) {                      // its twelve signs
-    const a = (s / 12) * Math.PI * 2;
-    for (let i = 0; i < 40; i++) {
-      const y = (k.rnd() - 0.5) * 0.07, x = Math.cos(a), z = Math.sin(a);
-      k.add(x, y * Math.cos(eps) - z * Math.sin(eps), y * Math.sin(eps) + z * Math.cos(eps), x, 0, z, -1);
-    }
-  }
-  ring(Math.cos(eps), 900, 0, Math.sin(eps)); ring(Math.cos(eps), 900, 0, -Math.sin(eps));             // tropics
-  ring(Math.sin(eps), 500, 0, Math.cos(eps)); ring(Math.sin(eps), 500, 0, -Math.cos(eps));             // polar circles
-  meridian(1, 1500, 0); meridian(1, 1500, Math.PI / 2);                                                // colures
-  meridian(1.16, 1900, Math.PI / 4); ring(1.16, 1900, 0, 0, 0.03);                                       // the fixed meridian and horizon
-  k.column(0, 0, 0.012, -1.16, 1.16, -1, 6);                                                            // the axis
-  // the earth at the centre, and the stand
-  for (let i = 0; i < 700; i++) {
-    const u = k.rnd() * 2 - 1, t = k.rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-    k.add(Math.cos(t) * r * 0.13, u * 0.13, Math.sin(t) * r * 0.13, Math.cos(t) * r, u, Math.sin(t) * r, -1);
-  }
-  k.column(0, 0, 0.05, -1.62, -1.16, -1, 10);
-  for (let s = 0; s < 3; s++) {
-    const r = 0.36 - s * 0.08, y = -1.62 + s * 0.035;
-    for (let i = 0; i < 520 - s * 120; i++) { const t = k.rnd() * Math.PI * 2, q = Math.sqrt(k.rnd()) * r; k.add(Math.cos(t) * q, y, Math.sin(t) * q, 0, 1, 0, -1); }
-  }
-  // the stars
-  const R = 0.9, centres = [];
-  for (const st of stars) {
-    const c = [Math.cos(st.lat) * Math.sin(st.lon) * R, Math.sin(st.lat) * R, Math.cos(st.lat) * Math.cos(st.lon) * R];
-    if (st.group === 2) {
-      // a star without a public price is an empty ring, facing out of the sphere
-      const nx = c[0] / R, ny = c[1] / R, nz = c[2] / R, ux = -nz, uz = nx, ul = Math.hypot(ux, uz) || 1;
-      const a1 = [ux / ul, 0, uz / ul], a2 = [ny * a1[2], nz * a1[0] - nx * a1[2], -ny * a1[0]];
-      for (let i = 0; i < 90; i++) {
-        const t = k.rnd() * Math.PI * 2, q = 0.03;
-        k.add(c[0] + (a1[0] * Math.cos(t) + a2[0] * Math.sin(t)) * q, c[1] + (a1[1] * Math.cos(t) + a2[1] * Math.sin(t)) * q, c[2] + (a1[2] * Math.cos(t) + a2[2] * Math.sin(t)) * q, nx, ny, nz, 2);
-      }
-    } else {
-      const n = st.group === 0 ? 150 : 80, rad = st.group === 0 ? 0.032 : 0.022;
+// How it works: the Colosseum, with a GPU for its arena. Its four storeys are the four steps
+// (groups 0..3): two run all the way round, two stand only where the outer wall still does.
+function colosseumPoints() {
+  const k = chipKit(80), { rnd, add, line, flow, circ, led } = k;
+  const A = 1, B = 0.86, H = [0, 0.19, 0.37, 0.545, 0.72], N = 48;
+  const put = (W, s, y, out, g, sgn = 1) => { const p = W.at(s, y, out); add(p[0], p[1], p[2], sgn * p[3], 0, sgn * p[4], g); };
+  const outer = ellipseWall(A, B), inner = ellipseWall(A - 0.1, B - 0.1);
+  // the outer wall stands from the front, round the left, to the back; at both ends it is
+  // cut by a slope, from its full height down to the second storey
+  const bay = outer.len / N, S0 = 7.6 * bay, S1 = 39.5 * bay, cut = 4 * bay;
+  const topAt = (s) => (s < S0 || s > S1 ? 0 : Math.min(H[4], H[2] + ((H[4] - H[2]) * Math.min(s - S0, S1 - s)) / cut));
+  const a0 = outer.angle(S0), a1 = outer.angle(S1);
+  const lowAt = (s) => { const t = inner.angle(s); return t < a0 + 0.1 || t > a1 - 0.1 ? H[2] : 0; };
+
+  // a storey's bay: an arch with its reveal, half columns, wall, cornice; from inside (sgn -1)
+  // only the openings and the cornice
+  const facade = (W, n, storeys, limit, dens, { sgn = 1, from = 0, keep = () => true, m0 = 1 } = {}) => {
+    const w = W.len / n, half = w * 0.31, off = sgn < 0 ? -0.07 : 0;
+    for (let j = from; j < storeys; j++) {
+      const y0 = H[j], y1 = H[j + 1], hh = y1 - y0, yb = y0 + hh * 0.12, ys = y0 + hh * 0.5;
+      const pt = (s, y, out) => { if (y <= limit(s) + 1e-6) put(W, s, y, out + off, j, sgn); };
       for (let i = 0; i < n; i++) {
-        const u = k.rnd() * 2 - 1, t = k.rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), q = rad * Math.cbrt(k.rnd());
-        k.add(c[0] + Math.cos(t) * r * q, c[1] + u * q, c[2] + Math.sin(t) * r * q, 0, 0, 1, st.group);
+        const c = (i + 0.5) * w;
+        if (limit(c) < y0 + 0.02 || !keep(W.angle(c))) continue;
+        if (j < 3) {
+          for (const [out, m] of sgn < 0 ? [[0, m0]] : [[0, m0], [-0.045, 0.4 * m0]]) {
+            const nj = Math.round(((ys - yb) / 0.0042) * m), na = Math.round(((Math.PI * half) / 0.0042) * m);
+            for (const sd of [-1, 1]) for (let q = 0; q < nj; q++) pt(c + sd * half, yb + ((q + rnd()) / nj) * (ys - yb), out);
+            for (let q = 0; q < na; q++) { const t = ((q + rnd()) / na) * Math.PI; pt(c + Math.cos(t) * half, ys + Math.sin(t) * half, out); }
+            for (let q = 0; q < Math.round(((half * 2) / 0.006) * m); q++) pt(c - half + rnd() * half * 2, yb, out);
+          }
+          // each arch holds a rack, with its light
+          if (sgn > 0 && limit(c) > y1 - 0.01 && rnd() < 0.6) { const sd = rnd(); for (let q = 0; q < 6; q++) { const p = W.at(c + (rnd() - 0.5) * 0.012, yb + 0.03 + (rnd() - 0.5) * 0.012, -0.03); add(p[0], p[1], p[2], p[3], 0, p[4], led(sd)); } }
+        } else if (i % 2 === 0) {
+          // the top storey: a small square window in every other bay
+          const x0 = half * 0.6, ya = y0 + hh * 0.36, yc = y0 + hh * 0.68;
+          for (let q = 0; q < 72; q++) {
+            const t = rnd() * 4, e = Math.floor(t), f = t - e;
+            pt(c + (e === 0 ? -x0 : e === 1 ? x0 : -x0 + 2 * x0 * f), e < 2 ? ya + (yc - ya) * f : e === 2 ? ya : yc, 0);
+          }
+        }
+        if (sgn < 0) continue;
+        const nc = Math.round((hh - 0.03) / 0.0042);
+        for (const d of [-0.008, 0.008]) for (let q = 0; q < nc; q++) pt(c - w / 2 + d + (rnd() - 0.5) * 0.003, y0 + 0.008 + rnd() * (hh - 0.03), 0.012);
+        for (let q = 0, nw = Math.round(w * hh * 2300 * dens); q < nw; q++) {
+          const ds = (rnd() - 0.5) * w, y = y0 + rnd() * hh, ry = y - ys;
+          if (j < 3 && Math.abs(ds) < half && y > yb && (ry < 0 || ds * ds + ry * ry < half * half)) continue;
+          pt(c + ds, y, 0);
+        }
+      }
+      for (const [dy, out] of sgn < 0 ? [[0, 0]] : [[0, 0.018], [-0.014, 0.012]]) {
+        const nr = Math.round(W.len / 0.0045);
+        for (let q = 0; q < nr; q++) { const s = ((q + rnd()) / nr) * W.len; if (keep(W.angle(s))) pt(s, y1 + dy, out); }
       }
     }
-    centres.push({ key: st.key, at: c });
+  };
+  facade(outer, N, 4, topAt, 0.5);
+  facade(inner, 44, 2, lowAt, 0.35);
+  // the far side of the outer wall, seen from inside over the seats
+  facade(outer, N, 4, topAt, 0, { sgn: -1, from: 2, keep: (t) => t > 2.9 && t < 5.6, m0: 0.8 });
+  // the sloping ends of the outer wall
+  for (const [s0, dir] of [[S0, 1], [S1, -1]]) for (let q = 0; q < 420; q++) {
+    const f = rnd(), y = H[2] + (H[4] - H[2]) * f;
+    put(outer, s0 + dir * f * cut, y, -(q % 3) * 0.03, y > H[3] ? 3 : 2);
   }
-  const out = k.done(1);
-  out.stars = centres.map((c) => ({ key: c.key, at: out.place(c.at) }));
-  return out;
+
+  // the seats: rings going down to the arena, and stairs between them
+  const top = [A - 0.13, B - 0.13, H[2]], low = [0.56, 0.42, 0.05], T = 9;
+  for (let r = 0; r <= T; r++) {
+    const f = r / T, a = top[0] + (low[0] - top[0]) * f, b = top[1] + (low[1] - top[1]) * f, y = top[2] + (low[2] - top[2]) * f, n = Math.round((2 * Math.PI * Math.sqrt((a * a + b * b) / 2)) / 0.0068);
+    for (let q = 0; q < n; q++) { const t = ((q + rnd()) / n) * Math.PI * 2; if (Math.sin(t) > 0.1 && t > a0 && rnd() < 0.7) continue; add(a * Math.cos(t), y, b * Math.sin(t), -Math.cos(t) * 0.5, 0.75, -Math.sin(t) * 0.5, flow(0.5 - 0.16 * f)); }
+  }
+  for (let i = 0; i < 32; i++) {
+    const t = ((i + 0.5) / 32) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+    line([top[0] * c, top[2], top[1] * s], [low[0] * c, low[2], low[1] * s], [-c * 0.5, 0.75, -s * 0.5], (f) => flow(0.5 - 0.16 * f), 0.004, 0.008);
+  }
+  // the arena's wall
+  for (let q = 0; q < 1100; q++) { const t = rnd() * Math.PI * 2; add(low[0] * Math.cos(t), rnd() * low[2], low[1] * Math.sin(t), -Math.cos(t), 0, -Math.sin(t), flow(0.33)); }
+
+  // the arena is the GPU: a die of compute units, with memory on both sides
+  const DX = 0.25, DZ = 0.21, dy = 0.03;
+  k.box(-DX, DX, 0.004, dy, -DZ, DZ, circ(0.29), 'xXzZ', null, 1.6);
+  for (let i = 0; i <= 8; i++) {
+    const x = -DX + (2 * DX * i) / 8, z = -DZ + (2 * DZ * i) / 8;
+    line([x, dy, -DZ], [x, dy, DZ], [0, 1, 0], circ(0.3), 0.003); line([-DX, dy, z], [DX, dy, z], [0, 1, 0], circ(0.3), 0.003);
+  }
+  for (const sx of [-1, 1]) for (const z of [-0.12, 0.12]) {
+    const x0 = sx * 0.33, x1 = sx * 0.44, a = Math.min(x0, x1), b = Math.max(x0, x1);
+    k.box(a, b, 0.004, 0.026, z - 0.085, z + 0.085, circ(0.27), 'xXzZ', null, 1.4);
+    for (let i = 0; i <= 4; i++) line([a, 0.027, z - 0.085 + 0.0425 * i], [b, 0.027, z - 0.085 + 0.0425 * i], [0, 1, 0], circ(0.27), 0.003);
+    for (let i = 0; i < 5; i++) line([sx * DX, 0.004, z - 0.06 + 0.03 * i], [x0, 0.004, z - 0.06 + 0.03 * i], [0, 1, 0], circ(0.285), 0.003);
+  }
+  gpuBase(k, { cx: 1.14, cz: 1.0, px: 13, pz: 11, fanX: 0.62, fanZ: 0.62, foot: (sd, v) => { const e = sd === 'X' || sd === 'x' ? [A, B] : [B, A]; return Math.abs(v) < e[1] ? e[0] * Math.sqrt(1 - (v / e[1]) ** 2) : 0; } });
+  const g = lift(k.done(1), 0.12);
+  // for the labels: the wall at the middle of each storey, where it still stands
+  const wall = [0, 1, 2, 3].map((j) => {
+    const y = (H[j] + H[j + 1]) / 2, out = [];
+    for (let i = 0; i < N; i++) if (topAt((i + 0.5) * bay) > y) { const p = outer.at((i + 0.5) * bay, y); out.push(g.place([p[0], y, p[2]])); }
+    return out;
+  });
+  return { ...g, wall };
 }
+
+// Why now: Trajan's Column on a GPU, read as a measure: its whole height is every company,
+// and the light on its frieze stops at the share that uses AI. cuts are the shares to stop
+// at, in order (groups 0, 1, 2 ...); the band that winds round it is a circuit.
+function trajanPoints(cuts) {
+  const k = chipKit(113), { rnd, add, line, flow, circ, led } = k;
+  const P = 0.31, PH = 0.36, R0 = 0.195, R1 = 0.176, Y0 = 0.48, Y1 = 1.96, TURNS = 12;
+  const R = (v) => R0 + (R1 - R0) * v + 0.006 * Math.sin(Math.PI * v);
+  const groupAt = (v) => { for (let i = 0; i < cuts.length; i++) if (v <= cuts[i]) return i; return cuts.length; };
+  const ring = (r, y, g, n = 220, w = 0.004) => { for (let q = 0; q < n; q++) { const t = ((q + rnd()) / n) * Math.PI * 2; add(Math.cos(t) * r, y + (rnd() - 0.5) * w, Math.sin(t) * r, Math.cos(t), 0.15, Math.sin(t), g); } };
+  // the pedestal: a cube of stone with its mouldings, and a die of compute units on each face
+  for (const [y0, y1, w] of [[0, 0.035, P + 0.035], [PH - 0.03, PH, P + 0.035]]) k.box(-w, w, y0, y1, -w, w, flow(0.3), 'xXzZY', null, 0.55);
+  k.box(-P, P, 0.035, PH - 0.03, -P, P, flow(0.3), 'xXzZ', null, 0.45);
+  for (const [w, y] of [[P + 0.035, 0], [P + 0.035, 0.035], [P, 0.045], [P, PH - 0.04], [P + 0.035, PH - 0.03], [P + 0.035, PH], [R0 + 0.075, PH + 0.03]]) for (const s of [-1, 1]) { line([-w, y, s * w], [w, y, s * w], [0, 0, s], flow(0.31)); line([s * w, y, -w], [s * w, y, w], [s, 0, 0], flow(0.31)); }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) line([sx * P, 0.035, sz * P], [sx * P, PH - 0.03, sz * P], [sx * 0.7, 0, sz * 0.7], flow(0.31));
+  for (const [ax, s] of [['z', 1], ['z', -1], ['x', 1], ['x', -1]]) {
+    const at = (u, y) => (ax === 'z' ? [u, y, s * (P + 0.003)] : [s * (P + 0.003), y, u]), nr = ax === 'z' ? [0, 0, s] : [s, 0, 0], a = 0.2, b0 = 0.085, b1 = 0.285;
+    for (let i = 0; i <= 8; i++) line(at(-a + (2 * a * i) / 8, b0), at(-a + (2 * a * i) / 8, b1), nr, circ(0.3), 0.003);
+    for (let i = 0; i <= 5; i++) line(at(-a, b0 + ((b1 - b0) * i) / 5), at(a, b0 + ((b1 - b0) * i) / 5), nr, circ(0.3), 0.003);
+  }
+  // the wreath at the foot of the shaft
+  for (let q = 0; q < 1500; q++) {
+    const t = rnd() * Math.PI * 2, u = rnd() * Math.PI * 2, lobe = 1 + 0.12 * Math.cos(t * 28), r = R0 + 0.022 + Math.cos(u) * 0.036 * lobe;
+    add(Math.cos(t) * r, PH + 0.07 + Math.sin(u) * 0.036 * lobe, Math.sin(t) * r, Math.cos(t) * Math.cos(u), Math.sin(u), Math.sin(t) * Math.cos(u), flow(0.33));
+  }
+  ring(R0 + 0.012, Y0 - 0.005, flow(0.34));
+  // the band: two edges winding up the shaft, a circuit the light climbs
+  const hel = (v, off) => { const t = v * TURNS * Math.PI * 2, r = R(v) * (1 + off); return [Math.cos(t) * r, Y0 + v * (Y1 - Y0), Math.sin(t) * r, Math.cos(t), Math.sin(t)]; };
+  const HN = Math.round((TURNS * 2 * Math.PI * R0) / 0.0036);
+  for (let q = 0; q < HN; q++) { const v = (q + rnd()) / HN, p = hel(v, 0.035); add(p[0], p[1] + (rnd() - 0.5) * 0.004, p[2], p[3], 0, p[4], circ(0.36 + 0.5 * v)); }
+  // the frieze between them: figures side by side, cut in stone all the way up; behind them
+  // the light, which fills the band only up to the share (glass: unseen until its group is lit)
+  const pitch = (Y1 - Y0) / TURNS, PER = 24, L = Y1 - Y0;
+  for (let i = 0; i < TURNS * PER; i++) {
+    const v0 = (i + 0.5) / (TURNS * PER), hh = pitch * (0.6 + 0.14 * rnd()), tilt = (rnd() - 0.5) * 0.3;
+    for (let q = 0; q < 52; q++) {
+      const f = Math.sqrt(rnd()), body = f < 0.78 ? 0.3 - 0.1 * f : 0.16, du = (rnd() - 0.5) * 2 * body + tilt * f;
+      const t = (v0 + du / (2 * TURNS * PER)) * TURNS * Math.PI * 2, y = Y0 + v0 * L + pitch * 0.14 + f * hh, vy = (y - Y0) / L;
+      if (vy > 1) continue;
+      const r = R(vy) * (1.02 + 0.03 * Math.cos(du * 6)), lit = q % 2;
+      add(Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), lit ? groupAt(vy) : -1);
+    }
+  }
+  for (let q = 0; q < 15000; q++) {
+    const vy = rnd(), t = rnd() * Math.PI * 2, r = R(vy) * 0.97;
+    add(Math.cos(t) * r, Y0 + vy * L, Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), 10 + groupAt(vy));
+  }
+  // a ring at each share, where the light can stop
+  cuts.forEach((v, i) => ring(R(v) * 1.05, Y0 + v * L, i, 300, 0.003));
+  // capital, platform and the figure on top
+  for (let q = 0; q < 900; q++) { const v = rnd(), t = rnd() * Math.PI * 2, r = R1 * (1.02 + 0.42 * Math.sin((v * Math.PI) / 2)); add(Math.cos(t) * r, Y1 + v * 0.07, Math.sin(t) * r, Math.cos(t) * 0.8, 0.4, Math.sin(t) * 0.8, flow(0.88)); }
+  ring(R1 * 1.05, Y1, flow(0.88)); ring(R1 * 1.46, Y1 + 0.07, flow(0.88));
+  const Q = 0.27, YT = Y1 + 0.075;
+  k.box(-Q, Q, YT, YT + 0.045, -Q, Q, flow(0.9), 'xXzZ', null, 1);
+  for (const y of [YT, YT + 0.045]) for (const s of [-1, 1]) { line([-Q, y, s * Q], [Q, y, s * Q], [0, 0, s], flow(0.9)); line([s * Q, y, -Q], [s * Q, y, Q], [s, 0, 0], flow(0.9)); }
+  for (let q = 0; q < 420; q++) { const t = rnd() * Math.PI * 2, v = rnd(); add(Math.cos(t) * 0.095, YT + 0.045 + v * 0.1, Math.sin(t) * 0.095, Math.cos(t), 0, Math.sin(t), flow(0.92)); }
+  ring(0.105, YT + 0.145, flow(0.92), 140);
+  figure(k, 0, YT + 0.15, 0, 0.3, flow(0.95), 1100);
+  gpuBase(k, { cx: 0.82, cz: 0.82, px: 9, pz: 9, fanX: 0.36, fanZ: 0.36, foot: (sd, v) => (Math.abs(v) < P + 0.035 ? P + 0.035 : 0) });
+  const g = k.done(1);
+  // for the labels: the ring of the shaft at a share v of its height
+  return { ...g, ring: (v) => Array.from({ length: 24 }, (_, i) => { const t = (i / 24) * Math.PI * 2; return g.place([Math.cos(t) * R(v), Y0 + v * (Y1 - Y0), Math.sin(t) * R(v)]); }) };
+}
+
+// The record: a triumphal arch. An arch stands because every stone leans on the next: the six
+// stones are the last six fixings (groups 0..5, left to right), the keystone is the day's
+// seal in Bitcoin (group 6), and the seal itself is carved on top (group 7).
+function archPoints(seal) {
+  const k = chipKit(312), { rnd, add, line, flow, circ, led } = k;
+  const W = 1.0, D = 0.29, RC = 0.32, T = 0.15, YS = 0.55, SX = 0.7, RS = 0.135, YP = 0.35, E0 = 1.03, E1 = 1.17, A1 = 1.6, X = [0.5, 0.9];
+  const inC = (x, y) => Math.abs(x) < RC && (y < YS || x * x + (y - YS) ** 2 < RC * RC);
+  const inRing = (x, y) => { const r = Math.hypot(x, y - YS); return y >= YS - 0.001 && r < RC + T && r >= RC; };
+  const inS = (x, y) => { const d = Math.abs(x) - SX; return Math.abs(d) < RS && (y < YP || d * d + (y - YP) ** 2 < RS * RS); };
+  for (const s of [1, -1]) {
+    const z = s * D, nz = [0, 0, s], m = s > 0 ? 1 : 0.5, F = s > 0 ? 0.004 : 0.008;
+    // the wall, open at the three passages
+    for (let q = 0, n = Math.round(2 * W * E0 * 2300 * 0.36 * m); q < n; q++) {
+      const x = (rnd() * 2 - 1) * W, y = rnd() * E0;
+      if (!inC(x, y) && !inS(x, y) && !inRing(x, y)) add(x, y, z, 0, 0, s, flow(0.3 + 0.28 * (y / E0)));
+    }
+    for (const x of [-W, W]) line([x, 0, z], [x, A1, z], nz, (t) => flow(0.3 + 0.35 * t), 0.004, F);
+    // the central passage: its jambs, and the imposts the stones start from
+    for (const sx of [-1, 1]) {
+      line([sx * RC, 0, z], [sx * RC, YS, z], nz, flow(0.35), 0.004, F);
+      line([sx * RC, YS - 0.02, z], [sx * (RC + T), YS - 0.02, z], nz, flow(0.4), 0.004, F);
+      line([sx * RC, YS - 0.045, z], [sx * (RC + T), YS - 0.045, z], nz, flow(0.4), 0.004, F);
+      // the side passages, with a round panel on each side above them
+      const c = sx * SX;
+      for (const [r0, d] of [[RS, 0.004], [RS + 0.045, 0.006]]) {
+        for (const e of [-1, 1]) line([c + e * r0, 0, z], [c + e * r0, YP, z], nz, flow(0.34), 0.004, F * (d / 0.004));
+        for (let q = 0, n = Math.round((Math.PI * r0) / d * m); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(c + Math.cos(t) * r0, YP + Math.sin(t) * r0, z, 0, 0, s, flow(0.4)); }
+      }
+      line([c - 0.2, 0.6, z], [c + 0.2, 0.6, z], nz, flow(0.45), 0.004, F); line([c - 0.2, 0.62, z], [c + 0.2, 0.62, z], nz, flow(0.45), 0.004, F);
+      for (const e of [-1, 1]) for (const r of [0.078, 0.066]) for (let q = 0, n = Math.round(110 * m); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI * 2; add(c + e * 0.093 + Math.cos(t) * r, 0.8 + Math.sin(t) * r, z, 0, 0, s, flow(0.5)); }
+    }
+    // four free columns on their pedestals, with a status light on each drum
+    for (const cx of [-X[1], -X[0], X[0], X[1]]) {
+      const cz = s * (D + 0.085), r0 = 0.036, y0 = 0.27, y1 = 0.95;
+      k.box(cx - 0.062, cx + 0.062, 0, y0 - 0.02, cz - 0.062, cz + 0.062, flow(0.32), 'xXzZ', null, 0.5 * m);
+      for (const ex of [-0.062, 0.062]) line([cx + ex, 0, cz + s * 0.062], [cx + ex, y0 - 0.02, cz + s * 0.062], nz, flow(0.32), 0.003, F);
+      for (const y of [0.012, y0 - 0.02, y0]) line([cx - 0.07, y, cz + s * 0.066], [cx + 0.07, y, cz + s * 0.066], nz, flow(0.33), 0.003, F);
+      for (let q = 0, n = Math.round(1900 * m); q < n; q++) {
+        const v = rnd(), rib = rnd() < 0.65, t = rib ? (Math.floor(rnd() * 12) / 12) * Math.PI * 2 + (rnd() - 0.5) * 0.05 : rnd() * Math.PI * 2, r = r0 * (1 - 0.14 * v);
+        add(cx + Math.cos(t) * r, y0 + v * (y1 - y0), cz + Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), flow(0.34 + 0.24 * v));
+      }
+      for (let q = 0; q < 150 * m; q++) { const v = rnd(), t = rnd() * Math.PI * 2, r = r0 * (0.9 + 0.75 * v * v); add(cx + Math.cos(t) * r, y1 + v * 0.07, cz + Math.sin(t) * r, Math.cos(t), 0.3, Math.sin(t), flow(0.58)); }
+      if (s > 0) for (let d = 0; d < 6; d++) { const sd = rnd(), y = y0 + ((d + 0.6) / 6) * (y1 - y0); for (let q = 0; q < 9; q++) add(cx + (rnd() - 0.5) * 0.014, y + (rnd() - 0.5) * 0.014, cz + r0, 0, 0, 1, led(sd)); }
+      // the entablature steps out over each column; a figure stands on it
+      k.box(cx - 0.075, cx + 0.075, E0, E1, s > 0 ? D : cz - 0.075, s > 0 ? cz + 0.075 : -D, flow(0.6), 'xX' + (s > 0 ? 'Z' : 'z'), null, 0.7 * m);
+      for (const y of [E0, E0 + 0.045, E1 - 0.03, E1]) line([cx - 0.08, y, cz + s * 0.078], [cx + 0.08, y, cz + s * 0.078], nz, flow(0.6), 0.003, F);
+      if (s > 0) figure(k, cx, E1 + 0.01, cz, 0.36, flow(0.66), 900);
+    }
+    // the entablature and the attic, with the panel of the inscription
+    for (const y of [E0, E0 + 0.045, E1 - 0.03, E1]) line([-W, y, z], [W, y, z], nz, flow(0.6), 0.004, F);
+    for (const [y, o] of [[A1 - 0.055, 0], [A1 - 0.03, 0.03], [A1, 0.045]]) line([-W - o, y, z + s * o], [W + o, y, z + s * o], nz, flow(0.7), 0.004, F);
+    for (let q = 0, n = Math.round(2 * W * (A1 - E1) * 2300 * 0.32 * m); q < n; q++) { const x = (rnd() * 2 - 1) * W, y = E1 + rnd() * (A1 - E1); if (Math.abs(x) > 0.42) add(x, y, z, 0, 0, s, flow(0.62 + 0.08 * rnd())); }
+    for (const w of [0.42, 0.4]) {
+      for (const sx of [-1, 1]) line([sx * w, E1 + 0.05, z], [sx * w, A1 - 0.09, z], nz, flow(0.66), 0.003, F);
+      for (const y of [E1 + 0.05 + (0.42 - w), A1 - 0.09 - (0.42 - w)]) line([-w, y, z], [w, y, z], nz, flow(0.66), 0.003, F);
+    }
+    for (const sx of [-1, 1]) for (const [a, b] of [[0.6, 0.8]]) {
+      for (const x of [a, b]) line([sx * x, E1 + 0.06, z], [sx * x, A1 - 0.1, z], nz, flow(0.66), 0.003, F);
+      for (const y of [E1 + 0.06, A1 - 0.1]) line([sx * a, y, z], [sx * b, y, z], nz, flow(0.66), 0.003, F);
+    }
+    if (s > 0) {
+      const text = String(seal || '').toUpperCase().slice(0, 12);
+      inscribe(add, rnd, text.slice(0, 6), 0, E1 + 0.215, 0.092, 0.42, D + 0.004, 7, 300);
+      inscribe(add, rnd, text.slice(6), 0, E1 + 0.085, 0.092, 0.42, D + 0.004, 7, 300);
+    }
+    // the ring of stones: six, and the keystone, taller, at the crown
+    for (let i = 0; i < 7; i++) {
+      const g = i === 3 ? 6 : i < 3 ? i : i - 1, a1 = Math.PI - (i * Math.PI) / 7 - 0.018, a0 = Math.PI - ((i + 1) * Math.PI) / 7 + 0.018;
+      const r0 = RC + 0.006, r1 = RC + T + (i === 3 ? 0.012 : 0), P = (a, r) => [Math.cos(a) * r, YS + Math.sin(a) * r, z + s * 0.012];
+      for (const w of [0, 0.008]) {
+        for (const a of [a0 + w / RC, a1 - w / RC]) line(P(a, r0 + w), P(a, r1 - w), nz, g, 0.003, s > 0 ? 0.0036 : 0.008);
+        for (const r of [r0 + w, r1 - w]) for (let q = 0, n = Math.round(((a1 - a0) * r) / (s > 0 ? 0.0036 : 0.008)); q < n; q++) { const p = P(a0 + ((q + rnd()) / n) * (a1 - a0), r); add(p[0], p[1], p[2], 0, 0, s, g); }
+      }
+      for (let q = 0, n = Math.round((a1 - a0) * RC * T * 2300 * (s > 0 ? 2.6 : 0.7)); q < n; q++) { const p = P(a0 + rnd() * (a1 - a0), Math.sqrt(r0 * r0 + rnd() * (r1 * r1 - r0 * r0))); add(p[0], p[1], p[2], 0, 0, s, g); }
+      // the stone goes through to the other face
+      if (s > 0) {
+        for (let q = 0, n = Math.round((a1 - a0) * RC * 2 * D * 2300 * 0.55); q < n; q++) { const a = a0 + rnd() * (a1 - a0); add(Math.cos(a) * RC, YS + Math.sin(a) * RC, -D + rnd() * 2 * D, -Math.cos(a), -Math.sin(a), 0, g); }
+        line([Math.cos(a0) * RC, YS + Math.sin(a0) * RC, -D], [Math.cos(a0) * RC, YS + Math.sin(a0) * RC, D], [-Math.cos(a0), -Math.sin(a0), 0], g, 0.003, 0.008);
+      }
+    }
+  }
+  // the two ends
+  k.box(-W, W, 0, A1, -D, D, flow(0.4), 'xX', null, 0.3);
+  for (const sx of [-1, 1]) for (const y of [E0, E1, A1 - 0.03, A1]) line([sx * W, y, -D], [sx * W, y, D], [sx, 0, 0], flow(0.62), 0.004);
+  // the floor of the passage is the GPU's die
+  const DX = RC - 0.05, DZ = D;
+  k.box(-DX, DX, 0.004, 0.02, -DZ, DZ, circ(0.29), 'xXzZ', null, 1.6);
+  for (let i = 0; i <= 8; i++) {
+    const x = -DX + (2 * DX * i) / 8, z = -DZ + (2 * DZ * i) / 8;
+    line([x, 0.021, -DZ], [x, 0.021, DZ], [0, 1, 0], circ(0.3), 0.003); line([-DX, 0.021, z], [DX, 0.021, z], [0, 1, 0], circ(0.3), 0.003);
+  }
+  gpuBase(k, { cx: 1.3, cz: 0.78, px: 15, pz: 7, fanX: 0.45, fanZ: 0.74, foot: (sd, v) => (sd === 'X' || sd === 'x' ? (Math.abs(v) < D + 0.15 ? W : 0) : Math.abs(v) < W ? D + 0.15 : 0) });
+  const g = lift(k.done(1), 0.05);
+  // for the labels: inside the passage, under the middle of each stone, left to right
+  const under = (i) => { const a = Math.PI - ((i + 0.5) * Math.PI) / 7, r = RC - 0.056; return g.place([Math.cos(a) * r, YS + Math.sin(a) * r, D]); };
+  return { ...g, stones: [0, 1, 2, 4, 5, 6].map(under) };
+}
+
+// The monuments, each built once, when its section comes near the screen.
+const AQUEDUCT = once(aqueductPoints);
+const COLOSSEUM = once(colosseumPoints);
+const COLUMN = once(() => trajanPoints(DEM.map((d) => d.v / 100)));
+const ARCH = once(() => archPoints(D.fixHead));
 
 // ------------------------------------------------------------------ the map
-// Europe as dots on a dark floor, every data centre a column of light: its height
-// is the site's cheapest public price for the chosen GPU, its colour who controls it.
+// Europe on a chip: the land is the pattern of its die, and every data centre a small chip
+// on it. Those under European control are lit, and joined by the die's own circuits.
 const US_ANCHOR = [-38, 47];
 const WAVE_ORIGIN = [10, 50];
-const LATIN = [
-  // text, lon, lat, size in hundredths of a map unit, opacity
-  ['E V R O P A', 31.5, 57.2, 14, 0.30],
-  ['MARE ATLANTICVM', -18.5, 46.5, 7, 0.24],
-  ['MARE MEDITERRANEVM', 18.5, 35.4, 6.5, 0.22],
-  ['MARE BALTICVM', 19.8, 57.9, 4.2, 0.2],
-  ['MARE GERMANICVM', 3.4, 56.4, 4.2, 0.2],
-];
-const GROUND = ['#121419', '#23262E', '#3B3A36', '#3B3A36'];
-const GROUND_SIZE = [0.012, 0.0132, 0.0148, 0.0148];
-const CAP = { [C.sov]: '#CFE1FA', [C.us]: '#F8CDB8' };
-// The ruler's top as a share of the map's height, at the default tilt.
-const COL_FRAC = 0.3;
-// Ruler steps: the highest price rounded up to a whole step.
-const rulerStep = (top) => (top > 12 ? 5 : top > 6 ? 2 : top > 3 ? 1 : 0.5);
-const rulerTop = (maxP) => { const p = Math.max(maxP, 1), s = rulerStep(p); return Math.ceil(p / s - 1e-9) * s; };
+const CHIP = { w: -2.1, e: 2.04, n: -2.24, s: 1.88, h: 0.13, across: 19, along: 17 };   // map units: 1 is 1000 km
+const SITE = { half: 0.024, gap: 0.06 };                                              // a data centre's chip
+const GROUND = ['#171A22', '#252933', '#484740', '#484740'];
+const GROUND_SIZE = [0.0118, 0.0128, 0.0146, 0.0146];
+// the way a circuit runs from a to b: straight, a 45 degree stretch, straight
+function circuit(a, b) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], ax = Math.abs(dx), az = Math.abs(dz), k = Math.abs(ax - az) / 2;
+  return ax > az
+    ? [a, [a[0] + Math.sign(dx) * k, a[1]], [b[0] - Math.sign(dx) * k, b[1]], b]
+    : [a, [a[0], a[1] + Math.sign(dz) * k], [b[0], b[1] - Math.sign(dz) * k], b];
+}
+// how long that way is
+const reach = (a, b) => { const x = Math.abs(a[0] - b[0]), z = Math.abs(a[1] - b[1]); return Math.max(x, z) + 0.41 * Math.min(x, z); };
 
 // The temple in the hero, and the price columns it turns into. The temple is drawn a
 // little smaller (HERO_ZOOM); the columns are scaled back so they keep their size.
@@ -2614,14 +2669,15 @@ function btcProof() {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.state = {
       w: 1440, menu: false, gpu: 'h100', mapMode: 'price', mapSel: null,
       altered: false, altHash: null, verified: 0,
-      vData: false, vAspect: 0.9, vHover: null, step: 0, phase: 1, phaseHover: null, serAspect: 1.3,
+      vData: false, vAspect: 0.9, vHover: null, step: 0,
       demYear: '2026', demSeen: false, sla: 0,
     };
     this.setRoot = rootRef(this);
-    this.view = { az: -0.12, pol: 0.97, dist: 6.4, tx: 0.2, tz: -0.45 };
+    this.view = { az: -0.12, pol: 0.93, dist: 6.4, tx: 0, tz: -0.2 };
     this.mt = 0;
     this.items = [];
     this.glow = {};
@@ -2629,8 +2685,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    // the walled city lights its four parts in turn until the reader picks a step
+    // the four storeys light in turn until the reader picks a step
     this.cycle = setInterval(() => {
       if (this.stepPinned || this.calm() || document.hidden || !this.gateEl) return;
       const r = this.gateEl.getBoundingClientRect();
@@ -2640,23 +2695,23 @@ class Component extends DCLogic {
 
   componentDidUpdate() {
     this.syncVenus();
+    this.syncAq();
     this.syncHow();
-    this.syncRoad();
-    this.syncLibrary();
+    this.syncArch();
   }
 
   componentWillUnmount() {
     this.stopMap();
     clearInterval(this.cycle);
-    for (const m of [this.venus, this.gate, this.ser, this.lib]) if (m) m.stop();
+    for (const m of [this.venus, this.aq, this.gate, this.col, this.arch]) if (m) m.stop();
     if (this.rro) this.rro.disconnect();
     if (this.demIO) this.demIO.disconnect();
-    if (this.demT) this.demT.forEach(clearTimeout);
+    for (const q of [this.demT, this.sealT]) if (q) q.forEach(clearTimeout);
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
 
-  // I · Why now: the colonnade replays 2024, 2025 and 2026 the first time it scrolls into view.
+  // IV · Why now: the light climbs through 2024, 2025 and 2026 the first time the column scrolls into view.
   setDemand = (el) => {
     if (this.demIO) this.demIO.disconnect();
     if (!el || this.state.demSeen) return;
@@ -2718,99 +2773,120 @@ class Component extends DCLogic {
     if (hit !== this.state.vHover) this.setState({ vHover: hit });
   }
 
-  // ------------------------------------------------------------- architecture
+  // ------------------------------------------------------------- monuments
+  // I · The SLA: an aqueduct on a graphics card, one great arch per promise. The arch under
+  // the pointer is the one whose clause is shown.
+  setAq = (el) => {
+    if (el === this.aqEl) return;
+    if (this.aq) this.aq.stop();
+    this.aqEl = el;
+    this.aqOn = null;
+    this.aq = el ? mountStage(el, { generate: AQUEDUCT, rise: true, sway: 0.03, parallax: 0.08, repel: 0.3, light: [0.3, 0.5, 0.8], calm: this.calm() },
+      (a, w) => (w < 640 ? { yaw: -0.5, pitch: 0.24, zoom: Math.min(2.1, 1.06 * a), size: 1.5, alpha: 0.62 } : { yaw: -0.3, pitch: 0.2, zoom: Math.min(2.34, 0.97 * a), size: 1.9, alpha: 0.6 }),
+      () => this.aqPins, (h, i) => put(h, i < 5 ? AQUEDUCT().arches[i] : i === 5 ? AQUEDUCT().from : AQUEDUCT().to)) : null;
+    if (el) { el.onpointermove = (e) => { if (e.pointerType === 'mouse' && !e.buttons) this.pickArch(e); }; el.onclick = this.pickArch; }
+    this.syncAq();
+  };
+
+  setAqPins = (el) => { this.aqPins = el; };
+
+  // the arch nearest the pointer, within the stretch the five arches cover
+  pickArch = (e) => {
+    const r = this.aqEl.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 100, at = AQUEDUCT().arches.map((q) => put(this.aq, q)[0]);
+    const step = (at[4] - at[0]) / 4;
+    if (x < at[0] - step * 0.6 || x > at[4] + step * 0.6) return;
+    const i = at.reduce((b, v, j) => (Math.abs(v - x) < Math.abs(at[b] - x) ? j : b), 0);
+    if (i !== this.state.sla) this.setState({ sla: i });
+  };
+
+  syncAq() {
+    if (!this.aq || this.aqOn === this.state.sla) return;
+    this.aqOn = this.state.sla;
+    // group 7: the card's gold contacts
+    this.aq.lightGroups([0, 1, 2, 3, 4].map((i) => (i === this.aqOn ? 1 : 0)).concat([0, 0, 1]));
+  }
+
+  // II · How it works: an amphitheatre with a GPU for its arena; its four storeys are the
+  // four steps, lit one after the other until the reader picks one.
   setGate = (el) => {
     if (el === this.gateEl) return;
     if (this.gate) this.gate.stop();
     this.gateEl = el;
-    this.gate = null;
-    if (el) this.mountGate();
+    this.lastStep = null;
+    this.gate = el ? mountStage(el, { generate: COLOSSEUM, rise: true, sway: 0.05, parallax: 0.1, repel: 0.3, light: [0.55, 0.62, 0.56], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) },
+      (a, w) => (w < 480 ? { yaw: 0.26, pitch: 0.4, zoom: Math.min(1.25, 0.93 * a), size: 1.6, alpha: 0.62 } : { yaw: 0.26, pitch: 0.36, zoom: Math.min(1.5, 0.9 * a), size: 2, alpha: 0.72 }),
+      // the four numbers stand in one line, left of the wall, each at the height of its storey
+      () => this.gatePins, (h, i) => { const e = COLOSSEUM().wall.map((w) => edgeOf(h, w, -1)); return [Math.min(...e.map((p) => p[0])) - 0.8, e[i][1]]; }) : null;
     this.syncHow();
   };
 
-  // The walled city is wide, and the engine scales it by the frame's height: its zoom
-  // follows the frame's proportions, so both ends of the walls stay inside the frame.
-  gateZoom(el) { return Math.min(1.4, (0.98 * el.clientWidth) / Math.max(1, el.clientHeight)); }
-
-  mountGate() {
-    const el = this.gateEl;
-    this.lastStep = null;
-    this.gateZ = this.gateZoom(el);
-    this.gate = mountSculpture(el, { generate: gatePoints, yaw: GATE_YAW[0], pitch: 0.68, zoom: this.gateZ, size: 1.9, repel: 0, light: [0.55, 0.62, 0.56], calm: this.calm(), onClick: () => this.pickStep((this.state.step + 1) % 4) });
-  }
+  setGatePins = (el) => { this.gatePins = el; };
 
   syncHow() {
-    // the layout changed the frame's shape (first render, phone layout, resize): build it again at the right size
-    if (this.gate && this.gateEl && Math.abs(this.gateZoom(this.gateEl) - this.gateZ) > 0.08) { this.gate.stop(); this.mountGate(); }
     if (!this.gate || this.lastStep === this.state.step) return;
     const s = (this.lastStep = this.state.step);
-    this.gate.turnTo(GATE_YAW[s]);
-    // the step's own part in gold; from the check on, the clouds outside are marked
-    // orange; once the contract is signed, the walls glow round the chosen offer
-    this.gate.lightGroups(
-      [s === 0 ? 1 : 0, s === 1 ? 1 : 0, s === 2 ? 1 : s === 3 ? 0.25 : 0, s >= 2 ? 1 : 0, s === 3 ? 0.45 : 0, 0, s === 3 ? 1 : 0],
-      [0, 0, 0, 0, 0, s >= 1 ? 1 : 0],
-    );
+    this.gate.lightGroups([0, 1, 2, 3].map((i) => (i === s ? 1 : i < s ? 0.42 : 0)));
   }
 
   pickStep = (i) => { this.stepPinned = true; this.setState({ step: i }); };
 
-  // The record: six bronze tablets are the last six fixings of the sealed chain. The row
-  // is wide: its zoom follows the band's proportions, so it fills the band at any width.
-  libZoom(el) { return Math.max(1.25, Math.min(2.9, (0.86 * el.clientWidth) / Math.max(1, el.clientHeight))); }
-
-  setLibrary = (el) => {
-    if (el === this.libEl) return;
-    this.libEl = el;
-    this.mountLibrary();
+  // IV · Why now: a column read as a measure. Its height is every company; the light climbs
+  // its frieze to the share that uses AI, and the label climbs with it.
+  setColumn = (el) => {
+    if (el === this.colEl) return;
+    if (this.col) this.col.stop();
+    this.colEl = el;
+    this.col = el ? mountStage(el, { generate: COLUMN, rise: true, sway: 0.16, parallax: 0.16, repel: 0.3, light: [0.55, 0.5, 0.7], calm: this.calm() },
+      (a, w) => (w < 480 ? { yaw: 0.5, pitch: 0.12, zoom: Math.min(0.92, 1.1 * a), size: 1.6, alpha: 0.66 } : { yaw: 0.5, pitch: 0.12, zoom: Math.min(0.92, 1.1 * a), size: 2.1, alpha: 0.8 }),
+      () => this.colPins, (h, i) => {
+        const goal = this.demShare();
+        if (i === 1) {
+          this.level = this.level == null || this.calm() ? goal : this.level + (goal - this.level) * 0.06;
+          this.lightColumn();
+        }
+        return edgeOf(h, COLUMN().ring(i === 0 ? 1 : this.level == null ? goal : this.level), 1);
+      }) : null;
+    this.level = null;
+    this.lightColumn();
   };
 
-  mountLibrary() {
-    if (this.lib) this.lib.stop();
-    const el = this.libEl;
-    this.lastLib = null;
-    this.libZ = el ? this.libZoom(el) : 0;
-    this.lib = el ? mountSculpture(el, {
-      generate: tabletsPoints, yaw: 0.2, pitch: 0.04, zoom: this.libZ, size: 2.0, sway: 0.1, repel: 0,
-      marble: '#D8BF94', gain: 0.5, hiColor: '#3987E5', light: [0.35, 0.45, 0.82], calm: this.calm(),
-    }) : null;
-    this.syncLibrary();
+  setColumnPins = (el) => { this.colPins = el; };
+
+  demShare() { return (DEM.find((d) => d.id === this.state.demYear) || DEM[2]).v / 100; }
+
+  // each stretch of the frieze lights as the level passes through it
+  lightColumn() {
+    if (!this.col) return;
+    const v = this.level == null ? this.demShare() : this.level, cuts = DEM.map((d) => d.v / 100);
+    this.col.lightGroups(cuts.map((c, i) => clamp((v - (i ? cuts[i - 1] : 0)) / (c - (i ? cuts[i - 1] : 0)), 0, 1)));
   }
 
-  syncLibrary() {
-    if (this.lib && this.libEl && Math.abs(this.libZoom(this.libEl) - this.libZ) > 0.15) { this.mountLibrary(); return; }
-    if (!this.lib) return;
+  // V · The record: an arch whose six stones are the last six fixings. The keystone is their
+  // seal in Bitcoin, and the seal itself is carved on top.
+  setArch = (el) => {
+    if (el === this.archEl) return;
+    if (this.arch) this.arch.stop();
+    this.archEl = el;
+    this.lastLib = null;
+    this.arch = el ? mountStage(el, { generate: ARCH, rise: true, sway: 0.06, parallax: 0.1, repel: 0.3, hiColor: '#3987E5', gain: 1.3, light: [0.35, 0.45, 0.82], calm: this.calm() },
+      (a, w) => (w < 480 ? { yaw: 0.28, pitch: 0.12, zoom: Math.min(1.3, 1.0 * a), size: 1.6, alpha: 0.62 } : { yaw: 0.3, pitch: 0.12, zoom: Math.min(1.28, 0.98 * a), size: 2.1, alpha: 0.72 }),
+      () => this.archPins, (h, i) => put(h, ARCH().stones[i])) : null;
+    this.syncArch();
+  };
+
+  setArchPins = (el) => { this.archPins = el; };
+
+  syncArch() {
+    if (!this.arch) return;
     const { altered, verified } = this.state, key = altered + ':' + verified;
     if (key === this.lastLib) return;
     this.lastLib = key;
-    // tablets in the chain's order, oldest first: bronze until their seal checks out, then
-    // blue; the light in the arches behind them stays on
-    const lit = [0, 1, 2, 3, 4, 5].map((i) => (verified > i && !(altered && i >= 1) ? 1 : 0)).concat([0.55]);
-    const fail = [0, 1, 2, 3, 4, 5].map((i) => (altered && (i === 1 || (i > 1 && verified > i)) ? 1 : 0));
-    this.lib.lightGroups(lit, fail);
-  }
-
-  setSerliana = (el) => {
-    if (el === this.serEl) return;
-    if (this.ser) this.ser.stop();
-    this.serEl = el;
-    this.lastLit = null;
-    this.ser = el ? mountSculpture(el, {
-      generate: serlianaPoints, yaw: 0.16, pitch: 0.04, zoom: 1.14, size: 2.3, sway: 0.2, repel: 0, light: [0.75, 0.42, 0.52], calm: this.calm(),
-      onAspect: (a) => this.keepAspect('serAspect', a),
-      onPoint: (x, y) => {
-        const h = x == null || y < -0.72 || y > 0.42 ? null : x < -0.33 ? 0 : x > 0.33 ? 2 : 1;
-        if (h !== this.state.phaseHover) this.setState({ phaseHover: h });
-      },
-      onClick: () => { if (this.state.phaseHover != null) this.setState({ phase: this.state.phaseHover }); },
-    }) : null;
-    this.syncRoad();
-  };
-
-  syncRoad() {
-    if (!this.ser) return;
-    const lit = this.state.phaseHover != null ? this.state.phaseHover : this.state.phase;
-    if (this.lastLit !== lit) { this.lastLit = lit; this.ser.highlight(lit); }
+    // a stone turns blue when its seal checks out; one changed price turns its own stone
+    // orange, and then every stone that leans on it, the keystone and the inscription
+    const last = (D.anchors || [])[(D.anchors || []).length - 1], sealed = !!(last && last.h === D.fixHead && last.b != null);
+    const lit = [0, 1, 2, 3, 4, 5].map((i) => (verified > i && !(altered && i >= 1) ? 1 : 0)).concat([verified > 6 && !altered ? (sealed ? 1 : 0.5) : 0]);
+    const fail = [0, 1, 2, 3, 4, 5].map((i) => (altered && (i === 1 || (i > 1 && verified > i)) ? 1 : 0)).concat([altered && verified > 6 ? 1 : 0, altered && verified > 6 ? 1 : 0]);
+    this.arch.lightGroups(lit, fail);
   }
 
   // ------------------------------------------------------------- map
@@ -2874,19 +2950,31 @@ class Component extends DCLogic {
 
   buildMapItems() {
     this.us = ground(US_ANCHOR[0], US_ANCHOR[1]);
-    const origin = ground(WAVE_ORIGIN[0], WAVE_ORIGIN[1]);
-    const cities = {};
-    const items = D.sites.map((s) => {
+    const origin = ground(WAVE_ORIGIN[0], WAVE_ORIGIN[1]), rank = { sovereign: 0, under_review: 1, non_sovereign: 2 };
+    // the data centres of one city stand together in a block
+    const blocks = {};
+    for (const s of D.sites) {
       const key = Math.round(s.x / 30) + ':' + Math.round(s.y / 30);
-      (cities[key] = cities[key] || []).push(s.p);
-      return { s, p: PROV[s.p], key, x: s.x / 1000, z: -s.y / 1000, h: 0, reveal: 0, arc: null };
-    });
-    for (const it of items) {
-      const group = cities[it.key];
-      if (group.length > 1) {
-        const a = (group.indexOf(it.p.id) / group.length) * Math.PI * 2 + 0.6;
-        it.x += Math.cos(a) * 0.05; it.z += Math.sin(a) * 0.05;
+      (blocks[key] = blocks[key] || []).push({ s, p: PROV[s.p], key, x: s.x / 1000, z: -s.y / 1000, arc: null, reveal: 0 });
+    }
+    const cities = Object.values(blocks);
+    for (const b of cities) {
+      b.sort((p, q) => rank[p.p.st] - rank[q.p.st] || (p.p.id < q.p.id ? -1 : 1));
+      const cols = Math.ceil(Math.sqrt(b.length)), rows = Math.ceil(b.length / cols), x = b[0].x, z = b[0].z;
+      b.forEach((it, i) => { it.x = x + ((i % cols) - (cols - 1) / 2) * SITE.gap; it.z = z + (Math.floor(i / cols) - (rows - 1) / 2) * SITE.gap; });
+    }
+    const items = cities.flat();
+    // neighbouring cities make room for each other
+    for (let pass = 0, moved = true; pass < 80 && moved; pass++) {
+      moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j], dx = b.x - a.x, dz = b.z - a.z, ox = SITE.gap * 0.98 - Math.abs(dx), oz = SITE.gap * 0.98 - Math.abs(dz);
+        if (ox <= 1e-4 || oz <= 1e-4) continue;
+        moved = true;
+        if (ox < oz) { const m = (ox / 2) * (dx < 0 ? -1 : 1); a.x -= m; b.x += m; } else { const m = (oz / 2) * (dz < 0 ? -1 : 1); a.z -= m; b.z += m; }
       }
+    }
+    for (const it of items) {
       it.delay = 0.15 + Math.hypot(it.x - origin[0], it.z - origin[1]) * 0.22;
       const hq = it.p.us ? this.us : it.p.hq[0] == null ? null : [it.p.hq[0] / 1000, -it.p.hq[1] / 1000];
       if (!hq) continue;
@@ -2902,30 +2990,54 @@ class Component extends DCLogic {
       }
     }
     this.items = items;
-    // Graticule every 5 degrees, as on an old atlas plate.
-    const lines = [];
-    for (let lat = 35; lat <= 70; lat += 5) {
-      const l = [];
-      for (let lon = -32; lon <= 46; lon += 1) l.push(ground(lon, lat));
-      lines.push(l);
-    }
-    for (let lon = -30; lon <= 45; lon += 5) {
-      const l = [];
-      for (let lat = 33; lat <= 72; lat += 1) l.push(ground(lon, lat));
-      lines.push(l);
-    }
-    this.grat = lines;
-    this.latin = LATIN.map(([t, lon, lat, size, alpha]) => ({ t, g: ground(lon, lat), size, alpha }));
+    this.cities = cities.map((b) => {
+      const xs = b.map((it) => it.x), zs = b.map((it) => it.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+      return { items: b, at: [(x0 + x1) / 2, (z0 + z1) / 2], ex: (x1 - x0) / 2 + SITE.half, ez: (z1 - z0) / 2 + SITE.half, sov: b.some((it) => it.p.st === 'sovereign') };
+    });
+    this.buildCircuits();
   }
 
+  // The pins round the chip, the circuits that join the sovereign cities (the shortest ones
+  // that reach them all), and the leads that bring the light in from some of the pins.
+  buildCircuits() {
+    const row = (n, a, b) => Array.from({ length: n }, (_, i) => a + 0.17 + ((b - a - 0.34) * i) / (n - 1));
+    const pins = [];
+    for (const x of row(CHIP.across, CHIP.w, CHIP.e)) pins.push({ at: [x, CHIP.n], out: [0, -1] }, { at: [x, CHIP.s], out: [0, 1] });
+    for (const z of row(CHIP.along, CHIP.n, CHIP.s)) pins.push({ at: [CHIP.w, z], out: [-1, 0] }, { at: [CHIP.e, z], out: [1, 0] });
+    this.pins = pins;
+    const nodes = this.cities.filter((c) => c.sov).map((c) => c.at), wires = [], seen = nodes.slice(0, 1), left = nodes.slice(1);
+    while (left.length) {
+      let best = null;
+      for (const a of seen) left.forEach((b, i) => { const d = reach(a, b); if (!best || d < best.d) best = { d, a, i }; });
+      const b = left.splice(best.i, 1)[0];
+      wires.push(circuit(best.a, b));
+      seen.push(b);
+    }
+    // a lead: straight in from its pin, then 45 degrees into the city
+    const used = new Set();
+    pins.forEach((p, i) => {
+      if (i % 5 !== 2) return;
+      let best = null;
+      for (const n of nodes) {
+        const u = p.out[0] ? Math.abs(n[0] - p.at[0]) : Math.abs(n[1] - p.at[1]), v = p.out[0] ? Math.abs(n[1] - p.at[1]) : Math.abs(n[0] - p.at[0]);
+        if (u > v + 0.1 && !used.has(n) && (!best || u + v < best.d)) best = { d: u + v, n, u, v };
+      }
+      if (!best || best.d > 1.7) return;
+      used.add(best.n);
+      const k = best.u - best.v, bend = [p.at[0] - p.out[0] * k, p.at[1] - p.out[1] * k];
+      wires.push([p.at, bend, best.n]);
+      p.lead = true;
+    });
+    this.wires = wires;
+  }
+
+  // The data centre under the pointer: the nearest chip, or the one whose price is pointed at.
   hitTest(list, m) {
     if (!m || !list) return null;
-    let best = 16, hit = null;
+    for (const l of this.labels || []) if (l.box && m[0] > l.box[0] - 3 && m[0] < l.box[2] + 3 && m[1] > l.box[1] - 3 && m[1] < l.box[3] + 3) return list.find((L) => L.it === l.it) || null;
+    let best = 18, hit = null;
     for (const L of list) {
-      const a = L.b, e = L.top || L.b;
-      const vx = e[0] - a[0], vy = e[1] - a[1], len = vx * vx + vy * vy;
-      const u = len ? clamp(((m[0] - a[0]) * vx + (m[1] - a[1]) * vy) / len, 0, 1) : 0;
-      const d = Math.hypot(m[0] - (a[0] + u * vx), m[1] - (a[1] + u * vy));
+      const d = Math.hypot(m[0] - L.b[0], m[1] - L.b[1]);
       if (d < best) { best = d; hit = L; }
     }
     return hit;
@@ -2975,21 +3087,25 @@ class Component extends DCLogic {
     const v = this.view;
     const idle = now - this.lastInteract > 5000;
     if (!this.drag && idle) {
-      const sway = calm ? 0 : Math.sin(now / 9000) * 0.07;
-      v.az += (-0.12 + 0.32 * this.mt + sway - v.az) * k;
-      v.pol += (0.97 - v.pol) * k;
+      const sway = calm ? 0 : Math.sin(now / 9000) * 0.05;
+      const [az, pol] = this.rest();
+      v.az += (az + 0.32 * this.mt + sway - v.az) * k;
+      v.pol += (pol - v.pol) * k;
     }
     this.fitMap(calm ? 1 : 1 - Math.exp(-dt * 4));
     this.drawMap(now, dt, calm);
   };
 
-  // Keep Europe's sites (and the US anchor in control mode) inside the canvas, clear
-  // of the ruler and of the legend at the bottom.
+  // How the chip lies when nobody turns it: a phone looks at it more from above.
+  rest() { return [this.W < 640 ? -0.06 : -0.12, this.W < 640 ? 0.6 : this.W < 1000 ? 0.8 : 0.93]; }
+
+  // Keep the whole chip in the frame, and the US anchor too when the map shows who controls
+  // each site. On a phone the prices come closer: the cities count more than the chip's edge.
   fitMap(k) {
-    const v = this.view, west = -2.05 + (US_FIT - -2.05) * this.mt;
-    const fr = this.W >= 1000 ? [0.05, 0.93, 0.07, 0.84] : [0.1, 0.99, 0.08, 0.76];
-    const roi = [[west, -1.75], [1.85, -1.75], [1.85, 1.75], [west, 1.75], [west, 0], [1.85, 0]];
-    const fx0 = fr[0] * this.W, fx1 = fr[1] * this.W, fy0 = fr[2] * this.H, fy1 = fr[3] * this.H;
+    const v = this.view, small = this.W < 640, side = small ? [-1.78, 1.36] : [CHIP.w - 0.14, CHIP.e + 0.14];
+    const west = side[0] + (US_FIT - side[0]) * this.mt, east = side[1] + (CHIP.e + 0.1 - side[1]) * this.mt, z0 = CHIP.n - 0.06, z1 = CHIP.s + 0.16;
+    const roi = [[west, z0], [east, z0], [east, z1], [west, z1]];
+    const fx0 = 0.03 * this.W, fx1 = 0.97 * this.W, fy0 = 0.07 * this.H, fy1 = 0.95 * this.H;
     for (let pass = 0; pass < 2; pass++) {
       const c = this.cam();
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -3053,8 +3169,20 @@ class Component extends DCLogic {
     ctx.globalAlpha = 1;
   }
 
-  // The floor (graticule, inscriptions, dots) only changes when the camera moves:
-  // it is drawn into a cached layer and reused while the view is still.
+  // a run of ground points, as a path on the canvas
+  runPath(ctx, c, pts, y = 0) {
+    ctx.beginPath();
+    let on = false;
+    for (const q of pts) {
+      const p = this.proj(c, q[0], y, q[1]);
+      if (!p) { on = false; continue; }
+      if (on) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+      on = true;
+    }
+  }
+
+  // The chip only changes when the camera moves: its body, pins, grid, land and circuits are
+  // drawn into a cached layer and reused while the view is still.
   drawGround(c) {
     const W = this.W, H = this.H, hw = W / 2, hh = H / 2, dpr = this.dpr || 1;
     if (!this.gcv) this.gcv = document.createElement('canvas');
@@ -3067,27 +3195,61 @@ class Component extends DCLogic {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = C.gold;
-    ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.09;
-    for (const l of this.grat || []) {
+    ctx.lineJoin = 'round';
+    const { w, e, n, s, h } = CHIP, line = (pts, y, color, alpha, lw = 1) => { this.runPath(ctx, c, pts, y); ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = lw; ctx.stroke(); };
+    const face = (pts, color, alpha) => {
       ctx.beginPath();
-      let on = false;
-      for (const q of l) {
-        const p = this.proj(c, q[0], 0, q[1]);
-        if (!p) { on = false; continue; }
-        if (on) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
-        on = true;
-      }
-      ctx.stroke();
+      pts.forEach((q, i) => { const p = this.proj(c, q[0], q[1], q[2]); if (p) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } });
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.fill();
+    };
+    // the board: from every pin a circuit runs away and fades
+    for (const p of this.pins || []) {
+      const [ox, oz] = p.out, mid = [(w + e) / 2, (n + s) / 2], off = ox ? p.at[1] - mid[1] : p.at[0] - mid[0], jog = off * 0.34;
+      const go = (d, t) => (ox ? [p.at[0] + ox * d, p.at[1] + t] : [p.at[0] + t, p.at[1] + oz * d]), far = Math.abs(jog) + 0.42;
+      const run = [go(0.12, 0), go(0.42, 0), go(far, jog), go(far + 2.6, jog)];
+      const a = this.proj(c, run[0][0], -h, run[0][1]), b = this.proj(c, run[3][0], -h, run[3][1]);
+      if (!a || !b) continue;
+      const grd = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      grd.addColorStop(0, 'rgba(57,135,229,0.42)');
+      grd.addColorStop(0.6, 'rgba(57,135,229,0.1)');
+      grd.addColorStop(1, 'rgba(57,135,229,0)');
+      line(run, -h, grd, 1);
     }
+    // the pins, out and down to the board: those on the far sides first, then the body over them
+    const pin = (p) => {
+      const [ox, oz] = p.out, half = 0.028, col = p.lead ? C.sovL : '#D8D0BF', al = p.lead ? 0.62 : 0.34;
+      const q = (d, t, y) => (ox ? [p.at[0] + ox * d, y, p.at[1] + t] : [p.at[0] + t, y, p.at[1] + oz * d]);
+      for (const [d0, y0, d1, y1, m] of [[0, -h * 0.45, 0.05, -h * 0.45, 1], [0.05, -h * 0.45, 0.062, -h, 0.6], [0.062, -h, 0.12, -h, 1]]) face([q(d0, -half, y0), q(d0, half, y0), q(d1, half, y1), q(d1, -half, y1)], col, al * m);
+    };
+    const near = (p) => p.out[1] > 0;
+    (this.pins || []).filter((p) => !near(p)).forEach(pin);
+    face([[w, -h, s], [e, -h, s], [e, 0, s], [w, 0, s]], '#0E1118', 1);
+    face([[w, -h, n], [w, -h, s], [w, 0, s], [w, 0, n]], '#0B0E14', 1);
+    face([[e, -h, n], [e, -h, s], [e, 0, s], [e, 0, n]], '#0B0E14', 1);
+    face([[w, 0, n], [e, 0, n], [e, 0, s], [w, 0, s]], '#0A0D14', 1);
+    (this.pins || []).filter(near).forEach(pin);
+    const rim = [[w, n], [e, n], [e, s], [w, s], [w, n]], inset = 0.055, rim2 = [[w + inset, n + inset], [e - inset, n + inset], [e - inset, s - inset], [w + inset, s - inset], [w + inset, n + inset]];
+    line(rim, 0, C.ink, 0.62, 1.3);
+    line([[w, s], [e, s]], -h, C.ink, 0.3);
+    line(rim2, 0, C.gold, 0.28);
+    // the mark of pin 1
+    const ring = Array.from({ length: 41 }, (_, i) => [w + 0.19 + Math.cos((i / 40) * Math.PI * 2) * 0.055, s - 0.19 + Math.sin((i / 40) * Math.PI * 2) * 0.055]);
+    line(ring, 0, C.ink, 0.6, 1.2);
+    // the die's grid, the name, the land
+    for (let x = w + inset + 0.2; x < e - inset; x += 0.2) line([[x, n + inset], [x, s - inset]], 0, C.sovL, 0.05);
+    for (let z = n + inset + 0.2; z < s - inset; z += 0.2) line([[w + inset, z], [e - inset, z]], 0, C.sovL, 0.05);
     ctx.globalAlpha = 1;
-    for (const t of this.latin || []) this.groundText(c, t.g, t.t, t.size, t.alpha * (1 - 0.5 * this.mt));
+    this.groundText(c, [-1.4, -0.66], 'E V R O P A', 13, 0.6);
     if (this.dots) {
+      const x0 = w + inset + 0.02, x1 = e - inset - 0.02, z0 = n + inset + 0.02, z1 = s - inset - 0.02;
       for (let g = 0; g < 4; g++) {
         const a = this.dots[g], s0 = GROUND_SIZE[g];
         ctx.fillStyle = GROUND[g];
         for (let i = 0; i < a.length; i += 2) {
+          if (a[i] < x0 || a[i] > x1 || a[i + 1] < z0 || a[i + 1] > z1) continue;
           const dx = a[i] - c.cx, dy = -c.cy, dz = a[i + 1] - c.cz;
           const zc = dx * c.fx + dy * c.fy + dz * c.fz;
           if (zc < 0.2) continue;
@@ -3095,12 +3257,89 @@ class Component extends DCLogic {
           const sx = hw + (dx * c.rx + dz * c.rz) * inv;
           const sy = hh - (dx * c.ux + dy * c.uy + dz * c.uz) * inv;
           if (sx < -4 || sx > W + 4 || sy < -4 || sy > H + 4) continue;
-          const s = s0 * inv;
-          ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
+          const q = s0 * inv;
+          ctx.fillRect(sx - q / 2, sy - q / 2, q, q);
         }
       }
     }
+    // the circuits that join the sovereign cities
+    for (const l of this.wires || []) line(l, 0, C.sov, 0.5 * (1 - 0.75 * this.mt), 1.1);
+    ctx.globalAlpha = 1;
     this.ctx = main;
+  }
+
+  // Which prices are written, and on which side of their city: the cheapest sovereign price
+  // of each city first, then the others, as many as fit without touching.
+  layoutLabels(c) {
+    const ctx = this.ctx, gk = this.state.gpu, W = this.W, H = this.H, small = W < 640, size = small ? 11 : 12.5;
+    const rank = (it) => (it.p.st === 'sovereign' ? 0 : it.p.st === 'under_review' ? 1 : 2);
+    const spot = (ct) => { const p = this.proj(c, ct.at[0], 0, ct.at[1]), sc = c.F / p[2]; return { x: p[0], y: p[1], ex: ct.ex * sc + 6, ey: ct.ez * sc * c.squash + 4 }; };
+    const blocks = this.cities.map((ct) => { const q = spot(ct); return { ct, box: [q.x - q.ex + 3, q.y - q.ey, q.x + q.ex - 3, q.y + q.ey] }; });
+    const taken = [], out = [], was = Object.fromEntries((this.labels || []).map((l) => [l.key, l.side]));
+    const list = this.cities.map((ct) => ({ ct, it: ct.items.filter((it) => it.s[gk]).sort((a, b) => rank(a) - rank(b) || a.s[gk] - b.s[gk])[0] })).filter((l) => l.it)
+      .sort((a, b) => rank(a.it) - rank(b.it) || a.it.s[gk] - b.it.s[gk]);
+    for (const { ct, it } of list) {
+      const q = spot(ct), key = it.key, price = eur(it.s[gk]);
+      ctx.font = '500 ' + size + 'px ' + SANS;
+      const wc = ctx.measureText(it.s.c).width + 6;
+      ctx.font = '600 ' + size + 'px ' + SANS;
+      const wide = wc + ctx.measureText(price).width, hi = size + 4;
+      // beside the city if there is room; for a large hub, further out, on a thin line
+      const sides = ['r', 'l', 'b', 't'];
+      if (!small && rank(it) === 0 && ct.items.length > 1) for (const d of [30, 48, 66, 88, 112, 140]) for (const a of [0.3, -0.3, 2.84, -2.84, 0.8, -0.8, 2.34, -2.34, 1.57, -1.57]) sides.push([Math.round(Math.cos(a) * d * 1.5), Math.round(Math.sin(a) * d)]);
+      const old = String(was[key] || ''), first = sides.findIndex((v) => String(v) === old);
+      if (first > 0) sides.unshift(sides.splice(first, 1)[0]);
+      for (const side of sides) {
+        const at = this.labelAt(side, q, wide, hi), x = at[0], y = at[1];
+        const box = [x - 4, y - 1, x + wide + 4, y + hi + 1], hits = (b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1];
+        if (box[0] < 6 || box[2] > W - 6 || box[1] < 6 || box[3] > H - 6) continue;
+        if (taken.some(hits) || blocks.some((b) => (b.ct !== ct || side.length === 2) && hits(b.box))) continue;
+        taken.push(box);
+        out.push({ key, ct, it, side, city: it.s.c, price, wc, wide, hi, size });
+        break;
+      }
+    }
+    this.labels = out;
+  }
+
+  // where a label stands: right, left, below or above its city, or moved out by [dx, dy]
+  labelAt(side, q, wide, hi) {
+    if (side.length === 2) return [q.x + side[0] + (side[0] > 0 ? 0 : -wide) + (Math.abs(side[0]) < 4 ? wide / 2 : 0), q.y + side[1] - hi / 2];
+    return [side === 'r' ? q.x + q.ex : side === 'l' ? q.x - q.ex - wide : q.x - wide / 2, side === 'b' ? q.y + q.ey : side === 't' ? q.y - q.ey - hi : q.y - hi / 2];
+  }
+
+  drawLabels(ctx, c, alpha, hover) {
+    for (const l of this.labels || []) {
+      l.box = null;
+      const p = this.proj(c, l.ct.at[0], 0, l.ct.at[1]);
+      if (!p || alpha < 0.02) continue;
+      const sc = c.F / p[2], [x, y] = this.labelAt(l.side, { x: p[0], y: p[1], ex: l.ct.ex * sc + 6, ey: l.ct.ez * sc * c.squash + 4 }, l.wide, l.hi);
+      l.box = [x, y, x + l.wide, y + l.hi];
+      if (l.side.length === 2) {
+        // the thin line back to the city
+        ctx.globalAlpha = alpha * 0.7;
+        ctx.strokeStyle = C.sovL;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        ctx.lineTo(clamp(p[0], x - 3, x + l.wide + 3), y + l.hi / 2);
+        ctx.stroke();
+      }
+      const st = ST[l.it.p.st], on = hover && hover.it === l.it, base = y + l.hi - 4;
+      ctx.globalAlpha = alpha;
+      ctx.textAlign = 'left';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(7,8,11,0.85)';
+      ctx.font = '500 ' + l.size + 'px ' + SANS;
+      ctx.strokeText(l.city, x, base);
+      ctx.fillStyle = on ? C.ink : C.text2;
+      ctx.fillText(l.city, x, base);
+      ctx.font = '600 ' + l.size + 'px ' + SANS;
+      ctx.strokeText(l.price, x + l.wc, base);
+      ctx.fillStyle = on ? C.ink : st.ink;
+      ctx.fillText(l.price, x + l.wc, base);
+    }
+    ctx.globalAlpha = 1;
   }
 
   drawMap(now, dt, calm) {
@@ -3113,33 +3352,29 @@ class Component extends DCLogic {
     if (key !== this.groundKey) { this.drawGround(c); this.groundKey = key; }
     ctx.drawImage(this.gcv, 0, 0, W, H);
 
-    // A column's height is its price: the same pixels per euro for every column, near
-    // or far, so columns compare like bars and read on the euro ruler.
-    const t = (now - this.mt0) / 1000;
-    const gk = st.gpu;
-    let maxP = 0;
-    for (const it of this.items) { const p = it.s[gk]; if (p && p > maxP) maxP = p; }
-    const kk = calm ? 1 : 1 - Math.exp(-dt * 6);
-    this.rTop = this.rTop ? this.rTop + (rulerTop(maxP) - this.rTop) * kk : rulerTop(maxP);
-    const pxE = (H * COL_FRAC * Math.sin(this.view.pol)) / Math.sin(0.97) / this.rTop;
+    const t = (now - this.mt0) / 1000, gk = st.gpu;
+    // the light running along the circuits
+    if (!calm && this.mt < 0.98) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = C.sovL;
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([14, 210]);
+      (this.wires || []).forEach((l, i) => { ctx.globalAlpha = 0.85 * (1 - this.mt) * clamp(t - 0.6, 0, 1); ctx.lineDashOffset = -(t * 62 + i * 53); this.runPath(ctx, c, l); ctx.stroke(); });
+      ctx.restore();
+    }
     const list = [];
     for (const it of this.items) {
-      const price = it.s[gk];
-      it.h += ((price || 0) - it.h) * kk;
-      const g0 = calm ? 1 : clamp((t - it.delay) / 0.9, 0, 1);
-      const h = it.h * pxE * (1 - Math.pow(1 - g0, 3)) * (1 - 0.82 * this.mt);
       const b = this.proj(c, it.x, 0, it.z);
-      if (!b) continue;
-      let top = null;
-      if (h > 0.5) {
-        // h pixels along the site's vertical as the camera sees it
-        const u = this.proj(c, it.x, 0.05, it.z);
-        if (u) { const dx = u[0] - b[0], dy = u[1] - b[1], dl = Math.hypot(dx, dy) || 1; top = [b[0] + (dx / dl) * h, b[1] + (dy / dl) * h]; }
-      }
-      list.push({ it, b, top, h, price, g0 });
+      if (b) list.push({ it, b, price: it.s[gk], g0: calm ? 1 : 1 - Math.pow(1 - clamp((t - it.delay) / 0.7, 0, 1), 3) });
     }
     list.sort((p, q) => q.b[2] - p.b[2]);
     this.lastList = list;
+    // the prices are laid out again when the GPU, the frame or the view changes
+    const far = !this.labelView || Math.abs(this.labelView[0] - v.az) > 0.1 || Math.abs(this.labelView[1] - v.pol) > 0.06 || Math.abs(this.labelView[2] / v.dist - 1) > 0.04;
+    const lk = [gk, W, H].join('|');
+    if (lk !== this.labelKey || (far && !this.drag)) { if (lk !== this.labelKey) this.labels = null; this.layoutLabels(c); this.labelKey = lk; this.labelView = [v.az, v.pol, v.dist]; }
     const hover = this.drag ? null : this.hitTest(list, this.mouse);
     if (this.cv) this.cv.style.cursor = this.drag ? 'grabbing' : hover ? 'pointer' : 'grab';
 
@@ -3184,124 +3419,50 @@ class Component extends DCLogic {
         ctx.stroke();
         const label = 'TO THE UNITED STATES · CLOUD ACT';
         ctx.font = '600 11.5px ' + SANS;
-        const lw = ctx.measureText(label).width + 20;
+        // the label stays inside the frame, however close to the edge the lines end
+        const lw = ctx.measureText(label).width + 20, lx = clamp(u[0], lw / 2 + 4, W - lw / 2 - 4);
         ctx.fillStyle = 'rgba(7,8,11,0.92)';
-        ctx.fillRect(u[0] - lw / 2, u[1] - 44, lw, 24);
+        ctx.fillRect(lx - lw / 2, u[1] - 44, lw, 24);
         ctx.strokeStyle = C.us;
         ctx.lineWidth = 1;
-        ctx.strokeRect(u[0] - lw / 2 + 0.5, u[1] - 43.5, lw - 1, 23);
+        ctx.strokeRect(lx - lw / 2 + 0.5, u[1] - 43.5, lw - 1, 23);
         ctx.fillStyle = C.usL;
         ctx.textAlign = 'center';
-        ctx.fillText(label, u[0], u[1] - 28);
+        ctx.fillText(label, lx, u[1] - 28);
         ctx.globalAlpha = 1;
       }
     } else {
       for (const it of this.items) it.reveal = 0;
     }
 
-    // Columns, far to near: plinth ring, shaft of light, capital, glow.
+    // The data centres, far to near: a small chip each, its die lit if Europe controls it.
     for (const L of list) {
-      const it = L.it, col = ST[it.p.st].color, sc = c.F / L.b[2], isHover = hover === L;
-      const review = it.p.st === 'under_review';
-      const sel = st.mapSel && st.mapSel.p === it.p.id;
+      const it = L.it, S = ST[it.p.st], sov = it.p.st === 'sovereign', review = it.p.st === 'under_review', sc = c.F / L.b[2];
+      const on = hover === L || (st.mapSel && st.mapSel.p === it.p.id);
+      const r = Math.max(SITE.half, 3 / sc) * (0.4 + 0.6 * L.g0) * (on ? 1.4 : 1);
+      const quad = (q) => { ctx.beginPath(); [[-q, -q], [q, -q], [q, q], [-q, q]].forEach(([dx, dz], i) => { const p = this.proj(c, it.x + dx, 0.01, it.z + dz); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); };
       ctx.setLineDash([]);
       ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = Math.max(0.3, L.g0);
-      ctx.strokeStyle = col;
-      ctx.lineWidth = isHover || sel ? 2 : 1.2;
-      ctx.beginPath();
-      ctx.ellipse(L.b[0], L.b[1], 0.026 * sc, 0.026 * sc * c.squash, 0, 0, Math.PI * 2);
+      ctx.globalAlpha = L.g0;
+      quad(r);
+      ctx.fillStyle = sov ? '#0D2442' : review ? '#0A1322' : '#1C100B';
+      ctx.fill();
+      ctx.strokeStyle = sov ? C.sovL : S.color;
+      ctx.lineWidth = on ? 1.8 : sov ? 1.2 : 1;
       ctx.stroke();
-      if (L.top) {
-        const w = Math.max(2.6, 0.021 * sc) * (isHover || sel ? 1.35 : 1);
-        const grd = ctx.createLinearGradient(L.b[0], L.b[1], L.top[0], L.top[1]);
-        grd.addColorStop(0, col + (review ? '22' : '40'));
-        grd.addColorStop(1, col + (review ? '99' : 'F2'));
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = grd;
-        ctx.lineWidth = w;
-        ctx.lineCap = 'butt';
-        ctx.beginPath();
-        ctx.moveTo(L.b[0], L.b[1]);
-        ctx.lineTo(L.top[0], L.top[1]);
-        ctx.stroke();
-        // capital: a short abacus across the top of the shaft
-        ctx.fillStyle = review ? col : CAP[col] || '#FFFFFF';
-        ctx.globalAlpha = review ? 0.7 : 0.95;
-        const cw = w * 2.3, chh = Math.max(1.6, w * 0.5);
-        ctx.fillRect(L.top[0] - cw / 2, L.top[1] - chh, cw, chh);
-        const r = Math.max(9, 0.055 * sc) * (isHover || sel ? 1.4 : 1);
+      if (!review) { quad(r * 0.5); ctx.fillStyle = sov ? '#CFE1FA' : S.color; ctx.globalAlpha = L.g0 * (sov ? 1 : 0.75); ctx.fill(); }
+      if (sov || on) {
+        const g = Math.max(10, 0.062 * sc) * (on ? 1.5 : 1);
         ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = review ? 0.45 : 0.85;
-        ctx.drawImage(this.glowFor(col), L.top[0] - r, L.top[1] - chh / 2 - r, r * 2, r * 2);
-        ctx.globalCompositeOperation = 'source-over';
-      } else {
-        ctx.fillStyle = col;
-        ctx.globalAlpha = (review ? 0.35 : 0.7) * Math.max(0.3, L.g0);
-        ctx.beginPath();
-        ctx.ellipse(L.b[0], L.b[1], 0.01 * sc, 0.01 * sc * c.squash, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = L.g0 * (on ? 0.7 : 0.42);
+        ctx.drawImage(this.glowFor(S.color), L.b[0] - g, L.b[1] - g, g * 2, g * 2);
       }
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-
-    this.drawRuler(ctx, pxE, maxP, W, H, (1 - this.mt) * clamp(t / 1.2, 0, 1), hover);
-    // no tooltip over the column whose profile is already open
+    this.drawLabels(ctx, c, (1 - this.mt) * clamp(t - 1, 0, 1), hover);
+    // no tooltip over the data centre whose profile is already open
     if (hover && !(st.mapSel && st.mapSel.p === hover.it.p.id && st.mapSel.c === hover.it.s.c)) this.drawTip(ctx, hover, W, H);
-  }
-
-  // The euro ruler: a column's height read in euro per GPU-hour. It stands in the
-  // map's empty corner; the column under the pointer marks its level on it.
-  drawRuler(ctx, pxE, maxP, W, H, a, hover) {
-    if (a < 0.02 || !(pxE > 0) || !maxP) return;
-    const step = rulerStep(rulerTop(maxP)), left = W < 1000;
-    const x = Math.round(left ? 58 : W - 60) + 0.5, y0 = Math.round(H - (left ? 164 : 150)) + 0.5;
-    const top = Math.min(this.rTop, rulerTop(maxP));
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = C.goldD;
-    ctx.beginPath();
-    ctx.moveTo(x, y0);
-    ctx.lineTo(x, y0 - top * pxE);
-    ctx.stroke();
-    ctx.font = '11.5px ' + MONO;
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'right';
-    for (let v = 0; v <= top + 1e-6; v += step) {
-      const y = Math.round(y0 - v * pxE) + 0.5;
-      ctx.beginPath();
-      ctx.moveTo(x - 5, y);
-      ctx.lineTo(x + 5, y);
-      ctx.stroke();
-      ctx.fillStyle = C.text2;
-      ctx.fillText('€' + (step < 1 ? v.toFixed(1) : String(v)), x - 10, y);
-    }
-    ctx.fillStyle = C.muted;
-    ctx.font = '11px ' + SANS;
-    ctx.textAlign = left ? 'left' : 'right';
-    ctx.fillText('per GPU-hour', left ? x - 24 : x + 6, y0 + 18);
-    if (hover && hover.price) {
-      // the pointed column's level, at the same scale
-      const y = Math.round(y0 - hover.price * pxE) + 0.5;
-      ctx.strokeStyle = C.goldL;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(x - 9, y);
-      ctx.lineTo(x + 9, y);
-      ctx.stroke();
-      const label = eur(hover.price);
-      ctx.font = '600 12px ' + MONO;
-      const lw = ctx.measureText(label).width + 12;
-      const lx = left ? x + 14 : x - 14 - lw;
-      ctx.fillStyle = 'rgba(7,8,11,0.92)';
-      ctx.fillRect(lx, y - 10, lw, 20);
-      ctx.fillStyle = C.ink;
-      ctx.textAlign = 'left';
-      ctx.fillText(label, lx + 6, y + 0.5);
-    }
-    ctx.restore();
   }
 
   drawTip(ctx, L, W, H) {
@@ -3317,7 +3478,7 @@ class Component extends DCLogic {
     for (const [text, font] of lines) { ctx.font = font; w = Math.max(w, ctx.measureText(text).width); }
     w += 30;
     const h = lines.length * 20 + 16;
-    const a = L.top || L.b;
+    const a = L.b;
     let x = a[0] + 16, y = a[1] - h - 10;
     if (x + w > W - 8) x = a[0] - w - 16;
     if (y < 8) y = Math.min(a[1] + 14, H - h - 8);
@@ -3345,15 +3506,18 @@ class Component extends DCLogic {
     const t = this.chain[1];
     const fake = await sha(JSON.stringify({ date: t.d, index: t.i, value: '4.9000', prev: t.p }));
     this.setState({ altered: true, altHash: fake.slice(0, 12), verified: 0 });
+    this.check(900);
   };
 
-  restore = () => this.setState({ altered: false, altHash: null, verified: 0 });
+  restore = () => { this.check(-1); this.setState({ altered: false, altHash: null, verified: 0 }); };
 
-  verify = () => {
-    this.setState({ verified: 0 });
-    const n = this.chain.length;
-    for (let i = 1; i <= n; i++) setTimeout(() => this.setState({ verified: i }), i * 170);
-  };
+  verify = () => { this.setState({ verified: 0 }); this.check(170); };
+
+  // one stone after the other, the keystone last
+  check(wait) {
+    if (this.sealT) this.sealT.forEach(clearTimeout);
+    this.sealT = wait < 0 ? null : Array.from({ length: this.chain.length + 1 }, (_, i) => setTimeout(() => this.setState({ verified: i + 1 }), wait + i * 190));
+  }
 
   // ------------------------------------------------------------- render values
   renderVals() {
@@ -3381,17 +3545,21 @@ class Component extends DCLogic {
       mapH: phone ? '520px' : narrow ? '620px' : '760px',
       mapHeadAlign: narrow ? 'flex-start' : 'flex-end',
       mapCtlAlign: narrow ? 'flex-start' : 'flex-end',
-      legendPos: narrow ? 'left: 16px; right: 16px' : 'right: 56px',
+      aqH: phone ? '250px' : narrow ? '340px' : '440px',
+      aqNum: phone ? '19px' : narrow ? '28px' : '36px',
+      aqCap: phone ? '9.5px' : '12px',
       howCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 5fr)',
-      rotH: phone ? '340px' : narrow ? '440px' : '480px',   // the walled city is wide and low: a shorter frame keeps it from floating
-      roadCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 6fr)',
-      serH: phone ? '290px' : narrow ? '440px' : '520px',
-      libH: phone ? '260px' : narrow ? '360px' : '440px',
-      libPull: phone ? '-20px' : '-60px',
+      rotH: phone ? '300px' : narrow ? '440px' : '480px',
+      gateNum: phone ? '19px' : '26px',
+      gateTick: phone ? '9px' : '20px',
+      recCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 5fr)',
+      archH: phone ? '310px' : narrow ? '480px' : '520px',
+      archNum: phone ? '11px' : '20px',
       tabletDir: narrow ? 'column' : 'row',
+      moreCols: phone ? 'minmax(0, 1fr)' : narrow ? 'minmax(0, 1fr) auto' : 'minmax(0, 5fr) minmax(0, 6fr) auto',
       demCols: narrow ? '1fr' : 'minmax(0, 5fr) minmax(0, 6fr)',
-      demColH: phone ? '170px' : narrow ? '240px' : '300px',
-      demGap: phone ? '3px' : narrow ? '6px' : '9px',
+      demH: phone ? '430px' : narrow ? '560px' : '600px',
+      demTick: phone ? '18px' : '34px',
       demBig: phone ? '52px' : '66px',
       demChainCols: phone ? 'minmax(0, 1fr)' : 'minmax(0, 128px) minmax(0, 1fr)',
       trustPad: phone ? '12px' : '22px',
@@ -3399,15 +3567,8 @@ class Component extends DCLogic {
       trustCap: phone ? '12px' : '13px',
       slaStack: phone ? '28px' : '40px',
       slaHead: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
-      pedH: phone ? '58px' : narrow ? '86px' : '118px',
-      pedFont: phone ? '11px' : narrow ? '13px' : '15px',
-      friezeH: phone ? '32px' : '40px',
-      friezeFont: phone ? '10px' : '12px',
-      slaGap: narrow ? '12px' : '26px',
-      slaShaftH: narrow ? '250px' : '300px',
-      slaNum: narrow ? '36px' : '48px',
+      slaTab: narrow ? '18px 10px 20px' : '22px 18px 26px',
       slaProm: narrow ? '18px' : '23px',
-      slaPromH: narrow ? '3.6em' : '2.4em',
       slaPanel: narrow ? '1fr' : 'minmax(0, 3fr) minmax(0, 2fr)',
       slaClause: narrow ? '22px' : '26px',
     };
@@ -3502,12 +3663,12 @@ class Component extends DCLogic {
         bg: s.mapMode === id ? C.ink : 'transparent', fg: s.mapMode === id ? C.bg : C.text,
         pick: () => { this.lastInteract = 0; this.setState({ mapMode: id }); },
       })),
-      lede: 'Each column is a data centre, as tall as its price. Blue: under European control. Orange: not.',
+      lede: 'Europe as one chip: each small chip on it is a data centre. Blue: under European control. Orange: not.',
       caption: s.mapMode === 'control'
-        ? (narrow ? 'Each line leads to whoever controls the site.' : 'Each line runs from a data centre to whoever controls it. Every US-owned site leads to the same point.')
-        : (narrow ? 'Height: the cheapest public ' + name + ' price there, read on the ruler.' : 'Column height: the cheapest public ' + name + ' price at that site, read on the euro ruler. A plinth alone: no ' + name + ' listed there.'),
+        ? 'Each line runs from a data centre to whoever controls it. Every US-owned site leads to the same point, outside Europe.'
+        : 'Next to each city: its cheapest public ' + name + ' price, per GPU-hour. Pick a chip for the provider.',
       sel: mapSel, selWide: mapSel.length > 0 && !narrow, selNarrow: mapSel.length > 0 && narrow,
-      aria: 'Interactive map of ' + nSites + ' GPU data centres run by ' + nProv + ' providers in Europe. Column height is the cheapest public ' + name + ' price at each site; blue is sovereign, orange is not. Drag to turn the map, click a column to open the provider.',
+      aria: 'Interactive map of Europe drawn as a chip, with ' + nSites + ' GPU data centres run by ' + nProv + ' providers. Blue is sovereign, orange is not. Beside each city stands its cheapest public ' + name + ' price. Drag to turn the map, click a data centre to open its provider.',
     };
 
 
@@ -3524,7 +3685,7 @@ class Component extends DCLogic {
       const checked = s.verified > i;
       const bad = s.altered && i >= 1;
       return {
-        key: i, code: plainCode(t.i), value: altered ? '€4.9000' : t.v == null ? 'no fixing' : String(t.v).includes('/') ? String(t.v).replace('/', ' of ') + ' clouds' : eur(t.v, 4),
+        key: i, n: ROMAN[i + 1], code: plainCode(t.i), value: altered ? '€4.9000' : t.v == null ? 'no fixing' : String(t.v).includes('/') ? String(t.v).replace('/', ' of ') + ' clouds' : eur(t.v, 4),
         hash: altered ? s.altHash : t.h, prev: t.p,
         bd: altered ? C.us : C.line2, bg: altered ? '#1A0F0B' : 'rgba(12,14,19,0.92)',
         linkColor: broken ? C.us : checked && !bad ? C.sov : C.gold,
@@ -3544,29 +3705,8 @@ class Component extends DCLogic {
       msgColor: s.altered ? C.usL : C.text,
       fixHead: D.fixHead, nFix: D.nFix, nRuns: D.nRuns, obs: D.obs.toLocaleString('en-GB'),
       btc: btcProof().line, btcColor: btcProof().color, btcAnim: btcProof().anim,
-      aria: 'Six bronze tablets hung in the arches of a Roman record office, drawn as points of light, as Rome posted its laws for all to read. Each tablet is one of the last six fixings, and the seal at its foot is tied to the next. They turn blue when their seals check out and orange when the chain is broken. Drag to look along the row.',
-    };
-
-    // The road ahead, through the three openings of a serliana.
-    const archDefs = [
-      { n: 'I', title: 'The broker', status: 'Opening', statusColor: C.sovL, text: 'Mid-size contracts, arranged by hand. Each deal adds a real closing price to our record.', more: 'Opens in 2027. Paid by provider fees and sovereignty dossiers; the index has run since 20 October 2026.' },
-      { n: 'II', title: 'Contracts on the index', status: 'Next', statusColor: C.goldL, text: 'A deal index of closing prices, contracts priced on it, group purchases, offers online.', more: 'Opens when enough contracts run through the broker. The deal index is aggregated, anonymous and delayed.' },
-      { n: 'III', title: 'Data and finance', status: 'Later, licensed', statusColor: C.text2, text: 'Real contract prices as data, and a euro compute index for futures with a licensed partner.', more: 'Requires two years of real prices and authorised partners under FinIA, MiFID II and the EU Benchmarks Regulation.' },
-    ];
-    const lit = s.phaseHover != null ? s.phaseHover : s.phase;
-    const PS = (x, y) => sculptProject(x, y, s.serAspect || 1.3, 1.14);
-    const road = {
-      phases: archDefs.map((a, i) => ({
-        ...a, key: i, pressed: s.phase === i ? 'true' : 'false',
-        bd: s.phase === i ? C.gold : C.line2, bg: s.phase === i ? 'rgba(201,165,92,0.07)' : 'transparent',
-        numColor: s.phase === i ? C.goldL : C.goldD,
-        pick: () => this.setState({ phase: i }),
-      })),
-      marks: [[-0.525, -0.34], [0, -0.2], [0.525, -0.34]].map(([x, y], i) => {
-        const q = PS(x, y);
-        return { key: i, n: archDefs[i].n, left: pc(q[0]), top: pc(q[1]), color: lit === i ? C.ink : C.text2, shadow: lit === i ? '0 0 18px rgba(226,194,125,0.9)' : 'none' };
-      }),
-      cur: archDefs[s.phase],
+      legend: 'Six stones: the last six prices. The keystone: their seal in Bitcoin. On top: today’s seal.',
+      aria: 'A Roman triumphal arch drawn as points of light on a GPU chip. Its six stones are the last six fixings, and each one leans on the next; the keystone is their seal in Bitcoin, and today’s seal, ' + D.fixHead + ', is carved on top. Stones turn blue when their seals check out, and orange when the chain is broken.',
     };
 
     const collectors = D.providers.filter((p) => p.m && p.m !== 'none');
@@ -3574,7 +3714,7 @@ class Component extends DCLogic {
     const counts = { sovereign: 0, under_review: 0, non_sovereign: 0 };
     for (const p of D.providers) counts[p.st]++;
 
-    // How it works: four steps, four parts of the walled city.
+    // How it works: four steps, four storeys.
     const stepDefs = [
       ['I', 'Ask', 'GPUs, months, data: two minutes on our form. No commitment.'],
       ['II', 'Check', 'Only clouds Europe controls: ' + counts.sovereign + ' of ' + D.providers.length + ' today.'],
@@ -3584,55 +3724,42 @@ class Component extends DCLogic {
     const how = {
       steps: stepDefs.map(([n, title, text], i) => ({
         key: i, n, title, text, pressed: s.step === i ? 'true' : 'false',
-        numColor: s.step === i ? C.goldL : C.goldD, titleColor: s.step === i ? C.ink : C.text2, textColor: s.step === i ? C.text : C.muted,
+        pinColor: s.step === i ? C.goldL : C.text, numColor: s.step === i ? C.goldL : C.goldD, titleColor: s.step === i ? C.ink : C.text2, textColor: s.step === i ? C.text : C.muted,
         edge: s.step === i ? C.gold : 'transparent', bg: s.step === i ? 'rgba(201,165,92,0.06)' : 'transparent',
         pick: () => this.pickStep(i),
       })),
-      tag: stepDefs[s.step][0] + ' · ' + stepDefs[s.step][1],
-      legend: 'Inside the walls, in blue: the ' + counts.sovereign + ' clouds under European control. Outside: the other ' + (D.providers.length - counts.sovereign) + '.',
-      aria: 'A walled Roman city drawn as points of light, seen from the road to its gate. Inside the walls stand ' + counts.sovereign + ' blocks of racks in blue, one for each cloud under European control; outside stand the other ' + (D.providers.length - counts.sovereign) + '. The lit part is the step you picked: the road, the gate, the offers inside, the signed contract. Click it for the next step.',
+      legend: 'Four storeys, four steps. In the arena: your GPU.',
+      aria: 'A Roman amphitheatre drawn as points of light on a GPU chip, with the GPU itself in the arena. Its four storeys are the four steps: Ask, Check, Compare, Sign. The step you picked is lit in gold. Click for the next step.',
     };
 
     // The closing call sends people to the request form; the address is there for those who prefer to write.
     const contactEmail = (D.site && D.site.contact) || '';
     const contact = { has: !!contactEmail, email: contactEmail, plain: contactEmail ? 'mailto:' + contactEmail : 'Service.dc.html#request' };
 
-    // I · Why now: twenty columns, each 5% of EU companies; lit columns use AI.
-    const dy = DEM.find((d) => d.id === s.demYear) || DEM[2];
-    const marble = 'linear-gradient(90deg, #4A463C 0%, #B9B2A3 30%, #F4EFE6 52%, #BDB6A7 70%, #4E4A40 100%)';
-    const unlit = 'linear-gradient(90deg, #101218 0%, #1B1E27 30%, #262A35 52%, #1C1F28 70%, #111319 100%)';
-    const flutes = 'repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 3px, rgba(0,0,0,0.26) 3px 4px)';
-    const still = this.calm() || !s.demSeen;
+    // IV · Why now: the column's height is every company; the light stops at the share that uses AI.
+    const dy = DEM.find((d) => d.id === s.demYear) || DEM[2], who = dy.id === 'large' ? 'large EU companies' : 'EU companies with 10 or more staff';
     const dem = {
       val: dy.v.toFixed(1) + '%',
       text: dy.text,
-      title: dy.id === 'large' ? 'Large companies using AI' : 'Companies using AI',
-      cap: 'Each column is 5% of ' + (dy.id === 'large' ? 'large EU companies' : 'EU companies with 10 or more staff') + '; a lit column uses AI.',
-      aria: dy.v.toFixed(1) + '% ' + dy.text,
+      cap: 'The column is all ' + who + '. The light climbs to the share that uses AI.',
+      aria: 'A Roman column of victory drawn as points of light on a GPU chip, read as a measure: light climbs its spiral frieze to ' + dy.v.toFixed(1) + '% of its height. ' + dy.v.toFixed(1) + '% ' + dy.text,
+      marks: [
+        { key: 0, val: '100%', label: dy.id === 'large' ? 'all large companies' : 'all companies', color: C.text2, size: '14px' },
+        { key: 1, val: dy.v.toFixed(1) + '%', label: dy.id === 'large' ? 'use AI, 2026' : 'used AI in ' + dy.id, color: C.goldL, size: phone ? '19px' : '24px' },
+      ],
       years: DEM.map((d) => ({
         key: d.id, label: d.label, pressed: d.id === dy.id ? 'true' : 'false',
         bg: d.id === dy.id ? C.ink : 'transparent', fg: d.id === dy.id ? C.bg : C.text, bd: d.id === dy.id ? C.ink : C.line3,
         pick: () => this.pickDemand(d.id),
       })),
-      cols: Array.from({ length: 20 }, (_, i) => {
-        const f = clamp(dy.v / 5 - i, 0, 1), on = f > 0, full = f > 0.999;
-        const cut = (f * 100).toFixed(1) + '%';
-        const veil = full ? '' : 'linear-gradient(to top, rgba(0,0,0,0) ' + cut + ', rgba(12,14,19,0.88) ' + cut + '), ';
-        return {
-          key: on ? dy.id + '-' + i : 'off-' + i,
-          shaft: flutes + ', ' + (on ? veil + marble : unlit),
-          capT: full ? C.gold : C.line2, echT: full ? '#6E5A33' : '#1E222C',
-          capB: on ? C.gold : C.line2, echB: on ? '#6E5A33' : '#1E222C',
-          anim: on && !still ? 'rise 0.9s cubic-bezier(.2,.8,.2,1) ' + (i * 0.045).toFixed(2) + 's both' : 'none',
-        };
-      }),
     };
 
     return {
       ...base, L,
-      setVenus: this.setVenus, setMap: this.setMap, setGate: this.setGate, setSerliana: this.setSerliana,
-      setLibrary: this.setLibrary, setDemand: this.setDemand, dem,
-      hero, tab, vn, how, road, mp, rec, contact, sla: slaVals(this),
+      setVenus: this.setVenus, setMap: this.setMap, setGate: this.setGate, setGatePins: this.setGatePins,
+      setAq: this.setAq, setAqPins: this.setAqPins, setColumn: this.setColumn, setColumnPins: this.setColumnPins,
+      setArch: this.setArch, setArchPins: this.setArchPins, setDemand: this.setDemand, dem,
+      hero, tab, vn, how, mp, rec, contact, sla: slaVals(this),
       more: { nFix: D.nFix, obs: D.obs.toLocaleString('en-GB'), providers: D.providers.length },
       facts: {
         collectors: collectors.length, offers: offers.toLocaleString('en-GB'),

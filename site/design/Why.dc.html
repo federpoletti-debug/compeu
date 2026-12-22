@@ -21,7 +21,6 @@ a{color:#8FBCF3}a:hover{color:#CFE1FA}
 :focus-visible{outline:2px solid #E2C27D;outline-offset:2px}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes rise{from{transform:scaleY(0.02);opacity:.2}to{transform:scaleY(1);opacity:1}}
 summary{list-style:none}summary::-webkit-details-marker{display:none}details[open] .chev{transform:rotate(90deg)}
 @keyframes trace{from{background-position:-25% 0}to{background-position:125% 0}}
 @keyframes colrise{0%{transform:scaleY(1)}35%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
@@ -84,40 +83,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<sc-if value="{{L.phone}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: flex-end"><div role="group" aria-label="What the statue shows" style="display: inline-flex; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
-<sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
-</sc-for>
-</div></div>
-</sc-if>
-<div style="position: relative; height: {{L.statueH}}">
-<span aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 78%; height: 78%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(57,135,229,0.10), rgba(57,135,229,0)); opacity: {{vn.glow}}; transition: opacity 0.9s ease"></span>
-<canvas ref="{{setAugustus}}" role="img" aria-label="{{vn.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{vn.cursor}}; touch-action: pan-y"></canvas>
-<sc-if value="{{vn.posLabels}}" hint-placeholder-val="{{false}}">
-<sc-for list="{{vn.groups}}" as="gl" hint-placeholder-count="3">
-<span style="position: absolute; left: {{gl.left}}; top: {{gl.top}}; transform: translate(-50%, 10px); display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; pointer-events: none; animation: fadein 0.6s ease 0.9s both">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1; color: {{gl.color}}">{{gl.pct}}</span>
-<span style="font-size: 12.5px; color: #C8C1B3">{{gl.label}}</span>
-</span>
-</sc-for>
-</sc-if>
-<sc-if value="{{L.notPhone}}" hint-placeholder-val="{{true}}">
-<div role="group" aria-label="What the statue shows" style="position: absolute; top: 12px; right: 0; display: inline-flex; padding: 3px; gap: 2px; background: rgba(12,14,19,0.88); border: 1px solid #2C3140">
-<sc-for list="{{vn.modes}}" as="b" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}" style="appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 13.5px; padding: 8px 14px; min-height: 36px; background: {{b.bg}}; color: {{b.fg}}" style-hover="box-shadow: inset 0 0 0 1px #C9A55C">{{b.label}}</button>
-</sc-for>
-</div>
-</sc-if>
-</div>
-<sc-if value="{{vn.rowLabels}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px">
-<sc-for list="{{vn.groups}}" as="gl" hint-placeholder-count="3">
-<span style="display: inline-flex; align-items: baseline; gap: 7px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1; color: {{gl.color}}">{{gl.pct}}</span><span style="font-size: 13px; color: #C8C1B3">{{gl.label}}</span></span>
-</sc-for>
-</div>
-</sc-if>
-<figcaption style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">{{vn.caption}}</figcaption>
+<canvas ref="{{setAugustus}}" role="img" aria-label="A portrait of a Roman emperor drawn as fifty thousand points of light from a 3D scan. He stands on a GPU chip, and light runs in to him along its circuits. Drag to turn him." style="width: 100%; height: {{L.statueH}}; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance; padding-bottom: 24px">Whoever holds the machine has the last word.</figcaption>
 </figure>
 </div>
 </section>
@@ -149,41 +116,26 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </section>
 
 <section aria-labelledby="dep-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.depCols}}; gap: 36px 64px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · Dependence</p>
 <h2 id="dep-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Europe’s cloud is 70% American.</h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">Three US companies hold 70% of Europe’s cloud. European providers: 15%, down from 29% in 2017.</p>
-</div>
-<div ref="{{setDep}}" style="max-width: 1100px; margin: 56px auto 0">
-<div style="height: 10px; background: #C9A55C; margin: 0 -1.5%; opacity: 0.85"></div>
-<div style="height: 38px; border-left: 1px solid #9C7F45; border-right: 1px solid #9C7F45; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.32em; color: #E2C27D; overflow: hidden; white-space: nowrap">European cloud market · 2024</div>
-<div style="height: 6px; background: #9C7F45"></div>
-<div style="display: flex; gap: {{L.colGap}}; align-items: stretch; height: {{L.colH}}; padding: 0 1.2%">
-<sc-for list="{{depCols}}" as="c" hint-placeholder-count="20">
-<div class="rise" role="img" aria-label="{{c.aria}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{c.leave}}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; opacity: {{c.opacity}}; visibility: {{c.hidden}}; transition: opacity 0.3s ease; transform-origin: 50% 100%; animation: {{c.anim}}; cursor: default">
-<div style="width: 116%; height: 6px; background: #C9A55C; flex: none"></div>
-<div style="width: 100%; height: 6px; background: #6E5A33; border-radius: 0 0 50% 50%; flex: none"></div>
-<div style="flex: 1; width: 80%; background: {{c.shaft}}"></div>
-<div style="width: 100%; height: 5px; background: #6E5A33; border-radius: 3px; flex: none"></div>
-<div style="width: 114%; height: 5px; background: #C9A55C; flex: none"></div>
-</div>
-</sc-for>
-</div>
-<div style="height: 9px; background: #2C3140; margin: 0 -1%"></div>
-<div style="height: 9px; background: #232733; margin: 0 -2%"></div>
-<div style="height: 9px; background: #1A1D26; margin: 0 -3%"></div>
-<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px 28px">
+<ul role="list" aria-label="Europe’s cloud market in 2024" style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid #2C3140">
 <sc-for list="{{depLegend}}" as="g" hint-placeholder-count="3">
-<div onMouseEnter="{{g.enter}}" onMouseLeave="{{g.leave}}" style="display: flex; align-items: baseline; gap: 12px; opacity: {{g.opacity}}; transition: opacity 0.3s ease">
-<span style="flex: none; width: 12px; height: 12px; background: {{g.color}}; transform: translateY(1px)"></span>
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 37.5px; line-height: 1; color: #EEE8DC">{{g.pct}}</span>
-<span style="font-size: 15px; color: #C8C1B3">{{g.label}}</span>
-</div>
+<li onMouseEnter="{{g.enter}}" onMouseLeave="{{g.leave}}" style="display: grid; grid-template-columns: 14px minmax(96px, auto) minmax(0, 1fr); gap: 0 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #20242F; opacity: {{g.opacity}}; transition: opacity 0.3s ease">
+<span aria-hidden="true" style="width: 12px; height: 12px; background: {{g.color}}; transform: translateY(-2px)"></span>
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: {{g.ink}}">{{g.pct}}</span>
+<span style="font-size: 16px; line-height: 1.45; color: #C8C1B3">{{g.label}}</span>
+</li>
 </sc-for>
+</ul>
+<p style="margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: #8C8678">Sources: <a href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15">Synergy Research Group, July 2025</a> · <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">Stanford AI Index 2025</a>.</p>
 </div>
-<p style="margin: 26px 0 0; font-size: 13.5px; color: #8C8678; text-align: center">Each column is 5% of the market. Sources: <a href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15">Synergy Research Group, July 2025</a> · <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">Stanford AI Index 2025</a>.</p>
-</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<canvas ref="{{setDome}}" role="img" aria-label="A Roman coffered dome seen from below, drawn as points of light. Its 140 coffers are equal parts of Europe’s cloud market in 2024, and each holds a chip: 98 are orange, for Amazon, Microsoft and Google (70%); 21 are blue, for European providers (15%); 21 are grey, for everyone else (15%)." style="width: 100%; height: {{L.domeH}}; display: block; cursor: default; touch-action: pan-y"></canvas>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">The dome is Europe’s cloud. Its 140 panels are equal parts of the market.</figcaption>
+</figure>
 </div>
 </section>
 
@@ -194,44 +146,20 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <h2 id="reach-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">A server in Frankfurt can still answer to Washington.</h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">US law reaches the data US providers control, wherever it is stored (CLOUD Act, 2018). Ownership decides, not location.</p>
 </div>
-<div role="group" aria-label="Who owns the provider?" style="margin-top: 36px; display: flex; flex-wrap: wrap">
-<button type="button" aria-pressed="{{reach.us}}" onClick="{{reach.pickUS}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; padding: 12px 22px; min-height: 46px; border: 1px solid {{reach.usBtn.bd}}; background: {{reach.usBtn.bg}}; color: {{reach.usBtn.fg}}">Owned from the US</button>
-<button type="button" aria-pressed="{{reach.eu}}" onClick="{{reach.pickEU}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; padding: 12px 22px; min-height: 46px; border: 1px solid {{reach.euBtn.bd}}; border-left: none; background: {{reach.euBtn.bg}}; color: {{reach.euBtn.fg}}">Owned from Europe</button>
-</div>
-<div style="margin-top: 36px; display: flex; flex-direction: {{L.flowDir}}; align-items: center; gap: 0">
-<div style="flex: 0 0 auto; width: 240px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 24px 12px; border: 1px solid #2C3140; background: #0A0C10">
-<svg width="64" height="52" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 16 L32 3 L60 16 Z" fill="none" stroke="#E2C27D" stroke-width="1.6" stroke-linejoin="round"></path><rect x="6" y="16" width="52" height="4" fill="#EEE8DC"></rect><path d="M11 21v21M20 21v21M29 21v21M35 21v21M44 21v21M53 21v21" stroke="#EEE8DC" stroke-width="2.4"></path><rect x="4" y="42" width="56" height="3.5" fill="#EEE8DC"></rect><rect x="1" y="47" width="62" height="3.5" fill="#EEE8DC"></rect></svg>
-<span style="font-weight: 600; font-size: 16px">A US court order</span>
-<span style="font-size: 14px; color: #A39C8E; line-height: 1.4">18 U.S.C. § 2713, the CLOUD Act</span>
-</div>
-<div style="flex: 1 1 140px; min-width: 120px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; padding: 8px 6px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: {{reach.orderColor}}">{{reach.orderLabel}}</span>
-<span aria-hidden="true" style="display: {{L.arrowDown}}; font-size: 24px; line-height: 1; color: {{reach.orderColor}}">↓</span>
-<div style="display: {{L.arrowLine}}; position: relative; width: 100%; max-width: 190px; height: 2px; border-top: 2px {{reach.orderStyle}} {{reach.orderColor}}; opacity: {{reach.arrowOpacity}}">
-<span style="position: absolute; right: -2px; top: -7px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid {{reach.orderColor}}"></span>
-</div>
-<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -12%); width: 30px; height: 30px; border-radius: 50%; background: #07080B; border: 1.5px solid #C9A55C; color: #E2C27D; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: {{reach.blockOpacity}}; transition: opacity 0.3s">✕</span>
-</div>
-<div style="flex: 0 0 auto; width: 240px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 24px 12px; border: 1px solid #2C3140; background: #0A0C10">
-<svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><rect x="6" y="4" width="32" height="44" fill="none" stroke="#EEE8DC" stroke-width="1.6"></rect><path d="M12 11h6M26 11h6M12 18h6M26 18h6M12 25h6M26 25h6M12 32h6M26 32h6" stroke="#EEE8DC" stroke-width="2"></path><rect x="18" y="39" width="8" height="9" fill="#EEE8DC"></rect><rect x="1" y="48" width="42" height="3" fill="#EEE8DC"></rect></svg>
-<span style="font-weight: 600; font-size: 16px">{{reach.parentName}}</span>
-<span style="font-size: 14px; color: #A39C8E; line-height: 1.4">{{reach.parent}}</span>
-</div>
-<div style="flex: 1 1 140px; min-width: 120px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 6px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #C8C1B3">Controls</span>
-<span aria-hidden="true" style="display: {{L.arrowDown}}; font-size: 24px; line-height: 1; color: #C8C1B3">↓</span>
-<div style="display: {{L.arrowLine}}; position: relative; width: 100%; max-width: 190px; height: 2px; border-top: 2px solid #C8C1B3">
-<span style="position: absolute; right: -2px; top: -7px; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid #C8C1B3"></span>
+<div role="group" aria-label="Who owns the provider?" style="margin-top: 36px; display: flex">
+<button type="button" aria-pressed="{{reach.us}}" onClick="{{reach.pickUS}}" style="appearance: none; flex: {{L.ownFlex}}; cursor: pointer; font: inherit; font-size: 15px; padding: 12px {{L.ownPad}}; min-height: 46px; border: 1px solid {{reach.usBtn.bd}}; background: {{reach.usBtn.bg}}; color: {{reach.usBtn.fg}}">Owned from the US</button>
+<button type="button" aria-pressed="{{reach.eu}}" onClick="{{reach.pickEU}}" style="appearance: none; flex: {{L.ownFlex}}; cursor: pointer; font: inherit; font-size: 15px; padding: 12px {{L.ownPad}}; min-height: 46px; border: 1px solid {{reach.euBtn.bd}}; border-left: none; background: {{reach.euBtn.bg}}; color: {{reach.euBtn.fg}}">Owned from Europe</button>
 </div>
 </div>
-<div style="flex: 0 0 auto; width: 240px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 24px 12px; border: 1px solid #2C3140; background: #0A0C10">
-<svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true"><rect x="3" y="2" width="38" height="46" fill="none" stroke="#EEE8DC" stroke-width="1.6"></rect><path d="M8 10h28M8 19h28M8 28h28M8 37h28" stroke="#3B4153" stroke-width="1.2"></path><circle cx="31" cy="14.5" r="1.7" fill="#3987E5"></circle><circle cx="31" cy="23.5" r="1.7" fill="#3987E5"></circle><circle cx="31" cy="32.5" r="1.7" fill="#E2C27D"></circle><circle cx="31" cy="41.5" r="1.7" fill="#3987E5"></circle><rect x="1" y="48" width="42" height="3" fill="#EEE8DC"></rect></svg>
-<span style="font-weight: 600; font-size: 16px">Its data centre</span>
-<span style="font-size: 14px; color: #A39C8E; line-height: 1.4">Frankfurt, Germany</span>
+<div style="position: relative; height: {{L.reachH}}; margin-top: 12px">
+<canvas ref="{{setReach}}" role="img" aria-label="{{reach.aria}}" style="display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y"></canvas>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 60px; pointer-events: none; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none; background: linear-gradient(0deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
 </div>
-</div>
-<div style="margin-top: 30px">
-<span style="display: inline-block; font-size: 17px; font-weight: 600; padding: 12px 20px; border: 1px solid {{reach.verdictBd}}; color: {{reach.verdictColor}}; transition: color 0.3s, border-color 0.3s">{{reach.verdict}}</span>
+<div style="max-width: 1320px; margin: 0 auto">
+<div aria-live="polite" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; border-left: 2px solid {{reach.verdictBd}}; padding-left: 20px">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 52px; line-height: 1; color: {{reach.verdictColor}}">{{reach.count}}</span>
+<span style="font-size: 17px; line-height: 1.55; color: #C8C1B3; max-width: 40em">{{reach.of}} <strong style="font-weight: 600; color: {{reach.verdictColor}}">{{reach.verdict}}</strong></span>
 </div>
 <div style="margin-top: 52px; border-top: 1px solid #2C3140; padding-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
 <div style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 37.5px; color: #C9A55C; line-height: 1">i</span><span style="font-size: 16px; line-height: 1.5; color: #C8C1B3"><strong style="color: #EEE8DC; font-weight: 600">Legal seat</strong> in the EU or Switzerland.</span></div>
@@ -341,13 +269,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <section aria-labelledby="answer-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.answerCols}}; gap: 40px 56px; align-items: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="padding: 14px; background: linear-gradient(135deg, #5E4A26, #C9A55C 30%, #8A6E3A 55%, #D9B76C 80%, #6E5A33); box-shadow: 0 40px 80px -40px rgba(0,0,0,0.9), 0 0 0 1px #2C3140">
-<div style="padding: 10px; background: #0C0E13">
-<div style="position: relative; aspect-ratio: 1536 / 938; background: radial-gradient(60% 70% at 50% 58%, #121620 0%, #0C0E13 72%)">
-<canvas ref="{{setScales}}" role="img" aria-label="A Roman balance drawn as points of light on a column: a GPU in one pan, coins in the other, the beam level." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
-</div>
-</div>
-</div>
+<canvas ref="{{setScales}}" role="img" aria-label="A Roman balance drawn as points of light on a GPU chip: a GPU in one pan, coins in the other, the beam level." style="width: 100%; height: {{L.scalesH}}; display: block; cursor: grab; touch-action: pan-y"></canvas>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">A GPU on one side, its fair price on the other.</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VIII · Our answer</p>
@@ -1382,11 +1305,146 @@ function archKit(seed, density) {
   return kit;
 }
 
+// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
+// share a kit (thin lines of points, and the running light), the chip they stand on, and
+// the light: it runs in from the pins, along the circuits, and up the stone.
+function chipKit(seed, density = 2300) {
+  const k = archKit(seed, density), { rnd, add } = k;
+  const cl = (v) => Math.min(0.999, Math.max(0, v));
+  k.flow = (ph) => 40 + cl(ph);   // marble the light runs through
+  k.circ = (ph) => 20 + cl(ph);   // a blue circuit, with the light running along it
+  k.led = (s) => 30 + cl(s);      // a status light
+  // a thin line of points from a to b; g is a group, or a function of the way along (0..1)
+  k.line = (a, b, nrm, g = -1, width = 0.004, step = 0.004) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
+    for (let i = 0; i < n; i++) {
+      const t = (i + rnd()) / n, j = (rnd() - 0.5) * width, j2 = (rnd() - 0.5) * width;
+      add(a[0] + (b[0] - a[0]) * t + j, a[1] + (b[1] - a[1]) * t + j2, a[2] + (b[2] - a[2]) * t + j, nrm[0], nrm[1], nrm[2], typeof g === 'function' ? g(t) : g);
+    }
+  };
+  return k;
+}
+
+// The GPU under a monument: a chip with pins on its four sides, the round mark of pin 1, and
+// a circuit from every pin to the monument's foot. foot(side, v) is how far the monument
+// reaches from the centre towards that side ('X', 'x', 'Z', 'z'), at the offset v along it.
+function gpuBase(k, { cx, cz, y = 0, h = 0.11, px = 11, pz = 11, fanX = 0.6, fanZ = 0.6, foot, end = 0.28, top = 0.12, tie = 0.006 }) {
+  const { rnd, add, line, circ } = k;
+  k.box(-cx, cx, y - h, y, -cz, cz, -1, 'xXzZ', null, 0.6);
+  k.box(-cx, cx, y - h, y, -cz, cz, -1, 'Y', (f, x, yy, z) => Math.abs(x) < foot(x > 0 ? 'X' : 'x', z), top);
+  for (const s of [-1, 1]) { line([-cx, y, s * cz], [cx, y, s * cz], [0, 1, 0], -1, 0.003); line([s * cx, y, -cz], [s * cx, y, cz], [0, 1, 0], -1, 0.003); }
+  for (const s of [-1, 1]) { line([-cx, y - h, s * cz], [cx, y - h, s * cz], [0, 0, s], -1, 0.003, 0.006); line([s * cx, y - h, -cz], [s * cx, y - h, cz], [s, 0, 0], -1, 0.003, 0.006); }
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(-cx + 0.11 + Math.cos(t) * 0.036, y + 0.001, cz - 0.11 + Math.sin(t) * 0.036, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, px, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15;
+    const at = (d, v, yy) => (n[0] ? [n[0] * (edge - d), yy, v] : [v, yy, n[1] * (edge - d)]);
+    for (let i = 0; i < np; i++) {
+      const u = -span + (2 * span * i) / (np - 1);
+      // the pin: out of the side, down, and a foot
+      const py = y - h * 0.5, fy = y - h - 0.045;
+      for (const w of [-0.014, 0, 0.014]) {
+        const q = [at(0, u + w, py), at(-0.05, u + w, py), at(-0.062, u + w, fy), at(-0.115, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006);
+      }
+      // in from the edge, a 45 degree jog, and in to the foot
+      const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
+      const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
+      const pts = [at(0, u, yy), at(d0, u, yy), at(d1, vj, yy), at(d2, vj, yy)];
+      const len = [0, 1, 2].map((j) => Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][2] - pts[j][2])), tot = len[0] + len[1] + len[2];
+      let acc = 0;
+      for (let j = 0; j < 3; j++) {
+        if (len[j] < 1e-6) continue;
+        const a0 = acc / tot, a1 = (acc + len[j]) / tot;
+        line(pts[j], pts[j + 1], [0, 1, 0], (t) => circ(0.01 + end * (a0 + (a1 - a0) * t)), tie);
+        acc += len[j];
+      }
+      for (let q = 0; q < 26; q++) { const p = at(0.012 + rnd() * 0.03, u + (rnd() - 0.5) * 0.03, yy); add(p[0], p[1], p[2], 0, 1, 0, circ(0.01)); }
+    }
+  }
+}
+// the same model, higher or lower in its frame
+const lift = (g, dy) => {
+  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
+  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+};
+
+// The portrait of Augustus (a 3D scan) on a small turned socle, on a GPU: the light runs in
+// from the pins to the one who holds the machine.
+function bustOnChip(scan) {
+  const k = chipKit(63), { rnd, add, circ, flow } = k, X = 0.08, Z = 0.06, Y = -1.42;
+  const p16 = sculptDecode(scan.p, Int16Array), n8 = sculptDecode(scan.nrm, Int8Array);
+  for (let i = 0; i < scan.n * 3; i += 3) add(p16[i] / 32767, p16[i + 1] / 32767, p16[i + 2] / 32767, n8[i] / 127, n8[i + 1] / 127, n8[i + 2] / 127, -1);
+  // the socle: a round moulded foot, narrow in the middle
+  const prof = [[0, 0.27], [0.05, 0.27], [0.06, 0.235], [0.1, 0.23], [0.13, 0.16], [0.2, 0.105], [0.3, 0.1], [0.38, 0.13], [0.42, 0.2], [0.5, 0.22], [0.62, 0.2]];
+  for (let i = 0; i < prof.length - 1; i++) {
+    const [h0, r0] = prof[i], [h1, r1] = prof[i + 1], len = Math.hypot(h1 - h0, r1 - r0), slope = (r0 - r1) / (len || 1);
+    for (let q = 0, n = Math.round(2 * Math.PI * ((r0 + r1) / 2) * len * 2600); q < n; q++) {
+      const t = rnd(), a = rnd() * Math.PI * 2, r = r0 + (r1 - r0) * t;
+      add(X + Math.cos(a) * r, Y + h0 + (h1 - h0) * t, Z + Math.sin(a) * r, Math.cos(a), slope, Math.sin(a), flow(0.32 + 0.2 * (h0 + (h1 - h0) * t)));
+    }
+    for (let q = 0; q < 130; q++) { const a = rnd() * Math.PI * 2; add(X + Math.cos(a) * r0, Y + h0, Z + Math.sin(a) * r0, Math.cos(a), 0.3, Math.sin(a), flow(0.32 + 0.2 * h0)); }
+  }
+  gpuBase(k, { cx: 0.76, cz: 0.7, y: Y, px: 10, pz: 9, fanX: 0.34, fanZ: 0.34, foot: () => 0.27, tie: 0.007 });
+  return lift(k.done(1), 0.07);
+}
+
+// Dependence: the Pantheon's dome from below, as a chart. Its five rings of 28 coffers make
+// 140 equal parts, and each coffer is a chip. shares, in order from the top and clockwise,
+// are groups 0, 1, 2; the ribs between the coffers are circuits, running to the light.
+function domePoints(shares) {
+  const k = chipKit(128), { rnd, add, circ, flow } = k;
+  const R = [[0.985, 0.815], [0.795, 0.655], [0.637, 0.523], [0.507, 0.413], [0.399, 0.321]], N = 28, OC = 0.175;
+  const depth = (r) => -0.62 * Math.sqrt(Math.max(0, 1 - r * r));
+  // a point of the dome: r from the centre, turned a from the top, clockwise, set back by o
+  const at = (a, r, o = 0) => [Math.sin(a) * r, Math.cos(a) * r, depth(r) - o];
+  const nrm = (a, r) => { const s = 0.5 * r; return [-Math.sin(a) * s, -Math.cos(a) * s, 1]; };
+  const seg = (a0, r0, a1, r1, o, g, step, w = 0.003) => {
+    const p = at(a0, r0, o), q = at(a1, r1, o), len = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), n = Math.max(1, Math.round(len / step));
+    for (let i = 0; i < n; i++) { const t = (i + rnd()) / n, a = a0 + (a1 - a0) * t, r = r0 + (r1 - r0) * t, c = at(a, r, o), v = nrm(a, r); add(c[0] + (rnd() - 0.5) * w, c[1] + (rnd() - 0.5) * w, c[2], v[0], v[1], v[2], g); }
+  };
+  const ends = [];
+  shares.reduce((t, s, i) => (ends[i] = t + s), 0);
+  const half = Math.PI / N;
+  for (let s = 0; s < N; s++) {
+    const am = (s + 0.5) * 2 * half;
+    for (let j = 0; j < 5; j++) {
+      const cell = s * 5 + j, g = ends.findIndex((e) => cell < e), [ro, ri] = R[j], hw = half * 0.86, rm = (ro + ri) / 2, hr = (ro - ri) / 2;
+      // the coffer's stepped frames, each set further back
+      for (const [f, o, step] of [[1, 0, 0.0056], [0.8, 0.022, 0.0075], [0.5, 0.044, 0.005]]) {
+        const a0 = am - hw * f, a1 = am + hw * f, r0 = rm + hr * f, r1 = rm - hr * f;
+        seg(a0, r0, a1, r0, o, g, step); seg(a0, r1, a1, r1, o, g, step); seg(a0, r0, a0, r1, o, g, step); seg(a1, r0, a1, r1, o, g, step);
+      }
+      // the chip in it: pins round the die, and light on the die
+      for (let i = -1; i <= 1; i++) for (const e of [-1, 1]) {
+        const a = am + hw * 0.27 * i, r = rm + hr * 0.27 * i;
+        seg(a, rm + e * hr * 0.52, a, rm + e * hr * 0.74, 0.04, g, 0.008); seg(am + e * hw * 0.52, r, am + e * hw * 0.74, r, 0.04, g, 0.008);
+      }
+      for (let q = 0, n = Math.round(hr * hw * rm * 4 * 2300 * 2.2); q < n; q++) { const c = at(am + (rnd() * 2 - 1) * hw * 0.46, rm + (rnd() * 2 - 1) * hr * 0.46, 0.046), v = nrm(am, rm); add(c[0], c[1], c[2], v[0], v[1], v[2], g); }
+    }
+    // the ribs: circuits from the rim to the light
+    const a = s * 2 * half;
+    for (let q = 0; q < 210; q++) { const t = (q + rnd()) / 210, r = 1 + (OC - 1) * t, c = at(a + (rnd() - 0.5) * 0.004, r), v = nrm(a, r); add(c[0], c[1], c[2], v[0], v[1], v[2], circ(0.02 + 0.9 * t)); }
+  }
+  // the rings of the dome, and the light in the middle
+  const ring = (r, o, g, step) => { for (let q = 0, n = Math.round((2 * Math.PI * r) / step); q < n; q++) { const a = ((q + rnd()) / n) * Math.PI * 2, c = at(a, r, o), v = nrm(a, r); add(c[0], c[1], c[2], v[0], v[1], v[2], g); } };
+  for (const r of [1, 0.805, 0.646, 0.515, 0.406, 0.31, 0.245]) ring(r, 0, flow(0.2 + 0.6 * (1 - r)), 0.006);
+  for (const r of [OC, OC + 0.012, OC + 0.03]) ring(r, 0, flow(0.95), 0.0035);
+  for (let q = 0; q < 4200; q++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * OC, c = at(a, r, 0.02); add(c[0], c[1], c[2], 0, 0, 1, q % 3 ? -1 : circ(0.97)); }
+  // the cornice, and the pins that make the whole dome a chip
+  for (const [r, z] of [[1.03, 0.03], [1.045, 0.05], [1.075, 0.05], [1.075, 0.02]]) for (let q = 0; q < 1100; q++) { const a = ((q + rnd()) / 1100) * Math.PI * 2; add(Math.sin(a) * r, Math.cos(a) * r, z, 0, 0, 1, flow(0.1)); }
+  for (let i = 0; i < 56; i++) {
+    const a = ((i + 0.5) / 56) * Math.PI * 2;
+    for (const w of [-0.011, 0, 0.011]) for (let q = 0; q < 16; q++) { const r = 1.08 + 0.075 * ((q + rnd()) / 16); add(Math.sin(a + w) * r, Math.cos(a + w) * r, 0.02, 0, 0, 1, circ(i / 56)); }
+  }
+  return k.done(1);
+}
+const DOME = (() => { let v; return () => v || (v = domePoints([98, 21, 21])); })();
+
 // Our answer: a Roman balance on a column. Compute sits in one pan (a chip, its status
 // lights blinking, group 30) and coins in the other (group 0, lit gold); the beam is
 // level, and a light runs down the chains to the pans (group 20) as they are weighed.
 function scalesPoints() {
-  const k = archKit(1784, 5200);
+  const k = chipKit(1784, 5200);
   const { rnd, add } = k;
   const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
   const led = (ph) => 30 + Math.min(0.999, Math.max(0, ph));
@@ -1463,82 +1521,673 @@ function scalesPoints() {
       }
     }
   }
+  gpuBase(k, { cx: 0.66, cz: 0.6, y: -1, h: 0.08, px: 9, pz: 7, fanX: 0.34, fanZ: 0.34, foot: () => 0.24 });
   return k.done(1);
 }
 
-// Augustus's data form: Europe's cloud market as twenty columns of 5% each, the US
-// big three in orange, European providers in blue, everyone else in stone.
-const AUG_ZOOM = 1.02;
-const AUG_GROUPS = [
-  { n: 14, tone: 2, pct: '70%', label: 'US big three', color: C.usL },
-  { n: 3, tone: 1, pct: '15%', label: 'Europe’s own', color: C.sovL },
-  { n: 3, tone: 5, pct: '15%', label: 'Everyone else', color: C.text2 },
-];
-function augSpec() {
-  const slots = 22, span = 1.86, step = span / (slots - 1), y0 = -0.86, h = 1.22;
-  const cols = [], centers = [];
-  let i = 0;
-  for (const g of AUG_GROUPS) {
-    centers.push(-span / 2 + step * (i + (g.n - 1) / 2));
-    for (let k = 0; k < g.n; k++) cols.push({ x: -span / 2 + step * i++, h, tone: g.tone });
-    i++;
+// ------------------------------------------------------------------ the map
+// Europe on a chip: the land is the pattern of its die, and every data centre a small chip
+// on it. Those under European control are lit, and joined by the die's own circuits.
+const US_ANCHOR = [-38, 47];
+const WAVE_ORIGIN = [10, 50];
+const CHIP = { w: -2.1, e: 2.04, n: -2.24, s: 1.88, h: 0.13, across: 19, along: 17 };   // map units: 1 is 1000 km
+const SITE = { half: 0.024, gap: 0.06 };                                              // a data centre's chip
+const GROUND = ['#171A22', '#252933', '#484740', '#484740'];
+const GROUND_SIZE = [0.0118, 0.0128, 0.0146, 0.0146];
+// the way a circuit runs from a to b: straight, a 45 degree stretch, straight
+function circuit(a, b) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], ax = Math.abs(dx), az = Math.abs(dz), k = Math.abs(ax - az) / 2;
+  return ax > az
+    ? [a, [a[0] + Math.sign(dx) * k, a[1]], [b[0] - Math.sign(dx) * k, b[1]], b]
+    : [a, [a[0], a[1] + Math.sign(dz) * k], [b[0], b[1] - Math.sign(dz) * k], b];
+}
+// how long that way is
+const reach = (a, b) => { const x = Math.abs(a[0] - b[0]), z = Math.abs(a[1] - b[1]); return Math.max(x, z) + 0.41 * Math.min(x, z); };
+
+// The temple in the hero, and the price columns it turns into. The temple is drawn a
+// little smaller (HERO_ZOOM); the columns are scaled back so they keep their size.
+
+function laea(lon, lat) {
+  const R = 6371.0072, lat0 = (52 * Math.PI) / 180, lon0 = (10 * Math.PI) / 180;
+  const lam = (lon * Math.PI) / 180, phi = (lat * Math.PI) / 180, d = lam - lon0;
+  const k = Math.sqrt(2 / (1 + Math.sin(lat0) * Math.sin(phi) + Math.cos(lat0) * Math.cos(phi) * Math.cos(d)));
+  return [R * k * Math.cos(phi) * Math.sin(d), R * k * (Math.cos(lat0) * Math.sin(phi) - Math.sin(lat0) * Math.cos(phi) * Math.cos(d))];
+}
+const ground = (lon, lat) => { const p = laea(lon, lat); return [p[0] / 1000, -p[1] / 1000]; };
+const US_FIT = ground(US_ANCHOR[0], US_ANCHOR[1])[0] - 0.45;
+
+function sprite(rgb) {
+  const cnv = document.createElement('canvas');
+  cnv.width = cnv.height = 48;
+  const g = cnv.getContext('2d');
+  const grd = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  grd.addColorStop(0, 'rgba(255,255,255,1)');
+  grd.addColorStop(0.16, 'rgba(255,255,255,0.9)');
+  grd.addColorStop(0.32, 'rgba(' + rgb + ',0.8)');
+  grd.addColorStop(0.62, 'rgba(' + rgb + ',0.2)');
+  grd.addColorStop(1, 'rgba(' + rgb + ',0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 48, 48);
+  return cnv;
+}
+
+// The home's map, in the one view this page needs: who controls each data centre. owner is
+// whose lines stand out, 'us' or 'eu'.
+class ChipMap {
+  constructor(calm, owner) {
+    this.calm = calm;
+    this.owner = owner;
+    this.lean = owner === 'us' ? 1 : 0;
+    this.view = { az: 0.2, pol: 0.93, dist: 7.4, tx: -0.8, tz: -0.2 };
+    this.mt = 1;
+    this.items = [];
+    this.glow = {};
+    this.lastInteract = 0;
   }
-  return { spec: { y0, r: 0.027, cols, lines: [{ x0: -span / 2 - 0.05, x1: span / 2 + 0.05, y: y0 + h + 0.075, tone: 3 }] }, centers, y0 };
+
+  // how much a data centre and its line stand out
+  weight(it) { return it.p.st === 'non_sovereign' ? 0.07 + 0.93 * this.lean : 1 - 0.8 * this.lean; }
+
+  // ------------------------------------------------------------- map
+  setMap = (el) => {
+    if (el === this.cv) return;
+    this.stopMap();
+    this.cv = el;
+    if (!el) return;
+    this.ctx = el.getContext('2d');
+    this.buildMapItems();
+    this.mro = new ResizeObserver(() => this.sizeMap());
+    this.mro.observe(el);
+    this.mio = new IntersectionObserver((es) => { this.mapVisible = es[es.length - 1].isIntersecting; });
+    this.mio.observe(el);
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+    el.addEventListener('pointerleave', this.onLeave);
+    this.mapVisible = true;
+    this.mt0 = performance.now();
+    this.mlast = this.mt0;
+    fetch(IMG.dots).then((r) => r.json()).then((j) => this.prepDots(j.points)).catch(() => { this.dots = null; });
+    this.sizeMap();
+    this.mraf = requestAnimationFrame(this.mapFrame);
+  };
+
+  stopMap() {
+    if (this.mraf) cancelAnimationFrame(this.mraf);
+    this.mraf = null;
+    if (this.mro) this.mro.disconnect();
+    if (this.mio) this.mio.disconnect();
+    const el = this.cv;
+    if (el) {
+      el.removeEventListener('pointerdown', this.onDown);
+      el.removeEventListener('pointermove', this.onMove);
+      el.removeEventListener('pointerup', this.onUp);
+      el.removeEventListener('pointercancel', this.onUp);
+      el.removeEventListener('pointerleave', this.onLeave);
+    }
+  }
+
+  sizeMap() {
+    const el = this.cv;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.W = r.width; this.H = r.height; this.dpr = dpr;
+    el.width = Math.round(r.width * dpr); el.height = Math.round(r.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // Ground dots by group: outside Europe, rest of Europe, EU, Switzerland. The rule's
+  // area (EU and Switzerland) is drawn one tone lighter.
+  prepDots(pts) {
+    const groups = [[], [], [], []];
+    for (let i = 0; i < pts.length; i += 3) groups[pts[i + 2]].push(pts[i] / 1000, -pts[i + 1] / 1000);
+    this.dots = groups.map((g) => Float32Array.from(g));
+  }
+
+  buildMapItems() {
+    this.us = ground(US_ANCHOR[0], US_ANCHOR[1]);
+    const origin = ground(WAVE_ORIGIN[0], WAVE_ORIGIN[1]), rank = { sovereign: 0, under_review: 1, non_sovereign: 2 };
+    // the data centres of one city stand together in a block
+    const blocks = {};
+    for (const s of D.sites) {
+      const key = Math.round(s.x / 30) + ':' + Math.round(s.y / 30);
+      (blocks[key] = blocks[key] || []).push({ s, p: PROV[s.p], key, x: s.x / 1000, z: -s.y / 1000, arc: null, reveal: 0 });
+    }
+    const cities = Object.values(blocks);
+    for (const b of cities) {
+      b.sort((p, q) => rank[p.p.st] - rank[q.p.st] || (p.p.id < q.p.id ? -1 : 1));
+      const cols = Math.ceil(Math.sqrt(b.length)), rows = Math.ceil(b.length / cols), x = b[0].x, z = b[0].z;
+      b.forEach((it, i) => { it.x = x + ((i % cols) - (cols - 1) / 2) * SITE.gap; it.z = z + (Math.floor(i / cols) - (rows - 1) / 2) * SITE.gap; });
+    }
+    const items = cities.flat();
+    // neighbouring cities make room for each other
+    for (let pass = 0, moved = true; pass < 80 && moved; pass++) {
+      moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j], dx = b.x - a.x, dz = b.z - a.z, ox = SITE.gap * 0.98 - Math.abs(dx), oz = SITE.gap * 0.98 - Math.abs(dz);
+        if (ox <= 1e-4 || oz <= 1e-4) continue;
+        moved = true;
+        if (ox < oz) { const m = (ox / 2) * (dx < 0 ? -1 : 1); a.x -= m; b.x += m; } else { const m = (oz / 2) * (dz < 0 ? -1 : 1); a.z -= m; b.z += m; }
+      }
+    }
+    for (const it of items) {
+      it.delay = 0.15 + Math.hypot(it.x - origin[0], it.z - origin[1]) * 0.22;
+      const hq = it.p.us ? this.us : it.p.hq[0] == null ? null : [it.p.hq[0] / 1000, -it.p.hq[1] / 1000];
+      if (!hq) continue;
+      const dist = Math.hypot(hq[0] - it.x, hq[1] - it.z);
+      if (dist > 0.03) {
+        const mx = (it.x + hq[0]) / 2, mz = (it.z + hq[1]) / 2, my = 0.12 + dist * 0.3;
+        const pts = [];
+        for (let q = 0; q <= 40; q++) {
+          const t = q / 40, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
+          pts.push([a * it.x + b * mx + c * hq[0], b * my, a * it.z + b * mz + c * hq[1]]);
+        }
+        it.arc = pts;
+      }
+    }
+    this.items = items;
+    this.cities = cities.map((b) => {
+      const xs = b.map((it) => it.x), zs = b.map((it) => it.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+      return { items: b, at: [(x0 + x1) / 2, (z0 + z1) / 2], ex: (x1 - x0) / 2 + SITE.half, ez: (z1 - z0) / 2 + SITE.half, sov: b.some((it) => it.p.st === 'sovereign') };
+    });
+    this.buildCircuits();
+  }
+
+  // The pins round the chip, the circuits that join the sovereign cities (the shortest ones
+  // that reach them all), and the leads that bring the light in from some of the pins.
+  buildCircuits() {
+    const row = (n, a, b) => Array.from({ length: n }, (_, i) => a + 0.17 + ((b - a - 0.34) * i) / (n - 1));
+    const pins = [];
+    for (const x of row(CHIP.across, CHIP.w, CHIP.e)) pins.push({ at: [x, CHIP.n], out: [0, -1] }, { at: [x, CHIP.s], out: [0, 1] });
+    for (const z of row(CHIP.along, CHIP.n, CHIP.s)) pins.push({ at: [CHIP.w, z], out: [-1, 0] }, { at: [CHIP.e, z], out: [1, 0] });
+    this.pins = pins;
+    const nodes = this.cities.filter((c) => c.sov).map((c) => c.at), wires = [], seen = nodes.slice(0, 1), left = nodes.slice(1);
+    while (left.length) {
+      let best = null;
+      for (const a of seen) left.forEach((b, i) => { const d = reach(a, b); if (!best || d < best.d) best = { d, a, i }; });
+      const b = left.splice(best.i, 1)[0];
+      wires.push(circuit(best.a, b));
+      seen.push(b);
+    }
+    // a lead: straight in from its pin, then 45 degrees into the city
+    const used = new Set();
+    pins.forEach((p, i) => {
+      if (i % 5 !== 2) return;
+      let best = null;
+      for (const n of nodes) {
+        const u = p.out[0] ? Math.abs(n[0] - p.at[0]) : Math.abs(n[1] - p.at[1]), v = p.out[0] ? Math.abs(n[1] - p.at[1]) : Math.abs(n[0] - p.at[0]);
+        if (u > v + 0.1 && !used.has(n) && (!best || u + v < best.d)) best = { d: u + v, n, u, v };
+      }
+      if (!best || best.d > 1.7) return;
+      used.add(best.n);
+      const k = best.u - best.v, bend = [p.at[0] - p.out[0] * k, p.at[1] - p.out[1] * k];
+      wires.push([p.at, bend, best.n]);
+      p.lead = true;
+    });
+    this.wires = wires;
+  }
+
+  // The data centre under the pointer.
+  hitTest(list, m) {
+    if (!m || !list) return null;
+    let best = 18, hit = null;
+    for (const L of list) {
+      const d = Math.hypot(m[0] - L.b[0], m[1] - L.b[1]);
+      if (d < best) { best = d; hit = L; }
+    }
+    return hit;
+  }
+
+  onDown = (e) => {
+    const r = this.cv.getBoundingClientRect();
+    this.mouse = [e.clientX - r.left, e.clientY - r.top];
+    this.drag = { x: e.clientX, y: e.clientY, az: this.view.az, pol: this.view.pol, moved: 0 };
+    try { this.cv.setPointerCapture(e.pointerId); } catch (err) { /* optional */ }
+    this.lastInteract = performance.now();
+  };
+
+  onMove = (e) => {
+    const r = this.cv.getBoundingClientRect();
+    this.mouse = [e.clientX - r.left, e.clientY - r.top];
+    const d = this.drag;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy));
+    this.view.az = clamp(d.az - dx * 0.005, -0.9, 1.2);
+    this.view.pol = clamp(d.pol - dy * 0.004, 0.45, 1.2);
+    this.lastInteract = performance.now();
+  };
+
+  onUp = (e) => {
+    this.drag = null;
+    try { this.cv.releasePointerCapture(e.pointerId); } catch (err) { /* released */ }
+  };
+
+  onLeave = () => { this.mouse = null; };
+
+  mapFrame = (now) => {
+    this.mraf = requestAnimationFrame(this.mapFrame);
+    const dt = clamp((now - this.mlast) / 1000, 0, 0.1);
+    this.mlast = now;
+    if (!this.mapVisible || document.hidden || !this.W) return;
+    const calm = this.calm;
+    const k = calm ? 1 : 1 - Math.exp(-dt * 3.2);
+    this.lean += ((this.owner === 'us' ? 1 : 0) - this.lean) * k;
+    const v = this.view;
+    const idle = now - this.lastInteract > 5000;
+    if (!this.drag && idle) {
+      const sway = calm ? 0 : Math.sin(now / 9000) * 0.05;
+      const [az, pol] = this.rest();
+      v.az += (az + 0.32 * this.mt + sway - v.az) * k;
+      v.pol += (pol - v.pol) * k;
+    }
+    this.fitMap(calm ? 1 : 1 - Math.exp(-dt * 4));
+    this.drawMap(now, dt, calm);
+  };
+
+  // How the chip lies when nobody turns it: a phone looks at it more from above.
+  rest() { return [this.W < 640 ? -0.06 : -0.12, this.W < 640 ? 0.6 : this.W < 1000 ? 0.8 : 0.93]; }
+
+  // Keep the whole chip in the frame, and the US anchor too when the map shows who controls
+  // each site. On a phone the prices come closer: the cities count more than the chip's edge.
+  fitMap(k) {
+    const v = this.view, small = this.W < 640, side = small ? [-1.78, 1.36] : [CHIP.w - 0.14, CHIP.e + 0.14];
+    const west = side[0] + (US_FIT - side[0]) * this.mt, east = side[1] + (CHIP.e + 0.1 - side[1]) * this.mt, z0 = CHIP.n - 0.06, z1 = CHIP.s + 0.16;
+    const roi = [[west, z0], [east, z0], [east, z1], [west, z1]];
+    const fx0 = 0.03 * this.W, fx1 = 0.97 * this.W, fy0 = 0.07 * this.H, fy1 = 0.95 * this.H;
+    for (let pass = 0; pass < 2; pass++) {
+      const c = this.cam();
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const [x, z] of roi) {
+        const p = this.proj(c, x, 0, z);
+        if (!p) continue;
+        x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
+      }
+      if (x1 < x0) return;
+      const fill = Math.max((x1 - x0) / (fx1 - fx0), (y1 - y0) / (fy1 - fy0));
+      v.dist = clamp(v.dist * (1 + (fill - 1) * 0.5 * k), 2.5, 18);
+      const ex = (x0 + x1) / 2 - (fx0 + fx1) / 2, ey = (y0 + y1) / 2 - (fy0 + fy1) / 2;
+      const scale = v.dist / c.F, sx = ex * scale, sy = -ey * scale;
+      const det = c.rx * c.uz - c.rz * c.ux;
+      if (Math.abs(det) < 1e-6) return;
+      v.tx += ((sx * c.uz - c.rz * sy) / det) * 0.5 * k;
+      v.tz += ((c.rx * sy - sx * c.ux) / det) * 0.5 * k;
+    }
+  }
+
+  cam() {
+    const v = this.view, sp = Math.sin(v.pol), cp = Math.cos(v.pol);
+    const cx = v.tx + v.dist * sp * Math.sin(v.az), cy = v.dist * cp, cz = v.tz + v.dist * sp * Math.cos(v.az);
+    let fx = v.tx - cx, fy = -cy, fz = v.tz - cz;
+    const fl = Math.hypot(fx, fy, fz);
+    fx /= fl; fy /= fl; fz /= fl;
+    let rx = -fz, rz = fx;
+    const rl = Math.hypot(rx, rz) || 1;
+    rx /= rl; rz /= rl;
+    return { cx, cy, cz, fx, fy, fz, rx, rz, ux: -rz * fy, uy: rz * fx - rx * fz, uz: rx * fy, F: this.H / 2 / Math.tan((16 * Math.PI) / 180), squash: Math.max(0.25, cp) };
+  }
+
+  proj(c, x, y, z) {
+    const dx = x - c.cx, dy = y - c.cy, dz = z - c.cz;
+    const zc = dx * c.fx + dy * c.fy + dz * c.fz;
+    if (zc < 0.2) return null;
+    const inv = c.F / zc;
+    return [this.W / 2 + (dx * c.rx + dz * c.rz) * inv, this.H / 2 - (dx * c.ux + dy * c.uy + dz * c.uz) * inv, zc];
+  }
+
+  glowFor(col) {
+    if (this.glow[col]) return this.glow[col];
+    const n = parseInt(col.slice(1), 16);
+    this.glow[col] = sprite((n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255));
+    return this.glow[col];
+  }
+
+  // Text lying on the ground, foreshortened with the map like an atlas inscription.
+  groundText(c, g, text, size, alpha) {
+    const ctx = this.ctx, d = 0.05;
+    const p = this.proj(c, g[0], 0, g[1]), px = this.proj(c, g[0] + d, 0, g[1]), pz = this.proj(c, g[0], 0, g[1] + d);
+    if (!p || !px || !pz) return;
+    const k = this.dpr / 100 / d;
+    ctx.setTransform((px[0] - p[0]) * k, (px[1] - p[1]) * k, (pz[0] - p[0]) * k, (pz[1] - p[1]) * k, p[0] * this.dpr, p[1] * this.dpr);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = C.gold;
+    ctx.font = '600 ' + size + 'px Cinzel, Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, 0, 0);
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.globalAlpha = 1;
+  }
+
+  // a run of ground points, as a path on the canvas
+  runPath(ctx, c, pts, y = 0) {
+    ctx.beginPath();
+    let on = false;
+    for (const q of pts) {
+      const p = this.proj(c, q[0], y, q[1]);
+      if (!p) { on = false; continue; }
+      if (on) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+      on = true;
+    }
+  }
+
+  // The chip only changes when the camera moves: its body, pins, grid, land and circuits are
+  // drawn into a cached layer and reused while the view is still.
+  drawGround(c) {
+    const W = this.W, H = this.H, hw = W / 2, hh = H / 2, dpr = this.dpr || 1;
+    if (!this.gcv) this.gcv = document.createElement('canvas');
+    const gcv = this.gcv;
+    if (gcv.width !== Math.round(W * dpr) || gcv.height !== Math.round(H * dpr)) {
+      gcv.width = Math.round(W * dpr); gcv.height = Math.round(H * dpr);
+    }
+    const main = this.ctx, ctx = gcv.getContext('2d');
+    this.ctx = ctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    ctx.lineJoin = 'round';
+    const { w, e, n, s, h } = CHIP, line = (pts, y, color, alpha, lw = 1) => { this.runPath(ctx, c, pts, y); ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = lw; ctx.stroke(); };
+    const face = (pts, color, alpha) => {
+      ctx.beginPath();
+      pts.forEach((q, i) => { const p = this.proj(c, q[0], q[1], q[2]); if (p) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } });
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.fill();
+    };
+    // the board: from every pin a circuit runs away and fades
+    for (const p of this.pins || []) {
+      const [ox, oz] = p.out, mid = [(w + e) / 2, (n + s) / 2], off = ox ? p.at[1] - mid[1] : p.at[0] - mid[0], jog = off * 0.34;
+      const go = (d, t) => (ox ? [p.at[0] + ox * d, p.at[1] + t] : [p.at[0] + t, p.at[1] + oz * d]), far = Math.abs(jog) + 0.42;
+      const run = [go(0.12, 0), go(0.42, 0), go(far, jog), go(far + 2.6, jog)];
+      const a = this.proj(c, run[0][0], -h, run[0][1]), b = this.proj(c, run[3][0], -h, run[3][1]);
+      if (!a || !b) continue;
+      const grd = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      grd.addColorStop(0, 'rgba(57,135,229,0.42)');
+      grd.addColorStop(0.6, 'rgba(57,135,229,0.1)');
+      grd.addColorStop(1, 'rgba(57,135,229,0)');
+      line(run, -h, grd, 1);
+    }
+    // the pins, out and down to the board: those on the far sides first, then the body over them
+    const pin = (p) => {
+      const [ox, oz] = p.out, half = 0.028, col = p.lead ? C.sovL : '#D8D0BF', al = p.lead ? 0.62 : 0.34;
+      const q = (d, t, y) => (ox ? [p.at[0] + ox * d, y, p.at[1] + t] : [p.at[0] + t, y, p.at[1] + oz * d]);
+      for (const [d0, y0, d1, y1, m] of [[0, -h * 0.45, 0.05, -h * 0.45, 1], [0.05, -h * 0.45, 0.062, -h, 0.6], [0.062, -h, 0.12, -h, 1]]) face([q(d0, -half, y0), q(d0, half, y0), q(d1, half, y1), q(d1, -half, y1)], col, al * m);
+    };
+    const near = (p) => p.out[1] > 0;
+    (this.pins || []).filter((p) => !near(p)).forEach(pin);
+    face([[w, -h, s], [e, -h, s], [e, 0, s], [w, 0, s]], '#0E1118', 1);
+    face([[w, -h, n], [w, -h, s], [w, 0, s], [w, 0, n]], '#0B0E14', 1);
+    face([[e, -h, n], [e, -h, s], [e, 0, s], [e, 0, n]], '#0B0E14', 1);
+    face([[w, 0, n], [e, 0, n], [e, 0, s], [w, 0, s]], '#0A0D14', 1);
+    (this.pins || []).filter(near).forEach(pin);
+    const rim = [[w, n], [e, n], [e, s], [w, s], [w, n]], inset = 0.055, rim2 = [[w + inset, n + inset], [e - inset, n + inset], [e - inset, s - inset], [w + inset, s - inset], [w + inset, n + inset]];
+    line(rim, 0, C.ink, 0.62, 1.3);
+    line([[w, s], [e, s]], -h, C.ink, 0.3);
+    line(rim2, 0, C.gold, 0.28);
+    // the mark of pin 1
+    const ring = Array.from({ length: 41 }, (_, i) => [w + 0.19 + Math.cos((i / 40) * Math.PI * 2) * 0.055, s - 0.19 + Math.sin((i / 40) * Math.PI * 2) * 0.055]);
+    line(ring, 0, C.ink, 0.6, 1.2);
+    // the die's grid, the name, the land
+    for (let x = w + inset + 0.2; x < e - inset; x += 0.2) line([[x, n + inset], [x, s - inset]], 0, C.sovL, 0.05);
+    for (let z = n + inset + 0.2; z < s - inset; z += 0.2) line([[w + inset, z], [e - inset, z]], 0, C.sovL, 0.05);
+    ctx.globalAlpha = 1;
+    this.groundText(c, [-1.4, -0.66], 'E V R O P A', 13, 0.6);
+    if (this.dots) {
+      const x0 = w + inset + 0.02, x1 = e - inset - 0.02, z0 = n + inset + 0.02, z1 = s - inset - 0.02;
+      for (let g = 0; g < 4; g++) {
+        const a = this.dots[g], s0 = GROUND_SIZE[g];
+        ctx.fillStyle = GROUND[g];
+        for (let i = 0; i < a.length; i += 2) {
+          if (a[i] < x0 || a[i] > x1 || a[i + 1] < z0 || a[i + 1] > z1) continue;
+          const dx = a[i] - c.cx, dy = -c.cy, dz = a[i + 1] - c.cz;
+          const zc = dx * c.fx + dy * c.fy + dz * c.fz;
+          if (zc < 0.2) continue;
+          const inv = c.F / zc;
+          const sx = hw + (dx * c.rx + dz * c.rz) * inv;
+          const sy = hh - (dx * c.ux + dy * c.uy + dz * c.uz) * inv;
+          if (sx < -4 || sx > W + 4 || sy < -4 || sy > H + 4) continue;
+          const q = s0 * inv;
+          ctx.fillRect(sx - q / 2, sy - q / 2, q, q);
+        }
+      }
+    }
+    // the circuits that join the sovereign cities
+    for (const l of this.wires || []) line(l, 0, C.sov, 0.5 * (1 - 0.75 * this.mt), 1.1);
+    ctx.globalAlpha = 1;
+    this.ctx = main;
+  }
+
+  drawMap(now, dt, calm) {
+    const ctx = this.ctx, W = this.W, H = this.H, c = this.cam();
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    ctx.setLineDash([]);
+    const v = this.view;
+    const key = [v.az.toFixed(3), v.pol.toFixed(3), v.dist.toFixed(3), v.tx.toFixed(3), v.tz.toFixed(3), W, H, this.dots ? 1 : 0, (Math.round(this.mt * 20) / 20).toFixed(2)].join('|');
+    if (key !== this.groundKey) { this.drawGround(c); this.groundKey = key; }
+    ctx.drawImage(this.gcv, 0, 0, W, H);
+
+    const t = (now - this.mt0) / 1000;
+    // the light running along the circuits
+    if (!calm && this.mt < 0.98) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = C.sovL;
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([14, 210]);
+      (this.wires || []).forEach((l, i) => { ctx.globalAlpha = 0.85 * (1 - this.mt) * clamp(t - 0.6, 0, 1); ctx.lineDashOffset = -(t * 62 + i * 53); this.runPath(ctx, c, l); ctx.stroke(); });
+      ctx.restore();
+    }
+    const list = [];
+    for (const it of this.items) {
+      const b = this.proj(c, it.x, 0, it.z);
+      if (b) list.push({ it, b, g0: calm ? 1 : 1 - Math.pow(1 - clamp((t - it.delay) / 0.7, 0, 1), 3) });
+    }
+    list.sort((p, q) => q.b[2] - p.b[2]);
+    this.lastList = list;
+    const hover = this.drag ? null : this.hitTest(list, this.mouse);
+    if (this.cv) this.cv.style.cursor = this.drag ? 'grabbing' : hover ? 'pointer' : 'grab';
+
+    // Control: a line from every site to the place that controls it.
+    if (this.mt > 0.01) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.globalCompositeOperation = 'lighter';
+      const kr = calm ? 1 : 1 - Math.exp(-dt * 1.6);
+      for (const it of this.items) {
+        if (!it.arc) continue;
+        it.reveal += (1 - it.reveal) * kr;
+        const n = Math.max(2, Math.round(it.reveal * 40) + 1);
+        const pts = [];
+        for (let i = 0; i < n && i < it.arc.length; i++) { const q = it.arc[i], p = this.proj(c, q[0], q[1], q[2]); if (p) pts.push(p); }
+        if (pts.length < 2) continue;
+        const col = ST[it.p.st].color;
+        ctx.strokeStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 0.16 * this.weight(it);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([6, 8]);
+        ctx.lineDashOffset = calm ? 0 : -(now / 1000) * 24;
+        ctx.globalAlpha = (it.p.st === 'non_sovereign' ? 0.9 : 0.8) * this.weight(it);
+        ctx.lineWidth = it.p.st === 'non_sovereign' ? 1.6 : 1.2;
+        ctx.stroke();
+      }
+      ctx.restore();
+      const u = this.proj(c, this.us[0], 0, this.us[1]);
+      if (u && this.mt > 0.3) {
+        const pulse = calm ? 0.5 : (Math.sin(now / 420) + 1) / 2;
+        ctx.globalAlpha = 0.25 + 0.75 * this.lean;
+        ctx.strokeStyle = C.us;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.ellipse(u[0], u[1], 11 + pulse * 6, (11 + pulse * 6) * c.squash, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        const label = 'TO THE UNITED STATES · CLOUD ACT';
+        ctx.font = '600 11.5px ' + SANS;
+        // the label stays inside the frame, however close to the edge the lines end
+        const lw = ctx.measureText(label).width + 20, lx = clamp(u[0], lw / 2 + 4, W - lw / 2 - 4);
+        ctx.fillStyle = 'rgba(7,8,11,0.92)';
+        ctx.fillRect(lx - lw / 2, u[1] - 44, lw, 24);
+        ctx.strokeStyle = C.us;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lx - lw / 2 + 0.5, u[1] - 43.5, lw - 1, 23);
+        ctx.fillStyle = C.usL;
+        ctx.textAlign = 'center';
+        ctx.fillText(label, lx, u[1] - 28);
+        ctx.globalAlpha = 1;
+      }
+    } else {
+      for (const it of this.items) it.reveal = 0;
+    }
+
+    // The data centres, far to near: a small chip each, its die lit if Europe controls it.
+    for (const L of list) {
+      const it = L.it, S = ST[it.p.st], sov = it.p.st === 'sovereign', review = it.p.st === 'under_review', sc = c.F / L.b[2];
+      const on = hover === L, dim = 0.28 + 0.72 * this.weight(it);
+      const r = Math.max(SITE.half, 3 / sc) * (0.4 + 0.6 * L.g0) * (on ? 1.4 : 1);
+      const quad = (q) => { ctx.beginPath(); [[-q, -q], [q, -q], [q, q], [-q, q]].forEach(([dx, dz], i) => { const p = this.proj(c, it.x + dx, 0.01, it.z + dz); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); };
+      ctx.setLineDash([]);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = L.g0 * dim;
+      quad(r);
+      ctx.fillStyle = sov ? '#0D2442' : review ? '#0A1322' : '#1C100B';
+      ctx.fill();
+      ctx.strokeStyle = sov ? C.sovL : S.color;
+      ctx.lineWidth = on ? 1.8 : sov ? 1.2 : 1;
+      ctx.stroke();
+      if (!review) { quad(r * 0.5); ctx.fillStyle = sov ? '#CFE1FA' : S.color; ctx.globalAlpha = L.g0 * dim * (sov ? 1 : 0.75); ctx.fill(); }
+      if (sov || on) {
+        const g = Math.max(10, 0.062 * sc) * (on ? 1.5 : 1);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = L.g0 * dim * (on ? 0.7 : 0.42);
+        ctx.drawImage(this.glowFor(S.color), L.b[0] - g, L.b[1] - g, g * 2, g * 2);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    if (hover) this.drawTip(ctx, hover, W, H);
+  }
+
+  drawTip(ctx, L, W, H) {
+    const it = L.it, p = it.p;
+    const lines = [
+      [p.n, '600 14px ' + SANS, C.ink],
+      [place(it.s.c, it.s.cc), '13px ' + SANS, C.text2],
+      ['Controlled by ' + (p.ctl[0] || p.n) + (p.ctl[1] ? ' · ' + (CC[p.ctl[1]] || p.ctl[1]) : ''), '500 13px ' + SANS, C.ink],
+      [statusLine(p), '13px ' + SANS, ST[p.st].ink],
+    ];
+    let w = 0;
+    for (const [text, font] of lines) { ctx.font = font; w = Math.max(w, ctx.measureText(text).width); }
+    w += 30;
+    const h = lines.length * 20 + 16;
+    const a = L.b;
+    let x = a[0] + 16, y = a[1] - h - 10;
+    if (x + w > W - 8) x = a[0] - w - 16;
+    if (y < 8) y = Math.min(a[1] + 14, H - h - 8);
+    ctx.globalAlpha = 0.97;
+    ctx.fillStyle = '#0C0E13';
+    ctx.strokeStyle = C.line3;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.fill();
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = C.gold;
+    ctx.fillRect(x, y, w, 1);
+    ctx.textAlign = 'left';
+    lines.forEach(([text, font, color], i) => {
+      ctx.font = font;
+      ctx.fillStyle = color;
+      ctx.fillText(text, x + 15, y + 25 + i * 20);
+    });
+  }
 }
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { w: 1440, menu: false, chain: 'aws-esc', mile: 0, ask: 'scaleway', owner: 'us', depHover: null, seen: false, vData: false, vAspect: 0.8 };
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.state = { w: 1440, menu: false, chain: 'aws-esc', mile: 0, ask: 'scaleway', owner: 'us', depHover: null };
     this.setRoot = rootRef(this);
   }
 
-  componentDidMount() {
-    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
-
   componentDidUpdate() {
-    if (this.statue && this.lastData !== this.state.vData) { this.lastData = this.state.vData; this.statue.setMorph(this.state.vData); }
+    this.syncDome();
+    if (this.reachMap) this.reachMap.owner = this.state.owner;
   }
 
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
-    if (this.dio) this.dio.disconnect();
-    if (this.statue) this.statue.stop();
-    if (this.scales) this.scales.stop();
+    for (const m of [this.statue, this.dome, this.scales]) if (m) m.stop();
+    if (this.reachMap) this.reachMap.stopMap();
   }
 
+  // The hero: the scan loads first, then stands on its chip.
   setAugustus = (el) => {
     if (el === this.statueEl) return;
     if (this.statue) this.statue.stop();
     this.statueEl = el;
-    this.lastData = null;
-    this.statue = el ? mountSculpture(el, {
-      url: IMG.augustus, yaw: -0.5, light: [0.75, 0.4, 0.5], spin: 0.09, size: 2.8, zoom: AUG_ZOOM, calm: this.reduce || this.props.ambient === false,
-      onClick: () => this.setState({ vData: !this.state.vData }),
-      onAspect: (a) => { if (Math.abs(a - this.state.vAspect) > 0.005) this.setState({ vAspect: a }); },
-    }) : null;
-    if (this.statue) this.statue.setColumns(augSpec().spec);
+    this.statue = null;
+    if (!el) return;
+    fetch(IMG.augustus).then((r) => r.json()).then((scan) => {
+      if (this.statueEl !== el) return;
+      const model = bustOnChip(scan);
+      this.statue = mountSculpture(el, { generate: () => model, rise: true, yaw: 0, pitch: 0.1, light: [-0.5, 0.48, 0.75], gain: 1.35, sway: 0.16, size: el.clientWidth < 480 ? 1.9 : 2.5, zoom: 1.02, calm: this.calm() });
+    }).catch(() => {});
   };
 
-  // Our answer: the balance sways a little; its coins are lit gold.
+  // II · Dependence: a coffered dome seen from below, read as a chart. A group is lit when its
+  // line in the list, or its part of the dome, is pointed at.
+  setDome = (el) => {
+    if (el === this.domeEl) return;
+    if (this.dome) this.dome.stop();
+    this.domeEl = el;
+    this.domeOn = undefined;
+    this.dome = el ? mountSculpture(el, {
+      generate: DOME, rise: true, yaw: -0.16, pitch: 0.1, sway: 0.07, parallax: 0.12, repel: 0.3, zoom: 1.05, size: el.clientWidth < 480 ? 1.5 : 2, alpha: el.clientWidth < 480 ? 0.62 : 0.8,
+      hiColor: '#3987E5', light: [0.2, 0.3, 0.9], calm: this.calm(),
+      onPoint: (x, y) => {
+        const r = x == null ? 9 : Math.hypot(x, y), part = ((Math.atan2(x || 0, y || 1) / (2 * Math.PI)) + 1) % 1;
+        const hit = r > 0.9 || r < 0.17 ? null : part < 0.7 ? 'us' : part < 0.85 ? 'eu' : 'other';
+        if (hit !== this.state.depHover) this.setState({ depHover: hit });
+      },
+    }) : null;
+    this.syncDome();
+  };
+
+  syncDome() {
+    const on = this.state.depHover;
+    if (!this.dome || this.domeOn === on) return;
+    this.domeOn = on;
+    this.dome.lightGroups([0, !on || on === 'eu' ? 1 : 0.22, 0], [!on || on === 'us' ? 1 : 0.22, 0, 0]);
+  }
+
+  // III · Reach: the map of who controls each data centre.
+  setReach = (el) => {
+    if (!this.reachMap) this.reachMap = new ChipMap(this.calm(), this.state.owner);
+    this.reachMap.setMap(el);
+  };
+
+  // VIII · Our answer: the balance on its chip sways a little; its coins are lit gold.
   setScales = (el) => {
     if (el === this.scalesEl) return;
     if (this.scales) this.scales.stop();
     this.scalesEl = el;
-    this.scales = el ? mountSculpture(el, { generate: scalesPoints, yaw: 0.12, pitch: 0.05, sway: 0.24, zoom: 1.42, size: 1.9, repel: 0.6, hiColor: '#D4A24C', light: [0.6, 0.5, 0.62], calm: this.reduce || this.props.ambient === false }) : null;
+    this.scales = el ? mountSculpture(el, { generate: scalesPoints, rise: true, yaw: 0.2, pitch: 0.1, sway: 0.2, zoom: el.clientWidth < 480 ? 0.94 : 1.1, size: el.clientWidth < 480 ? 1.5 : 1.9, repel: 0.6, hiColor: '#D4A24C', light: [0.6, 0.5, 0.62], calm: this.calm() }) : null;
     if (this.scales) this.scales.lightGroups([1]);
   };
 
-  // The colonnade rises once, the first time it scrolls into view.
-  setDep = (el) => {
-    if (this.dio) this.dio.disconnect();
-    if (!el) return;
-    this.dio = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { this.setState({ seen: true }); this.dio.disconnect(); }
-    }, { threshold: 0.3 });
-    this.dio.observe(el);
-  };
+  calm() { return this.reduce || this.props.ambient === false; }
 
   renderVals() {
     const s = this.state;
@@ -1549,11 +2198,12 @@ class Component extends DCLogic {
       heroCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
       statueH: phone ? '420px' : narrow ? '520px' : '680px',
       h1: phone ? '46px' : narrow ? '62px' : '80px',
-      colGap: phone ? '3px' : narrow ? '6px' : '10px',
-      colH: phone ? '170px' : narrow ? '230px' : '280px',
-      flowDir: this.state.w < 1180 ? 'column' : 'row',
-      arrowLine: this.state.w < 1180 ? 'none' : 'block',
-      arrowDown: this.state.w < 1180 ? 'block' : 'none',
+      depCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
+      domeH: phone ? '350px' : narrow ? '560px' : '620px',
+      reachH: phone ? '400px' : narrow ? '520px' : '660px',
+      ownFlex: phone ? '1 1 0' : 'none',
+      ownPad: phone ? '8px' : '22px',
+      scalesH: phone ? '300px' : narrow ? '440px' : '480px',
       chainDir: narrow ? 'column' : 'row',
       milesCols: phone ? 'repeat(2, minmax(0, 1fr))' : narrow ? 'repeat(4, minmax(0, 1fr))' : 'repeat(8, minmax(0, 1fr))',
       askCols: phone ? '1fr' : 'minmax(0, 1.1fr) minmax(0, 1.3fr) 90px',
@@ -1562,50 +2212,12 @@ class Component extends DCLogic {
     };
     const pill = (on) => (on ? { bg: C.ink, fg: C.bg, bd: C.ink } : { bg: 'transparent', fg: C.text, bd: C.line3 });
 
-    // Augustus, or the market he turns into.
-    const aug = augSpec(), vData = !!s.vData;
-    const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.8, AUG_ZOOM);
-    const vn = {
-      data: vData, cursor: vData ? 'pointer' : 'grab', glow: vData ? '0.3' : '1',
-      posLabels: vData && !phone, rowLabels: vData && phone,
-      groups: AUG_GROUPS.map((g, i) => { const q = PJ(aug.centers[i], aug.y0 - 0.02); return { key: i, pct: g.pct, label: g.label, color: g.color, left: q[0].toFixed(2) + '%', top: q[1].toFixed(2) + '%' }; }),
-      modes: [[false, 'Statue'], [true, 'The market']].map(([on, label]) => ({
-        key: label, label, pressed: vData === on ? 'true' : 'false',
-        bg: vData === on ? C.ink : 'transparent', fg: vData === on ? C.bg : C.text,
-        pick: () => this.setState({ vData: on }),
-      })),
-      caption: vData
-        ? 'Europe’s cloud market, 5% per column (Synergy, July 2025). Click to go back.'
-        : 'Click it to see who owns Europe’s cloud.',
-      aria: vData
-        ? 'Augustus turned into twenty columns, one per 5% of Europe’s cloud market: fourteen orange for the US big three (70%), three blue for European providers (15%), three grey for everyone else (15%).'
-        : 'A portrait of the emperor Augustus drawn as fifty thousand points of light from a 3D scan. Drag to turn it; click to see who owns Europe’s cloud.',
-    };
-
-    // I · Dependence: twenty columns, 5% each (Synergy Research Group, July 2025).
+    // II · Dependence: the three parts of the dome (Synergy Research Group, July 2025).
     const groups = [
-      { id: 'us', n: 14, label: 'Amazon, Microsoft, Google', pct: '70%', color: C.us, shaft: 'linear-gradient(90deg, #5E240E 0%, #B8481D 30%, #F0936A 52%, #C0501F 70%, #6A2810 100%)' },
-      { id: 'eu', n: 3, label: 'European providers', pct: '15%', color: C.sov, shaft: 'linear-gradient(90deg, #12315C 0%, #2E6FC0 30%, #8FBCF3 52%, #3478CF 70%, #16396A 100%)' },
-      { id: 'other', n: 3, label: 'Everyone else', pct: '15%', color: '#6B665C', shaft: 'linear-gradient(90deg, #2A2925 0%, #5A564D 30%, #A39C8E 52%, #605B52 70%, #2E2C28 100%)' },
+      { id: 'us', label: 'Amazon, Microsoft, Google', pct: '70%', color: C.us, ink: C.usL },
+      { id: 'eu', label: 'European providers', pct: '15%', color: C.sov, ink: C.sovL },
+      { id: 'other', label: 'Everyone else', pct: '15%', color: '#A39C8E', ink: C.text },
     ];
-    const depCols = [];
-    let ci = 0;
-    for (const g of groups) {
-      for (let i = 0; i < g.n; i++) {
-        const dim = s.depHover && s.depHover !== g.id;
-        depCols.push({
-          key: ci,
-          shaft: 'repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 3px, rgba(0,0,0,0.28) 3px 4px), ' + g.shaft,
-          opacity: dim ? 0.22 : 1,
-          anim: s.seen ? 'rise 1s cubic-bezier(.2,.8,.2,1) ' + (ci * 0.045).toFixed(2) + 's both' : 'none',
-          hidden: s.seen ? 'visible' : 'hidden',
-          enter: () => this.setState({ depHover: g.id }),
-          leave: () => this.setState({ depHover: null }),
-          aria: g.label + ', ' + g.pct + ' of the market',
-        });
-        ci++;
-      }
-    }
     const depLegend = groups.map((g) => ({
       ...g, key: g.id,
       opacity: s.depHover && s.depHover !== g.id ? 0.35 : 1,
@@ -1615,21 +2227,18 @@ class Component extends DCLogic {
 
     // II · Reach
     const us = s.owner === 'us';
+    const nUS = D.sites.filter((x) => PROV[x.p].us).length, nEU = D.sites.filter((x) => PROV[x.p].st === 'sovereign').length;
     const reach = {
       us: us ? 'true' : 'false', eu: us ? 'false' : 'true',
       pickUS: () => this.setState({ owner: 'us' }),
       pickEU: () => this.setState({ owner: 'eu' }),
       usBtn: pill(us), euBtn: pill(!us),
-      parent: us ? 'Seattle, United States' : 'Paris, France',
-      parentName: us ? 'US parent company' : 'European parent company',
-      orderColor: us ? C.usL : C.muted,
-      orderLabel: us ? 'Must comply' : 'No jurisdiction',
-      orderStyle: us ? 'solid' : 'dashed',
-      verdict: us ? 'The data can be ordered out of Europe' : 'The data stays under European law',
+      count: us ? nUS : nEU,
+      of: 'of the ' + D.sites.length + ' data centres we watch in Europe answer to ' + (us ? 'a US company.' : 'owners in Europe.'),
+      verdict: us ? 'A US court can order their data out of Europe.' : 'Their data stays under European law.',
       verdictColor: us ? C.usL : C.sovL,
       verdictBd: us ? C.us : C.sov,
-      blockOpacity: us ? 0 : 1,
-      arrowOpacity: us ? 1 : 0.35,
+      aria: 'Europe drawn as a chip, with the ' + D.sites.length + ' GPU data centres we watch. A line runs from each to whoever controls it: ' + nUS + ' lead out of Europe, to one point in the United States; ' + nEU + ' stay with owners in Europe; ' + (D.sites.length - nUS - nEU) + ' are under review.',
     };
 
     // III · Control
@@ -1679,9 +2288,8 @@ class Component extends DCLogic {
 
     const cov = String(D.cov || '0/0').split('/');
     return {
-      vn,
-      ...base, L, setAugustus: this.setAugustus, setDep: this.setDep, setScales: this.setScales,
-      depCols, depLegend, reach, chain, miles, mile: MILES[s.mile], ask, cov: cov[0] + ' of ' + cov[1],
+      ...base, L, setAugustus: this.setAugustus, setDome: this.setDome, setReach: this.setReach, setScales: this.setScales,
+      depLegend, reach, chain, miles, mile: MILES[s.mile], ask, cov: cov[0] + ' of ' + cov[1],
     };
   }
 }
