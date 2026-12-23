@@ -387,3 +387,13 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Method. Un tempio su podio; tre colonne che reggono una trave, che si accende solo se passano tutti e tre i test; le tavole di legge hanno i piedini di un chip. | Tre test, tre colonne: se ne manca uno, la trave resta spenta. |
 | Le etichette seguono la figura mentre si muove; la vista «Fixings» dell'indice ha solo i suoi colori (blu sovrani, arancio USA), e al ritorno la figura riprende la sua posa. | Prima i numeri restavano fermi mentre la figura girava. |
 | Ogni pagina parte dalla larghezza vera dello schermo (`startWidth`), non da 1440 px. | Sul telefono la pagina si disegnava due volte, e cambiando GPU subito l'arco dei prezzi poteva restare vuoto. |
+
+## 23 dicembre 2026: allineamenti, e una versione a parte per le epoche
+
+| Scelta | Motivo |
+|---|---|
+| Il sito resta romano. La versione «una sezione, un'epoca» (Grecia, Roma, Medioevo, Rinascimento, Illuminismo, età industriale, oggi) è una pagina privata a parte, fuori da questo repository: è una fotografia del 22 dicembre e i suoi link portano al sito. | Richiesta di Massimo: un sito a parte per le epoche, e intanto cambiare quello romano. Un solo linguaggio sul sito vero è più sobrio. |
+| Testata, titoli e piè di pagina hanno gli stessi margini a ogni larghezza (la testata è larga 1432 px, margini compresi). | Sugli schermi larghi il logo e il menu stavano 56 px più a destra del testo. |
+| I link interni si fermano sotto la testata fissa (`scroll-margin-top`). | Prima coprivano la prima riga della sezione. |
+| Nessuna figura tocca il bordo del suo riquadro: arco, mercato, tre colonne, anfora, colonna, ritratto un po' più piccoli; sul telefono il tempio usa tutta la larghezza dello schermo. | Alcuni piedini del chip risultavano tagliati. Eccezione voluta: la mappa, che sul telefono arriva ai bordi. |
+| Meridiana: l'etichetta «Today’s price» sta sopra il chip, con una linea che scende sul raggio del mattino. Nei prezzi del tempio, l'etichetta dei cloud USA sta sopra le colonne. | Le linee del chip passavano sotto le lettere, e l'etichetta copriva la colonna più alta. |

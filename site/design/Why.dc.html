@@ -36,7 +36,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div ref="{{setRoot}}" style="font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #EEE8DC; background: #07080B; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility">
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(7,8,11,0.84); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid #20242F">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
+<div style="max-width: 1432px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
 <a href="{{homeHref}}" aria-label="CompEU, home" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #EEE8DC; flex: none">
 <svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="display: block; flex: none">
 <path d="M3 9L16 3L29 9Z" fill="#EEE8DC"></path>
@@ -2151,7 +2151,7 @@ class Component extends DCLogic {
     fetch(IMG.augustus).then((r) => r.json()).then((scan) => {
       if (this.statueEl !== el) return;
       const model = bustOnChip(scan);
-      this.statue = mountSculpture(el, { generate: () => model, rise: true, yaw: 0, pitch: 0.1, light: [-0.5, 0.48, 0.75], gain: 1.35, sway: 0.16, size: el.clientWidth < 480 ? 1.9 : 2.5, zoom: 1.02, calm: this.calm() });
+      this.statue = mountSculpture(el, { generate: () => model, rise: true, yaw: 0, pitch: 0.1, light: [-0.5, 0.48, 0.75], gain: 1.35, sway: 0.16, size: el.clientWidth < 480 ? 1.9 : 2.5, zoom: 1, calm: this.calm() });
     }).catch(() => {});
   };
 

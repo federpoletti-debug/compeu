@@ -37,7 +37,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div ref="{{setRoot}}" style="font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #EEE8DC; background: #07080B; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility">
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(7,8,11,0.84); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid #20242F">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
+<div style="max-width: 1432px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
 <a href="{{homeHref}}" aria-label="CompEU, home" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #EEE8DC; flex: none">
 <svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="display: block; flex: none">
 <path d="M3 9L16 3L29 9Z" fill="#EEE8DC"></path>
@@ -72,7 +72,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </header>
 
-<section id="top" aria-labelledby="hero-title" style="position: relative; box-sizing: border-box; min-height: {{L.heroH}}; padding: {{L.heroPad}}; display: flex; align-items: center; background: radial-gradient(60% 80% at 76% 50%, #12151E 0%, #07080B 68%); overflow: hidden">
+<section id="top" aria-labelledby="hero-title" style="scroll-margin-top: 69px; position: relative; box-sizing: border-box; min-height: {{L.heroH}}; padding: {{L.heroPad}}; display: flex; align-items: center; background: radial-gradient(60% 80% at 76% 50%, #12151E 0%, #07080B 68%); overflow: hidden">
 <div style="width: 100%; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.heroCols}}; grid-template-areas: {{L.heroAreas}}; column-gap: 64px; align-items: center">
 
 <div style="grid-area: head; align-self: end; display: flex; flex-direction: column; gap: 20px; min-width: 0">
@@ -103,7 +103,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </div></div>
 </sc-if>
-<div style="position: relative; height: {{L.statueH}}">
+<div style="position: relative; height: {{L.statueH}}; margin: {{L.statueBleed}}">
 <span class="pulse" aria-hidden="true" style="position: absolute; left: {{vn.niche.left}}; width: {{vn.niche.width}}; top: {{vn.niche.top}}; height: {{vn.niche.height}}; background: radial-gradient(44% 78% at 50% 100%, rgba(57,135,229,0.2), rgba(57,135,229,0.07) 46%, rgba(57,135,229,0) 74%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; animation: holo 5.5s ease-in-out infinite; pointer-events: none"></span>
 <span aria-hidden="true" style="position: absolute; left: calc({{vn.niche.left}} + {{vn.niche.width}} * 0.14); width: calc({{vn.niche.width}} * 0.72); top: {{vn.plinth.top}}; height: 34px; transform: translateY(-55%); background: radial-gradient(50% 50% at 50% 50%, rgba(120,175,245,0.34), rgba(57,135,229,0.12) 45%, rgba(57,135,229,0) 72%); opacity: {{vn.nicheOp}}; transition: opacity 0.9s ease; pointer-events: none"></span>
 <canvas ref="{{setVenus}}" role="img" aria-label="{{vn.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{vn.cursor}}; touch-action: pan-y"></canvas>
@@ -227,7 +227,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="how" aria-labelledby="how-title" style="padding: {{L.secHalf}} {{L.gutter}} 0; margin-top: {{L.sec}}; border-top: 1px solid #20242F; background: radial-gradient(70% 60% at 30% 52%, #0E1118 0%, #07080B 70%)">
+<section id="how" aria-labelledby="how-title" style="scroll-margin-top: 40px; padding: {{L.secHalf}} {{L.gutter}} 0; margin-top: {{L.sec}}; border-top: 1px solid #20242F; background: radial-gradient(70% 60% at 30% 52%, #0E1118 0%, #07080B 70%)">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.howCols}}; gap: 28px 64px; align-items: center">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
 <div style="position: relative; height: {{L.rotH}}">
@@ -2669,10 +2669,10 @@ function btcProof() {
   const list = D.anchors || [], last = list[list.length - 1];
   const done = list.filter((a) => a.b != null).pop();
   const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
-  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL, anim: 'none' };
-  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
-  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2, anim: 'none' };
-  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted, anim: 'none' };
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + '\u00a0→', line: 'Today’s seal: ' + block(last.b) + '\u00a0→', color: C.sovL, anim: 'none' };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin\u00a0→', line: 'Today’s seal: waiting for its block\u00a0→', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin\u00a0→', line: 'Latest proof: ' + block(done.b) + '\u00a0→', color: C.text2, anim: 'none' };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run\u00a0→', line: 'First Bitcoin proof at the next run\u00a0→', color: C.muted, anim: 'none' };
 }
 
 class Component extends DCLogic {
@@ -2846,7 +2846,7 @@ class Component extends DCLogic {
     if (this.col) this.col.stop();
     this.colEl = el;
     this.col = el ? mountStage(el, { generate: COLUMN, rise: true, sway: 0.16, parallax: 0.16, repel: 0.3, light: [0.55, 0.5, 0.7], calm: this.calm() },
-      (a, w) => (w < 480 ? { yaw: 0.5, pitch: 0.12, zoom: Math.min(0.92, 1.1 * a), size: 1.6, alpha: 0.66 } : { yaw: 0.5, pitch: 0.12, zoom: Math.min(0.92, 1.1 * a), size: 2.1, alpha: 0.8 }),
+      (a, w) => (w < 480 ? { yaw: 0.5, pitch: 0.12, zoom: Math.min(0.9, 1.08 * a), size: 1.6, alpha: 0.66 } : { yaw: 0.5, pitch: 0.12, zoom: Math.min(0.9, 1.08 * a), size: 2.1, alpha: 0.8 }),
       () => this.colPins, (h, i) => {
         const goal = this.demShare();
         if (i === 1) {
@@ -3543,7 +3543,8 @@ class Component extends DCLogic {
       heroAreas: phone ? "'head' 'body' 'statue'" : narrow ? "'head' 'statue' 'body'" : "'head statue' 'body statue'",
       h1: phone ? '46px' : narrow ? '62px' : '72px',
       lede: phone ? '17px' : '18.5px',
-      statueH: phone ? '430px' : narrow ? '560px' : 'max(580px, min(760px, calc(100vh - 190px)))',
+      statueH: phone ? 'min(430px, 108vw)' : narrow ? '560px' : 'max(580px, min(760px, calc(100vh - 190px)))',
+      statueBleed: phone ? '0 -20px' : '0', // on a phone the chip turns up to the edges of the screen, uncut
       statueMargin: narrow ? '26px 0 30px' : '0',
       bodyTop: phone ? '26px' : narrow ? '0' : '30px',
       // below 360 px the daily change gives way, so both prices keep a full label
@@ -3646,7 +3647,10 @@ class Component extends DCLogic {
         pick: () => this.setState({ vData: on && !!hs, vHover: null }),
       })),
       lines: vData ? hs.marks.map((m, i) => {
-        const q = PJ(m.end ? m.x1 : m.x0, m.y);
+        // the label on the right stands above the columns it would otherwise hide
+        const unit = ((this.venusEl ? this.venusEl.clientHeight : 560) * 2.75 * HERO_ZOOM) / 6.8;
+        const tops = m.end ? hs.cols.filter((c) => c.x > m.x1 - 164 / unit).map((c) => hs.spec.y0 + c.h + 0.03 * HZ) : [];
+        const q = PJ(m.end ? m.x1 : m.x0, Math.max(m.y, ...tops));
         return { key: i, left: pc(q[0]), top: pc(q[1]), tf: m.end ? 'translate(-100%, calc(-100% - 6px))' : 'translate(0, calc(-100% - 6px))', label: m.label, val: m.val, color: m.color };
       }) : [],
       hasTip: !!tipCol,

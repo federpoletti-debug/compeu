@@ -37,7 +37,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div ref="{{setRoot}}" style="font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #EEE8DC; background: #07080B; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility">
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(7,8,11,0.84); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid #20242F">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
+<div style="max-width: 1432px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
 <a href="{{homeHref}}" aria-label="CompEU, home" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #EEE8DC; flex: none">
 <svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="display: block; flex: none">
 <path d="M3 9L16 3L29 9Z" fill="#EEE8DC"></path>
@@ -108,7 +108,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="position: relative; height: {{L.statueH}}">
 <span aria-hidden="true" style="position: absolute; left: {{vn.plinth.left}}; width: {{vn.plinth.width}}; top: {{vn.plinth.top}}; opacity: {{vn.plinth.op}}; transition: opacity 0.6s; height: 1px; background: linear-gradient(90deg, rgba(201,165,92,0), rgba(201,165,92,0.55) 18%, rgba(201,165,92,0.55) 82%, rgba(201,165,92,0))"></span>
 <canvas ref="{{setStatue}}" role="img" aria-label="{{vn.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{vn.cursor}}; touch-action: pan-y"></canvas>
-<div ref="{{setDialPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease"><span data-pin="0" style="position: absolute; left: 50%; top: 50%; transform: {{vn.mornShift}}; font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #E2C27D; white-space: nowrap; opacity: {{vn.mornOp}}; transition: opacity 0.4s">Today’s price</span></div>
+<div ref="{{setDialPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease"><span data-pin="0" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: 'Cinzel', Georgia, serif; font-size: {{L.dialFs}}; font-weight: 600; line-height: 1.2; letter-spacing: {{L.dialTrack}}; color: #E2C27D; white-space: nowrap; opacity: {{vn.mornOp}}; transition: opacity 0.4s">Today’s price<span style="width: 1px; height: {{L.dialLead}}; background: linear-gradient(180deg, rgba(226,194,125,0.9), rgba(226,194,125,0.45))"></span></span></div>
 <sc-if value="{{vn.data}}" hint-placeholder-val="{{false}}">
 <sc-for list="{{vn.names}}" as="n" hint-placeholder-count="5">
 <span style="position: absolute; left: {{n.left}}; top: {{n.top}}; transform: translate(-50%, 8px); font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: {{n.color}}; white-space: nowrap; pointer-events: none; animation: fadein 0.6s ease 0.8s both">{{n.label}}</span>
@@ -133,7 +133,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="market" aria-labelledby="mk-title" style="padding: {{L.secHalf}} {{L.gutter}} 0">
+<section id="market" aria-labelledby="mk-title" style="scroll-margin-top: 40px; padding: {{L.secHalf}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: {{L.twoCol}}; justify-content: space-between; align-items: {{L.mkHeadAlign}}; gap: 14px 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
@@ -437,7 +437,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </section>
 
 <section id="sources" aria-labelledby="src-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1328px; margin: 0 auto">
+<div style="max-width: 1320px; margin: 0 auto">
 <p style="margin: 0 0 14px; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Sources</p>
 <h2 id="src-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; color: #EEE8DC; text-wrap: balance">Read every morning, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">from the source.</em></h2>
 <p style="margin: 14px 0 0; max-width: 42em; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">{{src.line}}</p>
@@ -459,7 +459,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </section>
 
 <section aria-labelledby="offer-title" style="padding: {{L.sec}} {{L.gutter}} {{L.secHalf}}">
-<div style="max-width: 1320px; margin: 0 auto; position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding: 34px clamp(22px, 4vw, 44px); border: 1px solid rgba(201,165,92,0.45); background: linear-gradient(90deg, rgba(57,135,229,0.07), rgba(201,165,92,0.05))">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding: 34px clamp(22px, 4vw, 44px); border: 1px solid rgba(201,165,92,0.45); background: linear-gradient(90deg, rgba(57,135,229,0.07), rgba(201,165,92,0.05))">
 <span aria-hidden="true" style="position: absolute; inset: 5px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">From the price to an offer</p>
@@ -1856,7 +1856,7 @@ function sundialPoints() {
   for (let q = 0; q < 2600; q++) { const t = Math.sqrt(rnd()), r = 0.2 + 0.94 * rnd(), wd = 0.052 * (1 - (r - 0.2) / 1.35), s = (rnd() * 2 - 1) * wd * (0.4 + 0.6 * t); add(OX + dx * r - dz * s, y - 0.001, OZ + dz * r + dx * s, 0, 1, 0, 11); }
   gpuBase(k, { cx: 1.42, cz: 1.16, px: 15, pz: 12, fanX: 0.97, fanZ: 0.97, end: 0.05, foot: (side) => (side === 'z' ? 0.98 : side === 'Z' ? 1.02 : 1.29) });
   const g = k.done(1);
-  return { ...g, morning: g.place([OX + dx * (R1 + 0.115), 0, OZ + dz * (R1 + 0.115)]), tip: g.place([OX, YT + 0.15, OZ]) };
+  return { ...g, morning: g.place([OX + dx * (R1 - 0.05), 0, OZ + dz * (R1 - 0.05)]), tip: g.place([OX, YT + 0.15, OZ]) };
 }
 
 // Today's price, quote by quote: a Roman arch on a GPU. Each stone is one cloud's quote, from
@@ -1910,7 +1910,7 @@ function quotePoints(n, m) {
     }
   }
   gpuBase(k, { cx: wide / 2 + 0.34, cz: 0.52, px: Math.round((all * 6) / U0), pz: Math.round(8 / U0), u: U0, tie: 0.006 * E, h: 0.11 * Math.sqrt(U0), fanX: 0.9, fanZ: 0.4, end: 0.3, foot: (side) => (side === 'X' || side === 'x' ? wide / 2 + 0.03 : D + 0.03) });
-  const g = readTags(k.done(1));
+  const g = lift(readTags(k.done(1)), 0.045);
   g.spots = spots.map((q) => ({ ...q, c: g.place(q.c), out: g.place(q.out) }));
   // the opening of each arch, for its name; the middle of the model and half its height, to frame it
   g.mouths = (U ? [S, U] : [S]).map((A) => g.place([A.x, P + A.r0 * (A.q > 8 ? 0.3 : 0.12), 0]));
@@ -2005,7 +2005,7 @@ function basketOf(b, label) {
 
 // The other form of the header's figure: today's fixings for the five GPUs, the sovereign
 // column in blue beside the US one in orange.
-const IX_ZOOM = 0.95;
+const ixZoom = (w, aspect) => (w < 640 ? Math.min(1.02, 0.92 * aspect) : 0.95); // on a phone the whole chip must fit
 const sundial = once(sundialPoints);
 let ixMemo = null;
 function ixSpec() {
@@ -2217,10 +2217,10 @@ function btcProof() {
   const list = D.anchors || [], last = list[list.length - 1];
   const done = list.filter((a) => a.b != null).pop();
   const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
-  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL, anim: 'none' };
-  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
-  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2, anim: 'none' };
-  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted, anim: 'none' };
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + '\u00a0→', line: 'Today’s seal: ' + block(last.b) + '\u00a0→', color: C.sovL, anim: 'none' };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin\u00a0→', line: 'Today’s seal: waiting for its block\u00a0→', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin\u00a0→', line: 'Latest proof: ' + block(done.b) + '\u00a0→', color: C.text2, anim: 'none' };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run\u00a0→', line: 'First Bitcoin proof at the next run\u00a0→', color: C.muted, anim: 'none' };
 }
 
 class Component extends DCLogic {
@@ -2255,7 +2255,7 @@ class Component extends DCLogic {
     // the arch that this drawing's labels are for
     const A = (this.archNow = archOf(...this.archFor));
     this.arch = mountStage(el, { generate: () => A.g, rise: true, sway: 0.05, parallax: 0.08, repel: 0.2, light: [0.4, 0.5, 0.75], calm: this.calm() },
-      (a, w) => ({ yaw: 0.16, pitch: 0.13, zoom: 1.236 * Math.min((w < 640 ? 0.84 : 0.7) * a, 0.65 / A.half), size: w < 640 ? 1.5 : 2, alpha: w < 640 ? 0.55 : 0.66 }),
+      (a, w) => ({ yaw: 0.16, pitch: 0.13, zoom: 1.19 * Math.min((w < 640 ? 0.84 : 0.7) * a, 0.62 / A.half), size: w < 640 ? 1.5 : 2, alpha: w < 640 ? 0.55 : 0.66 }),
       () => this.archPins, (h, i) => {
         const q = i < 300 ? A.stones[i % 100] : A.mouths[i - 300];
         return q ? put(h, i < 100 ? q.c : i < 300 ? q.out : q) : null;
@@ -2357,7 +2357,7 @@ class Component extends DCLogic {
       },
     }, (a, w) => {
       if (Math.abs(a - this.state.vAspect) > 0.005) this.setState({ vAspect: a });
-      return { yaw: 0.3, pitch: 0.34, zoom: IX_ZOOM, size: w < 600 ? 1.7 : 2.3, alpha: 0.95 };
+      return { yaw: 0.3, pitch: 0.34, zoom: ixZoom(this.state.w, a), size: w < 600 ? 1.7 : 2.3, alpha: 0.95 };
     }, () => this.dialPins, (h) => put(h, sundial().morning));
     this.statue.setColumns(ixSpec().spec);
     this.lightDial();
@@ -2384,7 +2384,8 @@ class Component extends DCLogic {
       factsCols: 'repeat(2, minmax(0, 1fr))',
       headPad: phone ? '40px 20px 0' : narrow ? '56px 32px 0' : '56px 56px 0',
       ixCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 6fr) minmax(0, 5fr)',
-      statueH: phone ? '420px' : narrow ? '520px' : '600px',
+      statueH: phone ? '340px' : narrow ? '520px' : '600px',
+      dialLead: phone ? '58px' : '92px', dialFs: phone ? '11px' : '12px', dialTrack: phone ? '0.06em' : '0.16em',
       madeCols: narrow ? '1fr' : 'repeat(2, minmax(0, 1fr))',
       wallCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
       mkHeadAlign: narrow ? 'flex-start' : 'flex-end',
@@ -2498,14 +2499,14 @@ class Component extends DCLogic {
 
     // The sundial, or today's fixings it turns into.
     const sp = ixSpec(), vData = !!s.vData;
-    const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.9, IX_ZOOM), pc = (v) => v.toFixed(2) + '%';
+    const PJ = (x, y) => sculptProject(x, y, s.vAspect || 0.9, ixZoom(w, s.vAspect || 0.9)), pc = (v) => v.toFixed(2) + '%';
     const p0 = PJ(-1.0, -1.0), p1 = PJ(1.0, -1.0);
     const tc = vData && s.vHover != null ? sp.cols[s.vHover] : null;
     const tAt = tc ? PJ(tc.x, sp.spec.y0 + tc.h + 0.04) : [0, 0];
     const vn = {
       data: vData, cursor: vData ? 'pointer' : 'grab',
       plinth: { left: pc(Math.max(0, p0[0])), width: pc(Math.min(100, p1[0]) - Math.max(0, p0[0])), top: pc(p0[1]), op: vData ? 1 : 0 },
-      mornOp: vData ? 0 : 1, mornShift: phone ? 'translate(-30%, 12px)' : 'translate(-60%, 14px)',
+      mornOp: vData ? 0 : 1,
       modes: [[false, 'Sundial'], [true, 'Fixings']].map(([on, label]) => ({
         key: label, label, pressed: vData === on ? 'true' : 'false',
         bg: vData === on ? C.ink : 'transparent', fg: vData === on ? C.bg : C.text,

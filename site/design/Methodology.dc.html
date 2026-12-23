@@ -38,7 +38,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div ref="{{setRoot}}" style="font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; color: #EEE8DC; background: #07080B; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility">
 
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(7,8,11,0.84); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); border-bottom: 1px solid #20242F">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
+<div style="max-width: 1432px; margin: 0 auto; box-sizing: border-box; padding-left: {{L.gutter}}; padding-right: {{L.gutter}}; height: 68px; display: flex; align-items: center; gap: {{L.hdrRow}}">
 <a href="{{homeHref}}" aria-label="CompEU, home" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #EEE8DC; flex: none">
 <svg class="lg" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="display: block; flex: none">
 <path d="M3 9L16 3L29 9Z" fill="#EEE8DC"></path>
@@ -1649,10 +1649,10 @@ function btcProof() {
   const list = D.anchors || [], last = list[list.length - 1];
   const done = list.filter((a) => a.b != null).pop();
   const block = (n) => 'Bitcoin block ' + Number(n).toLocaleString('en-GB');
-  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + ' →', line: 'Today’s seal: ' + block(last.b) + ' →', color: C.sovL, anim: 'none' };
-  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin →', line: 'Today’s seal: waiting for its block →', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
-  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin →', line: 'Latest proof: ' + block(done.b) + ' →', color: C.text2, anim: 'none' };
-  return { word: 'from the next run', tile: 'Bitcoin proof from the next run →', line: 'First Bitcoin proof at the next run →', color: C.muted, anim: 'none' };
+  if (last && last.h === D.fixHead && last.b != null) return { word: block(last.b), tile: block(last.b) + '\u00a0→', line: 'Today’s seal: ' + block(last.b) + '\u00a0→', color: C.sovL, anim: 'none' };
+  if (last && last.h === D.fixHead) return { word: 'waiting for its block', tile: 'Going into Bitcoin\u00a0→', line: 'Today’s seal: waiting for its block\u00a0→', color: C.goldL, anim: 'breathe 2.4s ease-in-out infinite' };
+  if (done) return { word: 'earlier seals in ' + block(done.b), tile: 'Earlier seals in Bitcoin\u00a0→', line: 'Latest proof: ' + block(done.b) + '\u00a0→', color: C.text2, anim: 'none' };
+  return { word: 'from the next run', tile: 'Bitcoin proof from the next run\u00a0→', line: 'First Bitcoin proof at the next run\u00a0→', color: C.muted, anim: 'none' };
 }
 
 class Component extends DCLogic {
@@ -1717,7 +1717,7 @@ class Component extends DCLogic {
     this.triEl = el;
     this.lastPick = null;
     this.tri = el ? mountStage(el, { generate: threeColumns, rise: true, sway: 0.1, parallax: 0.1, repel: 0.2, hiColor: '#3987E5', light: [0.5, 0.5, 0.7], calm: this.calm() },
-      (a, w) => ({ yaw: 0.42, pitch: 0.12, zoom: Math.min(0.92, 0.9 * a), size: w < 600 ? 1.5 : 2, alpha: w < 600 ? 0.6 : 0.78 }),
+      (a, w) => ({ yaw: 0.42, pitch: 0.12, zoom: Math.min(0.89, 0.87 * a), size: w < 600 ? 1.5 : 2, alpha: w < 600 ? 0.6 : 0.78 }),
       () => this.triPins, (h, i) => { const m = threeColumns(); return put(h, i < 3 ? m.feet[i] : m.crown); }) : null;
     this.syncTri();
   };
