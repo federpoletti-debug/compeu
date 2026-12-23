@@ -15,7 +15,7 @@
 html{background:#07080B;color-scheme:dark}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 p{text-wrap:pretty}
-body{margin:0;background:#07080B}
+body{margin:0;background:#07080B;font-variant-numeric:lining-nums}
 a{color:#8FBCF3}a:hover{color:#CFE1FA}
 ::selection{background:#3987E5;color:#07080B}
 :focus-visible{outline:2px solid #E2C27D;outline-offset:2px}
@@ -72,114 +72,82 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </header>
 
-<section id="find" aria-labelledby="svc-title" style="scroll-margin-top: 69px; position: relative; padding: {{L.heroPad}}; background: radial-gradient(70% 55% at 50% 58%, #121620 0%, #07080B 72%); overflow: hidden">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<section id="find" aria-labelledby="svc-title" style="scroll-margin-top: 69px; position: relative; padding: {{L.heroPad}}; background: radial-gradient(70% 55% at 50% 56%, #10141D 0%, #07080B 72%); overflow: hidden">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 18px 56px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.24em; color: #C9A55C">How it works</p>
-<h1 id="svc-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; color: #EEE8DC; text-wrap: balance">One request. <em style="font-style: italic; color: #8FBCF3">Three to five offers.</em></h1>
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">How it works</p>
+<h1 id="svc-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; color: #EEE8DC; text-wrap: balance">One request. <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">Three to five offers.</em></h1>
 </div>
-<p style="margin: 0; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a GPU and a region. Shortlist the clouds you like. Then request offers, each with the sovereignty SLA.</p>
+<p style="margin: 0; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a GPU and a region, and the clouds to ask light up. Click the ones you like, or leave the choice to us.</p>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: flex-end; padding-top: 18px; border-top: 1px solid #2C3140">
-<div role="group" aria-label="GPU" style="display: flex; flex-direction: column; gap: 8px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">GPU</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{mk.gpus}}" as="c" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: flex-end; padding-top: 18px; border-top: 1px solid #2C3140">
+<div role="group" aria-label="GPU" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">GPU</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{mk.gpus}}" as="o" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
 </div>
 </div>
-<div role="group" aria-label="Region" style="display: flex; flex-direction: column; gap: 8px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Region</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{mk.regions}}" as="c" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<div role="group" aria-label="Region" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">Region</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{mk.regions}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
 </div>
 </div>
-<div role="group" aria-label="Number of GPUs" style="display: flex; flex-direction: column; gap: 8px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">GPUs</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{mk.sizes}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
-</sc-for>
-</div>
-</div>
-<div role="group" aria-label="Months" style="display: flex; flex-direction: column; gap: 8px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Months</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{mk.terms}}" as="c" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; padding: 9px 14px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
-</sc-for>
-</div>
-</div>
+<p aria-live="polite" style="margin: 0; flex: 1 1 260px; font-size: 15px; line-height: 1.5; color: #C8C1B3; text-align: {{L.countAlign}}">{{mk.count}}</p>
 </div>
 
 <sc-if value="{{mk.gl}}" hint-placeholder-val="{{true}}">
-<div style="position: relative; height: {{L.mkH}}">
-<canvas ref="{{setMarket}}" role="img" aria-label="{{mk.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{mk.cursor}}; touch-action: pan-y"></canvas>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 12px; display: flex; flex-direction: column; gap: 5px; pointer-events: none">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">Today’s market</span>
-<span style="display: {{L.hudMore}}; font-size: 13px; color: #8C8678">One shop per cloud</span>
-<span style="display: {{L.hudMore}}; max-width: 200px; font-size: 13px; line-height: 1.45; color: #A39C8E">{{mk.readout}}</span>
-</div>
-<div style="display: {{L.legendDisplay}}; position: absolute; right: 0; top: 12px; flex-direction: {{L.legendDir}}; gap: {{L.legendGap}}; font-size: 13px; color: #C8C1B3; pointer-events: none">
-<span style="display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; background: #EBB65C; box-shadow: 0 0 10px rgba(235,182,92,0.9)"></span>Your shortlist</span>
-<span style="display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; box-sizing: border-box; border: 1px solid rgba(235,182,92,0.8); background: rgba(235,182,92,0.22)"></span>Public price</span>
-<span style="display: flex; align-items: center; gap: 9px"><span aria-hidden="true" style="width: 11px; height: 11px; box-sizing: border-box; border: 1px solid rgba(238,232,220,0.55)"></span>Price on request</span>
-</div>
-<div ref="{{setMarketPins}}" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
-<sc-for list="{{mk.marks}}" as="m" hint-placeholder-count="5">
-<span aria-hidden="true" data-pin="{{m.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -115%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{m.size}}; line-height: 1; color: #F3DFAE; text-shadow: 0 0 14px rgba(226,194,125,0.9)">{{m.n}}</span>
-</sc-for>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative; height: {{L.mkH}}; margin: {{L.hallBleed}}">
+<canvas ref="{{setHall}}" role="img" aria-label="{{mk.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: {{mk.cursor}}; touch-action: pan-y"></canvas>
+<div ref="{{setHallPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
 <sc-if value="{{mk.hasTip}}" hint-placeholder-val="{{false}}">
-<span data-pin="{{mk.tip.pin}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: rgba(12,14,19,0.94); border: 1px solid #3B4153; border-top: 1px solid #C9A55C; white-space: nowrap; pointer-events: none; z-index: 3">
+<span data-pin="{{mk.tip.slot}}" style="position: absolute; left: 50%; top: 50%; transform: translate({{mk.tip.side}}, calc(-100% - 10px)); display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; background: #0C0E13; border: 1px solid #3B4153; border-top: 1px solid {{mk.tip.edge}}; white-space: nowrap; z-index: 3">
 <span style="font-size: 14px; font-weight: 600; color: #EEE8DC">{{mk.tip.name}}</span>
 <span style="font-size: 12.5px; color: #A39C8E">{{mk.tip.place}}</span>
 <span style="font-size: 13.5px; font-variant-numeric: tabular-nums; color: {{mk.tip.color}}">{{mk.tip.price}}</span>
-<span style="font-size: 12px; color: #8C8678">{{mk.tip.hint}}</span>
-<span aria-hidden="true" style="position: absolute; left: 50%; bottom: -16px; width: 1px; height: 16px; background: linear-gradient(180deg, #C9A55C, rgba(201,165,92,0))"></span>
 </span>
 </sc-if>
 </div>
 </div>
-<p style="margin: -6px 0 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: #A39C8E; text-align: center; text-wrap: balance">One GPU, a shop for each cloud. Click a shop to add it to your shortlist.</p>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">Each cabinet is a cloud. Gold: on your list. Blue: under European control, in this region. Dark: the others.</figcaption>
+</figure>
 </sc-if>
 
-<div role="list" aria-label="Your shortlist" style="display: grid; grid-template-columns: {{L.slotCols}}; gap: 1px; background: #20242F; border: 1px solid #20242F; border-top: 1px solid #C9A55C">
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 6px">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.12; color: #EEE8DC">Your list</h3>
+<div role="list" aria-label="Your list" style="display: grid; grid-template-columns: {{L.slotCols}}; gap: 1px; border: 1px solid #20242F; border-top: 1px solid #C9A55C">
 <sc-for list="{{mk.slots}}" as="t" hint-placeholder-count="5">
-<div role="listitem" style="background: {{t.bg}}; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 5px; min-height: 124px; min-width: 0">
-<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1; color: {{t.numColor}}">{{t.n}}</span><span style="font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">{{t.kind}}</span></span>
+<div role="listitem" style="background: {{t.bg}}; box-shadow: 0 0 0 1px #20242F; padding: 15px 16px 13px; display: flex; flex-direction: column; gap: 4px; min-height: {{L.slotH}}; min-width: 0">
 <sc-if value="{{t.full}}" hint-placeholder-val="{{true}}">
 <span style="font-size: 17px; font-weight: 600; color: #EEE8DC; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.name}}</span>
 <span style="font-size: 13px; color: #A39C8E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.place}}</span>
-<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto"><span style="font-size: 16px; font-variant-numeric: tabular-nums; color: {{t.priceColor}}">{{t.price}}</span><button type="button" onClick="{{t.remove}}" aria-label="{{t.removeLabel}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; color: #A39C8E; background: transparent; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px" style-hover="color: #EEE8DC">Remove</button></span>
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 8px"><span style="font-size: 16px; font-variant-numeric: tabular-nums; color: {{t.priceColor}}">{{t.price}}</span><button type="button" onClick="{{t.remove}}" aria-label="{{t.removeLabel}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; color: #A39C8E; background: transparent; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px" style-hover="color: #EEE8DC">Remove</button></span>
 </sc-if>
 <sc-if value="{{t.empty}}" hint-placeholder-val="{{false}}">
-<span style="margin-top: auto; font-size: 13.5px; line-height: 1.45; color: #8C8678; font-style: italic">{{t.hint}}</span>
+<span style="margin: auto 0; font-size: 14px; line-height: 1.45; color: #8C8678">{{t.hint}}</span>
 </sc-if>
 </div>
 </sc-for>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px">
-<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 760px">
-<p aria-live="polite" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.costSize}}; line-height: 1.15; color: #EEE8DC; text-wrap: balance">{{mk.cost}}</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A39C8E">{{mk.costNote}}</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="#request" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Request these offers ↓</a>
-<button type="button" onClick="{{mk.reset}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Reset</button>
-</div>
-</div>
 <sc-if value="{{mk.hasFull}}" hint-placeholder-val="{{false}}">
 <p role="status" style="margin: 0; font-size: 14.5px; color: #F2A37F">Five clouds at most. Remove one to add another.</p>
 </sc-if>
-
-<details style="border-top: 1px solid #20242F; padding-top: 14px">
-<summary style="cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: #C8C1B3; min-height: 32px"><span class="chev" aria-hidden="true" style="display: inline-block; color: #C9A55C; transition: transform 0.2s">›</span>Every shop in the market, as a list ({{mk.nShops}})</summary>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#request" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">Ask these clouds ↓</a>
+<button type="button" onClick="{{mk.reset}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Start again</button>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #8C8678">Public prices of {{fixDay}}, for one GPU and one hour. Your offers are negotiated from here.</p>
+</div>
+<details style="border-top: 1px solid #20242F; padding-top: 12px">
+<summary style="cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: #C8C1B3; min-height: 32px"><span class="chev" aria-hidden="true" style="display: inline-block; color: #C9A55C; transition: transform 0.2s">›</span>The {{mk.nShops}} clouds Europe controls, as a list</summary>
 <div role="list" style="margin-top: 10px; display: grid; grid-template-columns: {{L.listCols}}; gap: 0 32px">
 <sc-for list="{{mk.list}}" as="r" hint-placeholder-count="6">
 <div role="listitem" style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid #20242F; font-size: 14px">
@@ -195,203 +163,130 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-for>
 </div>
 </details>
-<p style="margin: 0; font-size: 13.5px; color: #8C8678">Public list prices from the fixing of {{fixDay}}, per GPU-hour. Offers are negotiated from here.</p>
+</div>
 </div>
 </section>
 
-<section id="services" aria-labelledby="get-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<section id="services" aria-labelledby="get-title" style="scroll-margin-top: 20px; padding: {{L.sec}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.twoCols}}; gap: 40px 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · What you get</p>
-<h2 id="get-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Free for you. <em style="font-style: italic; color: #8FBCF3">Paid by the provider.</em></h2>
-</div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: {{L.svcCols}}; gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
-<sc-for list="{{services}}" as="s" hint-placeholder-count="5">
-<div style="background: #07080B; padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: #EEE8DC">{{s.title}}</span>
-<span style="font-size: 15px; line-height: 1.55; color: #C8C1B3">{{s.text}}</span>
-<span style="margin-top: auto; padding-top: 12px; border-top: 1px solid #20242F; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.15; color: {{s.color}}">{{s.price}}</span><span style="font-size: 13.5px; color: #8C8678">{{s.unit}}</span></span>
-</div>
-</sc-for>
-</div>
-</div>
-</section>
-
-<section id="sla" aria-labelledby="sla-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 16px 56px; align-items: end">
-<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · The sovereignty SLA</p>
-<h2 id="sla-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Five promises, <em style="font-style: italic; color: #8FBCF3">signed by the provider.</em></h2>
-</div>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">An annex to your contract. We check each promise before you sign, and again with monitoring.</p>
-</div>
-<sc-if value="{{aq.on}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="position: relative; height: {{L.aqH}}">
-<canvas ref="{{setAq}}" role="img" aria-label="{{aq.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
-<div ref="{{setAqPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
-<sc-for list="{{aq.arches}}" as="c" hint-placeholder-count="5">
-<span data-pin="{{c.key}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.aqNum}}; line-height: 1; color: {{c.pinColor}}; text-shadow: 0 0 12px #07080B, 0 0 5px #07080B; transition: color 0.3s">{{c.n}}</span>
-</sc-for>
-<span data-pin="5" style="position: absolute; left: 50%; top: 50%; transform: translate(0, calc(-100% - 8px)); font-family: 'Cinzel', Georgia, serif; font-size: {{L.aqCap}}; font-weight: 600; letter-spacing: 0.16em; color: #8FBCF3; white-space: nowrap">Your data</span>
-<span data-pin="6" style="position: absolute; left: 50%; top: 50%; transform: translate(0, -50%); font-family: 'Cinzel', Georgia, serif; font-size: {{L.aqCap}}; font-weight: 600; letter-spacing: 0.16em; color: {{aq.gpuColor}}; white-space: nowrap; transition: color 0.3s">The GPU</span>
-</div>
-</div>
-<div role="group" aria-label="The five promises" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #20242F">
-<sc-for list="{{aq.arches}}" as="c" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{c.pressed}}" aria-label="{{c.aria}}" onClick="{{c.pick}}" style="appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: {{L.aqTabAlign}}; margin: 0; padding: {{L.aqTab}}; min-height: 48px; background: {{c.tabBg}}; border: 0; border-top: 2px solid {{c.tabEdge}}; min-width: 0; transition: background 0.3s, border-color 0.3s">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1; color: {{c.numColor}}">{{c.n}}</span>
-<span style="display: {{L.aqNames}}; margin-left: 9px; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; color: {{c.nameColor}}">{{c.name}}</span>
-</button>
-</sc-for>
-</div>
-<div aria-live="polite" style="display: grid; grid-template-columns: {{L.introCols}}; gap: 12px 56px; align-items: start; min-height: {{L.aqPanel}}; padding-top: 10px">
-<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: {{aq.headColor}}">{{aq.head}}</span>
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-size: {{L.aqLine}}; line-height: 1.15; font-weight: 600; color: #EEE8DC; text-wrap: balance">{{aq.line}}</span>
-</div>
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0">
-<span style="font-size: 16px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">{{aq.text}}</span>
-<sc-if value="{{aq.canBreak}}" hint-placeholder-val="{{false}}">
-<button type="button" aria-pressed="{{aq.breakPressed}}" onClick="{{aq.toggleBreak}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; margin: 0; padding: 10px 16px; min-height: 44px; background: transparent; color: {{aq.breakColor}}; border: 1px solid {{aq.breakEdge}}" style-hover="background: rgba(217,89,38,0.1)">{{aq.breakLabel}}</button>
-</sc-if>
-</div>
-</div>
-</div>
-</sc-if>
-<div style="position: relative; padding: {{L.annexPad}}; border: 1px solid rgba(201,165,92,0.5); background: linear-gradient(180deg, rgba(57,135,229,0.07), rgba(7,8,11,0) 36%), #090B0F">
-<span aria-hidden="true" style="position: absolute; inset: 6px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
-<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid #9C7F45">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 14px; font-weight: 600; letter-spacing: 0.24em; color: #E2C27D">Annex S · Sovereignty SLA</span>
-<span style="font-size: 13.5px; color: #8C8678">Version sla/1 · from 19 December 2026</span>
-</div>
-<div aria-hidden="true" style="position: relative; display: {{L.annexHead}}; grid-template-columns: {{L.annexCols}}; gap: 0 28px; padding: 14px 0 10px; font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; color: #8C8678">
-<span></span><span>Promise</span><span>What the contract says</span><span>How we check it</span>
-</div>
-<ol style="position: relative; list-style: none; margin: 0; padding: 0">
-<sc-for list="{{slaRows}}" as="c" hint-placeholder-count="5">
-<li style="display: grid; grid-template-columns: {{L.annexCols}}; gap: 6px 28px; align-items: baseline; padding: 22px 0; border-top: 1px solid #2C3140; background: {{c.bg}}; transition: background 0.3s" style-hover="background: rgba(57,135,229,0.06)">
-<span style="grid-row: {{L.annexNumRow}}; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 38px; line-height: 1; color: #E2C27D">{{c.n}}</span>
-<span style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #A39C8E">{{c.name}}</span><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 600; font-size: 23px; line-height: 1.2; color: #EEE8DC">{{c.promise}}</strong></span>
-<span style="grid-column: {{L.annexCol}}; font-size: 16px; line-height: 1.6; color: #EEE8DC">{{c.clause}}</span>
-<span style="grid-column: {{L.annexCol}}; font-size: 14.5px; line-height: 1.55; color: #A39C8E">{{c.check}}</span>
+<h2 id="get-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">Free for you. <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">The provider pays us.</em></h2>
+<ul role="list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #2C3140">
+<sc-for list="{{gets}}" as="g" hint-placeholder-count="4">
+<li style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 12px; padding: 15px 0; border-bottom: 1px solid #20242F">
+<span aria-hidden="true" style="grid-row: span 2; font-size: 17px; line-height: 1.45; color: #8FBCF3">✓</span>
+<strong style="font-size: 17.5px; font-weight: 600; line-height: 1.4; color: #EEE8DC">{{g.title}}</strong>
+<span style="font-size: 15px; line-height: 1.55; color: #C8C1B3">{{g.text}}</span>
 </li>
-</sc-for>
-</ol>
-<div style="position: relative; display: grid; grid-template-columns: {{L.noteCols}}; gap: 1px; background: #2C3140; border-top: 1px solid #9C7F45">
-<div style="background: #090B0F; padding: {{L.note1Pad}}; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #F2A37F">If a promise breaks</span>
-<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">You may leave without penalty and take your data back. With monitoring, we warn you first and find you a new provider, free.</span>
-</div>
-<div style="background: #090B0F; padding: {{L.note2Pad}}; display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #8FBCF3">If a provider changes a clause</span>
-<span style="font-size: 15.5px; line-height: 1.55; color: #C8C1B3">The offer says which clause and why, before you choose. You decide if it is acceptable.</span>
-</div>
-</div>
-<p style="position: relative; margin: 18px 0 0; font-size: 13.5px; line-height: 1.55; color: #8C8678">Built on the contract terms EU financial rules require: <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" style="color: #A39C8E">DORA, Art. 30</a>. Your lawyer reviews the final contract.</p>
-</div>
-</div>
-</section>
-
-<section id="dossier" aria-labelledby="dos-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · The sovereignty dossier</p>
-<h2 id="dos-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Six questions <em style="font-style: italic; color: #8FBCF3">your auditor will ask.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Each answer cites its source and the date it was checked.</p>
-</div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: {{L.qCols}}; gap: 0 48px; border-top: 1px solid #3B4153">
-<sc-for list="{{questions}}" as="q" hint-placeholder-count="6">
-<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #20242F">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: #C9A55C">{{q.n}}</span>
-<span style="display: flex; flex-direction: column; gap: 5px"><strong style="font-size: 17.5px; font-weight: 600; color: #EEE8DC">{{q.q}}</strong><span style="font-size: 15px; line-height: 1.55; color: #C8C1B3">{{q.a}}</span></span>
-</div>
-</sc-for>
-</div>
-</div>
-</section>
-
-<div style="margin-top: {{L.sec}}; position: relative; height: {{L.bandH}}; overflow: hidden">
-<img src="/_blob/0f13af6914d683e6924be5e440156364" alt="Étienne-Louis Boullée’s design for the Royal Library, redrawn in gold on black: a vast barrel-vaulted hall lit from above, lined with terraces of books under colonnades." loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; display: block; opacity: 0.85">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0.1) 25%, rgba(7,8,11,0.1) 60%, #07080B 100%)"></div>
-</div>
-
-<section id="fees" aria-labelledby="fee-title" style="scroll-margin-top: 40px; padding: {{L.secHalf}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Who pays</p>
-<h2 id="fee-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">One fee, <em style="font-style: italic; color: #8FBCF3">written in every offer.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Your price is never above going to the provider direct. Providers sign that.</p>
-</div>
-<div role="table" aria-label="Who pays what" style="margin-top: 36px; border-top: 1px solid #C9A55C">
-<div role="row" style="display: {{L.feeHead}}; grid-template-columns: {{L.feeCols}}; gap: 8px 28px; padding: 12px 0; border-bottom: 1px solid #3B4153">
-<span role="columnheader" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">Who pays</span><span role="columnheader" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">For what</span><span role="columnheader" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678">How much</span>
-</div>
-<sc-for list="{{fees}}" as="f" hint-placeholder-count="4">
-<div role="row" style="display: grid; grid-template-columns: {{L.feeCols}}; gap: 6px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #20242F">
-<span role="cell" style="font-size: 16.5px; font-weight: 600; color: #EEE8DC">{{f.who}}</span>
-<span role="cell" style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3">{{f.what}}</span>
-<span role="cell" style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: {{f.color}}; text-wrap: balance">{{f.much}}</span>
-</div>
-</sc-for>
-</div>
-</div>
-</section>
-
-<section id="rules" aria-labelledby="rule-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.twoCols}}; gap: 36px 64px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Neutral by rule</p>
-<h2 id="rule-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Our rules, <em style="font-style: italic; color: #8FBCF3">in writing.</em></h2>
-<ol style="list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #3B4153">
-<sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
-<li style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #20242F">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1; color: #C9A55C">{{r.n}}</span>
-<span style="font-size: 16.5px; line-height: 1.55; color: #EEE8DC">{{r.text}}</span>
-</li>
-</sc-for>
-</ol>
-</div>
-<div style="position: relative; align-self: end; display: flex; flex-direction: column; gap: 16px; padding: 40px clamp(22px, 4vw, 44px); border: 1px solid rgba(217,89,38,0.55); background: linear-gradient(160deg, rgba(217,89,38,0.06), rgba(7,8,11,0) 60%)">
-<span aria-hidden="true" style="position: absolute; inset: 5px; border: 1px solid rgba(217,89,38,0.16); pointer-events: none"></span>
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.22em; color: #F2A37F">What we never do</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
-<sc-for list="{{nevers}}" as="x" hint-placeholder-count="3">
-<li style="display: flex; gap: 14px; align-items: baseline; font-size: 17px; line-height: 1.5; color: #EEE8DC"><span aria-hidden="true" style="flex: none; color: #F2A37F">✕</span>{{x.text}}</li>
 </sc-for>
 </ul>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: #A39C8E">Above 512 GPUs we hand the request to a specialist, and tell you any fee.</p>
 </div>
-</div>
-</section>
-
-<section id="who" aria-labelledby="who-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VI · Who it is for</p>
-<h2 id="who-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">AI that must <em style="font-style: italic; color: #8FBCF3">pass an audit.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">4 to 512 GPUs or a private AI platform, for 3 to 36 months, on clouds Europe controls.</p>
-</div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: {{L.audCols}}; gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
-<sc-for list="{{audiences}}" as="a" hint-placeholder-count="4">
-<div style="background: #07080B; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 10px; transition: background 0.2s" style-hover="background: #0C0E13">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; color: #C9A55C">{{a.num}}</span>
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.15; color: #EEE8DC">{{a.title}}</span>
-<span style="font-size: 15px; line-height: 1.55; color: #C8C1B3">{{a.text}}</span>
+<div id="fees" style="scroll-margin-top: 92px; align-self: center; display: flex; flex-direction: column; gap: 22px; padding: {{L.feePad}}; border: 1px solid rgba(201,165,92,0.5); background: linear-gradient(180deg, rgba(57,135,229,0.08), rgba(7,8,11,0) 45%), #090B0F; min-width: 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><span style="font-size: 17px; font-weight: 600; color: #EEE8DC">Your bill from us</span><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.feeBig}}; line-height: 1; font-variant-numeric: lining-nums; color: #E2C27D">€0</strong></div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 1px solid #2C3140">
+<span style="font-size: 16px; font-weight: 600; color: #EEE8DC">What the provider pays us</span>
+<div role="table" aria-label="Our fee, paid by the provider" style="display: flex; flex-direction: column">
+<sc-for list="{{fees}}" as="f" hint-placeholder-count="3">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #20242F">
+<span role="cell" style="font-size: 15.5px; color: #C8C1B3">{{f.what}}</span><span role="cell" style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1; font-variant-numeric: lining-nums; color: #EEE8DC">{{f.much}}</span>
 </div>
 </sc-for>
 </div>
-<p style="margin: 22px 0 0; font-size: 16px; color: #A39C8E">Research start-up? <a href="FreeCompute.dc.html" style="color: #8FBCF3">Start with free public compute</a>, then come back for the contract.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C8C1B3">A share of what you pay them, written in every offer. <strong style="font-weight: 600; color: #EEE8DC">It is the same whichever cloud you choose.</strong> If a cloud pays more, the rest comes off your price.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 1px solid #2C3140">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px"><span style="font-size: 16px; font-weight: 600; color: #EEE8DC">You already have a cloud?</span><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1; font-variant-numeric: lining-nums; color: #E2C27D">CHF&nbsp;4,000</strong></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C8C1B3">We check it once and write the file. To keep the file up to date: CHF&nbsp;3,000 a year. <a href="#check" style="color: #8FBCF3">Request a check</a></p>
+</div>
+</div>
+</div>
+<div id="rules" style="scroll-margin-top: 92px; max-width: 1320px; margin: 44px auto 0; display: grid; grid-template-columns: {{L.ruleCols}}; gap: 0 40px; border-top: 1px solid #2C3140">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+<p style="margin: 0; padding: 18px 0; border-bottom: 1px solid #20242F; font-size: 15px; line-height: 1.55; color: #A39C8E"><strong style="display: block; margin-bottom: 3px; font-size: 16px; font-weight: 600; color: #EEE8DC">{{r.title}}</strong>{{r.text}}</p>
+</sc-for>
 </div>
 </section>
 
-<section id="faq" aria-labelledby="faq-title" style="padding: {{L.sec}} {{L.gutter}} 0">
+<section id="sla" aria-labelledby="sla-title" style="scroll-margin-top: 20px; padding: {{L.sec}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.slaCols}}; gap: 24px 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0; position: {{L.slaPos}}; top: {{L.stick}}">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · Your contract</p>
+<h2 id="sla-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">Five promises, <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">signed by the provider.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">The sovereignty SLA, word by word. It is an annex to your contract, the same for every cloud.</p>
+<figure style="margin: 0; min-width: 0">
+<div style="position: relative; height: {{L.deedH}}; margin: 0">
+<canvas ref="{{setDeed}}" role="img" aria-label="{{deed.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
+<div ref="{{setDeedPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{deed.rows}}" as="c" hint-placeholder-count="5">
+<span data-pin="{{c.key}}" style="position: absolute; left: 50%; top: 50%; white-space: nowrap; text-shadow: 0 0 10px #07080B, 0 0 4px #07080B; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 700; font-size: {{L.deedNum}}; line-height: 1; color: {{c.pinColor}}; transition: color 0.3s">{{c.n}}</span>
+</sc-for>
+</div>
+</div>
+</figure>
+</div>
+<div style="display: flex; flex-direction: column; min-width: 0">
+<ol ref="{{setClauses}}" style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #9C7F45">
+<sc-for list="{{deed.rows}}" as="c" hint-placeholder-count="5">
+<li style="display: grid; grid-template-columns: {{L.clauseCols}}; gap: 6px 20px; padding: {{L.clausePad}}; border-bottom: 1px solid #2C3140; box-shadow: {{c.edge}}; background: {{c.bg}}; transition: background 0.4s, box-shadow 0.4s">
+<span aria-hidden="true" style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.clauseNum}}; line-height: 0.95; color: {{c.numColor}}; transition: color 0.4s">{{c.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<span style="font-size: 13.5px; color: #A39C8E">{{c.name}}</span>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 29px; line-height: 1.1; color: #EEE8DC">{{c.promise}}</h3>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #EEE8DC">{{c.clause}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #A39C8E"><strong style="font-weight: 600; color: #E2C27D">We check first:</strong> {{c.check}}</p>
+</div>
+</li>
+</sc-for>
+</ol>
+<div style="display: grid; grid-template-columns: {{L.noteCols}}; gap: 18px 32px; padding: 24px 0 0">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C8C1B3"><strong style="display: block; margin-bottom: 3px; font-weight: 600; color: #F2A37F">If a promise breaks</strong>You may leave without penalty and take your data back. We find you a new provider, free.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C8C1B3"><strong style="display: block; margin-bottom: 3px; font-weight: 600; color: #8FBCF3">If a provider changes a clause</strong>The offer says which one and why, before you choose. You decide if it is acceptable.</p>
+</div>
+<p style="margin: 20px 0 0; font-size: 13.5px; line-height: 1.55; color: #8C8678">Version sla/1, from 19 December 2026. Built on the terms EU financial rules ask for (<a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" style="color: #A39C8E">DORA, Art. 30</a>) and on the European Commission’s <a href="https://eur-lex.europa.eu/eli/reco/2026/2394" style="color: #A39C8E">standard cloud clauses</a>. Your lawyer reviews the final contract.</p>
+</div>
+</div>
+</section>
+
+<section id="dossier" aria-labelledby="dos-title" style="scroll-margin-top: 52px; margin-top: {{L.sec}}; padding: {{L.secHalf}} {{L.gutter}} 0; border-top: 1px solid #20242F; background: radial-gradient(70% 60% at 30% 52%, #0E1118 0%, #07080B 70%)">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.fileCols}}; grid-template-areas: {{L.fileAreas}}; gap: 24px 56px">
+<div style="grid-area: head; align-self: end; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · The audit file</p>
+<h2 id="dos-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">Six questions <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">your auditor will ask.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">We answer them for your cloud. Every answer has its source and its date.</p>
+</div>
+<div style="grid-area: body; align-self: start; display: flex; flex-direction: column; gap: 22px; min-width: 0">
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2C3140">
+<sc-for list="{{file.rows}}" as="q" hint-placeholder-count="6">
+<li style="border-bottom: 1px solid #20242F">
+<button type="button" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" onMouseEnter="{{q.pick}}" style="appearance: none; cursor: pointer; font: inherit; color: inherit; text-align: left; width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 11px 12px 12px 10px; margin: 0; background: {{q.bg}}; border: 0; border-left: 2px solid {{q.edge}}; transition: background 0.3s">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1; color: {{q.numColor}}">{{q.n}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px; font-weight: 600; color: #EEE8DC">{{q.q}}</strong><span style="font-size: 14.5px; line-height: 1.5; color: #C8C1B3">{{q.a}}</span></span>
+</button>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C8C1B3">Included with a contract of a year or more. For a cloud you already use, CHF&nbsp;4,000: <a href="#check" style="color: #8FBCF3">request a check</a>.</p>
+</div>
+<figure style="grid-area: fig; align-self: center; margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="position: relative; height: {{L.fileH}}; margin: {{L.hallBleed}}">
+<canvas ref="{{setFile}}" role="img" aria-label="{{file.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: pan-y"></canvas>
+<div ref="{{setFilePins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{file.rows}}" as="q" hint-placeholder-count="6">
+<span data-pin="{{q.key}}" style="position: absolute; left: 50%; top: 50%; white-space: nowrap; text-shadow: 0 0 10px #07080B, 0 0 4px #07080B; transform: translate(-50%, -50%); width: {{L.dot}}; height: {{L.dot}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid {{q.dotEdge}}; border-radius: 50%; background: {{q.dotBg}}; font-size: {{L.dotSize}}; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: {{q.dotColor}}; text-shadow: none; transition: background 0.3s, color 0.3s">{{q.n}}</span>
+</sc-for>
+</div>
+</div>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance; min-height: {{L.fileCapH}}">{{file.legend}}</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title" style="scroll-margin-top: 20px; padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.faqCols}}; gap: 28px 64px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VII · Questions</p>
-<h2 id="faq-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">What buyers <em style="font-style: italic; color: #8FBCF3">ask first.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3">Short answers. Anything else, ask us.</p>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Questions</p>
+<h2 id="faq-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">What buyers <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">ask first.</em></h2>
 </div>
 <div style="border-top: 1px solid #3B4153">
 <sc-for list="{{faq}}" as="f" hint-placeholder-count="8">
@@ -404,120 +299,153 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="request" aria-labelledby="req-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 16px 56px; align-items: end">
-<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VIII · Request offers</p>
-<h2 id="req-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Ask once. <em style="font-style: italic; color: #8FBCF3">Offers in two working days.</em></h2>
-</div>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick what you know; the request writes itself {{rqWhere}}. Free, with no commitment.</p>
+<section id="request" aria-labelledby="req-title" style="scroll-margin-top: 20px; position: relative; padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
+<span id="check" aria-hidden="true" style="position: absolute; top: 0; scroll-margin-top: 20px"></span>
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · Start</p>
+<h2 id="req-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">{{rq.head}} <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">{{rq.head2}}</em></h2>
 </div>
 <div style="display: grid; grid-template-columns: {{L.formCols}}; gap: 40px 56px; align-items: start">
-<div role="group" aria-label="Your needs" style="display: flex; flex-direction: column; gap: 26px; min-width: 0">
-<div role="group" aria-label="GPU" style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">GPU</span>
+<div role="group" aria-label="Your needs" style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<div role="group" aria-label="What do you need?" style="display: grid; grid-template-columns: {{L.kindCols}}; gap: 10px">
+<sc-for list="{{rq.kinds}}" as="k" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{k.pressed}}" onClick="{{k.pick}}" style="appearance: none; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 15px 16px; background: {{k.bg}}; color: #EEE8DC; border: 1px solid {{k.bd}}; transition: background 0.2s" style-hover="border-color: #C9A55C"><strong style="font-size: 16.5px; font-weight: 600">{{k.label}}</strong><span style="font-size: 13.5px; line-height: 1.45; color: #A39C8E">{{k.note}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{rq.isGpu}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="GPU" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">GPU</span>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
-<sc-for list="{{mk.gpus}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<sc-for list="{{mk.gpus}}" as="o" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
 </div>
 </div>
-<div role="group" aria-label="How many GPUs" style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">How many GPUs</span>
+<div role="group" aria-label="How many" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">How many</span>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
-<sc-for list="{{rq.sizes}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<sc-for list="{{rq.sizes}}" as="o" hint-placeholder-count="8">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
-<input type="number" inputmode="numeric" min="1" step="1" value="{{rq.nText}}" onInput="{{rq.setN}}" aria-label="Another number of GPUs" placeholder="Other" style="box-sizing: border-box; width: 96px; min-height: 40px; padding: 8px 12px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+<input type="number" inputmode="numeric" min="1" step="1" value="{{rq.nText}}" onInput="{{rq.setN}}" aria-label="Another number of GPUs" placeholder="Other" style="box-sizing: border-box; width: 92px; min-height: 38px; padding: 7px 11px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
 </div>
 </div>
-<div role="group" aria-label="For how many months" style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">For how many months</span>
+<div role="group" aria-label="For how many months" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">For how many months</span>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
-<sc-for list="{{rq.terms}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
-</sc-for>
-</div>
-</div>
-<div role="group" aria-label="Start" style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Start</span>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
-<sc-for list="{{rq.starts}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<sc-for list="{{rq.terms}}" as="o" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
 </div>
 </div>
-<div role="group" aria-label="Where the data may be processed" style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Where the data may be processed</span>
+</sc-if>
+<sc-if value="{{rq.isPlatform}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="What should it do?" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">What should it do?</span>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
-<sc-for list="{{mk.regions}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<sc-for list="{{rq.uses}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
 </div>
 </div>
-<div role="group" aria-label="Data that will touch the GPUs" style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Data that will touch the GPUs</span>
+<div role="group" aria-label="How many people will use it?" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">How many people will use it?</span>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
-<sc-for list="{{rq.data}}" as="c" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1; min-height: 40px; padding: 10px 15px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}; cursor: pointer; font-variant-numeric: tabular-nums" style-hover="border-color: #C9A55C">{{c.label}}</button>
+<sc-for list="{{rq.people}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-label="For how many months" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">For how many months</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.terms}}" as="o" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{rq.isCheck}}" hint-placeholder-val="{{false}}">
+<label style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span style="font-size: 14.5px; color: #A39C8E">Which cloud do you use?</span>
+<input type="text" value="{{rq.cloud}}" onInput="{{rq.setCloud}}" autocomplete="off" placeholder="Its name" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+</label>
+</sc-if>
+<sc-if value="{{rq.isOffer}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="Start" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">Start</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.starts}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-label="Where the data may stay" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">Where the data may stay</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{mk.regions}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div role="group" aria-label="Which data will it read?" style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span aria-hidden="true" style="font-size: 14.5px; color: #A39C8E">Which data will it read?</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<sc-for list="{{rq.data}}" as="o" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; min-width: 48px; min-height: 38px; padding: 7px 11px; background: {{o.bg}}; color: {{o.fg}}; border: 1px solid {{o.bd}}; font-variant-numeric: tabular-nums" style-hover="border-color: #EEE8DC">{{o.label}}</button>
 </sc-for>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: {{L.fieldCols}}; gap: 20px 20px; padding-top: 22px; border-top: 1px solid #20242F">
-<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Company</span>
+<label style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span style="font-size: 14.5px; color: #A39C8E">Company</span>
 <input type="text" value="{{rq.co}}" onInput="{{rq.setCo}}" autocomplete="organization" placeholder="Company name" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
 </label>
-<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Your name</span>
+<label style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span style="font-size: 14.5px; color: #A39C8E">Your name</span>
 <input type="text" value="{{rq.who}}" onInput="{{rq.setWho}}" autocomplete="name" placeholder="First and last name" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
 </label>
-<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Email</span>
+<label style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span style="font-size: 14.5px; color: #A39C8E">Email</span>
 <input type="email" value="{{rq.mailVal}}" onInput="{{rq.setMail}}" autocomplete="email" placeholder="name@company.com" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
 </label>
-<label style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #A39C8E">Anything else</span>
-<input type="text" value="{{rq.note}}" onInput="{{rq.setNote}}" autocomplete="off" placeholder="Deadline, another GPU, a private AI platform" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
+<label style="display: flex; flex-direction: column; gap: 9px; min-width: 0">
+<span style="font-size: 14.5px; color: #A39C8E">Anything else</span>
+<input type="text" value="{{rq.note}}" onInput="{{rq.setNote}}" autocomplete="off" placeholder="A deadline, another GPU" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.3; color: #EEE8DC; background: #0C0E13; border: 1px solid #3B4153; border-radius: 0; -webkit-appearance: none; appearance: none" style-hover="border-color: #9C7F45">
 </label>
 </div>
-<p style="margin: 0; font-size: 14.5px; color: #8C8678">Clouds come from your shortlist above. <a href="#find" style="color: #8FBCF3">Change the shortlist ↑</a></p>
 </div>
-<aside aria-label="Your request" style="position: {{L.asidePos}}; top: 92px; display: flex; flex-direction: column; gap: 18px; padding: 28px clamp(20px, 3vw, 32px) 26px; border: 1px solid rgba(201,165,92,0.55); background: linear-gradient(180deg, rgba(57,135,229,0.08), rgba(7,8,11,0) 42%), #0A0C10">
-<span aria-hidden="true" style="position: absolute; inset: 5px; border: 1px solid rgba(201,165,92,0.14); pointer-events: none"></span>
-<div style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid #9C7F45">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 13.5px; font-weight: 600; letter-spacing: 0.22em; color: #E2C27D">Your request</span>
+<aside aria-label="Your request" style="position: {{L.asidePos}}; top: {{L.stick}}; display: flex; flex-direction: column; gap: 18px; padding: {{L.asidePad}}; border: 1px solid rgba(201,165,92,0.55); background: linear-gradient(180deg, rgba(57,135,229,0.08), rgba(7,8,11,0) 42%), #0A0C10; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding-bottom: 14px; border-bottom: 1px solid #9C7F45">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.12; color: #EEE8DC">Your request</h3>
 <sc-if value="{{rq.has}}" hint-placeholder-val="{{true}}"><span style="font-size: 13.5px; color: #8C8678">to {{rq.email}}</span></sc-if>
 </div>
-<dl style="position: relative; margin: 0; display: flex; flex-direction: column">
+<dl style="margin: 0; display: flex; flex-direction: column">
 <sc-for list="{{rq.lines}}" as="l" hint-placeholder-count="7">
-<div style="display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #191D27">
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #191D27">
 <dt style="font-size: 13.5px; color: #8C8678">{{l.label}}</dt>
-<dd style="margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; color: {{l.color}}; font-style: {{l.style}}">{{l.value}}</dd>
+<dd style="margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.45; color: {{l.color}}">{{l.value}}</dd>
 </div>
 </sc-for>
-<div style="display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0">
-<dt style="font-size: 13.5px; color: #8C8678">In every offer</dt>
-<dd style="margin: 0; font-size: 15px; line-height: 1.45; color: #8FBCF3">The sovereignty SLA</dd>
-</div>
 </dl>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px">
-<a href="{{rq.mail}}" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Send by email →</a>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="{{rq.mail}}" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">Send by email →</a>
 <button type="button" onClick="{{rq.copy}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; color: #EEE8DC; background: transparent; padding: 13px 20px; border: 1px solid {{rq.copyBd}}" style-hover="border-color: #C9A55C">{{rq.copyLabel}}</button>
 </div>
-<p role="status" style="position: relative; margin: -4px 0 0; font-size: 13.5px; line-height: 1.5; color: {{rq.statusColor}}">{{rq.status}}</p>
-<ol aria-label="What happens next" style="position: relative; list-style: none; margin: 4px 0 0; padding: 16px 0 0; border-top: 1px solid #2C3140; display: flex; flex-direction: column; gap: 12px">
+<p role="status" style="margin: -4px 0 0; font-size: 13.5px; line-height: 1.5; color: {{rq.statusColor}}">{{rq.status}}</p>
+<ol aria-label="What happens next" style="list-style: none; margin: 4px 0 0; padding: 16px 0 0; border-top: 1px solid #2C3140; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{rq.next}}" as="x" hint-placeholder-count="3">
-<li style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: baseline">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1; color: #C9A55C">{{x.n}}</span>
+<li style="display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: baseline">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1; font-variant-numeric: lining-nums; color: #C9A55C">{{x.n}}</span>
 <span style="font-size: 14.5px; line-height: 1.5; color: #C8C1B3"><strong style="font-weight: 600; color: #EEE8DC">{{x.when}}</strong> {{x.what}}</span>
 </li>
 </sc-for>
 </ol>
 </aside>
 </div>
-<p style="margin: 0; font-size: 14.5px; color: #A39C8E">Integrator, adviser or provider? <a href="Partners.dc.html" style="color: #8FBCF3">Become a partner</a>. Research start-up? <a href="FreeCompute.dc.html" style="color: #8FBCF3">Free compute first</a>.</p>
+<p style="margin: 0; font-size: 14.5px; color: #A39C8E">Integrator, adviser or cloud? <a href="Partners.dc.html" style="color: #8FBCF3">Become a partner</a>. Research start-up? <a href="FreeCompute.dc.html" style="color: #8FBCF3">Free compute first</a>.</p>
 </div>
 </section>
 
@@ -535,7 +463,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <rect x="21.5" y="10.5" width="4" height="15.5" fill="#EEE8DC"></rect>
 <rect x="3" y="27" width="26" height="2.5" fill="#EEE8DC"></rect>
 </svg><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: #EEE8DC">Comp<span style="font-style: italic; color: #8FBCF3">EU</span></span></span>
-<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">Sovereign AI compute, brokered. A sovereignty SLA in every offer.</span>
+<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">The broker for sovereign AI compute. Five promises in every contract.</span>
 <span style="font-size: 13.5px; color: #8C8678">Lugano, Switzerland</span>
 </div>
 <nav aria-label="Service" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
@@ -563,7 +491,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
 <span>Public list prices, for information only. Not investment or legal advice, not a financial benchmark.</span>
-<span style="color: #8C8678">Pictures: a public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
+<span style="color: #8C8678">Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 </div>
 <p style="max-width: 1320px; margin: 44px auto 0; font-size: 13px; color: #8C8678; border-top: 1px solid #20242F; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>© 2026 CompEU</span><span>Method {{method}} · Rule sovereignty/1 · SLA sla/1 · Fixing of {{fixDay}}</span></p>
@@ -571,7 +499,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":8986}}'>
-const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
+const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
 // the site build; change the numbers there, not here.
@@ -633,7 +561,7 @@ const SLA = [
     check: 'Certificates and audit reports, with their dates.' },
   { n: 'V', name: 'Exit', promise: 'You can leave.',
     clause: 'If a promise breaks, you may end the contract without penalty and take your data back in an open format.',
-    check: 'Exit terms, notice periods and how your data comes back.' },
+    check: 'Exit terms and notice periods, against the European Commission’s standard cloud clauses.' },
 ];
 
 
@@ -802,7 +730,7 @@ attribute vec3 aTarget; attribute float aTone; attribute float aGroup;
 attribute vec3 aPrev; attribute float aPrevTone;
 uniform float uYaw, uPitch, uAspect, uTime, uAssemble, uSize, uDpr, uZoom, uMouseOn, uScan, uMorph, uHi, uSwap, uBaseY, uRise, uPulse, uLive;
 uniform vec2 uMouse, uPulseAt; uniform vec3 uLight; uniform vec3 uTones[6]; uniform vec4 uGroupLit, uGroupFail, uGroupLit2, uGroupFail2;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying float vPaint; varying vec4 vFx;
 mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
 void main(){
@@ -857,6 +785,12 @@ void main(){
   float circ = step(19.5, aGroup) * step(aGroup, 21.5);
   float flow = max(circ, step(39.5, aGroup) * step(aGroup, 41.5));
   float led = step(29.5, aGroup) * step(aGroup, 31.5);
+  // groups 50..55: painted in one of the six tones; 60..65: painted, and the light runs
+  // through (the fraction as above); 70..75: the same tones, dimmed
+  float paint = step(49.5, aGroup) * step(aGroup, 75.99);
+  flow = max(flow, step(59.5, aGroup) * step(aGroup, 65.99));
+  vTone = mix(vTone, uTones[int(min(mod(floor(aGroup), 10.), 5.) + 0.5)], paint * (1. - m));
+  vPaint = paint * (1. + step(69.5, aGroup)) * (1. - m);
   // one wave every few seconds: the light enters at 0 and leaves at 1, with a short tail
   float run = fract(uTime * uLive * 0.2 - ph);
   float cur = flow * (pow(1. - run, 24.) + 0.6 * pow(1. - run, 110.)) * step(0.5, uLive);
@@ -876,7 +810,7 @@ void main(){
 
 const SCULPT_FS = `
 precision mediump float;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying float vPaint; varying vec4 vFx;
 uniform vec3 uMarble, uLapis, uGold, uHiCol, uFailCol; uniform float uAlpha, uGain, uDataAlpha, uFTime, uFDpr, uFLive;
 void main(){
   vec2 c = gl_PointCoord * 2. - 1.;
@@ -887,6 +821,7 @@ void main(){
   col = mix(col, uLapis * (0.35 + 0.5 * vI), vDepth * 0.45);
   col = mix(col, uLapis * 1.5, vScan * 0.9);
   col = mix(col, vTone * (0.62 + 0.3 * vI), vM);
+  col = mix(col, vTone * (0.6 + 0.55 * vI), min(vPaint, 1.) * 0.94);
   col = mix(col, uHiCol * (0.85 + 0.35 * vI), vHi);
   col = mix(col, vec3(1., 0.92, 0.76), vHi * vGlass * 0.3);
   col = mix(col, uFailCol * (0.85 + 0.4 * vI), vFail * (1. - vGlass));
@@ -906,7 +841,7 @@ void main(){
   // glass is almost invisible until its opening is lit
   float a = shape * uAlpha * (0.5 + 0.5 * min(vI, 1.)) * mix(1., mix(0.035, 0.75, vHi), vGlass);
   // dense columns get fainter points, so their colour does not burn to white
-  a *= 1. + vFx.y * 0.8 + vFx.z * 1.1;
+  a *= (1. + vFx.y * 0.8 + vFx.z * 1.1) * (vPaint > 1.5 ? 0.42 : 1.);
   gl_FragColor = vec4(col, min(1., a * mix(1., uDataAlpha, vM) + vPulse * 0.5));
 }`;
 
@@ -1511,9 +1446,45 @@ function archKit(seed, density) {
   return kit;
 }
 
-// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
-// share a kit (thin lines of points, and the running light), the chip they stand on, and
-// the light: it runs in from the pins, along the circuits, and up the stone.
+// Roman capitals, as strokes with a broad pen
+const CAPITALS = (() => {
+  const arc = (cx, cy, rx, ry, a0, a1, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  const P = Math.PI;
+  const serifs = (pts) => pts.map(([u, v]) => [[[u - 0.13, v], [u + 0.13, v]], 0.4]);
+  const ser = (...pts) => pts.map(([u, v]) => [[[u - 0.13, v], [u + 0.13, v]], 0.4]);
+  return {
+    S: [0.56, [[[...arc(0.5, 0.75, 0.36, 0.25, P * 0.2, P * 1.32, 16), ...arc(0.5, 0.26, 0.4, 0.26, P * 0.36, -P * 0.86, 18)], 0.8]]],
+    L: [0.58, [[[[0.12, 0], [0.12, 1]], 1], [[[0.12, 0], [0.96, 0]], 0.45], [[[0.96, 0], [0.96, 0.17]], 0.4], ...ser([0.12, 1])]],
+    A: [0.82, [[[[0.02, 0], [0.5, 1]], 0.45], [[[0.5, 1], [0.98, 0]], 1], [[[0.24, 0.36], [0.76, 0.36]], 0.45], ...serifs([[0.02, 0], [0.98, 0]])]],
+  };
+})();
+// Sow points along the strokes of `text` on a vertical face: centred on x = cx, letters h
+// high from y0, `gap` between them (in letter heights), at depth z, facing +z. Returns the
+// box the inscription takes, so the face behind can be cleared for it.
+function inscribe(add, rnd, text, cx, y0, h, gap, z, g, perLen = 2600) {
+  const letters = [...text].map((c) => CAPITALS[c]).filter(Boolean);
+  const width = letters.reduce((t, L) => t + L[0] * h, 0) + gap * h * (letters.length - 1);
+  let x = cx - width / 2;
+  for (const [w, strokes] of letters) {
+    for (const [pts, weight] of strokes) {
+      const th = h * (0.035 + 0.075 * weight);
+      for (let i = 1; i < pts.length; i++) {
+        const a = [x + pts[i - 1][0] * w * h, y0 + pts[i - 1][1] * h], b = [x + pts[i][0] * w * h, y0 + pts[i][1] * h];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(len * perLen * (0.5 + weight)));
+        const nx = -(b[1] - a[1]) / (len || 1), ny = (b[0] - a[0]) / (len || 1);
+        for (let j = 0; j < n; j++) {
+          const t = rnd(), q = (rnd() - 0.5) * th;
+          add(a[0] + (b[0] - a[0]) * t + nx * q, a[1] + (b[1] - a[1]) * t + ny * q, z, 0, 0, 1, g);
+        }
+      }
+    }
+    x += (w + gap) * h;
+  }
+  return [cx - width / 2, cx + width / 2];
+}
+
+// ---- the figures of this page: what the client buys, on a GPU like the temple's. They share a
+// kit (thin lines of points, and the running light) and the chip they stand on.
 function chipKit(seed, density = 2300) {
   const k = archKit(seed, density), { rnd, add } = k;
   const cl = (v) => Math.min(0.999, Math.max(0, v));
@@ -1530,11 +1501,12 @@ function chipKit(seed, density = 2300) {
   };
   return k;
 }
-// The GPU under a monument: a chip with pins on its sides, the round mark of pin 1, and a
-// circuit from every pin to the monument's foot. foot(side, v) is how far the monument reaches
+
+// The GPU under a figure: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the figure's foot. foot(side, v) is how far the figure reaches
 // from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
 // it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
-// pf is the number of pins in front, and without wires the circuits are left to the monument.
+// pf is the number of pins in front, and without wires the circuits are left to the figure.
 function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
   const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
   k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
@@ -1572,9 +1544,10 @@ function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px,
     }
   }
 }
-// A monument on the page: a hologram whose zoom follows the shape of its frame (the engine
-// scales by height), with labels pinned to its stones. fit(aspect, width) gives the options
-// that depend on the frame; at(holo, i) is where the [data-pin="i"] label goes, in percent.
+
+// A figure on the page: a hologram whose zoom follows the shape of its frame (the engine
+// scales by height), with labels pinned to its parts. fit(aspect, width) gives the options
+// that depend on the frame; at(holo, i, el) is where the label el, [data-pin="i"], goes, in percent.
 function mountStage(canvas, opts, fit, pins, at) {
   const o = { ...opts }, shape = () => { if (canvas.clientWidth) Object.assign(o, fit(canvas.clientWidth / Math.max(1, canvas.clientHeight), canvas.clientWidth)); };
   shape();
@@ -1587,7 +1560,7 @@ function mountStage(canvas, opts, fit, pins, at) {
     const host = pins(), r = canvas.getBoundingClientRect();
     if (!host || r.bottom < 0 || r.top > window.innerHeight) return;
     for (const el of host.querySelectorAll('[data-pin]')) {
-      const p = at(holo, Number(el.dataset.pin));
+      const p = at(holo, Number(el.dataset.pin), el);
       if (p) { el.style.left = p[0].toFixed(2) + '%'; el.style.top = p[1].toFixed(2) + '%'; }
     }
     host.style.opacity = 1;
@@ -1597,7 +1570,8 @@ function mountStage(canvas, opts, fit, pins, at) {
   return holo;
 }
 const put = (holo, q) => holo.project(q[0], q[1], q[2]);
-// Whose stone a point is: its tag travels in the group, a hundred for each one, until the
+
+// Whose a point is: its tag travels in the group, a hundred for each one, until the
 // model is done and readTags takes it out again.
 const tagged = (tag, g) => 100 * (tag + 1) + g;
 const readTags = (o) => {
@@ -1608,15 +1582,9 @@ const readTags = (o) => {
   }
   return o;
 };
-const once = (make) => { let v; return () => v || (v = make()); };
-// the same model, higher or lower in its frame
-const lift = (g, dy) => {
-  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
-  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
-};
 
-// A model whose parts belong to someone: a shop or a column for each cloud. `tag` says whose a
-// point is; its own group says what it is: -1 stone, 10 the light in an opening, 20+ a circuit.
+// A model whose parts belong to someone: a cabinet or a column for each cloud. `tag` says whose
+// a point is; its own group says what it is: -1 stone, 10 the light inside, 20+ a circuit.
 function tagKit(seed) {
   const k = chipKit(seed, 1000);
   const own = (tag, g) => (tag < 0 ? g : tagged(tag, g));
@@ -1640,128 +1608,267 @@ function tagKit(seed) {
     done: (scaleTo = 1) => readTags(k.done(scaleTo)),
   };
 }
-// The groups of a tagged model: grp[i] is the light of owner i, or -1 for none. An opening is
-// dark until its owner is lit; wire(g, own, i) says how point i of a circuit shows.
-function groupsOf(pts, grp, wire) {
+
+// A server cabinet. at(u, y, v) places a point: u across its front, y up, v out of its front;
+// nf and ns are the directions its front and its right side look. own(part, f) is the group of
+// a point: 'case', 'row' or 'led', f of the way up. n is the points per unit of length.
+function cabinet(k, at, nf, ns, { w, d, h, rows = 12, own, n = 260 }) {
+  const { rnd } = k, W = w / 2;
+  const put = (u, y, v, nr, g) => { const p = at(u, y, v); k.add(p[0], p[1], p[2], nr[0], nr[1], nr[2], g); };
+  const seg = (a, b, nr, part, m = n, j = 0.003) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), c = Math.max(3, Math.round(len * m));
+    for (let i = 0; i < c; i++) { const t = (i + rnd()) / c, y = a[1] + (b[1] - a[1]) * t; put(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * j, y + (rnd() - 0.5) * j, a[2] + (b[2] - a[2]) * t, nr, own(part, y / h)); }
+  };
+  const up = [0, 1, 0], back = [-ns[0], 0, -ns[2]];
+  // the case: its front frame, twice for a bright edge, and the top and sides behind it
+  for (const q of [0, 0.004]) {
+    seg([-W + q, 0, 0], [-W + q, h, 0], nf, 'case'); seg([W - q, 0, 0], [W - q, h, 0], nf, 'case');
+    seg([-W, h - q, 0], [W, h - q, 0], nf, 'case'); seg([-W, q, 0], [W, q, 0], nf, 'case');
+  }
+  seg([-W, h, 0], [-W, h, -d], up, 'case', n * 0.6); seg([W, h, 0], [W, h, -d], up, 'case', n * 0.6); seg([-W, h, -d], [W, h, -d], up, 'case', n * 0.6);
+  seg([-W, 0, -d], [-W, h, -d], back, 'case', n * 0.35); seg([W, 0, -d], [W, h, -d], ns, 'case', n * 0.35);
+  // the light inside, seen only when the cabinet is on
+  for (let i = 0, m = Math.round(w * h * n * 22); i < m; i++) { const y = rnd() * h; put((rnd() * 2 - 1) * W * 0.96, y, 0, nf, own('glow', y / h)); }
+  // the servers: a bar each, drive bays on the left, two lights on the right
+  const y0 = h * 0.05, step = (h * 0.9) / rows;
+  for (let i = 0; i < rows; i++) {
+    const y = y0 + step * (i + 0.5);
+    seg([-W * 0.84, y + step * 0.3, 0.002], [W * 0.84, y + step * 0.3, 0.002], nf, 'row', n * 0.8);
+    seg([-W * 0.84, y - step * 0.3, 0.002], [W * 0.3, y - step * 0.3, 0.002], nf, 'row', n * 0.45);
+    for (let q = 0; q < 5; q++) { const u = -W * 0.72 + q * W * 0.21; seg([u, y - step * 0.22, 0.002], [u, y + step * 0.2, 0.002], nf, 'row', n * 0.7, 0.002); }
+    for (const u of [0.55, 0.74]) { const s = own('led', y / h); for (let q = 0; q < Math.max(3, n / 60); q++) put(W * u + (rnd() - 0.5) * 0.006, y - step * 0.05 + (rnd() - 0.5) * 0.006, 0.004, nf, s); }
+  }
+}
+
+// what a point of a cabinet is, for tint(): the case, a server the light runs past, a status
+// light, or the light inside
+const ownPart = (k, part, f) => (part === 'case' ? -1 : part === 'led' ? k.led(k.rnd()) : part === 'glow' ? 10 : k.flow(f));
+
+// a cabinet that stands straight, its front looking at +z
+const straight = (x, y0, z) => [(u, y, v) => [x + u, y0 + y, z + v], [0, 0, 1], [1, 0, 0]];
+const clamp01 = (v) => Math.max(0, Math.min(0.999, v));
+
+// A slender column with its base and capital, at (x, z), between two heights.
+function shaft(k, x, z, r, y0, y1, g, step = 0.006) {
+  const { line, rnd } = k;
+  for (let i = 0; i < 7; i++) { const t = (i / 7) * Math.PI * 2; line([x + Math.cos(t) * r, y0 + r, z + Math.sin(t) * r], [x + Math.cos(t) * r * 0.86, y1 - r * 1.2, z + Math.sin(t) * r * 0.86], [Math.cos(t), 0, Math.sin(t)], g, 0.002, step); }
+  for (const [y, s] of [[y0, 1.7], [y0 + r * 0.9, 1.35], [y1 - r * 1.1, 1.35], [y1, 1.8]]) {
+    for (const q of [-1, 1]) { line([x - r * s, y, z + q * r * s], [x + r * s, y, z + q * r * s], [0, 0.3, q], g, 0.002, step); line([x + q * r * s, y, z - r * s], [x + q * r * s, y, z + r * s], [q, 0.3, 0], g, 0.002, step); }
+  }
+}
+
+// The GPU itself, seen from above: the package, its die, and three stacks of memory a side.
+function gpuTop(k, cx, cz, y, E, g, step = 0.005) {
+  const { line, rnd } = k;
+  const sq = (x0, x1, z0, z1, st = step) => { for (const z of [z0, z1]) line([cx + x0, y, cz + z], [cx + x1, y, cz + z], [0, 1, 0], g, 0.002, st); for (const x of [x0, x1]) line([cx + x, y, cz + z0], [cx + x, y, cz + z1], [0, 1, 0], g, 0.002, st); };
+  sq(-E, E, -E, E); sq(-E * 0.94, E * 0.94, -E * 0.94, E * 0.94, step * 2);
+  sq(-E * 0.34, E * 0.34, -E * 0.46, E * 0.46);
+  for (const s of [-1, 1]) for (const c of [-0.52, 0, 0.52]) sq(s * E * 0.62 - E * 0.17, s * E * 0.62 + E * 0.17, (c - 0.2) * E, (c + 0.2) * E, step * 1.3);
+  for (let i = 0, m = Math.round(E * E * 2600); i < m; i++) k.add(cx + (rnd() * 2 - 1) * E * 0.34, y, cz + (rnd() * 2 - 1) * E * 0.46, 0, 1, 0, typeof g === 'function' ? g(rnd()) : g);
+}
+
+// Every part painted by the state of its owner: st[tag] = {t: tone (0 ivory, 1 blue, 2 orange,
+// 3 gold, 5 grey), dim, wire, led, off}; no state means the stone as it is.
+function tint(pts, st) {
   const G = Float32Array.from(pts.group);
   for (let i = 0; i < G.length; i++) {
-    if (pts.tag[i] < 0) continue;
-    const g = grp[pts.tag[i]] == null ? -1 : grp[pts.tag[i]], own = pts.group[i];
-    G[i] = own >= 20 ? wire(g, own, i) : own >= 10 ? (g < 0 ? 19 : 10 + g) : g;
+    const s = pts.tag[i] < 0 ? null : st[pts.tag[i]];
+    if (!s) continue;
+    if (s.off) { G[i] = 19; continue; }
+    const o = pts.group[i], ph = o - Math.floor(o), T = s.t || 0;
+    G[i] = o >= 40 ? (s.dim ? 70 + T : 60 + T + ph) : o >= 30 ? (s.led === false ? 70 + T : o) : o >= 20 ? (s.wire ? 60 + T + ph : 19) : o >= 10 ? (s.dim ? 19 : 70 + T) : (s.dim ? 70 : 50) + T;
   }
   return G;
 }
 
-
-// The Great Hemicycle of Trajan's Market in Rome (about AD 110): a curved front of shops on two
-// floors, on a GPU. Shop s sits in bay floor(s / 2), on the ground floor when s is even. From
-// the die in the court a circuit runs to every shop. slots: the centre of each opening and the
-// top of its frame, in the scaled units of the drawing.
-function marketPoints(nb) {
-  const k = tagKit(110), rnd = k.rnd;
-  const R = 2, PHI = Math.PI * 0.485, dP = (2 * PHI) / nb, DEN = 1500;
-  const P = (phi, r, y) => [r * Math.sin(phi), y, -r * Math.cos(phi)];
-  const wall = (phi, r, y, tag, kind) => { const p = P(phi, r, y); k.put(p[0], p[1], p[2], -Math.sin(phi), 0, Math.cos(phi), tag, kind); };
-  const mid = (b) => -PHI + (b + 0.5) * dP;
-  const bayAt = (phi) => Math.max(0, Math.min(nb - 1, Math.floor((phi + PHI) / dP)));
-  // openings, by arc length u from the centre of the bay and height y
-  const door = (u, y) => Math.abs(u) < 0.11 && y > -0.95 && y < -0.38;
-  const win = (u, y) => Math.abs(u) < 0.092 && y > 0.04 && (y < 0.32 || Math.hypot(u, y - 0.32) < 0.092);
-  const near = (open, u, y, d) => open(u + d, y) || open(u - d, y) || open(u, y + d) || open(u, y - d) || open(u + d * 0.7, y + d * 0.7) || open(u - d * 0.7, y + d * 0.7);
-
-  // the brick front of both floors, with doors and windows left open
-  for (const [y0, y1, open] of [[-0.95, -0.17, door], [-0.06, 0.64, win]]) {
-    const n = Math.round(2 * PHI * R * (y1 - y0) * DEN);
-    for (let i = 0; i < n; i++) {
-      const phi = -PHI + rnd() * 2 * PHI, y = y0 + rnd() * (y1 - y0);
-      if (!open((phi - mid(bayAt(phi))) * R, y)) wall(phi, R, y);
-    }
-  }
-  // each shop: a travertine frame standing proud of the wall, the light in its opening
-  // and on the back of the room; the upper windows carry pediments, triangle and arc
-  for (let b = 0; b < nb; b++) {
-    const c = mid(b);
-    for (let t = 0; t < 2; t++) {
-      const s = b * 2 + t, open = t === 0 ? door : win, y0 = t === 0 ? -0.95 : 0, y1 = t === 0 ? -0.32 : 0.46;
-      for (let i = 0; i < 1500; i++) {
-        const u = (rnd() * 2 - 1) * 0.15, y = y0 + rnd() * (y1 - y0);
-        if (!open(u, y) && near(open, u, y, 0.03)) wall(c + u / R, R - 0.03, y, s);
-      }
-      for (const [r, m] of [[R + 0.06, t === 0 ? 700 : 420], [R + 0.34, t === 0 ? 350 : 210]]) {
-        for (let i = 0; i < m; i++) {
-          const u = (rnd() * 2 - 1) * 0.12, y = y0 + rnd() * (y1 - y0);
-          if (open(u, y)) wall(c + u / r, r, y, s, 10);
-        }
-      }
-      if (t === 1) {
-        const tri = b % 2 === 0;
-        for (let i = 0; i < 260; i++) {
-          const f = rnd() * 2 - 1, y = rnd() < 0.55 ? (tri ? 0.47 + (1 - Math.abs(f)) * 0.075 : 0.47 + Math.sqrt(1 - f * f) * 0.055) : 0.47;
-          wall(c + (f * 0.13) / R, R - 0.035, y, s);
-        }
-      }
-    }
-  }
-  // brick pilasters between the upper windows
-  for (let b = 0; b <= nb; b++) {
-    for (let i = 0; i < 220; i++) wall(-PHI + b * dP + ((rnd() * 2 - 1) * 0.022) / R, R - 0.03, -0.06 + rnd() * 0.7);
-  }
-  // the string course between the floors and the cornice on top: a face and a ledge
-  for (const [y0, y1, d] of [[-0.17, -0.06, 0.06], [0.64, 0.76, 0.09]]) {
-    const n = Math.round(2 * PHI * R * (y1 - y0) * DEN * 1.2), m = Math.round(2 * PHI * R * d * DEN * 1.2);
-    for (let i = 0; i < n; i++) wall(-PHI + rnd() * 2 * PHI, R - d, y0 + rnd() * (y1 - y0));
-    for (let i = 0; i < m; i++) { const p = P(-PHI + rnd() * 2 * PHI, R - d + rnd() * d, y1); k.put(p[0], p[1], p[2], 0, 1, 0); }
-  }
-  // the terrace, and the upper storey set back behind it with small windows
-  const R2 = R + 0.55;
-  for (let i = 0, n = Math.round(2 * PHI * (R + 0.27) * 0.55 * DEN * 0.25); i < n; i++) { const p = P(-PHI + rnd() * 2 * PHI, R + rnd() * 0.55, 0.76); k.put(p[0], p[1], p[2], 0, 1, 0); }
-  for (let i = 0, n = Math.round(2 * PHI * R2 * 0.54 * DEN * 0.7); i < n; i++) {
-    const phi = -PHI + rnd() * 2 * PHI, y = 0.76 + rnd() * 0.54, u = (phi - mid(bayAt(phi))) * R2;
-    if (!(Math.abs(u) < 0.07 && y > 0.92 && y < 1.1)) wall(phi, R2, y);
-  }
-  for (let i = 0, n = Math.round(2 * PHI * R2 * 0.07 * DEN); i < n; i++) wall(-PHI + rnd() * 2 * PHI, R2 - 0.05, 1.3 + rnd() * 0.05);
-  // the two ends, cut square
-  for (const sg of [-1, 1]) {
-    const phi = sg * PHI;
-    for (let i = 0; i < 1800; i++) {
-      const r = R - 0.1 + rnd() * 0.75, y = -0.95 + rnd() * (r > R + 0.05 ? 2.3 : 1.71), p = P(phi, r, y);
-      k.put(p[0], p[1], p[2], sg * Math.cos(phi), 0, sg * Math.sin(phi));
-    }
-  }
-  // the court in front is the chip: a die in the middle, and from it a circuit to every shop
-  const Y = -0.95, y = Y + 0.003, E = 0.3, CZ = -0.12, { circ } = k.k;
+// One cabinet for every cloud, between the columns of a two-storey hall, all facing the GPU
+// you asked for. Slot s = bay * 2 + storey; its circuit runs from the GPU to its foot.
+function hallPoints(nb, { phi: PHI = Math.PI * 0.4, R = 2, dens = 1 } = {}) {
+  const K = tagKit(281), k = K.k, { rnd, line } = k, dP = (2 * PHI) / nb, H = 0.62, T1 = 0.79;
+  const P = (phi, r, y) => [r * Math.sin(phi), y, -r * Math.cos(phi)], mid = (b) => -PHI + (b + 0.5) * dP;
+  const w = Math.min(0.22, dP * R * 0.66);
+  const arcLine = (r, y, nrm, step, g = -1) => { const n = Math.round((2 * PHI * r) / step); for (let i = 0; i < n; i++) { const f = -PHI + ((i + rnd()) / n) * 2 * PHI, p = P(f, r, y + (rnd() - 0.5) * 0.003); k.add(p[0], p[1], p[2], nrm * -Math.sin(f), 1 - nrm, nrm * Math.cos(f), g); } };
   for (let b = 0; b < nb; b++) for (let t = 0; t < 2; t++) {
-    const c = mid(b) + (t ? 0.055 : -0.055) / R, sx = Math.sin(c), cz = -Math.cos(c), m = Math.max(Math.abs(sx), Math.abs(cz));
-    const s = [(sx / m) * E, CZ + (cz / m) * E], e = P(c, R - 0.12, 0);
-    k.wire([s, [s[0] + sx * 0.42, s[1] + cz * 0.42], [e[0], e[2]]], y, b * 2 + t, 0.08, 0.7, 0.024, 0.011);
+    const c = mid(b), s = b * 2 + t, y0 = 0.03 + t * T1, n = [-Math.sin(c), 0, Math.cos(c)], r = [Math.cos(c), 0, Math.sin(c)], q = P(c, R + 0.04, 0);
+    cabinet(k, (u, y, v) => [q[0] + r[0] * u + n[0] * v, y0 + y, q[2] + r[2] * u + n[2] * v], n, r, { w, d: 0.15, h: H, rows: 9, n: 210 * dens, own: (part, f) => tagged(s, ownPart(k, part, (t + clamp01(f)) * 0.45)) });
   }
-  for (const [e, st] of [[E, 0.005], [E * 0.86, 0.006], [E * 0.4, 0.005]]) for (const s of [-1, 1]) {
-    k.k.line([-e, y + 0.02, CZ + s * e], [e, y + 0.02, CZ + s * e], [0, 1, 0], circ(0.04), 0.003, st);
-    k.k.line([s * e, y + 0.02, CZ - e], [s * e, y + 0.02, CZ + e], [0, 1, 0], circ(0.04), 0.003, st);
+  for (let b = 0; b <= nb; b++) { const p = P(-PHI + b * dP, R - 0.03, 0); for (let t = 0; t < 2; t++) shaft(k, p[0], p[2], 0.017, 0.02 + t * T1, T1 - 0.07 + t * T1, -1, 0.011); }
+  // the floors: a step in front, the band between the storeys, the cornice
+  for (const [r, y] of [[R - 0.1, 0.02], [R - 0.17, 0.004]]) arcLine(r, y, 0, 0.006);
+  for (const [r, y, st] of [[R - 0.07, T1 - 0.07, 0.006], [R - 0.09, T1 + 0.015, 0.005], [R - 0.07, 2 * T1 - 0.07, 0.006], [R - 0.09, 2 * T1 - 0.03, 0.006], [R - 0.12, 2 * T1 + 0.045, 0.0045]]) arcLine(r, y, 1, st);
+  for (const y of [T1 - 0.03, 2 * T1 + 0.005]) for (let i = 0, n = Math.round((2 * PHI * R) / 0.02); i < n; i++) { const p = P(-PHI + ((i + 0.5) / n) * 2 * PHI, R - 0.08, y), a = -PHI + ((i + 0.5) / n) * 2 * PHI; for (let j = 0; j < 3; j++) k.add(p[0], p[1] + rnd() * 0.02, p[2], -Math.sin(a), 0, Math.cos(a), -1); }
+  // the GPU you asked for, and its circuits
+  const E = 0.3, CZ = 0.02, y = 0.004;
+  gpuTop(k, 0, CZ, 0.03, E, (t) => tagged(nb * 2, k.flow(t * 0.1)), 0.0045);
+  for (const s of [-1, 1]) for (const q of [-1, 1]) line([s * E, 0, CZ + q * E], [s * E, 0.03, CZ + q * E], [s, 0, 0], tagged(nb * 2, -1), 0.002, 0.004);
+  for (let b = 0; b < nb; b++) for (let t = 0; t < 2; t++) {
+    const c = mid(b) + (t ? 0.05 : -0.05) / R, sx = Math.sin(c), cz = -Math.cos(c), m = Math.max(Math.abs(sx), Math.abs(cz));
+    const s = [(sx / m) * E, CZ + (cz / m) * E], e = P(c, R - 0.17, 0);
+    K.wire([s, [s[0] + sx * 0.4, s[1] + cz * 0.4], [e[0], e[2]]], y, b * 2 + t, 0.02, 0.6, 0.02, 0.009);
   }
-  k.box(-E, E, y, y + 0.02, CZ - E, CZ + E, 'Y', 3600, -1, circ(0.04));
-  gpuBase(k.k, { cx: 2.72, cz: 1.62, oz: -1.1, y: Y, h: 0.17, px: 0, pf: 17, pz: 9, u: 1.75, top: 0.2, foot: (side, v) => (v > 1 ? 0 : 2.4), wires: false });
-  const out = k.done(1);
+  const back = R + 0.34, front = 0.62, X = R * Math.sin(PHI) + 0.42;
+  gpuBase(k, { cx: X, cz: (back + front) / 2, oz: (front - back) / 2, h: 0.13, px: 0, pf: 17, pz: 9, u: 1.6, top: 0.05, wires: false });
+  const out = K.done(1);
   out.slots = [];
-  for (let s = 0; s < nb * 2; s++) {
-    const c = mid(Math.floor(s / 2)), t = s % 2;
-    out.slots.push({ c: out.place(P(c, R, t === 0 ? -0.66 : 0.2)), top: out.place(P(c, R - 0.03, t === 0 ? -0.3 : 0.57)) });
-  }
+  for (let s = 0; s < nb * 2; s++) { const c = mid(Math.floor(s / 2)), t = s % 2; out.slots.push({ c: out.place(P(c, R, 0.34 + t * T1)), top: out.place(P(c, R - 0.03, 0.03 + H + t * T1)) }); }
+  out.die = out.place([0, 0.03, CZ + E]);
   return out;
 }
 
+// A page in a temple front, on a GPU: five clauses, each one an owner (0..4) that can light
+// up or break, and the seal below them (5).
+function contractPoints() {
+  const K = tagKit(97), k = K.k, { rnd, line, flow } = k;
+  const X = 0.6, TOP = 1.5, pw = 0.45, y0 = 0.17, y1 = 1.42, z = 0.02, cut = 0.13;
+  // two steps, two columns, the beam and the pediment
+  for (const [ex, ez, y] of [[0.86, 0.34, 0.05], [0.78, 0.28, 0.1]]) {
+    k.box(-ex, ex, y - 0.05, y, -ez, ez, -1, 'xXZ', null, 0.5);
+    for (const yy of [y, y - 0.05]) { for (const q of [-ez, ez]) line([-ex, yy, q], [ex, yy, q], [0, 1, 0], -1, 0.002, 0.005); for (const q of [-ex, ex]) line([q, yy, -ez], [q, yy, ez], [0, 1, 0], -1, 0.002, 0.006); }
+  }
+  for (const s of [-1, 1]) for (const q of [-0.16, 0.1]) {
+    k.column(s * X, q, 0.052, 0.13, TOP - 0.06, flow(0.5), 14); shaft(k, s * X, q, 0.056, 0.1, TOP - 0.02, -1, 0.005);
+    for (const [y, r] of [[0.1, 0.085], [0.125, 0.07], [TOP - 0.055, 0.07], [TOP - 0.02, 0.09]]) for (let i = 0; i < 120; i++) { const t = rnd() * Math.PI * 2; k.add(s * X + Math.cos(t) * r, y, q + Math.sin(t) * r, Math.cos(t), 0.4, Math.sin(t), -1); }
+  }
+  const bx = 0.74, bz = 0.2, ap = 1.98;
+  for (const y of [TOP, TOP + 0.05, TOP + 0.13]) { for (const q of [-bz, bz]) line([-bx, y, q], [bx, y, q], [0, 0.4, 1], -1, 0.002, 0.0045); for (const q of [-bx, bx]) line([q, y, -bz], [q, y, bz], [Math.sign(q), 0.4, 0], -1, 0.002, 0.006); }
+  k.box(-bx, bx, TOP, TOP + 0.13, -bz, bz, -1, 'xXZ', null, 0.5);
+  const e = 0.82, ye = TOP + 0.15;
+  for (const q of [-bz - 0.03, bz + 0.03]) for (const [r, m] of [[0, 0.0035], [0.045, 0.006]]) {
+    line([-e + r * 2.4, ye + r * 0.4, q], [0, ap - r, q], [-0.3, 0.8, Math.sign(q)], -1, 0.002, m); line([e - r * 2.4, ye + r * 0.4, q], [0, ap - r, q], [0.3, 0.8, Math.sign(q)], -1, 0.002, m);
+    line([-e + r * 2.4, ye + r * 0.4, q], [e - r * 2.4, ye + r * 0.4, q], [0, 0.4, Math.sign(q)], -1, 0.002, m);
+  }
+  for (const s of [-1, 1]) k.plane([s * e, ye, -bz - 0.03], [-s * e, ap - ye, 0], [0, 0, 2 * bz + 0.06], [s * 0.5, 0.86, 0], -1, 0.35);
+  inscribe(k.add, rnd, 'SLA', 0, ye + 0.075, 0.135, 0.42, bz + 0.034, 53, 620);
+  // the page, its corner folded
+  const edge = [[-pw, y0], [pw, y0], [pw, y1 - cut], [pw - cut, y1], [-pw, y1], [-pw, y0]];
+  for (const q of [0, 0.005]) for (let i = 1; i < edge.length; i++) line([edge[i - 1][0], edge[i - 1][1], z + q], [edge[i][0], edge[i][1], z + q], [0, 0, 1], -1, 0.003, 0.0032);
+  line([pw - cut, y1, z], [pw - cut, y1 - cut, z + 0.012], [0, 0, 1], -1, 0.003, 0.004); line([pw - cut, y1 - cut, z + 0.012], [pw, y1 - cut, z], [0, 0, 1], -1, 0.003, 0.004);
+  for (let i = 0; i < 2600; i++) { const x = (rnd() * 2 - 1) * pw, y = y0 + rnd() * (y1 - y0); if (x + y < pw - cut + y1) k.add(x, y, z - 0.004, 0, 0, 1, 75); }
+  // the heading and the clauses, word by word
+  const words = (xa, xb, y, h, tag, seedLen, g = -1, dens = 62000) => { let x = xa; while (x < xb - 0.02) { const l = Math.min(xb - x, 0.035 + rnd() * seedLen); for (let i = 0, m = Math.round(l * h * dens); i < m; i++) k.add(x + rnd() * l, y + (rnd() - 0.5) * h, z + 0.006, 0, 0, 1, tag < 0 ? g : tagged(tag, g)); x += l + 0.018; } };
+  words(-pw + 0.08, 0.13, y1 - 0.1, 0.022, -1, 0.12, 50, 52000);
+  const rows = [];
+  for (let i = 0; i < 5; i++) {
+    const y = y1 - 0.235 - i * 0.185; rows.push(y);
+    words(-0.25, 0.37, y + 0.042, 0.013, i, 0.07); words(-0.25, 0.35 - (i % 2) * 0.05, y, 0.013, i, 0.07); words(-0.25, 0.1 + ((i * 7) % 5) * 0.045, y - 0.042, 0.013, i, 0.07);
+    if (i) for (let q = 0; q < 90; q++) k.add(-pw + 0.07 + rnd() * (2 * pw - 0.14), y + 0.092, z + 0.004, 0, 0, 1, 75);
+  }
+  // the signature, and the seal on its ribbons
+  for (let i = 0; i < 420; i++) { const t = rnd(); k.add(-0.36 + t * 0.34, y0 + 0.075 + Math.sin(t * 17) * 0.022 * (1 - t * 0.6) + t * 0.012, z + 0.008, 0, 0, 1, tagged(5, 50)); }
+  const sx = 0.27, sy = y0 + 0.055, sr = 0.115, sz = z + 0.03;
+  for (const [r, m] of [[sr, 520], [sr * 0.96, 300], [sr * 0.76, 300]]) for (let i = 0; i < m; i++) { const t = (i / m) * Math.PI * 2, w = r === sr ? 1 + 0.035 * Math.cos(t * 22) : 1; k.add(sx + Math.cos(t) * r * w, sy + Math.sin(t) * r * w, sz, 0, 0, 1, tagged(5, -1)); }
+  for (let i = 0; i < 700; i++) { const t = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * sr * 0.95; k.add(sx + Math.cos(t) * r, sy + Math.sin(t) * r, sz - 0.004, 0, 0, 1, tagged(5, 10)); }
+  // on the seal, the mark: a temple front
+  const m = sr * 0.4, L = (a, b) => line([sx + a[0] * m, sy + a[1] * m, sz + 0.004], [sx + b[0] * m, sy + b[1] * m, sz + 0.004], [0, 0, 1], tagged(5, -1), 0.002, 0.0022);
+  L([-1, 0.45], [0, 1.05]); L([1, 0.45], [0, 1.05]); L([-1, 0.45], [1, 0.45]); for (const u of [-0.75, 0, 0.75]) { L([u, 0.3], [u, -0.65]); L([u + 0.09, 0.3], [u + 0.09, -0.65]); } L([-1.05, -0.85], [1.05, -0.85]);
+  gpuBase(k, { cx: 1.22, cz: 0.72, h: 0.1, px: 13, pf: 13, pz: 7, u: 1.15, top: 0.12, end: 0.5, fanX: 0.4, fanZ: 0.72, foot: (side) => (side === 'Z' || side === 'z' ? 0.35 : 0.87) });
+  const out = K.done(1);
+  out.rows = rows.map((y) => out.place([-0.34, y, z + 0.02]));
+  out.seal = out.place([sx, sy, sz]);
+  return out;
+}
+
+// Your cloud, and the six things we check in it: one cabinet in a temple front, on a chip.
+// 0 who is over it, the pediment; 1 the laws that come in from outside, the circuits at the
+// back; 2 where it stands, the steps; 3 who else touches it, a box at each side; 4 the door,
+// open; 5 its certificates, the seals along the beam.
+function cloudPoints() {
+  const K = tagKit(173), k = K.k, { rnd, line, flow } = k, X = 0.6, TOP = 1.52, z0 = 0.12;
+  const G = (t, g = -1) => tagged(t, g);
+  // the steps
+  for (const [ex, ez, y] of [[0.88, 0.5, 0.05], [0.79, 0.43, 0.1]]) {
+    k.box(-ex, ex, y - 0.05, y, -ez, ez, G(2), 'xXZ', null, 0.9);
+    for (const yy of [y, y - 0.05]) for (const w of [0, 0.004]) { for (const q of [-ez, ez]) line([-ex, yy - w, q], [ex, yy - w, q], [0, 1, 0], G(2), 0.002, 0.0042); for (const q of [-ex, ex]) line([q, yy - w, -ez], [q, yy - w, ez], [0, 1, 0], G(2), 0.002, 0.005); }
+  }
+  // the columns
+  for (const s of [-1, 1]) for (const q of [-0.3, 0.3]) {
+    k.column(s * X, q, 0.05, 0.13, TOP - 0.06, flow(0.5), 12); shaft(k, s * X, q, 0.054, 0.1, TOP - 0.02, -1, 0.005);
+    for (const [y, r] of [[0.1, 0.082], [0.125, 0.068], [TOP - 0.055, 0.068], [TOP - 0.02, 0.088]]) for (let i = 0; i < 110; i++) { const t = rnd() * Math.PI * 2; k.add(s * X + Math.cos(t) * r, y, q + Math.sin(t) * r, Math.cos(t), 0.4, Math.sin(t), -1); }
+  }
+  // the beam, and the seals along it
+  const bx = 0.74, bz = 0.38, y1 = TOP + 0.2;
+  for (const y of [TOP, TOP + 0.02, y1]) { for (const q of [-bz, bz]) line([-bx, y, q], [bx, y, q], [0, 0.4, 1], -1, 0.002, 0.0045); for (const q of [-bx, bx]) line([q, y, -bz], [q, y, bz], [Math.sign(q), 0.4, 0], -1, 0.002, 0.006); }
+  for (let i = 0; i < 5; i++) {
+    const x = (i - 2) * 0.285, y = TOP + 0.11, R = 0.066;
+    for (const [r, m] of [[R, 260], [R * 0.93, 150], [R * 0.6, 120]]) for (let j = 0; j < m; j++) { const t = (j / m) * Math.PI * 2, w = r === R ? 1 + 0.05 * Math.cos(t * 16) : 1; k.add(x + Math.cos(t) * r * w, y + Math.sin(t) * r * w, bz + 0.006, 0, 0, 1, G(5)); }
+    line([x - 0.026, y - 0.002, bz + 0.008], [x - 0.006, y - 0.024, bz + 0.008], [0, 0, 1], G(5), 0.003, 0.0016); line([x - 0.006, y - 0.024, bz + 0.008], [x + 0.03, y + 0.024, bz + 0.008], [0, 0, 1], G(5), 0.003, 0.0016);
+    if (i < 4) for (const d of [-0.012, 0.012]) line([x + 0.1425 + d, TOP + 0.03, bz], [x + 0.1425 + d, y1 - 0.01, bz], [0, 0, 1], -1, 0.002, 0.005);
+  }
+  // the pediment
+  const e = 0.83, ye = y1 + 0.02, ap = ye + 0.36;
+  for (const q of [-bz - 0.03, bz + 0.03]) for (const [r, m] of [[0, 0.0026], [0.012, 0.003], [0.055, 0.0045]]) {
+    line([-e + r * 2.4, ye + r * 0.4, q], [0, ap - r, q], [-0.3, 0.8, Math.sign(q)], G(0), 0.002, m); line([e - r * 2.4, ye + r * 0.4, q], [0, ap - r, q], [0.3, 0.8, Math.sign(q)], G(0), 0.002, m);
+    line([-e + r * 2.4, ye + r * 0.4, q], [e - r * 2.4, ye + r * 0.4, q], [0, 0.4, Math.sign(q)], G(0), 0.002, m);
+  }
+  for (const s of [-1, 1]) k.plane([s * e, ye, -bz - 0.03], [-s * e, ap - ye, 0], [0, 0, 2 * bz + 0.06], [s * 0.5, 0.86, 0], G(0), 0.55);
+  // the cabinet: the cloud itself, always lit
+  const w = 0.72, h = 1.2, [at, nf, ns] = straight(0, 0.12, z0);
+  cabinet(k, at, nf, ns, { w, d: 0.4, h, rows: 11, n: 460, own: (part, f) => G(6, ownPart(k, part, clamp01(f) * 0.9)) });
+  // its door, open to the right: a frame, a handle and a glass that barely shows
+  const a = 1.02, dx = Math.cos(a), dz = Math.sin(a), D = (u, y) => [w / 2 + u * dx * 0.7, 0.12 + y, z0 + 0.01 + u * dz * 0.7], dn = [-dz, 0, dx];
+  for (const q of [0, 0.012, 0.05]) { for (const u of [q, 1 - q]) line(D(u, q), D(u, h - q), dn, G(4), 0.002, 0.0032); for (const y of [q, h - q]) line(D(q, y), D(1 - q, y), dn, G(4), 0.002, 0.0032); }
+  for (let i = 0; i < 2200; i++) { const p = D(rnd(), rnd() * h); k.add(p[0], p[1], p[2], dn[0], 0, dn[2], G(4, 75)); }
+  for (const q of [0.86, 0.885]) line(D(q, h * 0.42), D(q, h * 0.58), dn, G(4), 0.004, 0.0016);
+  // who else touches it: a box at each side of the temple, and the cable to it
+  const bx0 = 1.27, bw = 0.34, bh = 0.46;
+  for (const s of [-1, 1]) {
+    const [at2, f2, s2] = straight(s * bx0, 0.02, 0.36);
+    cabinet(k, at2, f2, s2, { w: bw, d: 0.28, h: bh, rows: 4, n: 420, own: (part, f) => G(3, ownPart(k, part, clamp01(f) * 0.9)) });
+    for (const z of [0.18, 0.22, 0.26]) K.wire([[s * 0.8, z], [s * (bx0 - bw / 2), z]], 0.004, 3, 0.1, 0.5, 0.012, 0.004);
+  }
+  // the laws from outside: three arcs that come from beyond the chip and land on the roof
+  const CX = 1.74, CZ = 1.02;
+  for (let i = 0; i < 3; i++) {
+    const a = [-2.05 + i * 0.1, 0.62 + i * 0.36, -0.62], b = [-0.62 + i * 0.27, ye + 0.09 + i * 0.12, 0], N = 760;
+    for (let j = 0; j < N; j++) { const t = (j + rnd()) / N, q = 1 - t; k.add(a[0] * q + b[0] * t + (rnd() - 0.5) * 0.004, a[1] * q + b[1] * t + 4 * t * q * 0.4 + (rnd() - 0.5) * 0.004, a[2] * q + b[2] * t, 0, 0.6, 0.6, G(1, k.circ(t * 0.95))); }
+    for (let j = 0; j < 70; j++) { const r = 0.02 * Math.sqrt(rnd()), t = rnd() * Math.PI * 2; k.add(b[0] + Math.cos(t) * r, b[1] + Math.sin(t) * r, 0.02, 0, 0.7, 0.7, G(1)); }
+  }
+  gpuBase(k, { cx: CX, cz: CZ, h: 0.11, px: 0, pf: 19, pz: 9, u: 1.35, top: 0.08, end: 0.5, fanX: 0.4, fanZ: 0.6, foot: (side) => (side === 'Z' ? 0.52 : 1.62) });
+  const out = K.done(1), P = (x, y, z) => out.place([x, y, z]);
+  out.parts = [P(0, ap, bz), P(-0.62, ye + 0.09, 0.02), P(-0.86, 0.03, 0.5), P(-bx0, bh, 0.36), P(...D(0.92, h * 0.5)), P(0.57, TOP + 0.11, bz)];
+  return out;
+}
+
+// Each figure is made once, when its section comes near the screen, and painted by a state
+// that can change: paint(st) repaints it, or waits until it is there.
+function paintedFigure(make) {
+  const f = { pts: null, st: null, holo: null };
+  f.generate = () => { f.pts = f.pts || make(); return { ...f.pts, group: f.st ? tint(f.pts, f.st) : f.pts.group }; };
+  f.paint = (st) => { f.st = st; if (f.pts && f.holo) f.holo.setGroups(tint(f.pts, st)); };
+  return f;
+}
+// of some points of a model, the one nearest to the pointer, within a few pixels
+function nearest(canvas, holo, e, pts, reach) {
+  const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let best = reach, hit = null;
+  pts.forEach((q, i) => {
+    if (!q) return;
+    const p = put(holo, q), d = Math.hypot((p[0] / 100) * r.width - x, ((p[1] / 100) * r.height - y) * 0.5);
+    if (d < best) { best = d; hit = i; }
+  });
+  return hit;
+}
+
+// One cabinet for every cloud we watch. Those Europe controls fill the hall from the
+// middle out, the lower storey first; then those under review, and last the others. Within
+// each, an order of their own, so that no part of the hall stands for a country or a price.
+const HALL = (() => {
+  const rank = { sovereign: 0, under_review: 1, non_sovereign: 2 }, mix = (id) => [...id].reduce((h, c) => (h * 33 + c.charCodeAt(0)) % 991, 5);
+  const all = D.providers.slice().sort((a, b) => rank[a.st] - rank[b.st] || mix(a.id) - mix(b.id)), nb = Math.ceil(all.length / 2);
+  const far = (s) => Math.abs(Math.floor(s / 2) - (nb - 1) / 2);
+  const slots = Array.from({ length: nb * 2 }, (_, s) => s).sort((a, b) => (a % 2) - (b % 2) || far(a) - far(b));
+  const at = new Array(nb * 2).fill(null);
+  all.forEach((p, i) => { at[slots[i]] = p; });
+  return { nb, at };
+})();
+
 const EU27 = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'HU']);
 const MK_REGIONS = [['all', 'EU and Switzerland'], ['eu', 'EU'], ['ch', 'Switzerland']];
-const MK_SIZES = [8, 32, 128, 512];
-const MK_TERMS = [3, 12, 36];
-const MK_HOURS = 730;
+const HOURS = 730; // in a month
 const inRegion = (cc, r) => (r === 'ch' ? cc === 'CH' : r === 'eu' ? EU27.has(cc) : cc === 'CH' || EU27.has(cc));
 
-// The shops: every cloud rated sovereign, by country, the Swiss ones at the right end.
-const SHOPS = D.providers.filter((p) => p.st === 'sovereign' && !p.global)
-  .sort((a, b) => (a.ent[1] === 'CH') - (b.ent[1] === 'CH') || String(a.ent[1]).localeCompare(String(b.ent[1])) || a.n.localeCompare(b.n));
-const NB = Math.max(1, Math.ceil(SHOPS.length / 2));
-const market = once(() => { const m = marketPoints(NB), g = lift(m, 0.1), up = (q) => [q[0], q[1] + 0.1, q[2]]; return { ...g, slots: m.slots.map((s) => ({ c: up(s.c), top: up(s.top) })) }; });
+// Every cloud Europe controls, by name.
+const SHOPS = D.providers.filter((p) => p.st === 'sovereign' && !p.global).sort((a, b) => a.n.localeCompare(b.n));
 
 // What one cloud can do for a GPU in a region: a public price, a quote on request
 // (it has data centres there but lists no price), or nothing there.
@@ -1779,7 +1886,7 @@ function shopState(p, g, r) {
   return { st: v != null ? 'priced' : 'ask', v, where };
 }
 
-// The market for a GPU and a region, and the shortlist it suggests: the cheapest public
+// The clouds for a GPU and a region, and the list to start from: the cheapest public
 // prices, five at most, topped up with clouds that quote on request to make three.
 const MK_MEMO = {};
 function marketView(g, r) {
@@ -1800,203 +1907,98 @@ const money = (v) => {
 };
 
 // ------------------------------------------------------------------ the page's words
-const SERVICES = [
-  { title: 'Offers compared', text: 'Three to five offers within two working days, side by side.', price: 'Free', unit: 'paid by the provider', color: C.sovL },
-  { title: 'Sovereignty SLA', text: 'Five promises in your contract: location, control, law, audit, exit.', price: 'Free', unit: 'in every offer', color: C.sovL },
-  { title: 'Sovereignty sheet', text: 'One page per provider: who controls it and where it runs, with sources.', price: 'Free', unit: 'with every offer', color: C.sovL },
-  { title: 'Negotiation', text: 'Price and terms, with the daily index as reference.', price: 'Free', unit: 'paid by the provider', color: C.sovL },
-  { title: 'Sovereignty dossier', text: 'The full evidence for your auditor: six questions, documents attached.', price: 'CHF 3,000–5,000', unit: 'per dossier', color: C.goldL },
-  { title: 'Monitoring', text: 'The five promises, owners and prices checked again, with a warning when they change.', price: 'CHF 3,000–8,000', unit: 'a year', color: C.goldL },
+const GETS = [
+  ['Three to five offers.', 'Side by side, in two working days, next to today’s market price.'],
+  ['One contract for every cloud.', 'The same five promises, signed by the provider. You compare offers, not small print.'],
+  ['The file for your auditor.', 'Owners, sites, certificates and exit plan, each with its source. For contracts of a year or more.'],
+  ['A watch on your cloud.', 'If its owner changes, we tell you. Before you renew, we check the price again.'],
 ];
-const QUESTIONS_SIX = [
-  ['Who controls it?', 'Every owner up the chain, to the last one.'],
-  ['Which foreign laws reach it?', 'The US CLOUD Act, sanctions, any parent that can be compelled.'],
-  ['Where is everything?', 'Data, backups, support staff and administrator access.'],
-  ['Who else touches it?', 'Every subcontractor in the service.'],
-  ['Can you audit it, and leave?', 'Audit rights, exit terms and the return of your data.'],
-  ['Which certificates?', 'ISO 27001, ISAE 3000 or 3402, C5, SecNumCloud, ACN levels.'],
-];
-const FEES = [
-  { who: 'The provider', what: 'Our fee on the contract', much: '3–5% on large contracts, 10–15% on small ones', color: C.ink },
-  { who: 'You, if you want it', what: 'The sovereignty dossier', much: 'CHF 3,000–5,000', color: C.goldL },
-  { who: 'You, if you want it', what: 'Monitoring of your providers', much: 'CHF 3,000–8,000 a year', color: C.goldL },
-  { who: 'You, only for scarce capacity', what: 'A success fee, agreed in advance', much: '1–3%', color: C.goldL },
-];
+const FEES = [['4 to 15 GPUs, or an AI platform', '10%'], ['16 to 127 GPUs', '5%'], ['128 to 512 GPUs', '3%']];
 const RULES = [
-  'You see every offer that fits, also from providers who pay us nothing.',
-  'Every offer shows our fee.',
-  'Your price is never above the provider’s direct price.',
-  'Ratings follow public rules, never deals. Deal prices go out only aggregated, anonymous and delayed.',
-  'On a paid mandate, provider fees come off your bill.',
+  ['Your needs set the order.', 'Offers are never sorted by what we earn.'],
+  ['No price above the list.', 'You never pay more than the provider’s own public price.'],
+  ['We never sell you a cloud.', 'We do not buy capacity, resell it or sign for you.'],
+  ['One rule for “sovereign”.', 'It is public, and no provider can pay to pass it.'],
 ];
-const NEVERS = ['Buy capacity and resell it.', 'Hide a margin in the price.', 'Sign anything for you.'];
-const AUDIENCES = [
-  { title: 'AI vendors', text: 'Your clients are banks, insurers or hospitals, and ask where your models run.' },
-  { title: 'Regulated firms', text: 'AI teams in mid-size banks, insurers, pharma and industry.' },
-  { title: 'Sensitive data', text: 'Training on health, finance, defence or trade secrets.' },
-  { title: 'Public sector', text: 'Public bodies and hospitals, through the integrators who serve them.' },
+// The six questions of the audit file, and the part of the figure that stands for each.
+const QUESTIONS_SIX = [
+  ['Who controls it?', 'Every owner, up to the last one.', 'Above the cloud: its owners.'],
+  ['Which foreign laws reach it?', 'The US CLOUD Act, sanctions, any owner who can be compelled.', 'From outside: the laws that reach its owners.'],
+  ['Where is everything?', 'Data, backups, support staff and administrators.', 'Under it: the places where it stands.'],
+  ['Who else touches it?', 'Every subcontractor in the service.', 'Beside it: the companies that work for it.'],
+  ['Can you check it, and leave?', 'Audit rights, exit terms, how your data comes back.', 'Its door: open to you and your auditor, and open to leave.'],
+  ['Which certificates?', 'ISO 27001, ISAE 3000 or 3402, C5, SecNumCloud, ACN levels.', 'Along the beam: its certificates.'],
 ];
 const FAQ = [
-  ['Is it really free for us?', 'Yes. The provider pays our fee, and every offer shows it. Your price is never above the provider’s direct price.'],
-  ['Who signs the contract?', 'You sign with the provider. We never buy capacity, resell it or sign for you.'],
-  ['What is the sovereignty SLA?', 'Five promises written into your contract: location, control, law, audit and exit. We check them before you sign.'],
-  ['What if a provider breaks a promise?', 'You may leave without penalty and take your data back. With monitoring we warn you first, and find you a new provider for free.'],
-  ['Which GPUs, how many, how long?', 'H100, H200, B200, A100, L40S and more, or a private AI platform. From 4 to 512 GPUs, for 3 to 36 months.'],
-  ['How fast?', 'Three to five offers within two working days. When capacity is scarce it takes longer, and our first reply says so.'],
+  ['Is it really free for us?', 'Yes. The provider pays our fee: 10% on a small contract, 5% on a medium one, 3% on a large one. It is the same whichever cloud you choose, and every offer shows it.'],
+  ['Who is it for?', 'Teams whose data must stay protected: banks, insurers, hospitals, industry and public bodies, and the AI companies that serve them.'],
+  ['Who signs the contract?', 'You and the provider. We never buy capacity, resell it or sign for you.'],
+  ['Can we get AI ready to use?', 'Yes. If you have no team to run GPUs, we ask the same clouds for a ready platform: a private assistant, or models they run for you. The contract is the same.'],
+  ['Which GPUs, how many, how long?', 'H100, H200, B200, A100, L40S and more. From 4 to 512 GPUs, for 3 to 36 months. Above that we pass you to a specialist and tell you any fee.'],
+  ['What if a provider breaks a promise?', 'You may leave without penalty and take your data back. We find you a new provider for free.'],
   ['What makes a cloud sovereign?', 'Its legal seat and its control are in the EU or Switzerland. One public rule decides, the same for every provider.'],
   ['Do you see our data?', 'No. We see only your request. Your data goes from you to the provider you choose.'],
 ];
-// The request form: quick picks for size, term and start, and the kinds of data.
+// The request form: three kinds of request, and quick picks for each.
+const RQ_KINDS = [['gpu', 'GPUs', 'We run our own models.'], ['platform', 'A ready AI platform', 'The cloud runs the models for us.'], ['check', 'A check of my cloud', 'We already have one. CHF 4,000.']];
 const RQ_SIZES = [4, 8, 16, 32, 64, 128, 256, 512];
 const RQ_TERMS = [3, 6, 12, 24, 36];
+const RQ_USES = [['chat', 'Assistant for staff'], ['docs', 'Search in our documents'], ['model', 'Our own model, served'], ['open', 'Not sure yet']];
+const RQ_PEOPLE = [['50', 'Up to 50'], ['250', '50 to 250'], ['1000', '250 to 1,000'], ['more', 'More']];
 const RQ_START = [['now', 'As soon as possible'], ['m1', 'Within a month'], ['q3', 'Within 3 months'], ['later', 'Later']];
 const RQ_DATA = [['personal', 'Personal data'], ['health', 'Health'], ['finance', 'Financial'], ['secret', 'Trade secrets'], ['public', 'Public sector'], ['none', 'Nothing sensitive']];
-const RQ_NEXT = [
-  ['I', 'We confirm', 'and ask for anything missing.'],
-  ['II', 'Within two working days:', 'three to five offers, each with its sovereignty sheet and the SLA.'],
-  ['III', 'You choose.', 'We negotiate; you sign with the provider. Free for you.'],
-];
-
-// ------------------------------------------------------------------ the SLA
-// The five promises: a Roman aqueduct on a graphics card. The light in its channel is the
-// client's data; it reaches the GPU at the far end on five great arches, one per promise
-// (groups 0..4: the stones; 10..14: the light that fills the arch). Take one away and
-// nothing gets across.
-function aqueductPoints() {
-  const k = chipKit(19), { rnd, add, line, flow, circ, led } = k;
-  const B = 0.74, PW = 0.15, D = 0.13, X0 = -2.05, N = 5, X1 = X0 + N * B;
-  // three tiers, each a little thinner: two of great arches, one of small ones under the channel
-  const T = [{ y0: 0, ys: 0.34, r: (B - PW) / 2, y1: 0.72, d: D }, { y0: 0.745, ys: 0.98, r: (B - PW * 0.86) / 2, y1: 1.345, d: D * 0.82 }], S = { y0: 1.37, ys: 1.45, r: 0.062, y1: 1.56, d: D * 0.64, n: 4 };
-  const ph = (x) => 0.1 + (0.62 * (x - X0)) / (X1 - X0);
-  const arcs = (cx, ys, y0, r, z, s, g, step, w = 0.004) => {
-    for (const e of [-1, 1]) line([cx + e * r, y0, z], [cx + e * r, ys, z], [0, 0, s], g, w, step);
-    for (let q = 0, n = Math.round((Math.PI * r) / step); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * r, ys + Math.sin(t) * r, z + (rnd() - 0.5) * w, 0, 0, s, g); }
-  };
-  for (const s of [1, -1]) {
-    const m = s > 0 ? 1 : 0.45, F = s > 0 ? 0.0078 : 0.017, nz = [0, 0, s];
-    T.forEach(({ y0, ys, r, y1, d }, ti) => {
-      const z = s * d;
-      for (let i = 0; i < N; i++) {
-        const cx = X0 + (i + 0.5) * B;
-        // the opening, and the ring of cut stones round its head
-        arcs(cx, ys, y0, r, z, s, i, F);
-        for (let q = 0, n = Math.round((Math.PI * (r + 0.055)) / F); q < n; q++) { const t = ((q + rnd()) / n) * Math.PI; add(cx + Math.cos(t) * (r + 0.055), ys + Math.sin(t) * (r + 0.055), z, 0, 0, s, i); }
-        for (let v = 0; v <= 15; v++) { const t = (v / 15) * Math.PI; line([cx + Math.cos(t) * r, ys + Math.sin(t) * r, z], [cx + Math.cos(t) * (r + 0.055), ys + Math.sin(t) * (r + 0.055), z], nz, i, 0.003, F * 1.4); }
-        if (s > 0) {
-          // the light that fills the arch when its promise is picked, and the vault behind it
-          for (let q = 0, n = ti ? 1500 : 2100; q < n; q++) { const x = (rnd() * 2 - 1) * r, y = y0 + rnd() * (ys + r - y0), ry = y - ys; if (ry < 0 || x * x + ry * ry < r * r) add(cx + x, y, 0, 0, 0, 1, 10 + i); }
-          for (let q = 0, n = Math.round(Math.PI * r * 2 * d * 2300 * 0.22); q < n; q++) { const t = rnd() * Math.PI; add(cx + Math.cos(t) * r, ys + Math.sin(t) * r, (rnd() * 2 - 1) * d, -Math.cos(t), -Math.sin(t), 0, i); }
-        }
-      }
-      // the wall between the openings, in courses of stone
-      const H = y1 - y0, rows = 9;
-      for (let c = 1; c < rows; c++) {
-        const y = y0 + (H * c) / rows;
-        for (let q = 0, n = Math.round((N * B + PW) / (F * 2)); q < n; q++) {
-          const x = X0 - PW / 2 + ((q + rnd()) / n) * (N * B + PW), u = ((x - X0) % B + B) % B - B / 2, ry = y - ys, rr = r + 0.055;
-          if (Math.abs(u) < (ry < 0 ? r : rr) && (ry < 0 || u * u + ry * ry < rr * rr)) continue;
-          add(x, y + (rnd() - 0.5) * 0.004, z, 0, 0, s, flow(ph(x)));
-        }
-      }
-      for (let q = 0, n = Math.round((N * B + PW) * H * 2300 * 0.2 * m); q < n; q++) {
-        const x = X0 - PW / 2 + rnd() * (N * B + PW), y = y0 + rnd() * H, u = ((x - X0) % B + B) % B - B / 2, ry = y - ys, rr = r + 0.055;
-        if (Math.abs(u) < (ry < 0 ? r : rr) && (ry < 0 || u * u + ry * ry < rr * rr)) continue;
-        add(x, y, z, 0, 0, s, flow(ph(x)));
-      }
-      for (const [y, o] of [[y1, 0.018], [y1 + 0.025, 0.018]]) line([X0 - PW / 2 - 0.02, y, z + s * o], [X1 + PW / 2 + 0.02, y, z + s * o], nz, flow(0.5), 0.004, F);
-      for (const x of [X0 - PW / 2, X1 + PW / 2]) line([x, y0, z], [x, y1, z], nz, flow(ph(x)), 0.004, F);
-    });
-    // the small arches, four over each great one
-    const zs = s * S.d, w = B / S.n;
-    for (let i = 0; i < N * S.n; i++) arcs(X0 + (i + 0.5) * w, S.ys, S.y0, S.r, zs, s, flow(ph(X0 + (i + 0.5) * w)), F * 1.1, 0.003);
-    for (const y of [S.y1, S.y1 + 0.05, S.y1 + 0.075]) line([X0 - PW / 2, y, zs], [X1 + PW / 2, y, zs], nz, flow(0.5), 0.004, F);
-  }
-  // the channel on top, and the data running along it, then down to the GPU
-  const yc = S.y1 + 0.03, xf = X1 + PW / 2, xg = xf + 0.4, yg = 0.075;
-  const drop = (t) => (t < 0.8 ? [X0 - PW / 2 + ((xf - X0 + PW / 2) * t) / 0.8, yc] : [xf + (xg - xf) * Math.sin((((t - 0.8) / 0.2) * Math.PI) / 2), yc - (yc - yg) * (1 - Math.cos((((t - 0.8) / 0.2) * Math.PI) / 2))]);
-  for (let q = 0; q < 2100; q++) {
-    const t = q % 3 ? rnd() * 0.8 : 0.8 + rnd() * 0.2, [x, y] = drop(t), sp = t < 0.8 ? 0.05 : 0.05 + 0.06 * (t - 0.8) * 5;
-    add(x + (rnd() - 0.5) * (t < 0.8 ? 0.006 : 0.034), y + (rnd() - 0.5) * (t < 0.8 ? 0.036 : 0.05), (rnd() * 2 - 1) * sp, 0, 1, 0.4, circ(t * 0.9));
-  }
-  // the GPU: a die of compute units between two rows of memory
-  const gx = xg + 0.14, DX = 0.29, DZ = 0.25;
-  k.box(gx - DX, gx + DX, 0.004, 0.06, -DZ, DZ, circ(0.93), 'xXzZ', null, 1.4);
-  for (let i = 0; i <= 8; i++) {
-    const x = gx - DX + (2 * DX * i) / 8, z = -DZ + (2 * DZ * i) / 8;
-    line([x, 0.061, -DZ], [x, 0.061, DZ], [0, 1, 0], circ(0.95), 0.003, 0.008); line([gx - DX, 0.061, z], [gx + DX, 0.061, z], [0, 1, 0], circ(0.95), 0.003, 0.008);
-  }
-  for (const sz of [-1, 1]) for (let i = 0; i < 3; i++) {
-    const x = gx - 0.2 + i * 0.2, z0 = sz * 0.29, z1 = sz * 0.42, a = Math.min(z0, z1), b = Math.max(z0, z1);
-    k.box(x - 0.08, x + 0.08, 0.004, 0.045, a, b, circ(0.97), 'xXzZY', null, 1);
-    for (let j = 0; j < 4; j++) line([x - 0.08, 0.012 + j * 0.011, sz * 0.42], [x + 0.08, 0.012 + j * 0.011, sz * 0.42], [0, 0, sz], circ(0.97), 0.002, 0.005);
-  }
-  // the card under it: a long board, traces, chips at the feet of the piers, and the row of
-  // gold contacts along its front edge
-  const C0 = X0 - 0.42, C1 = gx + 0.5, CZ = 0.52, y = 0, h = 0.05;
-  k.box(C0, C1, -h, 0, -CZ, CZ, -1, 'xXzZ', null, 0.7);
-  for (const yy of [0, -h]) for (const s of [-1, 1]) { line([C0, yy, s * CZ], [C1, yy, s * CZ], [0, yy ? 0 : 1, yy ? s : 0], -1, 0.003, 0.007); line([s < 0 ? C0 : C1, yy, -CZ], [s < 0 ? C0 : C1, yy, CZ], [0, yy ? 0 : 1, yy ? s : 0], -1, 0.003, 0.007); }
-  k.box(C0, C1, -h, 0, -CZ, CZ, -1, 'Y', null, 0.08);
-  for (let i = 0; i <= N; i++) {
-    const px = X0 + i * B;
-    for (const s of [-1, 1]) for (let j = -2; j <= 2; j++) {
-      const x = px + j * 0.045, xe = x + (i < N ? 0.16 : -0.1) + j * 0.03, zj = s * (0.3 + 0.02 * Math.abs(j));
-      // the light runs out along each trace, one pier after the other
-      line([x, 0.002, s * (D + 0.01)], [x, 0.002, zj], [0, 1, 0], (t) => circ(0.12 * i + 0.1 * t), 0.004, 0.015);
-      line([x, 0.002, zj], [xe, 0.002, zj + s * Math.min(0.17, Math.abs(xe - x))], [0, 1, 0], (t) => circ(0.12 * i + 0.1 + 0.1 * t), 0.004, 0.015);
-    }
-  }
-  const cE0 = X0 + 0.1, cE1 = X1 - 0.55, nC = 34;
-  k.box(cE0, cE1, -h - 0.1, -h, CZ - 0.012, CZ + 0.012, -1, 'xX', null, 0.6);
-  for (let i = 0; i < nC; i++) {
-    const x = cE0 + ((cE1 - cE0) * (i + 0.5)) / nC;
-    if (i === 9 || i === 10) continue; // the notch of the connector
-    for (const w of [-0.018, -0.006, 0.006, 0.018]) line([x + w, -h - 0.1, CZ + 0.012], [x + w, -h - 0.008, CZ + 0.012], [0, 0.2, 1], 7, 0.003, 0.012);
-  }
-  const g = lift(k.done(1), 0.08);
-  // for the labels: the middle of each lower arch, where the data comes in, where it lands
-  const arches = Array.from({ length: N }, (_, i) => g.place([X0 + (i + 0.5) * B, 0.3, D]));
-  return { ...g, arches, from: g.place([X0 - PW / 2, S.y1 + 0.075, S.d]), to: g.place([xg + 0.08, 0.34, 0]) };
-}
-const AQUEDUCT = once(aqueductPoints);
-// With arch b gone the light stops where it stood: beyond it the channel is dry, the traces on
-// the card are dead and so is the GPU (group 15 is never lit, so its points stay unseen).
-function aqueductGroups(b) {
-  const A = AQUEDUCT(), G = Float32Array.from(A.group);
-  if (b == null) return G;
-  const x0 = A.arches[b][0], y0 = A.place([0, 0.07, 0])[1];
-  for (let i = 0; i < G.length; i++) {
-    if (G[i] === 10 + b) G[i] = 15;
-    else if (G[i] >= 20 && G[i] < 22 && A.pos[3 * i] > x0) G[i] = A.pos[3 * i + 1] > y0 ? 15 : -1;
-    else if (G[i] >= 40 && G[i] < 42 && A.pos[3 * i] > x0) G[i] = -1;
-  }
-  return G;
-}
+const RQ_NEXT = {
+  offer: [
+    ['We confirm', 'and ask for anything missing.'],
+    ['Within two working days:', 'three to five offers under the same contract. If capacity is scarce, we say so at once.'],
+    ['You choose.', 'You sign with the provider. Free for you.'],
+  ],
+  check: [
+    ['We confirm', 'and ask for your contract.'],
+    ['We check the six points,', 'each with its source and its date.'],
+    ['You get the file', 'for your auditor. If something fails, offers from other clouds are free.'],
+  ],
+};
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.state = {
-      w: startWidth(), menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, full: 0,
-      nText: '', slaPick: null, slaBreak: false, aqGL: true, rqStart: 'now', rqData: [], rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
+      w: startWidth(), menu: false, gl: true, g: 'h100', r: 'all', n: 32, m: 12, picks: null, hover: null, full: 0, sla: 0, q6: 0, kind: 'gpu',
+      nText: '', rqStart: 'now', rqUse: 'chat', rqPeople: '250', rqData: [], rqCloud: '', rqCo: '', rqWho: '', rqMail: '', rqNote: '', copied: 0, copyFail: false,
     };
     this.setRoot = rootRef(this);
   }
 
   componentDidMount() {
     if (!window.WebGLRenderingContext) this.setState({ gl: false });
+    // a link to the check opens the form on it; a link to the form brings it back to offers
+    this.onHash = () => {
+      const h = window.location.hash;
+      if (h === '#check') this.setState({ kind: 'check' });
+      else if (h === '#request' && this.state.kind === 'check') this.setState({ kind: 'gpu' });
+    };
+    window.addEventListener('hashchange', this.onHash);
+    this.onHash();
+    // the figure of the audit file goes through its six parts until the reader picks one
+    this.cycle = setInterval(() => {
+      if (this.filePinned || this.calm() || document.hidden || !this.fileEl) return;
+      const r = this.fileEl.getBoundingClientRect();
+      if (r.bottom > 80 && r.top < window.innerHeight - 80) this.setState({ q6: (this.state.q6 + 1) % 6 });
+    }, 3600);
   }
 
-  componentDidUpdate() { this.syncMarket(); this.syncAq(); }
+  componentDidUpdate() { this.syncHall(); this.syncDeed(); this.syncFile(); }
 
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
-    cancelAnimationFrame(this.ramp);
+    if (this.clauses) this.clauses.disconnect();
+    window.removeEventListener('hashchange', this.onHash);
+    clearInterval(this.cycle);
     clearTimeout(this.fullTimer);
     clearTimeout(this.copyTimer);
-    this.unbind();
-    if (this.mk) this.mk.stop();
-    if (this.aq) this.aq.stop();
+    for (const f of [this.hall, this.deed, this.file]) if (f) f.holo.stop();
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -2036,112 +2038,47 @@ class Component extends DCLogic {
     else fallback();
   }
 
-  // ------------------------------------------------------------- the SLA
-  // An aqueduct on a graphics card, one great arch per promise. Pick an arch to light it; with
-  // "What if it breaks?" the light stops there and the GPU goes dark.
-  setAq = (el) => {
-    if (el === this.aqEl) return;
-    if (this.aq) this.aq.stop();
-    this.aqEl = el;
-    this.aqLit = null;
-    this.aq = el ? mountStage(el, { generate: AQUEDUCT, rise: true, sway: 0.03, parallax: 0.08, repel: 0.3, light: [0.3, 0.5, 0.8], calm: this.calm() },
-      (a, w) => (w < 640 ? { yaw: -0.5, pitch: 0.24, zoom: Math.min(2.1, 1.06 * a), size: 1.5, alpha: 0.62 } : { yaw: -0.3, pitch: 0.2, zoom: Math.min(2.34, 0.97 * a), size: 1.9, alpha: 0.6 }),
-      () => this.aqPins, (h, i) => put(h, i < 5 ? AQUEDUCT().arches[i] : i === 5 ? AQUEDUCT().from : AQUEDUCT().to)) : null;
-    // no WebGL here: the annex below says it all
-    if (this.aq && put(this.aq, [0, 0, 0])[2] === 9) { this.aq = null; this.setState({ aqGL: false }); return; }
-    if (el) el.onclick = this.clickArch;
-    this.syncAq();
-  };
-
-  setAqPins = (el) => { this.aqPins = el; };
-
-  pickArch(i) { this.setState({ slaPick: this.state.slaPick === i ? null : i, slaBreak: false }); }
-
-  // the arch nearest the click, within the stretch the five arches cover
-  clickArch = (e) => {
-    const r = this.aqEl.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 100, at = AQUEDUCT().arches.map((q) => put(this.aq, q)[0]);
-    const step = (at[4] - at[0]) / 4;
-    if (x > at[0] - step * 0.6 && x < at[4] + step * 0.6) this.pickArch(at.reduce((b, v, j) => (Math.abs(v - x) < Math.abs(at[b] - x) ? j : b), 0));
-  };
-
-  syncAq() {
-    if (!this.aq) return;
-    const p = this.state.slaPick, b = this.state.slaBreak && p != null, key = p + ':' + b;
-    if (this.aqLit === key) return;
-    this.aqLit = key;
-    this.aq.setGroups(aqueductGroups(b ? p : null));
-    // group 7: the card's gold contacts
-    this.aq.lightGroups([0, 1, 2, 3, 4].map((i) => (i === p ? 1 : 0)).concat([0, 0, 1]), [0, 1, 2, 3, 4].map((i) => (b && i === p ? 1 : 0)));
-  }
-
-  // ------------------------------------------------------------- the market
-  setMarket = (el) => {
-    if (el === this.mkEl) return;
-    if (this.mk) this.mk.stop();
-    this.unbind();
-    this.mkEl = el;
-    this.mk = null;
-    this.lastKey = null;
-    this.lastLit = null;
+  // ------------------------------------------------------------- the hall
+  // One cabinet for every cloud, as on the home page. A click puts a cloud on your list.
+  setHall = (el) => {
+    if (el === this.hallEl) return;
+    if (this.hall) this.hall.holo.stop();
+    this.hallEl = el;
+    this.hall = null;
+    this.hallOn = null;
     if (!el) return;
-    this.mk = mountStage(el, { generate: market, sway: 0.05, parallax: 0.08, repel: 0.3, gain: 1.05, hiColor: '#EBB65C', light: [0.35, 0.55, 0.75], calm: this.calm() },
-      (a, w) => ({ yaw: 0, pitch: 0.34, zoom: Math.min(1.66, 0.98 * a), size: w < 600 ? 1.5 : 2.1, alpha: w < 600 ? 0.5 : 0.62 }),
-      // a number over each shop on the shortlist; from 100 up, the card of the shop pointed at
-      () => this.mkPins, (h, i) => { const q = put(h, market().slots[i % 100].top); return i < 100 ? q : [clamp(q[0], 9, 91), q[1]]; });
-    // no WebGL here: the list below the market does the work
-    if (this.mk.project(0, 0, 0)[2] === 9) { this.mk = null; this.setState({ gl: false }); return; }
-    el.addEventListener('pointermove', this.onMove);
-    el.addEventListener('pointerleave', this.onLeave);
-    el.addEventListener('pointerdown', this.onDown);
-    el.addEventListener('pointerup', this.onUp);
-    this.syncMarket();
+    const small = el.clientWidth < 640, f = (this.hall = paintedFigure(() => hallPoints(HALL.nb, { dens: small ? 0.62 : 1 })));
+    f.holo = mountStage(el, { generate: f.generate, rise: true, sway: 0.03, parallax: 0.05, repel: 0.25, gain: 1.25, fixed: true, calm: this.calm() },
+      (a, w) => (w < 480 ? { yaw: 0, pitch: 0.36, zoom: Math.min(1.6, 1.05 * a), size: 1.5 } : { yaw: 0, pitch: 0.34, zoom: Math.min(1.66, 1.08 * a), size: 2.2 }),
+      () => this.hallPins, (h, i) => f.pts && put(h, f.pts.slots[i].top));
+    // no WebGL here: the list below the hall does the work
+    if (f.holo.project(0, 0, 0)[2] === 9) { this.hall = null; this.setState({ gl: false }); return; }
+    const at = (e, reach) => (f.pts ? nearest(el, f.holo, e, f.pts.slots.map((s, i) => HALL.at[i] && s.c), reach) : null);
+    el.onpointermove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const hit = at(e, 24);
+      if (hit !== this.state.hover) this.setState({ hover: hit });
+    };
+    el.onpointerleave = () => { if (this.state.hover != null) this.setState({ hover: null }); };
+    el.onclick = (e) => { const i = at(e, 30), p = i != null && HALL.at[i]; if (i == null) return; this.setState({ hover: i }); if (p) this.toggle(p.id); };
+    this.syncHall();
   };
 
-  setMarketPins = (el) => { this.mkPins = el; };
+  setHallPins = (el) => { this.hallPins = el; };
 
-  unbind() {
-    const el = this.mkEl;
-    if (!el) return;
-    el.removeEventListener('pointermove', this.onMove);
-    el.removeEventListener('pointerleave', this.onLeave);
-    el.removeEventListener('pointerdown', this.onDown);
-    el.removeEventListener('pointerup', this.onUp);
+  // blue: it can serve you, brighter with a public price; gold: on your list; dark: not here
+  syncHall() {
+    if (!this.hall) return;
+    const s = this.state, v = marketView(s.g, s.r), picks = this.picks(), key = s.g + s.r + picks.join();
+    if (key === this.hallOn) return;
+    this.hallOn = key;
+    this.hall.paint(HALL.at.map((p) => {
+      const st = p && v.state[p.id];
+      if (!p) return { off: true };
+      if (picks.includes(p.id)) return { t: 3, wire: true };
+      return st && st.st !== 'away' ? { t: 1, dim: st.st === 'ask' } : { t: 5, dim: true, led: false };
+    }).concat([{ t: 3 }]));
   }
-
-  // the shop nearest the pointer, within reach
-  shopAt(e) {
-    if (!this.mk || !this.mkEl) return null;
-    const r = this.mkEl.getBoundingClientRect(), M = market(), px = e.clientX - r.left, py = e.clientY - r.top;
-    let best = null, bd = 38 * 38;
-    for (let i = 0; i < SHOPS.length; i++) {
-      const c = M.slots[i].c, q = this.mk.project(c[0], c[1], c[2]);
-      const dx = (q[0] / 100) * r.width - px, dy = (q[1] / 100) * r.height - py, d = dx * dx + dy * dy;
-      if (d < bd) { bd = d; best = i; }
-    }
-    return best;
-  }
-
-  onMove = (e) => {
-    if (this.down && Math.abs(e.clientX - this.down[0]) + Math.abs(e.clientY - this.down[1]) > 6) {
-      if (this.state.hover != null) this.setState({ hover: null });
-      return;
-    }
-    const i = this.shopAt(e);
-    if (i !== this.state.hover) { if (this.mk) this.mk.hold(i != null); this.setState({ hover: i }); }
-  };
-
-  onLeave = () => { if (this.mk) this.mk.hold(false); if (this.state.hover != null) this.setState({ hover: null }); };
-
-  onDown = (e) => { this.down = [e.clientX, e.clientY]; };
-
-  onUp = (e) => {
-    const d = this.down;
-    this.down = null;
-    if (!d) return;
-    if (Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) > 6) return;
-    const i = this.shopAt(e);
-    if (i != null) this.toggle(SHOPS[i].id);
-  };
 
   picks() {
     const s = this.state, v = marketView(s.g, s.r);
@@ -2167,29 +2104,72 @@ class Component extends DCLogic {
     this.setState({ ...patch, picks: kept && kept.length ? kept : null, hover: null });
   }
 
-  // light the shops: the shortlist bright, public prices glowing, quotes on request faint
-  syncMarket() {
-    if (!this.mk) return;
-    const s = this.state, v = marketView(s.g, s.r), picks = this.picks();
-    const key = s.g + s.r + picks.join() + ':' + s.hover;
-    if (key === this.lastKey) return;
-    this.lastKey = key;
-    const grp = SHOPS.map((p, i) => (i === s.hover ? 3 : picks.includes(p.id) ? 0 : v.state[p.id].st === 'priced' ? 1 : v.state[p.id].st === 'ask' ? 2 : -1));
-    // a circuit runs from the GPU to each shop on the shortlist, and to the one pointed at
-    this.mk.setGroups(groupsOf(market(), grp, (g, own, i) => (g === 0 || g === 3 ? own : i % 4 ? 19 : -1)));
-    const lit = [1, 0.2, 0, 1, 0, 0, 0, 0];
-    if (this.lastLit === s.g + s.r) { this.mk.lightGroups(lit, null); return; }
-    // a new GPU or region: the lights come up again, as the offers would
-    this.lastLit = s.g + s.r;
-    cancelAnimationFrame(this.ramp);
-    const t0 = performance.now();
-    const step = (now) => {
-      const a = this.calm() ? 1 : Math.min(1, (now - t0) / 1100);
-      if (this.mk) this.mk.lightGroups(lit.map((x, i) => (i === 3 ? x : x * a * a)), null);
-      if (a < 1) this.ramp = requestAnimationFrame(step);
+  // ------------------------------------------------------------- the contract
+  // The clause you are reading, the one across the middle of the screen, is lit on the page.
+  setClauses = (el) => {
+    if (this.clauses) this.clauses.disconnect();
+    this.clauses = null;
+    if (!el || !window.IntersectionObserver) return;
+    this.clauses = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) this.setState({ sla: [...el.children].indexOf(e.target) });
+    }, { rootMargin: '-44% 0px -52% 0px' });
+    for (const li of el.children) this.clauses.observe(li);
+  };
+
+  setDeed = (el) => {
+    if (el === this.deedEl) return;
+    if (this.deed) this.deed.holo.stop();
+    this.deedEl = el;
+    this.deed = null;
+    this.deedOn = null;
+    if (!el) return;
+    const f = (this.deed = paintedFigure(contractPoints));
+    f.holo = mountStage(el, { generate: f.generate, rise: true, sway: 0.06, parallax: 0.08, repel: 0.25, gain: 1.25, calm: this.calm() },
+      (a, w) => (w < 480 ? { yaw: -0.26, pitch: 0.12, zoom: Math.min(1.02, 1.04 * a), size: 1.7 } : { yaw: -0.3, pitch: 0.12, zoom: Math.min(1.1, 1.08 * a), size: 2 }),
+      () => this.deedPins, (h, i) => f.pts && put(h, f.pts.rows[i]));
+    el.onclick = (e) => {
+      const r = el.getBoundingClientRect(), y = ((e.clientY - r.top) / r.height) * 100, at = f.pts ? f.pts.rows.map((q) => put(f.holo, q)[1]) : [];
+      if (!at.length || y < at[0] - 6 || y > at[4] + 6) return;
+      this.setState({ sla: at.reduce((b, v, j) => (Math.abs(v - y) < Math.abs(at[b] - y) ? j : b), 0) });
     };
-    this.ramp = requestAnimationFrame(step);
+    this.syncDeed();
+  };
+
+  setDeedPins = (el) => { this.deedPins = el; };
+
+  syncDeed() {
+    if (!this.deed || this.deedOn === this.state.sla) return;
+    this.deedOn = this.state.sla;
+    this.deed.paint([0, 1, 2, 3, 4].map((i) => (i === this.deedOn ? { t: 3 } : { t: 0, dim: true })).concat([{ t: 3 }]));
   }
+
+  // ------------------------------------------------------------- the audit file
+  // Your cloud under its roof, and the six things we check in it; the one you read is lit.
+  setFile = (el) => {
+    if (el === this.fileEl) return;
+    if (this.file) this.file.holo.stop();
+    this.fileEl = el;
+    this.file = null;
+    this.fileOn = null;
+    if (!el) return;
+    const f = (this.file = paintedFigure(cloudPoints));
+    f.holo = mountStage(el, { generate: f.generate, rise: true, sway: 0.05, parallax: 0.08, repel: 0.25, gain: 1.25, calm: this.calm() },
+      (a, w) => (w < 480 ? { yaw: -0.3, pitch: 0.15, zoom: Math.min(1.3, 1.02 * a), size: 1.6 } : { yaw: -0.3, pitch: 0.15, zoom: Math.min(1.34, 1.04 * a), size: 2.1 }),
+      () => this.filePins, (h, i) => f.pts && put(h, f.pts.parts[i]));
+    el.onclick = (e) => { const i = f.pts ? nearest(el, f.holo, e, f.pts.parts, 110) : null; if (i != null) this.pickFile(i); };
+    this.syncFile();
+  };
+
+  setFilePins = (el) => { this.filePins = el; };
+
+  syncFile() {
+    const q = this.state.q6;
+    if (!this.file || this.fileOn === q) return;
+    this.fileOn = q;
+    this.file.paint([0, 1, 2, 3, 4, 5].map((i) => (i === q ? { t: i === 1 ? 2 : 3, wire: true } : i === 1 ? { off: true } : { t: i === 3 ? 1 : 0, dim: i > 2, wire: i === 3 })).concat([{ t: 1, wire: true }]));
+  }
+
+  pickFile(i) { this.filePinned = true; if (this.state.q6 !== i) this.setState({ q6: i }); }
 
   renderVals() {
     const s = this.state;
@@ -2197,82 +2177,59 @@ class Component extends DCLogic {
     const { phone, narrow } = base.L, w = s.w;
     const L = {
       ...base.L,
-      h1: phone ? '44px' : narrow ? '60px' : '76px',
+      h1: phone ? '44px' : narrow ? '62px' : '78px',
       lede: phone ? '17px' : '18.5px',
-      heroPad: (phone ? '44px ' : narrow ? '60px ' : '76px ') + base.L.gutter + ' 0',
+      heroPad: (phone ? '40px ' : narrow ? '56px ' : '68px ') + base.L.gutter + ' 0',
       introCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
-      audCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
-      mkH: phone ? Math.round(Math.min(w, 640) / 1.5) + 'px' : narrow ? '440px' : '540px',
-      legendDisplay: phone ? 'none' : 'flex',
-      hudMore: narrow ? 'none' : 'block',
-      legendDir: narrow ? 'row' : 'column', legendGap: narrow ? '20px' : '7px',
-      slotCols: phone ? '1fr' : narrow ? 'repeat(3, minmax(0, 1fr))' : 'repeat(5, minmax(0, 1fr))',
-      costSize: phone ? '25px' : '31px',
+      countAlign: narrow ? 'left' : 'right',
+      mkH: phone ? '290px' : narrow ? '460px' : '560px',
+      hallBleed: phone ? '0 -20px' : '0',
+      slotCols: phone ? '1fr' : narrow ? 'repeat(3, minmax(0, 1fr))' : 'repeat(5, minmax(0, 1fr))', slotH: phone ? '64px' : '98px',
       listCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
-      qCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
-      bandH: phone ? '220px' : narrow ? '320px' : '420px',
-      feeCols: phone ? '1fr' : 'minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr)',
-      feeHead: phone ? 'none' : 'grid',
-      twoCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
-      svcCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
-      annexPad: phone ? '24px 18px 22px' : narrow ? '32px 30px 28px' : '40px 48px 34px',
-      aqH: phone ? '250px' : narrow ? '340px' : '440px', aqNum: phone ? '19px' : narrow ? '28px' : '36px', aqCap: phone ? '9.5px' : '12px',
-      aqTab: phone ? '10px 2px 11px' : narrow ? '14px 10px 16px' : '16px 18px 18px', aqTabAlign: phone ? 'center' : 'left', aqNames: phone ? 'none' : 'inline',
-      aqLine: phone ? '27px' : '33px', aqPanel: phone ? '300px' : narrow ? '230px' : '130px',
-      annexHead: narrow ? 'none' : 'grid',
-      annexCols: narrow ? '44px minmax(0, 1fr)' : '64px minmax(0, 1.05fr) minmax(0, 2fr) minmax(0, 1.35fr)',
-      annexNumRow: narrow ? 'span 3' : 'auto',
-      annexCol: narrow ? '2' : 'auto',
-      noteCols: narrow ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
-      note1Pad: narrow ? '20px 0 18px' : '22px 28px 20px 0',
-      note2Pad: narrow ? '20px 0 18px' : '22px 0 20px 28px',
+      twoCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 6fr) minmax(0, 5fr)',
+      feePad: phone ? '24px 20px' : '34px 36px', feeBig: phone ? '46px' : '60px',
+      ruleCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
+      slaCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)', slaPos: narrow ? 'relative' : 'sticky',
+      deedH: phone ? '390px' : narrow ? '540px' : 'max(340px, min(580px, calc(100vh - 390px)))', deedNum: phone ? '17px' : '21px',
+      clauseCols: phone ? '40px minmax(0, 1fr)' : '56px minmax(0, 1fr)', clausePad: phone ? '24px 4px 24px 10px' : '30px 16px 30px 18px',
+      noteCols: phone ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
+      fileCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 7fr) minmax(0, 5fr)',
+      fileAreas: narrow ? "'head' 'fig' 'body'" : "'fig head' 'fig body'",
+      fileH: phone ? '340px' : narrow ? '520px' : '600px', fileCapH: phone ? '3.1em' : '1.55em',
+      dot: phone ? '21px' : '27px', dotSize: phone ? '11.5px' : '14px',
       faqCols: narrow ? '1fr' : 'minmax(0, 4fr) minmax(0, 7fr)',
-      formCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
+      formCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 7fr) minmax(0, 5fr)',
+      kindCols: phone ? '1fr' : 'repeat(3, minmax(0, 1fr))',
       fieldCols: phone ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)',
-      asidePos: narrow ? 'relative' : 'sticky',
+      stick: narrow ? '0' : '92px', clauseNum: phone ? '30px' : '40px',
+      asidePos: narrow ? 'relative' : 'sticky', asidePad: phone ? '24px 18px' : '28px 30px 26px',
     };
-    const pill = (on) => (on ? { bg: C.ink, fg: C.bg, bd: C.ink } : { bg: 'transparent', fg: C.text, bd: C.line3 });
+    const opt = (on, key, label, pick) => ({ key, label, pressed: on ? 'true' : 'false', bg: on ? C.ink : 'transparent', fg: on ? C.bg : C.text, bd: on ? C.ink : C.line3, pick });
 
-    // the market
-    const v = marketView(s.g, s.r), picks = this.picks();
-    const regionLabel = MK_REGIONS.find((x) => x[0] === s.r)[1];
-    const gpus = GPU_TABS.map(([g, label]) => ({ key: g, label, pressed: s.g === g ? 'true' : 'false', ...pill(s.g === g), pick: () => this.choose({ g }) }));
-    const regions = MK_REGIONS.map(([r, label]) => ({ key: r, label, pressed: s.r === r ? 'true' : 'false', ...pill(s.r === r), pick: () => this.choose({ r }) }));
-    const sizes = MK_SIZES.map((n) => ({ key: n, label: String(n), pressed: s.n === n ? 'true' : 'false', ...pill(s.n === n), pick: () => this.setState({ n }) }));
-    const terms = MK_TERMS.map((m) => ({ key: m, label: String(m), pressed: s.m === m ? 'true' : 'false', ...pill(s.m === m), pick: () => this.setState({ m }) }));
+    // the hall, and your list
+    const v = marketView(s.g, s.r), picks = this.picks(), name = gpuName(s.g);
+    const region = MK_REGIONS.find((x) => x[0] === s.r)[1], where = s.r === 'ch' ? 'in Switzerland' : s.r === 'eu' ? 'in the EU' : 'in the EU and Switzerland';
     const priceOf = (st) => (st.st === 'priced' ? eur(st.v) + ' an hour' : st.st === 'ask' ? 'Price on request' : 'Not in this region');
     const slots = [0, 1, 2, 3, 4].map((k) => {
       const id = picks[k], p = id && PROV[id], st = p ? v.state[id] : null;
       return {
-        key: k, n: ROMAN[k + 1], full: !!p, empty: !p,
-        numColor: p ? C.goldL : C.line3, bg: p ? '#0B0D12' : C.bg,
-        kind: p ? (st.st === 'priced' ? 'Public price' : 'On request') : '',
+        key: k, full: !!p, empty: !p, bg: p ? '#0B0D12' : C.bg,
         name: p ? p.n : '', place: p ? st.where : '',
         price: p ? priceOf(st) : '', priceColor: p && st.st === 'priced' ? C.ink : C.goldL,
-        remove: () => p && this.toggle(id), removeLabel: p ? 'Remove ' + p.n + ' from the shortlist' : '',
-        hint: 'Add a cloud from the market',
+        remove: () => p && this.toggle(id), removeLabel: p ? 'Remove ' + p.n + ' from your list' : '',
+        hint: s.gl ? 'Click a cabinet to add a cloud.' : 'Add a cloud from the list below.',
       };
     });
-    const best = picks.map((id) => v.state[id]).filter((st) => st.st === 'priced').reduce((m, st) => Math.min(m, st.v), Infinity);
-    const hours = s.n * s.m * MK_HOURS, hyp = hypBoard(s.g), name = gpuName(s.g);
-    const cost = isFinite(best)
-      ? s.n + ' × ' + name + ' for ' + s.m + ' months: about ' + money(best * hours) + '.'
-      : s.n + ' × ' + name + ' for ' + s.m + ' months: no public price here, so we ask.';
-    const costNote = (isFinite(best) ? 'At the lowest public price in your shortlist. ' : '') +
-      (hyp && hyp.v != null ? 'At the US cloud index: about ' + money(hyp.v * hours) + '.' : 'No US cloud index for the ' + name + ' today.');
-    const email = (D.site && D.site.contact) || '';
-    const names = picks.map((id) => PROV[id].n);
-
-    // marks over the shortlist and the label of the shop under the pointer
-    const marks = picks.map((id, k) => ({ key: SHOPS.findIndex((p) => p.id === id), n: ROMAN[k + 1], size: phone ? '17px' : '22px' }));
-    const hv = s.hover != null ? SHOPS[s.hover] : null;
-    let tip = { pin: 100, name: '', place: '', price: '', color: C.text, hint: '' };
+    const hv = s.hover != null ? HALL.at[s.hover] : null;
+    let tip = {};
     if (hv) {
-      const st = v.state[hv.id];
+      const st = v.state[hv.id], on = picks.includes(hv.id);
+      const nb = HALL.nb, b = Math.floor(s.hover / 2);
       tip = {
-        pin: 100 + s.hover, name: hv.n, place: st.where, price: priceOf(st),
-        color: st.st === 'priced' ? C.ink : st.st === 'ask' ? C.goldL : C.muted,
-        hint: st.st === 'away' ? 'Try another region' : picks.includes(hv.id) ? 'Click to take it out' : 'Click to add it',
+        slot: s.hover, name: hv.n, side: b < 3 ? '-20%' : b > nb - 4 ? '-80%' : '-50%', edge: on ? C.gold : st && st.st !== 'away' ? C.sov : hv.st === 'non_sovereign' ? C.us : C.line3,
+        place: st ? st.where : place(hv.ent[2], hv.ent[1]),
+        price: st ? priceOf(st) : hv.st === 'under_review' ? 'Under review: not offered' : 'Not under European control',
+        color: !st ? (hv.st === 'under_review' ? C.text2 : C.usL) : st.st === 'priced' ? C.ink : st.st === 'ask' ? C.goldL : C.muted,
       };
     }
     const list = SHOPS.map((p) => {
@@ -2281,48 +2238,78 @@ class Component extends DCLogic {
         key: p.id, name: p.n, cc: p.ent[1] || '', price: st.st === 'priced' ? eur(st.v) : st.st === 'ask' ? 'on request' : '—',
         priceColor: st.st === 'priced' ? C.ink : st.st === 'ask' ? C.goldL : C.muted, nameColor: st.st === 'away' ? C.muted : C.text,
         can: st.st !== 'away', away: st.st === 'away', pressed: on ? 'true' : 'false', action: on ? 'Remove' : 'Add',
-        aria: (on ? 'Remove ' : 'Add ') + p.n + (on ? ' from' : ' to') + ' the shortlist',
+        aria: (on ? 'Remove ' : 'Add ') + p.n + (on ? ' from' : ' to') + ' your list',
         fg: on ? C.bg : C.text, bg: on ? C.goldL : 'transparent', bd: on ? C.goldL : C.line3,
         toggle: () => this.toggle(p.id),
       };
     });
+    const clouds = (n) => n + (n === 1 ? ' cloud' : ' clouds');
     const mk = {
-      gl: s.gl, gpus, regions, sizes, terms, slots, cost, costNote, marks, list,
-      nShops: SHOPS.length, hasTip: !!hv, tip, hasFull: !!s.full,
-      cursor: hv ? 'pointer' : 'grab',
-      readout: name + ' · ' + regionLabel + ' · ' + v.nPriced + ' priced · ' + v.nAsk + ' on request',
+      gl: s.gl, slots, list, nShops: SHOPS.length, hasTip: !!hv, tip, hasFull: !!s.full, cursor: hv && v.state[hv.id] && v.state[hv.id].st !== 'away' ? 'pointer' : 'default',
+      gpus: GPU_TABS.map(([g, label]) => opt(s.g === g, g, label, () => this.choose({ g }))),
+      regions: MK_REGIONS.map(([r, label]) => opt(s.r === r, r, label, () => this.choose({ r }))),
+      count: (v.nPriced ? clouds(v.nPriced) + (v.nPriced === 1 ? ' publishes' : ' publish') : 'No cloud publishes') + ' a price for ' + aGpu(s.g) + ' ' + where + '. We can ask ' + v.nAsk + ' more.',
       reset: () => this.setState({ picks: null, full: 0 }),
-      aria: 'Trajan’s Market drawn as points of light on a GPU: ' + SHOPS.length + ' shops, one for each cloud that Europe controls. A circuit runs from the chip to each cloud on your shortlist. For the ' + name + ' in ' + regionLabel + ', ' +
-        v.nPriced + ' list a public price and ' + v.nAsk + ' would quote on request. Your shortlist: ' + (names.join(', ') || 'empty') + '.',
+      aria: 'A hall of two storeys drawn in points of light on a chip, with a server cabinet for each of ' + D.providers.length + ' clouds. For ' + aGpu(s.g) + ' ' + where + ', ' + v.nPriced + ' list a public price and ' + v.nAsk + ' quote on request. On your list: ' + (picks.map((id) => PROV[id].n).join(', ') || 'none') + '. The same clouds are in the list below.',
     };
 
-    const startLabel = RQ_START.find((x) => x[0] === s.rqStart)[1];
-    const dataLabels = RQ_DATA.filter(([k]) => s.rqData.includes(k)).map((x) => x[1]);
-    const rqLines = [
-      ['GPUs', s.n + ' × ' + name],
-      ['Term', s.m + ' months, start ' + startLabel.toLowerCase()],
-      ['Region', regionLabel],
-      ['Clouds to ask', names.length ? names.join(', ') + ', and any other that fits' : 'Any that fits'],
-      ['Data', dataLabels.join(', ')],
-      ['Company', s.rqCo.trim()],
-      ['Contact', [s.rqWho.trim(), s.rqMail.trim()].filter(Boolean).join(', ')],
-    ].concat(s.rqNote.trim() ? [['Notes', s.rqNote.trim()]] : []);
-    const subject = 'Request for offers: ' + s.n + ' × ' + name + ', ' + s.m + ' months';
-    const text = 'Hello CompEU,\n\nPlease ask for offers, each with the sovereignty SLA.\n\n' + rqLines.map(([k, val]) => k + ': ' + val).join('\n') + '\n\nThank you.\n';
+    // the contract, clause by clause
+    const deed = {
+      aria: 'A contract drawn in points of light: a page in a temple front, standing on a GPU chip, with five clauses, a signature and a seal. The clause you are reading is lit in gold.',
+      rows: SLA.map((x, i) => {
+        const on = s.sla === i;
+        return { ...x, key: i, pinColor: on ? C.goldL : C.muted, numColor: on ? C.goldL : C.goldD, bg: on ? 'rgba(201,165,92,0.05)' : 'transparent', edge: 'inset 2px 0 0 ' + (on ? C.gold : 'transparent') };
+      }),
+    };
+
+    // the audit file
+    const file = {
+      legend: QUESTIONS_SIX[s.q6][2],
+      aria: 'A server cabinet, your cloud, standing in a temple front on a chip, with six numbered parts: the roof is its owners, the arcs from outside are foreign laws, the steps are its places, the boxes beside it are its subcontractors, the open door is audit and exit, the seals along the beam are its certificates. Lit now: ' + QUESTIONS_SIX[s.q6][0],
+      rows: QUESTIONS_SIX.map(([q, a], i) => {
+        const on = s.q6 === i, col = i === 1 ? C.usL : C.goldL;
+        return {
+          key: i, n: i + 1, q, a, pressed: on ? 'true' : 'false', pick: () => this.pickFile(i),
+          bg: on ? 'rgba(201,165,92,0.06)' : 'transparent', edge: on ? col : 'transparent', numColor: on ? col : C.goldD,
+          dotBg: on ? col : 'rgba(7,8,11,0.82)', dotEdge: on ? col : C.line3, dotColor: on ? C.bg : C.text,
+        };
+      }),
+    };
+
+    // the request
+    const kind = s.kind, isCheck = kind === 'check', isPlatform = kind === 'platform', email = (D.site && D.site.contact) || '';
+    const labelOf = (arr, k) => (arr.find((x) => x[0] === k) || [])[1] || '';
+    const data = RQ_DATA.filter(([k]) => s.rqData.includes(k)).map((x) => x[1]).join(', ');
+    const mid = (sovBoard(s.g) || {}).v, names = picks.map((id) => PROV[id].n), start = labelOf(RQ_START, s.rqStart).toLowerCase();
+    const who = [['Company', s.rqCo.trim()], ['Contact', [s.rqWho.trim(), s.rqMail.trim()].filter(Boolean).join(', ')]].concat(s.rqNote.trim() ? [['Notes', s.rqNote.trim()]] : []);
+    const lines = (isCheck
+      ? [['I need', 'The audit file for my cloud'], ['Cloud', s.rqCloud.trim()], ['Data', data], ['Price', 'CHF 4,000, one cloud, one file']]
+      : (isPlatform
+        ? [['I need', 'A ready AI platform'], ['Use', labelOf(RQ_USES, s.rqUse)], ['People', labelOf(RQ_PEOPLE, s.rqPeople)]]
+        : [['I need', s.n + ' × ' + name]].concat(mid != null ? [['Today’s market', 'About ' + money(mid * s.n * s.m * HOURS) + ', at the middle public price']] : []))
+        .concat([['Term', s.m + ' months, start ' + start], ['Region', region]], isPlatform ? [] : [['Clouds', names.length ? names.join(', ') + ', and any other that fits' : 'Any that fits']], [['Data', data], ['Contract', 'The five promises, in every offer']])
+    ).concat(who);
+    const subject = isCheck ? 'Request for a cloud check' + (s.rqCloud.trim() ? ': ' + s.rqCloud.trim() : '')
+      : isPlatform ? 'Request for offers: AI platform, ' + s.m + ' months' : 'Request for offers: ' + s.n + ' × ' + name + ', ' + s.m + ' months';
+    const text = 'Hello CompEU,\n\n' + (isCheck ? 'Please check the cloud we use.' : 'Please ask for offers, each with the sovereignty SLA.') + '\n\n' + lines.map(([k, val]) => k + ': ' + val).join('\n') + '\n\nThank you.\n';
     const field = (key) => (e) => this.setState({ [key]: e.target.value, copied: 0, copyFail: false });
     const rq = {
-      has: !!email, email,
-      sizes: RQ_SIZES.map((n) => ({ key: n, label: String(n), pressed: s.n === n ? 'true' : 'false', ...pill(s.n === n), pick: () => this.setState({ n, nText: '' }) })),
-      terms: RQ_TERMS.map((m) => ({ key: m, label: String(m), pressed: s.m === m ? 'true' : 'false', ...pill(s.m === m), pick: () => this.setState({ m }) })),
-      starts: RQ_START.map(([k, label]) => ({ key: k, label, pressed: s.rqStart === k ? 'true' : 'false', ...pill(s.rqStart === k), pick: () => this.setState({ rqStart: k }) })),
-      data: RQ_DATA.map(([k, label]) => ({ key: k, label, pressed: s.rqData.includes(k) ? 'true' : 'false', ...pill(s.rqData.includes(k)), pick: () => this.toggleData(k) })),
-      nText: s.nText, co: s.rqCo, who: s.rqWho, mailVal: s.rqMail, note: s.rqNote,
+      has: !!email, email, isGpu: kind === 'gpu', isPlatform, isCheck, isOffer: !isCheck,
+      head: isCheck ? 'Check my cloud.' : 'Ask once.', head2: isCheck ? 'Get the file.' : 'Offers in two working days.',
+      kinds: RQ_KINDS.map(([k, label, note]) => ({ key: k, label, note, pressed: kind === k ? 'true' : 'false', bg: kind === k ? 'rgba(201,165,92,0.09)' : 'transparent', bd: kind === k ? C.gold : C.line3, pick: () => this.setState({ kind: k, copied: 0 }) })),
+      sizes: RQ_SIZES.map((n) => opt(s.n === n, n, String(n), () => this.setState({ n, nText: '' }))),
+      terms: RQ_TERMS.map((m) => opt(s.m === m, m, String(m), () => this.setState({ m }))),
+      uses: RQ_USES.map(([k, label]) => opt(s.rqUse === k, k, label, () => this.setState({ rqUse: k }))),
+      people: RQ_PEOPLE.map(([k, label]) => opt(s.rqPeople === k, k, label, () => this.setState({ rqPeople: k }))),
+      starts: RQ_START.map(([k, label]) => opt(s.rqStart === k, k, label, () => this.setState({ rqStart: k }))),
+      data: RQ_DATA.map(([k, label]) => opt(s.rqData.includes(k), k, label, () => this.toggleData(k))),
+      nText: s.nText, co: s.rqCo, who: s.rqWho, mailVal: s.rqMail, note: s.rqNote, cloud: s.rqCloud,
       setN: (e) => {
-        const t = e.target.value, v = parseInt(t, 10);
-        this.setState(v >= 1 && v <= 100000 ? { nText: t, n: v } : { nText: t });
+        const t = e.target.value, q = parseInt(t, 10);
+        this.setState(q >= 1 && q <= 100000 ? { nText: t, n: q } : { nText: t });
       },
-      setCo: field('rqCo'), setWho: field('rqWho'), setMail: field('rqMail'), setNote: field('rqNote'),
-      lines: rqLines.map(([label, val], i) => ({ key: i, label, value: val || 'To add', color: val ? C.ink : C.muted, style: val ? 'normal' : 'italic' })),
+      setCo: field('rqCo'), setWho: field('rqWho'), setMail: field('rqMail'), setNote: field('rqNote'), setCloud: field('rqCloud'),
+      lines: lines.map(([label, val], i) => ({ key: i, label, value: val || 'To add', color: val ? C.ink : C.muted })),
       mail: email ? 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text) : '#request',
       copy: () => this.copyRequest((email ? 'To: ' + email + '\n' : '') + 'Subject: ' + subject + '\n\n' + text),
       copyLabel: s.copied ? 'Copied ✓' : 'Copy the text',
@@ -2331,40 +2318,14 @@ class Component extends DCLogic {
         : s.copied ? 'Copied. Paste it into an email to ' + email + '.'
         : 'No mail app? Copy the text and send it to ' + email + '.',
       statusColor: s.copyFail ? C.usL : s.copied ? C.sovL : C.muted,
-      next: RQ_NEXT.map(([n, when, what], i) => ({ key: i, n, when, what })),
+      next: RQ_NEXT[isCheck ? 'check' : 'offer'].map(([when, what], i) => ({ key: i, n: i + 1, when, what })),
     };
-    const pick = s.slaPick, P = pick != null ? SLA[pick] : null, brk = !!P && s.slaBreak;
-    const aq = {
-      on: s.gl && s.aqGL,
-      aria: 'A Roman aqueduct drawn as points of light on a graphics card, with five great arches, one for each promise of the SLA. The light in its channel is your data: it runs along the top and falls onto the GPU' + (P ? '. ' + P.n + ', ' + P.name + (brk ? ', shown broken: the light stops there.' : ', lit.') : '.'),
-      gpuColor: brk ? C.muted : C.sovL,
-      arches: SLA.map((x, i) => {
-        const on = pick === i;
-        return {
-          key: i, n: x.n, name: x.name, aria: x.n + ', ' + x.name, pressed: on ? 'true' : 'false', pick: () => this.pickArch(i),
-          pinColor: on ? (brk ? C.usL : '#FFFFFF') : C.text, numColor: on ? (brk ? C.usL : C.goldL) : C.goldD, nameColor: on ? C.ink : C.text2,
-          tabBg: on ? 'linear-gradient(180deg, ' + (brk ? 'rgba(217,89,38,0.13), rgba(217,89,38,0)' : 'rgba(201,165,92,0.13), rgba(201,165,92,0)') + ')' : 'transparent', tabEdge: on ? (brk ? C.us : C.gold) : C.line2,
-        };
-      }),
-      head: P ? P.n + ' · ' + P.name + (brk ? ' · broken' : '') : 'Five arches, five promises',
-      headColor: brk ? C.usL : C.gold,
-      line: !P ? 'Your data crosses on all five.' : brk ? 'Nothing crosses, and you may leave.' : P.promise,
-      text: !P ? 'Pick an arch to read its promise, and what happens if it breaks.' : brk ? 'End the contract without penalty and take your data back in an open format. With monitoring, we warn you first and find you a new provider, free.' : P.clause,
-      canBreak: !!P && P.name !== 'Exit',
-      breakLabel: brk ? 'Mend it' : 'What if it breaks?', breakPressed: brk ? 'true' : 'false', breakColor: brk ? C.sovL : C.usL, breakEdge: brk ? 'rgba(143,188,243,0.6)' : 'rgba(242,163,127,0.6)',
-      toggleBreak: () => this.setState({ slaBreak: !this.state.slaBreak }),
-    };
+    const pairs = (arr) => arr.map(([title, text2], i) => ({ key: i, title, text: text2 }));
     return {
-      ...base, L, setMarket: this.setMarket, setMarketPins: this.setMarketPins, mk, setAq: this.setAq, setAqPins: this.setAqPins, aq,
-      services: SERVICES.map((x, i) => ({ ...x, key: i })),
-      questions: QUESTIONS_SIX.map(([q, a], i) => ({ key: i, n: ROMAN[i + 1], q, a })),
-      fees: FEES.map((f, i) => ({ ...f, key: i })),
-      rules: RULES.map((text, i) => ({ key: i, n: ROMAN[i + 1], text })),
-      nevers: NEVERS.map((text, i) => ({ key: i, text })),
-      audiences: AUDIENCES.map((a, i) => ({ ...a, key: i, num: ['I', 'II', 'III', 'IV', 'V', 'VI'][i] || '' })),
-      slaRows: SLA.map((x, i) => ({ ...x, key: i, bg: pick === i ? (brk ? 'rgba(217,89,38,0.08)' : 'rgba(226,194,125,0.07)') : 'transparent' })),
+      ...base, L, mk, deed, file, rq,
+      setHall: this.setHall, setHallPins: this.setHallPins, setDeed: this.setDeed, setDeedPins: this.setDeedPins, setClauses: this.setClauses, setFile: this.setFile, setFilePins: this.setFilePins,
+      gets: pairs(GETS), rules: pairs(RULES), fees: FEES.map(([what, much], i) => ({ key: i, what, much })),
       faq: FAQ.map(([q, a], i) => ({ key: i, q, a })),
-      rq, rqWhere: narrow ? 'below' : 'on the right',
     };
   }
 }

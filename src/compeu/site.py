@@ -569,45 +569,46 @@ PAGES = [
     (
         "Main.dc.html",
         "",
-        "CompEU, the broker for sovereign AI compute. AI is now part of daily work; when the "
-        "data is sensitive, it must run on GPU clouds that Europe controls. Three to five "
-        "checked offers, priced against a public daily index.",
+        "CompEU, the broker for sovereign AI compute. GPUs for your AI under European law: three "
+        "to five offers from clouds that Europe controls, in two working days, all under the "
+        "same contract. Free for you: the provider pays.",
     ),
     (
         "Service.dc.html",
         "how-it-works/",
         "How CompEU works: pick a GPU, see today's public prices, and get three to five offers "
-        "from sovereign European clouds within two working days. Free for you.",
+        "from European clouds in two working days. Five promises in every contract, and one fee, "
+        "the same whichever cloud you choose.",
     ),
     (
         "Why.dc.html",
         "why/",
-        "Why European AI needs compute that Europe controls: one EU company in three now uses AI, "
-        "its data goes where the cloud's owner answers, and five questions to ask any provider.",
+        "Why European AI needs compute that Europe controls: a cloud answers to its owner's law, "
+        "wherever its servers stand. Five questions to ask any provider.",
     ),
     (
         "Index.dc.html",
         "fixings/",
-        "Every CompEU fixing: daily median GPU prices for sovereign European clouds and US "
-        "hyperscalers, with history, constituents and the raw prices.",
+        "What a GPU costs in Europe, every morning: the middle public price at European clouds "
+        "next to the US ones, with its history, every quote and every source.",
     ),
     (
         "Methodology.dc.html",
         "methodology/",
-        "How CompEU decides who is sovereign and how public prices become one daily fixing: "
-        "the rules, the versions, the daily Bitcoin proof and the limits.",
+        "How CompEU decides which cloud is European, how public prices become one daily price, "
+        "and how anyone can check that a past price was never changed.",
     ),
     (
         "Partners.dc.html",
         "partners/",
-        "Partner with CompEU: integrators, AI agencies, law and audit firms, and GPU clouds "
-        "that Europe controls.",
+        "Partner with CompEU. Integrators and AI agencies bring the client and share the fee; "
+        "European clouds sign one contract and receive clients.",
     ),
     (
         "FreeCompute.dc.html",
         "free-compute/",
-        "Free GPU time for AI start-ups and SMEs in Europe and Switzerland: EuroHPC AI "
-        "Factories, HEARTS and IT4LIA, and what to do when the free hours end.",
+        "Free GPU time for AI start-ups and small companies in Europe and Switzerland: where to "
+        "apply, and what to do when the free hours end.",
     ),
 ]
 BLOB = re.compile(r"^/_blob/([0-9a-f]{32})$")

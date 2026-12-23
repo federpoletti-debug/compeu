@@ -15,7 +15,7 @@
 html{background:#07080B;color-scheme:dark}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 p{text-wrap:pretty}
-body{margin:0;background:#07080B}
+body{margin:0;background:#07080B;font-variant-numeric:lining-nums}
 a{color:#8FBCF3}a:hover{color:#CFE1FA}
 ::selection{background:#3987E5;color:#07080B}
 :focus-visible{outline:2px solid #E2C27D;outline-offset:2px}
@@ -71,215 +71,184 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </sc-if>
 </header>
 
-<section aria-labelledby="why-title" style="padding: 0 {{L.gutter}}; background: radial-gradient(60% 70% at 78% 45%, #12151D 0%, #07080B 70%); overflow: hidden">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.heroCols}}; gap: 0 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 24px; padding: 72px 0 40px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.24em; color: #C9A55C">Why sovereignty</p>
-<h1 id="why-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">AI runs on machines. Machines answer to their <em style="font-style: italic; color: #8FBCF3">owners.</em></h1>
-<p style="margin: 0; max-width: 34em; font-size: 19px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Most of Europe’s cloud is owned abroad, and the owner’s law travels with it. We find you the part Europe controls.</p>
+<section aria-labelledby="why-title" style="position: relative; padding: {{L.heroPad}}; background: radial-gradient(58% 72% at 74% 48%, #10141D 0%, #07080B 72%); overflow: hidden">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.heroCols}}; gap: 20px 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">Why sovereignty</p>
+<h1 id="why-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; color: #EEE8DC; text-wrap: balance">Who holds the key <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">to your data?</em></h1>
+<p style="margin: 0; max-width: 33em; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Your AI reads contracts, designs and customer files. The cloud that runs it answers to its owner’s law, wherever the servers stand.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="#test" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Test a provider</a>
-<a href="Index.dc.html" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Today’s prices</a>
+<a href="#test" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">Test a cloud ↓</a>
+<a href="Service.dc.html" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">How it works</a>
 </div>
 </div>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<canvas ref="{{setAugustus}}" role="img" aria-label="A portrait of a Roman emperor drawn as fifty thousand points of light from a 3D scan. He stands on a GPU chip, and light runs in to him along its circuits. Drag to turn him." style="width: 100%; height: {{L.statueH}}; display: block; cursor: grab; touch-action: pan-y"></canvas>
-<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance; padding-bottom: 24px">Whoever holds the machine has the last word.</figcaption>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="position: relative; height: {{L.keyH}}; margin: {{L.keyBleed}}">
+<canvas ref="{{setKey}}" role="img" aria-label="{{key.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+</div>
+<figcaption style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div role="group" aria-label="Who owns the cloud?" style="display: flex">
+<button type="button" aria-pressed="{{key.us}}" onClick="{{key.pickUS}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; padding: 11px 20px; min-height: 46px; background: {{key.usBtn.bg}}; color: {{key.usBtn.fg}}; border: 1px solid {{key.usBtn.bd}}">A US owner</button>
+<button type="button" aria-pressed="{{key.eu}}" onClick="{{key.pickEU}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; padding: 11px 20px; min-height: 46px; background: {{key.euBtn.bg}}; color: {{key.euBtn.fg}}; border: 1px solid {{key.euBtn.bd}}; border-left: 0">A European owner</button>
+</div>
+<p aria-live="polite" style="margin: 0; max-width: 25em; min-height: 3.1em; font-size: 16px; line-height: 1.55; color: {{key.color}}; text-align: center; text-wrap: balance">{{key.text}}</p>
+</figcaption>
 </figure>
 </div>
 </section>
 
-<section aria-label="An old European idea" style="padding: 64px {{L.gutter}} 0">
-<div style="max-width: 1100px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; border-top: 1px solid rgba(201,165,92,0.4); border-bottom: 1px solid rgba(201,165,92,0.4); padding: 52px clamp(8px, 4vw, 48px)">
-<span aria-hidden="true" style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 70.5px; line-height: 0.5; color: #C9A55C; height: 30px">“</span>
-<blockquote lang="en" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.22; color: #EEE8DC; text-wrap: balance">Sovereignty is the power that answers to no one above it.</blockquote>
-<p style="margin: 0; font-size: 16px; color: #A39C8E"><span style="font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; color: #C9A55C; white-space: nowrap">Jean Bodin, 1576</span></p>
-<p style="margin: 8px 0 0; max-width: 40em; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">A European idea. Today we ask it of every cloud: who has the last word?</p>
+<section aria-labelledby="now-title" style="padding: {{L.secHalf}} {{L.gutter}} 0">
+<div style="max-width: 1320px; margin: 0 auto; border-top: 1px solid #9C7F45; padding-top: 36px">
+<h2 id="now-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2s}}; line-height: 1.08; letter-spacing: -0.01em; color: #EEE8DC; text-wrap: balance">AI is at work. <em style="font-style: italic; font-weight: 500; color: #8FBCF3">Your data goes with it.</em></h2>
+<div style="margin-top: 30px; display: grid; grid-template-columns: {{L.statCols}}; gap: 28px 40px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<p style="margin: 0; display: flex; flex-direction: column; gap: 9px; border-left: 1px solid #2C3140; padding-left: 20px"><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.stat}}; line-height: 0.95; font-variant-numeric: lining-nums; color: {{s.color}}">{{s.n}}</strong><span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3">{{s.t}} <a href="{{s.href}}" style="font-size: 13.5px; color: #A39C8E; text-decoration: none; border-bottom: 1px solid rgba(163,156,142,0.35); white-space: nowrap" style-hover="color: #EEE8DC">{{s.src}}</a></span></p>
+</sc-for>
 </div>
-</section>
-
-<section aria-labelledby="dem-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · Demand</p>
-<h2 id="dem-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">AI has entered daily work. <em style="font-style: italic; color: #8FBCF3">The data came with it.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">One EU company in three uses AI. When the data is sensitive, who owns the machine matters.</p>
-</div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #EEE8DC">32.5%</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">of EU companies used AI in 2026, up from 13.5% in 2024.</span></div>
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #EEE8DC">6 in 10</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">Swiss companies use AI, in a UBS survey of 2,500 firms, May 2026.</span></div>
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #8FBCF3">55%</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">of EU firms holding back from AI cite data protection.</span></div>
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #8FBCF3">61%</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">of IT leaders in Western Europe plan to rely more on local clouds.</span></div>
-</div>
-<p style="margin: 18px 0 0; font-size: 13.5px; line-height: 1.6; color: #8C8678">Sources: <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2">Eurostat, 15 December 2026</a> · <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">Eurostat, AI in enterprises</a> · <a href="https://www.ubs.com/content/dam/assets/news/2026/05/19/20260519-studie-ubs-outlook-schweiz-q2-2026-en.pdf">UBS Outlook Switzerland, May 2026</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2025-11-12-gartner-survey-reveals-geopolitics-will-drive-61-percent-of-cios-and-information-technology-leaders-in-western-europe-to-increase-reliance-on-local-cloud-providers">Gartner, November 2025</a>. Blue numbers concern control of the data.</p>
 </div>
 </section>
 
 <section aria-labelledby="dep-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.depCols}}; gap: 36px 64px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · Dependence</p>
-<h2 id="dep-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Europe’s cloud is 70% American.</h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">Three US companies hold 70% of Europe’s cloud. European providers: 15%, down from 29% in 2017.</p>
-<ul role="list" aria-label="Europe’s cloud market in 2024" style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid #2C3140">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.depCols}}; gap: 28px 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · The market</p>
+<h2 id="dep-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">Europe’s cloud <em style="display: block; font-style: italic; font-weight: 500; color: #F2A37F">is 70% American.</em></h2>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Three US companies hold most of it. European providers went from 29% in 2017 to 15%.</p>
+<ul role="list" aria-label="Europe’s cloud market" style="list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid #2C3140">
 <sc-for list="{{depLegend}}" as="g" hint-placeholder-count="3">
-<li onMouseEnter="{{g.enter}}" onMouseLeave="{{g.leave}}" style="display: grid; grid-template-columns: 14px minmax(96px, auto) minmax(0, 1fr); gap: 0 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #20242F; opacity: {{g.opacity}}; transition: opacity 0.3s ease">
+<li onMouseEnter="{{g.enter}}" onMouseLeave="{{g.leave}}" style="display: grid; grid-template-columns: 14px 92px minmax(0, 1fr); gap: 0 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #20242F; opacity: {{g.opacity}}; transition: opacity 0.3s ease">
 <span aria-hidden="true" style="width: 12px; height: 12px; background: {{g.color}}; transform: translateY(-2px)"></span>
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: {{g.ink}}">{{g.pct}}</span>
-<span style="font-size: 16px; line-height: 1.45; color: #C8C1B3">{{g.label}}</span>
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 42px; line-height: 1; font-variant-numeric: lining-nums; color: {{g.ink}}">{{g.pct}}</span>
+<span style="font-size: 16.5px; line-height: 1.45; color: #C8C1B3">{{g.label}}</span>
 </li>
 </sc-for>
 </ul>
-<p style="margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: #8C8678">Sources: <a href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15">Synergy Research Group, July 2025</a> · <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">Stanford AI Index 2025</a>.</p>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #8C8678">Shares of 2024. Sources: <a href="https://www.srgresearch.com/articles/european-cloud-providers-local-market-share-now-holds-steady-at-15" style="color: #A39C8E">Synergy Research Group</a>, <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" style="color: #A39C8E">Stanford AI Index</a>.</p>
 </div>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0">
-<canvas ref="{{setDome}}" role="img" aria-label="A Roman coffered dome seen from below, drawn as points of light. Its 140 coffers are equal parts of Europe’s cloud market in 2024, and each holds a chip: 98 are orange, for Amazon, Microsoft and Google (70%); 21 are blue, for European providers (15%); 21 are grey, for everyone else (15%)." style="width: 100%; height: {{L.domeH}}; display: block; cursor: default; touch-action: pan-y"></canvas>
-<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">The dome is Europe’s cloud. Its 140 panels are equal parts of the market.</figcaption>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="position: relative; height: {{L.tenH}}; margin: {{L.figBleed}}">
+<canvas ref="{{setTen}}" role="img" aria-label="{{ten.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y"></canvas>
+</div>
+<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">Each cabinet is a tenth of Europe’s cloud market.</figcaption>
 </figure>
 </div>
 </section>
 
-<section aria-labelledby="reach-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 840px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · Reach</p>
-<h2 id="reach-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">A server in Frankfurt can still answer to Washington.</h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">US law reaches the data US providers control, wherever it is stored (CLOUD Act, 2018). Ownership decides, not location.</p>
+<section aria-labelledby="reach-title" style="padding: {{L.sec}} 0 0">
+<div style="padding: 0 {{L.gutter}}">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.introCols}}; gap: 18px 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">II · The reach</p>
+<h2 id="reach-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">A server in Frankfurt can <em style="display: block; font-style: italic; font-weight: 500; color: #F2A37F">answer to Washington.</em></h2>
 </div>
-<div role="group" aria-label="Who owns the provider?" style="margin-top: 36px; display: flex">
-<button type="button" aria-pressed="{{reach.us}}" onClick="{{reach.pickUS}}" style="appearance: none; flex: {{L.ownFlex}}; cursor: pointer; font: inherit; font-size: 15px; padding: 12px {{L.ownPad}}; min-height: 46px; border: 1px solid {{reach.usBtn.bd}}; background: {{reach.usBtn.bg}}; color: {{reach.usBtn.fg}}">Owned from the US</button>
-<button type="button" aria-pressed="{{reach.eu}}" onClick="{{reach.pickEU}}" style="appearance: none; flex: {{L.ownFlex}}; cursor: pointer; font: inherit; font-size: 15px; padding: 12px {{L.ownPad}}; min-height: 46px; border: 1px solid {{reach.euBtn.bd}}; border-left: none; background: {{reach.euBtn.bg}}; color: {{reach.euBtn.fg}}">Owned from Europe</button>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">US law reaches the data US companies control, wherever it is stored. What counts is who owns the cloud, not where it stands. <a href="https://www.law.cornell.edu/uscode/text/18/2713" style="font-size: 13.5px; color: #A39C8E; text-decoration: none; border-bottom: 1px solid rgba(163,156,142,0.35); white-space: nowrap" style-hover="color: #EEE8DC">CLOUD Act, 2018</a></p>
 </div>
 </div>
-<div style="position: relative; height: {{L.reachH}}; margin-top: 12px">
+<div style="position: relative; height: {{L.reachH}}; margin-top: 18px">
 <canvas ref="{{setReach}}" role="img" aria-label="{{reach.aria}}" style="display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y"></canvas>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 60px; pointer-events: none; background: linear-gradient(180deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none; background: linear-gradient(0deg, #07080B 0%, rgba(7,8,11,0) 100%)"></div>
 </div>
-<div style="max-width: 1320px; margin: 0 auto">
-<div aria-live="polite" style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; border-left: 2px solid {{reach.verdictBd}}; padding-left: 20px">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 52px; line-height: 1; color: {{reach.verdictColor}}">{{reach.count}}</span>
-<span style="font-size: 17px; line-height: 1.55; color: #C8C1B3; max-width: 40em">{{reach.of}} <strong style="font-weight: 600; color: {{reach.verdictColor}}">{{reach.verdict}}</strong></span>
-</div>
-<div style="margin-top: 52px; border-top: 1px solid #2C3140; padding-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
-<div style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 37.5px; color: #C9A55C; line-height: 1">i</span><span style="font-size: 16px; line-height: 1.5; color: #C8C1B3"><strong style="color: #EEE8DC; font-weight: 600">Legal seat</strong> in the EU or Switzerland.</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 37.5px; color: #C9A55C; line-height: 1">ii</span><span style="font-size: 16px; line-height: 1.5; color: #C8C1B3"><strong style="color: #EEE8DC; font-weight: 600">Ultimate control</strong> in the EU or Switzerland.</span></div>
-<div style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 37.5px; color: #C9A55C; line-height: 1">iii</span><span style="font-size: 16px; line-height: 1.5; color: #C8C1B3"><strong style="color: #EEE8DC; font-weight: 600">No foreign parent</strong> that a court abroad can compel.</span></div>
-</div>
-<p style="margin: 24px 0 0; font-size: 16px; color: #C8C1B3">CompEU calls a provider sovereign only when all three hold. <a href="Methodology.dc.html">Read the rule</a></p>
+<div style="padding: 0 {{L.gutter}}">
+<ul role="list" aria-label="Who controls the data centres we watch" style="list-style: none; max-width: 1320px; margin: 14px auto 0; padding: 0; display: grid; grid-template-columns: {{L.reachCols}}; gap: 0 40px; border-top: 1px solid #2C3140">
+<sc-for list="{{reach.rows}}" as="r" hint-placeholder-count="3">
+<li onMouseEnter="{{r.enter}}" onMouseLeave="{{r.leave}}" style="display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; padding: 18px 0; opacity: {{r.opacity}}; transition: opacity 0.3s ease; border-bottom: 1px solid #20242F">
+<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 50px; line-height: 0.9; font-variant-numeric: lining-nums; color: {{r.color}}">{{r.n}}</span>
+<span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3"><strong style="display: block; font-weight: 600; color: #EEE8DC">{{r.what}}</strong>{{r.then}}</span>
+</li>
+</sc-for>
+</ul>
+<p style="max-width: 1320px; margin: 16px auto 0; font-size: 13.5px; line-height: 1.55; color: #8C8678">The {{reach.total}} data centres we watch in Europe, on {{fixDay}}.</p>
 </div>
 </section>
 
 <section aria-labelledby="chain-title" style="padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Control</p>
-<h2 id="chain-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">A sovereign label is not sovereign control.</h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">Follow the ownership chain of four providers.</p>
+<div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 18px 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">III · The owner</p>
+<h2 id="chain-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">A European label <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">is not European control.</em></h2>
 </div>
-<div role="group" aria-label="Provider" style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px">
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Behind a cloud there is a company, and behind the company its owner. We follow the chain to the top.</p>
+</div>
+<div role="group" aria-label="Cloud" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{chain.tabs}}" as="t" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; padding: 10px 16px; min-height: 42px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+<button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 500; padding: 9px 16px; min-height: 42px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}" style-hover="border-color: #EEE8DC">{{t.label}}</button>
 </sc-for>
 </div>
-<div style="margin-top: 30px; display: flex; flex-direction: {{L.chainDir}}; align-items: stretch; gap: 0">
+<div style="margin-top: 26px; display: flex; flex-direction: {{L.chainDir}}; align-items: stretch; gap: 0">
 <sc-for list="{{chain.links}}" as="k" hint-placeholder-count="4">
 <sc-if value="{{k.notFirst}}" hint-placeholder-val="{{true}}">
-<span aria-hidden="true" style="flex: none; align-self: center; padding: 8px 12px; font-family: 'Cinzel', Georgia, serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: #8C8678; white-space: nowrap">owned by →</span>
+<span aria-hidden="true" style="flex: none; align-self: center; padding: {{L.chainPad}}; font-size: 13.5px; color: #8C8678; white-space: nowrap">{{L.chainArrow}}</span>
 </sc-if>
-<div style="flex: 1 1 0; min-width: 0; border: 1px solid {{k.bd}}; background: #0A0C10; padding: 18px 18px; display: flex; flex-direction: column; gap: 8px; animation: drift 0.5s ease both">
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1; color: #C9A55C">{{k.level}}</span>
-<span style="font-size: 16px; font-weight: 600; line-height: 1.35; color: #EEE8DC">{{k.name}}</span>
-<span style="font-size: 14px; color: {{k.placeColor}}; font-weight: {{k.placeWeight}}">{{k.place}}</span>
+<div style="flex: 1 1 0; min-width: 0; box-sizing: border-box; border: 1px solid {{k.bd}}; border-top: 2px solid {{k.bd}}; background: {{k.bg}}; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; animation: drift 0.5s ease both">
+<span style="font-size: 13.5px; color: #8C8678">{{k.level}}</span>
+<span style="font-size: 17px; font-weight: 600; line-height: 1.35; color: #EEE8DC">{{k.name}}</span>
+<span style="font-size: 14.5px; color: {{k.placeColor}}; font-weight: {{k.placeWeight}}">{{k.place}}</span>
 </div>
 </sc-for>
 </div>
-<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px; max-width: 860px">
-<span style="align-self: flex-start; font-size: 16.5px; font-weight: 600; padding: 10px 16px; border: 1px solid {{chain.verdictBd}}; color: {{chain.verdictColor}}">{{chain.verdict}}</span>
-<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #A39C8E">{{chain.note}}</p>
-</div>
+<p aria-live="polite" style="margin: 22px 0 0; max-width: 60em; font-size: 16px; line-height: 1.6; color: #C8C1B3"><strong style="font-weight: 600; color: {{chain.verdictColor}}">{{chain.verdict}}</strong> {{chain.note}}</p>
 </div>
 </section>
 
 <section aria-labelledby="law-title" style="padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · From Bodin to the first fixing</p>
-<h2 id="law-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Europe’s rules now ask who is in control.</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · The law</p>
+<h2 id="law-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">Your auditor will ask <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">who is in control.</em></h2>
 </div>
-<div role="group" aria-label="Milestones" style="margin-top: 36px; position: relative; display: grid; grid-template-columns: {{L.milesCols}}; gap: 0">
-<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 17px; height: 1px; background: #3B4153"></span>
-<sc-for list="{{miles}}" as="m" hint-placeholder-count="8">
-<button type="button" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}" style="appearance: none; cursor: pointer; font: inherit; text-align: left; color: #EEE8DC; background: {{m.bg}}; border: 0; padding: 10px 12px 16px; display: flex; flex-direction: column; gap: 8px; position: relative; min-height: 120px" style-hover="background: #0E1117">
-<span aria-hidden="true" style="width: 13px; height: 13px; border-radius: 50%; background: {{m.dot}}; border: 1px solid {{m.dotBd}}; box-sizing: border-box"></span>
-<span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.1; color: #E2C27D">{{m.date}}</span>
-<span style="font-size: 14px; line-height: 1.35; color: {{m.titleColor}}">{{m.title}}</span>
-</button>
+<ol style="list-style: none; margin: 40px 0 0; padding: 0; position: relative; display: grid; grid-template-columns: {{L.milesCols}}; gap: {{L.milesGap}}; border-left: {{L.milesLine}}">
+<span aria-hidden="true" style="display: {{L.milesRule}}; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: #3B4153"></span>
+<sc-for list="{{miles}}" as="m" hint-placeholder-count="7">
+<li style="position: relative; display: flex; flex-direction: column; gap: 7px; padding: {{L.milesPad}}">
+<span aria-hidden="true" style="position: {{L.dotPos}}; left: {{L.dotLeft}}; top: {{L.dotTop}}; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%; background: {{m.dot}}; border: 1px solid {{m.dotBd}}"></span>
+<span style="margin-top: {{L.dateTop}}; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.1; font-variant-numeric: lining-nums; color: {{m.dateColor}}">{{m.date}}</span>
+<strong style="font-size: 16px; font-weight: 600; line-height: 1.35; color: #EEE8DC">{{m.title}}</strong>
+<span style="font-size: 14.5px; line-height: 1.5; color: #C8C1B3">{{m.text}} <a href="{{m.src}}" style="font-size: 13.5px; color: #A39C8E; white-space: nowrap" style-hover="color: #EEE8DC">The text</a></span>
+</li>
 </sc-for>
-</div>
-<div style="margin-top: 18px; border: 1px solid #2C3140; border-top: 1px solid #C9A55C; background: #0A0C10; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; max-width: 900px">
-<span style="font-family: 'Cinzel', Georgia, serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; color: #C9A55C">{{mile.date}} · {{mile.title}}</span>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #EEE8DC">{{mile.text}}</p>
-<a href="{{mile.src}}" target="_blank" rel="noopener" style="font-size: 14px; align-self: flex-start">Source ↗</a>
-</div>
+</ol>
 </div>
 </section>
 
-<section aria-labelledby="cap-title" style="padding: {{L.sec}} {{L.gutter}} 0">
+<section id="test" aria-labelledby="test-title" style="scroll-margin-top: 20px; padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VI · Capacity</p>
-<h2 id="cap-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Capacity is coming. Prices stay hidden.</h2>
+<div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 18px 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">V · The test</p>
+<h2 id="test-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">Five questions <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">for any cloud.</em></h2>
 </div>
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1px; background: #20242F; border-top: 1px solid #C9A55C">
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #EEE8DC">19</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">AI Factories selected by EuroHPC, October 2025.</span></div>
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #EEE8DC">76</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">proposals for AI gigafactories, from 16 member states, June 2025.</span></div>
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #EEE8DC">€20bn</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">EU fund for AI gigafactories, within the InvestAI plan.</span></div>
-<div style="background: #07080B; padding: 26px 22px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 61.5px; line-height: 1; color: #8FBCF3">{{cov}}</span><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">clouds in our sovereign index publish their frontier GPU prices today.</span></div>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a cloud. The answers come from our registry, and each one has its source.</p>
 </div>
-<p style="margin: 18px 0 0; font-size: 13.5px; color: #8C8678">Sources: EuroHPC JU · European Commission · CompEU, fixing of {{fixDay}}</p>
-</div>
-</section>
-
-<section id="test" aria-labelledby="test-title" style="padding: {{L.sec}} {{L.gutter}} 0">
-<div style="max-width: 1320px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VII · The test</p>
-<h2 id="test-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Five questions for any cloud.</h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3">Pick a provider. Answers from the CompEU registry.</p>
-</div>
-<div role="group" aria-label="Provider" style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px">
+<div role="group" aria-label="Cloud" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ask.tabs}}" as="t" hint-placeholder-count="8">
-<button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; padding: 10px 16px; min-height: 42px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+<button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 500; padding: 9px 16px; min-height: 42px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}" style-hover="border-color: #EEE8DC">{{t.label}}</button>
 </sc-for>
 </div>
 <div style="margin-top: 26px; border-top: 1px solid #3B4153">
 <sc-for list="{{ask.rows}}" as="r" hint-placeholder-count="5">
-<div style="display: grid; grid-template-columns: {{L.askCols}}; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #20242F">
-<span style="display: flex; gap: 14px; align-items: baseline; font-size: 16.5px; font-weight: 600; color: #EEE8DC"><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 24px; color: #C9A55C; min-width: 28px">{{r.n}}</span>{{r.q}}</span>
+<div style="display: grid; grid-template-columns: {{L.askCols}}; gap: 6px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #20242F">
+<span style="font-size: 17px; font-weight: 600; line-height: 1.4; color: #EEE8DC">{{r.q}}</span>
 <span style="font-size: 15.5px; line-height: 1.5; color: #C8C1B3">{{r.a}}</span>
-<span style="justify-self: start; font-size: 14px; font-weight: 600; padding: 4px 12px; border: 1px solid {{r.bd}}; color: {{r.color}}">{{r.verdict}}</span>
+<span style="justify-self: start; min-width: 34px; font-size: 14px; font-weight: 600; padding: 4px 12px; border: 1px solid {{r.bd}}; color: {{r.color}}; text-align: center">{{r.verdict}}</span>
 </div>
 </sc-for>
 </div>
-<p style="margin: 20px 0 0; font-size: 17px; font-weight: 600; color: {{ask.color}}; border-left: 2px solid {{ask.bd}}; padding-left: 14px">Result: {{ask.result}}</p>
+<div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 40px">
+<p aria-live="polite" style="margin: 0; font-size: 18px; font-weight: 600; color: {{ask.color}}">{{ask.result}}</p>
+<p style="margin: 0; font-size: 15.5px; color: #C8C1B3">Your cloud is not here? <a href="Service.dc.html#check" style="color: #8FBCF3">We check it for you</a>.</p>
+</div>
 </div>
 </section>
 
 <section aria-labelledby="answer-title" style="padding: {{L.sec}} {{L.gutter}} {{L.sec}}">
-<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: {{L.answerCols}}; gap: 40px 56px; align-items: center">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-<canvas ref="{{setScales}}" role="img" aria-label="A Roman balance drawn as points of light on a GPU chip: a GPU in one pan, coins in the other, the beam level." style="width: 100%; height: {{L.scalesH}}; display: block; cursor: grab; touch-action: pan-y"></canvas>
-<figcaption style="font-size: 14.5px; line-height: 1.55; color: #A39C8E; text-align: center; text-wrap: balance">A GPU on one side, its fair price on the other.</figcaption>
-</figure>
-<div style="display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">VIII · Our answer</p>
-<h2 id="answer-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance">Compute Europe controls, <em style="font-style: italic; font-weight: 500; color: #8FBCF3">checked and priced.</em></h2>
-<p style="margin: 0; font-size: 17.5px; line-height: 1.65; color: #C8C1B3">We check who controls each cloud, publish prices every morning, and bring you offers from those that pass, each with a sovereignty SLA.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="Service.dc.html#request" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px" style-hover="background: #FFFFFF">Request offers</a>
-<a href="Service.dc.html#sla" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Read the five promises</a>
-</div>
+<div style="max-width: 1320px; margin: 0 auto; border-top: 1px solid #9C7F45; padding-top: {{L.secHalf}}; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<h2 id="answer-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; font-variant-numeric: lining-nums; text-wrap: balance">We check. <em style="font-style: italic; font-weight: 500; color: #8FBCF3">You choose.</em></h2>
+<p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty; max-width: 38em">We ask only clouds with a European owner. You receive three to five offers, each with the owner, the price and five promises in the contract.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<a href="Service.dc.html#request" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">Request offers</a>
+<a href="Service.dc.html#sla" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">The five promises</a>
 </div>
 </div>
 </section>
@@ -298,7 +267,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <rect x="21.5" y="10.5" width="4" height="15.5" fill="#EEE8DC"></rect>
 <rect x="3" y="27" width="26" height="2.5" fill="#EEE8DC"></rect>
 </svg><span style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1; color: #EEE8DC">Comp<span style="font-style: italic; color: #8FBCF3">EU</span></span></span>
-<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">Sovereign AI compute, brokered. A sovereignty SLA in every offer.</span>
+<span style="font-size: 14.5px; line-height: 1.55; color: #A39C8E">The broker for sovereign AI compute. Five promises in every contract.</span>
 <span style="font-size: 13.5px; color: #8C8678">Lugano, Switzerland</span>
 </div>
 <nav aria-label="Service" style="display: flex; flex-direction: column; gap: 9px; font-size: 14.5px">
@@ -326,7 +295,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.5; color: #A39C8E">
 <span style="font-family: 'Cinzel', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #C9A55C">Notice</span>
 <span>Public list prices, for information only. Not investment or legal advice, not a financial benchmark.</span>
-<span style="color: #8C8678">Pictures: a public-domain engraving (BnF) and a public 3D scan (Musée Saint-Raymond). Buildings and objects drawn in code. Map: Natural Earth.</span>
+<span style="color: #8C8678">Buildings and objects drawn in code. Map: Natural Earth.</span>
 </div>
 </div>
 <p style="max-width: 1320px; margin: 44px auto 0; font-size: 13px; color: #8C8678; border-top: 1px solid #20242F; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>© 2026 CompEU</span><span>Method {{method}} · Rule sovereignty/1 · SLA sla/1 · Fixing of {{fixDay}}</span></p>
@@ -334,7 +303,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"ambient":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":7149}}'>
-const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526","augustus":"/_blob/01c8be1bdc8194a88edbfa46df1efb36","library":"/_blob/0f13af6914d683e6924be5e440156364","temple":"/_blob/101df7df33a79c46ee06a03d61fd4f10","newton":"/_blob/d776a5cb02ae53fee7a4eb6fe8cf9ace","italica":"/_blob/d9729df7518aba33af770aba44604c68","thorvenus":"/_blob/441fdde704b78077047d1b537a30ef1a"};
+const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
 // the site build; change the numbers there, not here.
@@ -544,7 +513,7 @@ attribute vec3 aTarget; attribute float aTone; attribute float aGroup;
 attribute vec3 aPrev; attribute float aPrevTone;
 uniform float uYaw, uPitch, uAspect, uTime, uAssemble, uSize, uDpr, uZoom, uMouseOn, uScan, uMorph, uHi, uSwap, uBaseY, uRise, uPulse, uLive;
 uniform vec2 uMouse, uPulseAt; uniform vec3 uLight; uniform vec3 uTones[6]; uniform vec4 uGroupLit, uGroupFail, uGroupLit2, uGroupFail2;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying float vPaint; varying vec4 vFx;
 mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
 mat3 rotX(float a){ float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
 void main(){
@@ -599,6 +568,12 @@ void main(){
   float circ = step(19.5, aGroup) * step(aGroup, 21.5);
   float flow = max(circ, step(39.5, aGroup) * step(aGroup, 41.5));
   float led = step(29.5, aGroup) * step(aGroup, 31.5);
+  // groups 50..55: painted in one of the six tones; 60..65: painted, and the light runs
+  // through (the fraction as above); 70..75: the same tones, dimmed
+  float paint = step(49.5, aGroup) * step(aGroup, 75.99);
+  flow = max(flow, step(59.5, aGroup) * step(aGroup, 65.99));
+  vTone = mix(vTone, uTones[int(min(mod(floor(aGroup), 10.), 5.) + 0.5)], paint * (1. - m));
+  vPaint = paint * (1. + step(69.5, aGroup)) * (1. - m);
   // one wave every few seconds: the light enters at 0 and leaves at 1, with a short tail
   float run = fract(uTime * uLive * 0.2 - ph);
   float cur = flow * (pow(1. - run, 24.) + 0.6 * pow(1. - run, 110.)) * step(0.5, uLive);
@@ -618,7 +593,7 @@ void main(){
 
 const SCULPT_FS = `
 precision mediump float;
-varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying vec4 vFx;
+varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying float vPaint; varying vec4 vFx;
 uniform vec3 uMarble, uLapis, uGold, uHiCol, uFailCol; uniform float uAlpha, uGain, uDataAlpha, uFTime, uFDpr, uFLive;
 void main(){
   vec2 c = gl_PointCoord * 2. - 1.;
@@ -629,6 +604,7 @@ void main(){
   col = mix(col, uLapis * (0.35 + 0.5 * vI), vDepth * 0.45);
   col = mix(col, uLapis * 1.5, vScan * 0.9);
   col = mix(col, vTone * (0.62 + 0.3 * vI), vM);
+  col = mix(col, vTone * (0.6 + 0.55 * vI), min(vPaint, 1.) * 0.94);
   col = mix(col, uHiCol * (0.85 + 0.35 * vI), vHi);
   col = mix(col, vec3(1., 0.92, 0.76), vHi * vGlass * 0.3);
   col = mix(col, uFailCol * (0.85 + 0.4 * vI), vFail * (1. - vGlass));
@@ -648,7 +624,7 @@ void main(){
   // glass is almost invisible until its opening is lit
   float a = shape * uAlpha * (0.5 + 0.5 * min(vI, 1.)) * mix(1., mix(0.035, 0.75, vHi), vGlass);
   // dense columns get fainter points, so their colour does not burn to white
-  a *= 1. + vFx.y * 0.8 + vFx.z * 1.1;
+  a *= (1. + vFx.y * 0.8 + vFx.z * 1.1) * (vPaint > 1.5 ? 0.42 : 1.);
   gl_FragColor = vec4(col, min(1., a * mix(1., uDataAlpha, vM) + vPulse * 0.5));
 }`;
 
@@ -1170,18 +1146,29 @@ const CHAINS = [
 ];
 
 const MILES = [
-  { date: '1576', title: 'Bodin names sovereignty', text: 'Jean Bodin defines sovereignty: the power that answers to no one above it.', src: 'https://fr.wikipedia.org/wiki/Les_Six_Livres_de_la_R%C3%A9publique' },
-  { date: '1648', title: 'The Peace of Westphalia', text: 'The Peace of Westphalia makes each European state master in its own house.', src: 'https://en.wikipedia.org/wiki/Peace_of_Westphalia' },
-  { date: '2018', title: 'US CLOUD Act', text: 'US providers must disclose the data they control, wherever it is stored.', src: 'https://www.law.cornell.edu/uscode/text/18/2713' },
-  { date: 'Oct 2024', title: 'NIS2 in force', text: 'Stricter security for essential services and their suppliers.', src: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj' },
-  { date: 'Jan 2025', title: 'DORA applies', text: 'Banks and insurers must manage the risk of their cloud providers.', src: 'https://eur-lex.europa.eu/eli/reg/2022/2554/oj' },
-  { date: 'Jan 2026', title: 'A US “sovereign” cloud', text: 'AWS opens a European Sovereign Cloud in Germany, still US-owned.', src: 'https://press.aboutamazon.com/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe' },
-  { date: 'Jun 2026', title: 'Cloud and AI Development Act', text: 'The Commission proposes one EU test for cloud and AI sovereignty.', src: 'https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada' },
-  { date: 'Oct 2026', title: 'CompEU’s first fixing', text: 'The first daily price of sovereign compute in Europe, on 20 October 2026.', src: 'https://github.com/federpoletti-debug/compeu' },
+  { date: '2018', title: 'US CLOUD Act', text: 'A US company must hand over the data it controls when a US court orders it, wherever it is stored.', src: 'https://www.law.cornell.edu/uscode/text/18/2713' },
+  { date: 'Oct 2024', title: 'NIS2', text: 'Essential services answer for the security of their suppliers, the cloud included.', src: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj' },
+  { date: 'Jan 2025', title: 'DORA', text: 'Banks and insurers must manage the risk of their cloud, and have a plan to leave it.', src: 'https://eur-lex.europa.eu/eli/reg/2022/2554/oj' },
+  { date: 'Sep 2025', title: 'Data Act', text: 'You may change cloud with two months’ notice at most, and take your data with you.', src: 'https://eur-lex.europa.eu/eli/reg/2023/2854/oj' },
+  { date: 'Jun 2026', title: 'Cloud and AI Act, proposed', text: 'Four levels of sovereignty for the clouds that public bodies may buy.', src: 'https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada' },
+  { date: 'Oct 2026', title: 'Standard cloud clauses', text: 'The Commission writes model clauses for cloud contracts, the exit included.', src: 'https://eur-lex.europa.eu/eli/reco/2026/2394' },
+  { date: 'Jan 2027', next: true, title: 'No fee for leaving', text: 'From 12 January, a cloud in the EU may no longer charge you for switching.', src: 'https://eur-lex.europa.eu/eli/reg/2023/2854/oj' },
+];
+// Europe's cloud market and who holds it, as shares of ten cabinets (Synergy Research Group, July 2025)
+const SHARES = [
+  { id: 'us', label: 'Amazon, Microsoft, Google', pct: '70%', color: C.us, ink: C.usL },
+  { id: 'eu', label: 'European providers', pct: '15%', color: C.sov, ink: C.sovL },
+  { id: 'other', label: 'Everyone else', pct: '15%', color: '#A39C8E', ink: C.text },
+];
+const STATS = [
+  { n: '32.5%', t: 'of EU companies used AI in 2026, up from 13.5% in 2024.', src: 'Eurostat', href: 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2' },
+  { n: '6 in 10', t: 'Swiss companies use AI, in a survey of 2,500.', src: 'UBS', href: 'https://www.ubs.com/content/dam/assets/news/2026/05/19/20260519-studie-ubs-outlook-schweiz-q2-2026-en.pdf' },
+  { n: '55%', t: 'of EU companies that looked at AI and held back cite data protection.', src: 'Eurostat', href: 'https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises', own: true },
+  { n: '61%', t: 'of IT leaders in Western Europe will rely more on local clouds.', src: 'Gartner', href: 'https://www.gartner.com/en/newsroom/press-releases/2025-11-12-gartner-survey-reveals-geopolitics-will-drive-61-percent-of-cios-and-information-technology-leaders-in-western-europe-to-increase-reliance-on-local-cloud-providers', own: true },
 ];
 
 const ASK = ['scaleway', 'ovhcloud', 'upcloud', 'seeweb', 'exoscale', 'nebius', 'aws', 'azure'].filter((id) => PROV[id]);
-const QUESTIONS = ['Where is your legal seat?', 'Who controls you in the end?', 'Does any parent sit outside the EU or Switzerland?', 'Can a foreign court order you to hand over my data?', 'Do you publish your prices?'];
+const QUESTIONS = ['Can my data stay in the EU or Switzerland?', 'Is your legal seat there?', 'Is your owner there too?', 'Can a foreign court order you to hand over my data?', 'Do you publish your prices?'];
 const GOOD = ['Yes', C.sovL, C.sov], BAD = ['No', C.usL, C.us], OPEN = ['Open', C.goldL, C.goldD];
 
 function chainOf(def) {
@@ -1202,16 +1189,23 @@ function chainOf(def) {
   };
 }
 
+// the cities in the EU and Switzerland where a cloud can keep the data, as we watch them
+const OUTSIDE = ['GB', 'NO', 'IS', 'US'];
+function citiesOf(p) {
+  const all = [...new Set(D.sites.filter((x) => x.p === p.id && !OUTSIDE.includes(x.cc)).map((x) => x.c))];
+  return all.length > 4 ? all.slice(0, 4).join(', ') + ' and ' + (all.length - 4) + ' more' : all.join(', ');
+}
+
 function answer(p, k) {
   const c = p.crit;
   const yes = (v) => (v === 'pass' ? GOOD : v === 'fail' ? BAD : OPEN);
   const no = (v) => (v === 'pass' ? ['No', C.sovL, C.sov] : v === 'fail' ? ['Yes', C.usL, C.us] : OPEN);
   switch (k) {
-    case 0: return [place(p.ent[2], p.ent[1]) + ' · ' + p.ent[0], ...yes(c.seat)];
-    case 1: return [(p.ctl[0] || 'Not disclosed') + (p.ctl[1] ? ' · ' + (CC[p.ctl[1]] || p.ctl[1]) : ''), ...yes(c.control)];
-    case 2: return [c.control === 'pass' ? 'No parent outside the EU or Switzerland.' : c.control === 'fail' ? 'Yes: the parent is outside Europe.' : 'Not settled: see the facts under review.', ...no(c.control)];
-    case 3: return [c.no_extraterritorial === 'pass' ? 'No parent subject to the US CLOUD Act.' : c.no_extraterritorial === 'fail' ? 'Yes, through its US parent.' : 'Not settled.', ...no(c.no_extraterritorial)];
-    default: return [live(p) ? 'Yes: CompEU reads them every morning.' : p.m && p.m !== 'none' ? 'Yes: CompEU starts reading them with the next morning run.' : (COLL[p.cs] || 'No public price') + '.', ...(live(p) || (p.m && p.m !== 'none') ? GOOD : ['No', C.text2, C.line3])];
+    case 0: return citiesOf(p) ? [citiesOf(p) + '.', ...GOOD] : ['No data centre published.', ...OPEN];
+    case 1: return [p.ent[0] + ', ' + place(p.ent[2], p.ent[1]) + '.', ...yes(c.seat)];
+    case 2: return [(p.ctl[0] || 'Not disclosed') + (p.ctl[1] ? ', ' + (CC[p.ctl[1]] || p.ctl[1]) : '') + '.', ...yes(c.control)];
+    case 3: return [c.no_extraterritorial === 'pass' ? 'No parent under the US CLOUD Act.' : c.no_extraterritorial === 'fail' ? 'Through its US parent, wherever the server is.' : 'Not settled yet.', ...no(c.no_extraterritorial)];
+    default: return [live(p) ? 'We read them every morning.' : p.m && p.m !== 'none' ? 'We start reading them with the next morning run.' : (COLL[p.cs] || 'No public price') + '.', ...(live(p) || (p.m && p.m !== 'none') ? GOOD : ['No', C.text2, C.line3])];
   }
 }
 
@@ -1314,9 +1308,8 @@ function archKit(seed, density) {
   return kit;
 }
 
-// ---- the monuments of this page: famous Roman ones, each on a GPU like the temple's. They
-// share a kit (thin lines of points, and the running light), the chip they stand on, and
-// the light: it runs in from the pins, along the circuits, and up the stone.
+// ---- the figures of this page: what the client buys, on a GPU like the temple's. They share a
+// kit (thin lines of points, and the running light) and the chip they stand on.
 function chipKit(seed, density = 2300) {
   const k = archKit(seed, density), { rnd, add } = k;
   const cl = (v) => Math.min(0.999, Math.max(0, v));
@@ -1334,27 +1327,32 @@ function chipKit(seed, density = 2300) {
   return k;
 }
 
-// The GPU under a monument: a chip with pins on its four sides, the round mark of pin 1, and
-// a circuit from every pin to the monument's foot. foot(side, v) is how far the monument
-// reaches from the centre towards that side ('X', 'x', 'Z', 'z'), at the offset v along it.
-function gpuBase(k, { cx, cz, y = 0, h = 0.11, px = 11, pz = 11, fanX = 0.6, fanZ = 0.6, foot, end = 0.28, top = 0.12, tie = 0.006 }) {
-  const { rnd, add, line, circ } = k;
-  k.box(-cx, cx, y - h, y, -cz, cz, -1, 'xXzZ', null, 0.6);
-  k.box(-cx, cx, y - h, y, -cz, cz, -1, 'Y', (f, x, yy, z) => Math.abs(x) < foot(x > 0 ? 'X' : 'x', z), top);
-  for (const s of [-1, 1]) { line([-cx, y, s * cz], [cx, y, s * cz], [0, 1, 0], -1, 0.003); line([s * cx, y, -cz], [s * cx, y, cz], [0, 1, 0], -1, 0.003); }
-  for (const s of [-1, 1]) { line([-cx, y - h, s * cz], [cx, y - h, s * cz], [0, 0, s], -1, 0.003, 0.006); line([s * cx, y - h, -cz], [s * cx, y - h, cz], [s, 0, 0], -1, 0.003, 0.006); }
-  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(-cx + 0.11 + Math.cos(t) * 0.036, y + 0.001, cz - 0.11 + Math.sin(t) * 0.036, 0, 1, 0, -1); }
-  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, px, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
-    const span = half - 0.15;
-    const at = (d, v, yy) => (n[0] ? [n[0] * (edge - d), yy, v] : [v, yy, n[1] * (edge - d)]);
+// The GPU under a figure: a chip with pins on its sides, the round mark of pin 1, and a
+// circuit from every pin to the figure's foot. foot(side, v) is how far the figure reaches
+// from the middle of the chip towards that side ('X', 'x', 'Z', 'z'), at the offset v along
+// it. (ox, oz) is the middle of the chip, U the size of its pins, larger for a larger model;
+// pf is the number of pins in front, and without wires the circuits are left to the figure.
+function gpuBase(k, { cx, cz, ox = 0, oz = 0, y = 0, h = 0.11, px = 11, pf = px, pz = 11, fanX = 0.6, fanZ = 0.6, foot = () => 0, end = 0.28, top = 0.12, tie = 0.006, u: U = 1, wires = true }) {
+  const { rnd, add, line, circ } = k, x0 = ox - cx, x1 = ox + cx, z0 = oz - cz, z1 = oz + cz;
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'xXzZ', null, 0.6);
+  k.box(x0, x1, y - h, y, z0, z1, -1, 'Y', (f, x, yy, z) => Math.abs(x - ox) < foot(x > ox ? 'X' : 'x', z - oz), top);
+  for (const [yy, up, st] of [[y, 1, 0.004], [y - h, 0, 0.006]]) {
+    for (const z of [z0, z1]) line([x0, yy, z], [x1, yy, z], [0, up, up ? 0 : Math.sign(z - oz)], -1, 0.003, st * U);
+    for (const x of [x0, x1]) line([x, yy, z0], [x, yy, z1], [up ? 0 : Math.sign(x - ox), up, 0], -1, 0.003, st * U);
+  }
+  for (let i = 0; i < 90; i++) { const t = (i / 90) * Math.PI * 2; add(x0 + 0.11 * U + Math.cos(t) * 0.036 * U, y + 0.001, z1 - 0.11 * U + Math.sin(t) * 0.036 * U, 0, 1, 0, -1); }
+  for (const [side, n, half, edge, np, fan] of [['X', [1, 0], cz, cx, pz, fanX], ['x', [-1, 0], cz, cx, pz, fanX], ['Z', [0, 1], cx, cz, pf, fanZ], ['z', [0, -1], cx, cz, px, fanZ]]) {
+    const span = half - 0.15 * U;
+    const at = (d, v, yy) => (n[0] ? [ox + n[0] * (edge - d), yy, oz + v] : [ox + v, yy, oz + n[1] * (edge - d)]);
     for (let i = 0; i < np; i++) {
       const u = -span + (2 * span * i) / (np - 1);
       // the pin: out of the side, down, and a foot
-      const py = y - h * 0.5, fy = y - h - 0.045;
-      for (const w of [-0.014, 0, 0.014]) {
-        const q = [at(0, u + w, py), at(-0.05, u + w, py), at(-0.062, u + w, fy), at(-0.115, u + w, fy)];
-        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006);
+      const py = y - h * 0.5, fy = y - h - 0.045 * U;
+      for (const w of [-0.014 * U, 0, 0.014 * U]) {
+        const q = [at(0, u + w, py), at(-0.05 * U, u + w, py), at(-0.062 * U, u + w, fy), at(-0.115 * U, u + w, fy)];
+        for (let j = 0; j < 3; j++) line(q[j], q[j + 1], j === 1 ? [n[0], 0, n[1]] : [0, 1, 0], circ(0.005), 0.003, 0.006 * U);
       }
+      if (!wires) continue;
       // in from the edge, a 45 degree jog, and in to the foot
       const v1 = u * fan, d0 = 0.03, d2 = Math.max(d0 + 0.02, edge - foot(side, v1)), d1 = Math.min(d2, d0 + Math.abs(u - v1));
       const vj = u + Math.sign(v1 - u) * (d1 - d0), yy = y + 0.002;
@@ -1371,190 +1369,199 @@ function gpuBase(k, { cx, cz, y = 0, h = 0.11, px = 11, pz = 11, fanX = 0.6, fan
     }
   }
 }
-// the same model, higher or lower in its frame
-const lift = (g, dy) => {
-  for (let i = 1; i < g.pos.length; i += 3) g.pos[i] += dy;
-  return { ...g, place: (p) => { const q = g.place(p); return [q[0], q[1] + dy, q[2]]; } };
+
+// Whose a point is: its tag travels in the group, a hundred for each one, until the
+// model is done and readTags takes it out again.
+const tagged = (tag, g) => 100 * (tag + 1) + g;
+const readTags = (o) => {
+  o.tag = new Int16Array(o.group.length).fill(-1);
+  for (let i = 0; i < o.tag.length; i++) {
+    const t = Math.floor((o.group[i] + 2) / 100);
+    if (t > 0) { o.tag[i] = t - 1; o.group[i] -= 100 * t; }
+  }
+  return o;
 };
 
-// The portrait of Augustus (a 3D scan) on a small turned socle, on a GPU: the light runs in
-// from the pins to the one who holds the machine.
-function bustOnChip(scan) {
-  const k = chipKit(63), { rnd, add, circ, flow } = k, X = 0.08, Z = 0.06, Y = -1.42;
-  const p16 = sculptDecode(scan.p, Int16Array), n8 = sculptDecode(scan.nrm, Int8Array);
-  for (let i = 0; i < scan.n * 3; i += 3) add(p16[i] / 32767, p16[i + 1] / 32767, p16[i + 2] / 32767, n8[i] / 127, n8[i + 1] / 127, n8[i + 2] / 127, -1);
-  // the socle: a round moulded foot, narrow in the middle
-  const prof = [[0, 0.27], [0.05, 0.27], [0.06, 0.235], [0.1, 0.23], [0.13, 0.16], [0.2, 0.105], [0.3, 0.1], [0.38, 0.13], [0.42, 0.2], [0.5, 0.22], [0.62, 0.2]];
-  for (let i = 0; i < prof.length - 1; i++) {
-    const [h0, r0] = prof[i], [h1, r1] = prof[i + 1], len = Math.hypot(h1 - h0, r1 - r0), slope = (r0 - r1) / (len || 1);
-    for (let q = 0, n = Math.round(2 * Math.PI * ((r0 + r1) / 2) * len * 2600); q < n; q++) {
-      const t = rnd(), a = rnd() * Math.PI * 2, r = r0 + (r1 - r0) * t;
-      add(X + Math.cos(a) * r, Y + h0 + (h1 - h0) * t, Z + Math.sin(a) * r, Math.cos(a), slope, Math.sin(a), flow(0.32 + 0.2 * (h0 + (h1 - h0) * t)));
-    }
-    for (let q = 0; q < 130; q++) { const a = rnd() * Math.PI * 2; add(X + Math.cos(a) * r0, Y + h0, Z + Math.sin(a) * r0, Math.cos(a), 0.3, Math.sin(a), flow(0.32 + 0.2 * h0)); }
-  }
-  gpuBase(k, { cx: 0.76, cz: 0.7, y: Y, px: 10, pz: 9, fanX: 0.34, fanZ: 0.34, foot: () => 0.27, tie: 0.007 });
-  return lift(k.done(1), 0.07);
+// A model whose parts belong to someone: a cabinet or a column for each cloud. `tag` says whose
+// a point is; its own group says what it is: -1 stone, 10 the light inside, 20+ a circuit.
+function tagKit(seed) {
+  const k = chipKit(seed, 1000);
+  const own = (tag, g) => (tag < 0 ? g : tagged(tag, g));
+  return {
+    k, rnd: k.rnd,
+    put: (x, y, z, nx, ny, nz, tag = -1, g = -1) => k.add(x, y, z, nx, ny, nz, own(tag, g)),
+    // the faces of a box, `dens` points per unit of area
+    box: (xa, xb, ya, yb, za, zb, faces, dens, tag = -1, g = -1) => k.box(xa, xb, ya, yb, za, zb, own(tag, g), faces, null, dens / 1000),
+    // a circuit on the chip through the points [x, z], its light running from phase a to phase b
+    wire(pts, y, tag, a, b, pad = 0.02, step = 0.0075) {
+      const len = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])), tot = len.reduce((x, v) => x + v, 0);
+      let acc = 0;
+      pts.slice(1).forEach((p, i) => {
+        const q = pts[i], from = acc;
+        k.line([q[0], y, q[1]], [p[0], y, p[1]], [0, 1, 0], (t) => own(tag, k.circ(a + ((b - a) * (from + len[i] * t)) / tot)), 0.006, step);
+        acc += len[i];
+      });
+      const e = pts[pts.length - 1];
+      for (let q = 0; q < 34; q++) { const r = pad * Math.sqrt(k.rnd()), t = k.rnd() * Math.PI * 2; k.add(e[0] + Math.cos(t) * r, y, e[1] + Math.sin(t) * r, 0, 1, 0, own(tag, k.circ(b))); }
+    },
+    done: (scaleTo = 1) => readTags(k.done(scaleTo)),
+  };
 }
 
-// Dependence: the Pantheon's dome from below, as a chart. Its five rings of 28 coffers make
-// 140 equal parts, and each coffer is a chip. shares, in order from the top and clockwise,
-// are groups 0, 1, 2; the ribs between the coffers are circuits, running to the light.
-function domePoints(shares) {
-  const k = chipKit(128), { rnd, add, circ, flow } = k;
-  const R = [[0.985, 0.815], [0.795, 0.655], [0.637, 0.523], [0.507, 0.413], [0.399, 0.321]], N = 28, OC = 0.175;
-  const depth = (r) => -0.62 * Math.sqrt(Math.max(0, 1 - r * r));
-  // a point of the dome: r from the centre, turned a from the top, clockwise, set back by o
-  const at = (a, r, o = 0) => [Math.sin(a) * r, Math.cos(a) * r, depth(r) - o];
-  const nrm = (a, r) => { const s = 0.5 * r; return [-Math.sin(a) * s, -Math.cos(a) * s, 1]; };
-  const seg = (a0, r0, a1, r1, o, g, step, w = 0.003) => {
-    const p = at(a0, r0, o), q = at(a1, r1, o), len = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), n = Math.max(1, Math.round(len / step));
-    for (let i = 0; i < n; i++) { const t = (i + rnd()) / n, a = a0 + (a1 - a0) * t, r = r0 + (r1 - r0) * t, c = at(a, r, o), v = nrm(a, r); add(c[0] + (rnd() - 0.5) * w, c[1] + (rnd() - 0.5) * w, c[2], v[0], v[1], v[2], g); }
+// A server cabinet. at(u, y, v) places a point: u across its front, y up, v out of its front;
+// nf and ns are the directions its front and its right side look. own(part, f) is the group of
+// a point: 'case', 'row' or 'led', f of the way up. n is the points per unit of length.
+function cabinet(k, at, nf, ns, { w, d, h, rows = 12, own, n = 260 }) {
+  const { rnd } = k, W = w / 2;
+  const put = (u, y, v, nr, g) => { const p = at(u, y, v); k.add(p[0], p[1], p[2], nr[0], nr[1], nr[2], g); };
+  const seg = (a, b, nr, part, m = n, j = 0.003) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), c = Math.max(3, Math.round(len * m));
+    for (let i = 0; i < c; i++) { const t = (i + rnd()) / c, y = a[1] + (b[1] - a[1]) * t; put(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * j, y + (rnd() - 0.5) * j, a[2] + (b[2] - a[2]) * t, nr, own(part, y / h)); }
   };
-  const ends = [];
-  shares.reduce((t, s, i) => (ends[i] = t + s), 0);
-  const half = Math.PI / N;
-  for (let s = 0; s < N; s++) {
-    const am = (s + 0.5) * 2 * half;
-    for (let j = 0; j < 5; j++) {
-      const cell = s * 5 + j, g = ends.findIndex((e) => cell < e), [ro, ri] = R[j], hw = half * 0.86, rm = (ro + ri) / 2, hr = (ro - ri) / 2;
-      // the coffer's stepped frames, each set further back
-      for (const [f, o, step] of [[1, 0, 0.0056], [0.8, 0.022, 0.0075], [0.5, 0.044, 0.005]]) {
-        const a0 = am - hw * f, a1 = am + hw * f, r0 = rm + hr * f, r1 = rm - hr * f;
-        seg(a0, r0, a1, r0, o, g, step); seg(a0, r1, a1, r1, o, g, step); seg(a0, r0, a0, r1, o, g, step); seg(a1, r0, a1, r1, o, g, step);
-      }
-      // the chip in it: pins round the die, and light on the die
-      for (let i = -1; i <= 1; i++) for (const e of [-1, 1]) {
-        const a = am + hw * 0.27 * i, r = rm + hr * 0.27 * i;
-        seg(a, rm + e * hr * 0.52, a, rm + e * hr * 0.74, 0.04, g, 0.008); seg(am + e * hw * 0.52, r, am + e * hw * 0.74, r, 0.04, g, 0.008);
-      }
-      for (let q = 0, n = Math.round(hr * hw * rm * 4 * 2300 * 2.2); q < n; q++) { const c = at(am + (rnd() * 2 - 1) * hw * 0.46, rm + (rnd() * 2 - 1) * hr * 0.46, 0.046), v = nrm(am, rm); add(c[0], c[1], c[2], v[0], v[1], v[2], g); }
-    }
-    // the ribs: circuits from the rim to the light
-    const a = s * 2 * half;
-    for (let q = 0; q < 210; q++) { const t = (q + rnd()) / 210, r = 1 + (OC - 1) * t, c = at(a + (rnd() - 0.5) * 0.004, r), v = nrm(a, r); add(c[0], c[1], c[2], v[0], v[1], v[2], circ(0.02 + 0.9 * t)); }
+  const up = [0, 1, 0], back = [-ns[0], 0, -ns[2]];
+  // the case: its front frame, twice for a bright edge, and the top and sides behind it
+  for (const q of [0, 0.004]) {
+    seg([-W + q, 0, 0], [-W + q, h, 0], nf, 'case'); seg([W - q, 0, 0], [W - q, h, 0], nf, 'case');
+    seg([-W, h - q, 0], [W, h - q, 0], nf, 'case'); seg([-W, q, 0], [W, q, 0], nf, 'case');
   }
-  // the rings of the dome, and the light in the middle
-  const ring = (r, o, g, step) => { for (let q = 0, n = Math.round((2 * Math.PI * r) / step); q < n; q++) { const a = ((q + rnd()) / n) * Math.PI * 2, c = at(a, r, o), v = nrm(a, r); add(c[0], c[1], c[2], v[0], v[1], v[2], g); } };
-  for (const r of [1, 0.805, 0.646, 0.515, 0.406, 0.31, 0.245]) ring(r, 0, flow(0.2 + 0.6 * (1 - r)), 0.006);
-  for (const r of [OC, OC + 0.012, OC + 0.03]) ring(r, 0, flow(0.95), 0.0035);
-  for (let q = 0; q < 4200; q++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * OC, c = at(a, r, 0.02); add(c[0], c[1], c[2], 0, 0, 1, q % 3 ? -1 : circ(0.97)); }
-  // the cornice, and the pins that make the whole dome a chip
-  for (const [r, z] of [[1.03, 0.03], [1.045, 0.05], [1.075, 0.05], [1.075, 0.02]]) for (let q = 0; q < 1100; q++) { const a = ((q + rnd()) / 1100) * Math.PI * 2; add(Math.sin(a) * r, Math.cos(a) * r, z, 0, 0, 1, flow(0.1)); }
-  for (let i = 0; i < 56; i++) {
-    const a = ((i + 0.5) / 56) * Math.PI * 2;
-    for (const w of [-0.011, 0, 0.011]) for (let q = 0; q < 16; q++) { const r = 1.08 + 0.075 * ((q + rnd()) / 16); add(Math.sin(a + w) * r, Math.cos(a + w) * r, 0.02, 0, 0, 1, circ(i / 56)); }
+  seg([-W, h, 0], [-W, h, -d], up, 'case', n * 0.6); seg([W, h, 0], [W, h, -d], up, 'case', n * 0.6); seg([-W, h, -d], [W, h, -d], up, 'case', n * 0.6);
+  seg([-W, 0, -d], [-W, h, -d], back, 'case', n * 0.35); seg([W, 0, -d], [W, h, -d], ns, 'case', n * 0.35);
+  // the light inside, seen only when the cabinet is on
+  for (let i = 0, m = Math.round(w * h * n * 22); i < m; i++) { const y = rnd() * h; put((rnd() * 2 - 1) * W * 0.96, y, 0, nf, own('glow', y / h)); }
+  // the servers: a bar each, drive bays on the left, two lights on the right
+  const y0 = h * 0.05, step = (h * 0.9) / rows;
+  for (let i = 0; i < rows; i++) {
+    const y = y0 + step * (i + 0.5);
+    seg([-W * 0.84, y + step * 0.3, 0.002], [W * 0.84, y + step * 0.3, 0.002], nf, 'row', n * 0.8);
+    seg([-W * 0.84, y - step * 0.3, 0.002], [W * 0.3, y - step * 0.3, 0.002], nf, 'row', n * 0.45);
+    for (let q = 0; q < 5; q++) { const u = -W * 0.72 + q * W * 0.21; seg([u, y - step * 0.22, 0.002], [u, y + step * 0.2, 0.002], nf, 'row', n * 0.7, 0.002); }
+    for (const u of [0.55, 0.74]) { const s = own('led', y / h); for (let q = 0; q < Math.max(3, n / 60); q++) put(W * u + (rnd() - 0.5) * 0.006, y - step * 0.05 + (rnd() - 0.5) * 0.006, 0.004, nf, s); }
   }
-  return k.done(1);
-}
-const DOME = (() => { let v; return () => v || (v = domePoints([98, 21, 21])); })();
-
-// Our answer: a Roman balance on a column. Compute sits in one pan (a chip, its status
-// lights blinking, group 30) and coins in the other (group 0, lit gold); the beam is
-// level, and a light runs down the chains to the pans (group 20) as they are weighed.
-function scalesPoints() {
-  const k = chipKit(1784, 5200);
-  const { rnd, add } = k;
-  const circ = (ph) => 20 + Math.min(0.999, Math.max(0, ph));
-  const led = (ph) => 30 + Math.min(0.999, Math.max(0, ph));
-  const line = (a, b, g, step = 0.0035, w = 0.003) => {
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(2, Math.round(len / step));
-    for (let j = 0; j < n; j++) {
-      const t = (j + rnd()) / n;
-      add(a[0] + (b[0] - a[0]) * t + (rnd() - 0.5) * w, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + (rnd() - 0.5) * w, 0, 0, 1, typeof g === 'function' ? g(t) : g);
-    }
-  };
-  const sphere = (cx, cy, cz, r, n, g = -1) => {
-    for (let j = 0; j < n; j++) {
-      const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u);
-      add(cx + Math.cos(t) * s * r, cy + u * r, cz + Math.sin(t) * s * r, Math.cos(t) * s, u, Math.sin(t) * s, g);
-    }
-  };
-  // the pedestal: a plinth, a fluted column and its capital
-  k.box(-0.24, 0.24, -1, -0.93, -0.24, 0.24, -1, 'xXzZY', null, 0.8);
-  k.box(-0.19, 0.19, -0.93, -0.89, -0.19, 0.19, -1, 'xXzZY', null, 0.8);
-  k.column(0, 0, 0.085, -0.89, 0.06, -1, 20);
-  k.box(-0.14, 0.14, 0.06, 0.11, -0.14, 0.14, -1, 'xXzZY', null, 1.2);
-  // the post, the pivot and the fork that holds the pointer
-  k.column(0, 0, 0.022, 0.11, 0.6, -1, 6);
-  sphere(0, 0.6, 0, 0.035, 500);
-  for (const x of [-0.04, 0.04]) k.box(x - 0.006, x + 0.006, 0.6, 0.8, -0.012, 0.012, -1, 'xXzZ', null, 2);
-  k.box(-0.05, 0.05, 0.8, 0.815, -0.014, 0.014, -1, 'xXzZY', null, 2);
-  sphere(0, 0.85, 0, 0.03, 400);
-  line([0, 0.6, 0.004], [0, 0.79, 0.004], circ, 0.0025, 0.002);
-  // the beam, slightly tapered, with a knob at each end
-  const BX = 0.9, BY = 0.585;
-  for (let j = 0; j < 9000; j++) {
-    const x = (rnd() * 2 - 1) * BX, h = 0.022 - 0.01 * Math.abs(x) / BX, a = rnd() * Math.PI * 2;
-    add(x, BY + Math.sin(a) * h, Math.cos(a) * h * 0.8, 0, Math.sin(a), Math.cos(a), -1);
-  }
-  for (const s of [-1, 1]) sphere(s * BX, BY, 0, 0.03, 450);
-  // two pans on three chains each
-  const PY = -0.28, PR = 0.27, RB = 0.42, depth = RB - Math.sqrt(RB * RB - PR * PR);
-  for (const s of [-1, 1]) {
-    const cx = s * BX, cyS = PY - depth + RB;
-    for (const a of [Math.PI / 2, (7 * Math.PI) / 6, (11 * Math.PI) / 6]) {
-      line([cx, BY - 0.02, 0], [cx + Math.cos(a) * PR, PY, Math.sin(a) * PR], (t) => circ(t), 0.004, 0.002);
-    }
-    for (let j = 0; j < 4200; j++) {
-      const r = PR * Math.sqrt(rnd()), t = rnd() * Math.PI * 2, y = cyS - Math.sqrt(RB * RB - r * r);
-      add(cx + Math.cos(t) * r, y, Math.sin(t) * r, (Math.cos(t) * r) / RB, (y - cyS) / RB, (Math.sin(t) * r) / RB, -1);
-    }
-    for (let j = 0; j < 900; j++) { const t = rnd() * Math.PI * 2; add(cx + Math.cos(t) * PR, PY, Math.sin(t) * PR, Math.cos(t), 0, Math.sin(t), -1); }
-  }
-  // in the left pan, compute: a GPU on its board, status lights along its edge
-  {
-    const cx = -BX, y0 = PY - 0.035, y1 = y0 + 0.028;
-    k.box(cx - 0.19, cx + 0.19, y0, y1, -0.12, 0.12, -1, 'xXzZY', null, 1.1);
-    k.box(cx - 0.08, cx + 0.08, y1, y1 + 0.03, -0.07, 0.07, -1, 'xXzZY', null, 1.5);
-    // a row of status lights along the front edge of the board
-    for (let i = 0; i < 10; i++) {
-      const x = cx - 0.16 + i * 0.0355, ph = rnd();
-      for (let j = 0; j < 7; j++) add(x + (rnd() - 0.5) * 0.009, y1 + 0.002, 0.105 + (rnd() - 0.5) * 0.009, 0, 1, 0, led(ph));
-    }
-    // traces from the die out to the edges of the board
-    for (let i = 0; i < 7; i++) {
-      const z = -0.09 + i * 0.03;
-      line([cx - 0.08, y1 + 0.001, z * 0.7], [cx - 0.18, y1 + 0.001, z], (t) => circ(0.55 + 0.45 * t), 0.004, 0.001);
-      line([cx + 0.08, y1 + 0.001, z * 0.7], [cx + 0.18, y1 + 0.001, z], (t) => circ(0.55 + 0.45 * t), 0.004, 0.001);
-    }
-  }
-  // in the right pan, the price: two stacks of coins
-  {
-    const cx = BX, y0 = PY - depth + 0.03;
-    for (const [dx, dz, nC] of [[-0.06, 0.02, 6], [0.075, -0.03, 4]]) {
-      for (let c = 0; c < nC; c++) {
-        const yb = y0 + c * 0.022, x0 = cx + dx + (rnd() - 0.5) * 0.01, z0 = dz + (rnd() - 0.5) * 0.01;
-        k.column(x0, z0, 0.07, yb, yb + 0.018, 0, 40);
-        for (let j = 0; j < 110; j++) { const t = rnd() * Math.PI * 2, r = 0.07 * Math.sqrt(rnd()); add(x0 + Math.cos(t) * r, yb + 0.018, z0 + Math.sin(t) * r, 0, 1, 0, 0); }
-      }
-    }
-  }
-  gpuBase(k, { cx: 0.66, cz: 0.6, y: -1, h: 0.08, px: 9, pz: 7, fanX: 0.34, fanZ: 0.34, foot: () => 0.24 });
-  return k.done(1);
 }
 
+// what a point of a cabinet is, for tint(): the case, a server the light runs past, a status
+// light, or the light inside
+const ownPart = (k, part, f) => (part === 'case' ? -1 : part === 'led' ? k.led(k.rnd()) : part === 'glow' ? 10 : k.flow(f));
+
+// a cabinet that stands straight, its front looking at +z
+const straight = (x, y0, z) => [(u, y, v) => [x + u, y0 + y, z + v], [0, 0, 1], [1, 0, 0]];
+const clamp01 = (v) => Math.max(0, Math.min(0.999, v));
+
+// A slender column with its base and capital, at (x, z), between two heights.
+function shaft(k, x, z, r, y0, y1, g, step = 0.006) {
+  const { line, rnd } = k;
+  for (let i = 0; i < 7; i++) { const t = (i / 7) * Math.PI * 2; line([x + Math.cos(t) * r, y0 + r, z + Math.sin(t) * r], [x + Math.cos(t) * r * 0.86, y1 - r * 1.2, z + Math.sin(t) * r * 0.86], [Math.cos(t), 0, Math.sin(t)], g, 0.002, step); }
+  for (const [y, s] of [[y0, 1.7], [y0 + r * 0.9, 1.35], [y1 - r * 1.1, 1.35], [y1, 1.8]]) {
+    for (const q of [-1, 1]) { line([x - r * s, y, z + q * r * s], [x + r * s, y, z + q * r * s], [0, 0.3, q], g, 0.002, step); line([x + q * r * s, y, z - r * s], [x + q * r * s, y, z + r * s], [q, 0.3, 0], g, 0.002, step); }
+  }
+}
+
+// The GPU itself, seen from above: the package, its die, and three stacks of memory a side.
+function gpuTop(k, cx, cz, y, E, g, step = 0.005) {
+  const { line, rnd } = k;
+  const sq = (x0, x1, z0, z1, st = step) => { for (const z of [z0, z1]) line([cx + x0, y, cz + z], [cx + x1, y, cz + z], [0, 1, 0], g, 0.002, st); for (const x of [x0, x1]) line([cx + x, y, cz + z0], [cx + x, y, cz + z1], [0, 1, 0], g, 0.002, st); };
+  sq(-E, E, -E, E); sq(-E * 0.94, E * 0.94, -E * 0.94, E * 0.94, step * 2);
+  sq(-E * 0.34, E * 0.34, -E * 0.46, E * 0.46);
+  for (const s of [-1, 1]) for (const c of [-0.52, 0, 0.52]) sq(s * E * 0.62 - E * 0.17, s * E * 0.62 + E * 0.17, (c - 0.2) * E, (c + 0.2) * E, step * 1.3);
+  for (let i = 0, m = Math.round(E * E * 2600); i < m; i++) k.add(cx + (rnd() * 2 - 1) * E * 0.34, y, cz + (rnd() * 2 - 1) * E * 0.46, 0, 1, 0, typeof g === 'function' ? g(rnd()) : g);
+}
+
+// Every part painted by the state of its owner: st[tag] = {t: tone (0 ivory, 1 blue, 2 orange,
+// 3 gold, 5 grey), dim, wire, led, off}; no state means the stone as it is.
+function tint(pts, st) {
+  const G = Float32Array.from(pts.group);
+  for (let i = 0; i < G.length; i++) {
+    const s = pts.tag[i] < 0 ? null : st[pts.tag[i]];
+    if (!s) continue;
+    if (s.off) { G[i] = 19; continue; }
+    const o = pts.group[i], ph = o - Math.floor(o), T = s.t || 0;
+    G[i] = o >= 40 ? (s.dim ? 70 + T : 60 + T + ph) : o >= 30 ? (s.led === false ? 70 + T : o) : o >= 20 ? (s.wire ? 60 + T + ph : 19) : o >= 10 ? (s.dim ? 19 : 70 + T) : (s.dim ? 70 : 50) + T;
+  }
+  return G;
+}
+
+// A key in the lock of a chip; its bow holds a temple front. Owner 0 is the key and the
+// circuits it opens, so the whole takes the colour of whoever holds it.
+function keyPoints() {
+  const K = tagKit(311), k = K.k, { rnd, line, flow } = k, g = (o) => tagged(0, o);
+  const cy = 1.5, R1 = 0.36, R0 = 0.275, D = 0.045;
+  // the bow: a ring with a bead on its crown
+  for (const [r, m] of [[R1, 1500], [R1 * 0.985, 700], [R0, 1200], [R0 * 1.02, 600]]) for (const z of [-D, D]) for (let i = 0; i < m; i++) { const t = (i / m) * Math.PI * 2; k.add(Math.cos(t) * r, cy + Math.sin(t) * r, z, Math.cos(t) * 0.4, Math.sin(t) * 0.4, Math.sign(z), g(-1)); }
+  for (let i = 0; i < 5200; i++) { const t = rnd() * Math.PI * 2, q = rnd(); if (q < 0.55) { const r = R0 + rnd() * (R1 - R0); k.add(Math.cos(t) * r, cy + Math.sin(t) * r, rnd() < 0.5 ? D : -D, 0, 0, 1, g(flow(0.85 + 0.1 * Math.sin(t)))); } else k.add(Math.cos(t) * (q < 0.8 ? R1 : R0), cy + Math.sin(t) * (q < 0.8 ? R1 : R0), (rnd() * 2 - 1) * D, Math.cos(t), Math.sin(t), 0, g(-1)); }
+  // in the bow, the mark
+  const m = 0.2, L = (a, b, w = 0.0028) => { for (const z of [-0.02, 0.02]) line([a[0] * m, cy - 0.02 + a[1] * m, z], [b[0] * m, cy - 0.02 + b[1] * m, z], [0, 0, 1], g(-1), 0.002, w); };
+  L([-1, 0.42], [0, 0.98]); L([1, 0.42], [0, 0.98]); L([-1, 0.42], [1, 0.42]); L([-0.92, 0.32], [0.92, 0.32]);
+  for (const u of [-0.75, -0.25, 0.25, 0.75]) for (const q of [-0.07, 0, 0.07]) L([u + q, 0.28], [u + q, -0.6], 0.004);
+  L([-0.95, -0.66], [0.95, -0.66]); L([-1.05, -0.78], [1.05, -0.78]);
+  // the collars and the shaft
+  const cyl = (r, y0, y1, n, gg) => { for (let i = 0; i < n; i++) { const t = rnd() * Math.PI * 2, f = rnd(); k.add(Math.cos(t) * r, y0 + f * (y1 - y0), Math.sin(t) * r, Math.cos(t), 0, Math.sin(t), typeof gg === 'function' ? gg(f) : gg); } };
+  const ring = (r, y, n) => { for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; k.add(Math.cos(t) * r, y, Math.sin(t) * r, Math.cos(t), 0.4, Math.sin(t), g(-1)); } };
+  const yb = 0.03, yt = cy - R1;
+  cyl(0.05, yb, yt, 5200, (f) => g(flow(0.25 + 0.55 * f)));
+  for (const s of [-1, 1]) line([s * 0.05, yb, 0], [s * 0.05, yt, 0], [s, 0, 0.4], g(-1), 0.003, 0.0022);
+  for (const [y, r] of [[yt - 0.01, 0.1], [yt - 0.05, 0.1], [yt - 0.075, 0.075], [yt - 0.13, 0.085], [yt - 0.155, 0.085]]) { ring(r, y, 260); cyl(r, y - 0.012, y, 200, g(-1)); }
+  // the bit: three wards, cut like the pins of a chip
+  const box = (x0, x1, y0, y1) => { k.box(x0, x1, y0, y1, -0.032, 0.032, g(-1), 'xXyYzZ', null, 9); for (const z of [-0.032, 0.032]) { for (const y of [y0, y1]) line([x0, y, z], [x1, y, z], [0, 0.3, 1], g(-1), 0.002, 0.0022); for (const x of [x0, x1]) line([x, y0, z], [x, y1, z], [0.3, 0, 1], g(-1), 0.002, 0.0022); } };
+  box(0.05, 0.4, 0.56, 0.66); box(0.05, 0.31, 0.41, 0.51); box(0.05, 0.4, 0.26, 0.36); box(0.05, 0.19, 0.26, 0.66);
+  // the lock: a die with a round opening, and the circuits it feeds
+  const E = 0.3, y = 0.03;
+  gpuTop(k, 0, 0, y, E, () => g(-1), 0.004);
+  for (const [r, n] of [[0.085, 260], [0.1, 200], [0.125, 160]]) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; k.add(Math.cos(t) * r, y + 0.004, Math.sin(t) * r, 0, 1, 0, g(-1)); }
+  for (const s of [-1, 1]) for (const q of [-1, 1]) line([s * E, 0, q * E], [s * E, y, q * E], [s, 0, 0], g(-1), 0.002, 0.004);
+  // the circuits, owned by the key: from the lock out to the pins
+  const before = k.circ; k.circ = (ph) => g(flow(0.98 - ph));
+  gpuBase(k, { cx: 0.98, cz: 0.98, h: 0.1, px: 11, pf: 11, pz: 11, top: 0.1, end: 0.8, fanX: 0.42, fanZ: 0.42, tie: 0.005, foot: () => E });
+  k.circ = before;
+  const out = K.done(1); out.bow = out.place([0, cy + R1, 0]); return out;
+}
+
+// A market as ten cabinets between the columns of one temple front, ten servers each: every
+// server is 1% of it. Owners: 0 the first share, 1 the second, 2 the rest.
+function tenPoints(cut0, cut1) {
+  const K = tagKit(411), k = K.k, { rnd, line, flow } = k, N = 10, B = 0.27, W = (N * B) / 2, H = 0.92, y0 = 0.1;
+  for (let c = 0; c < N; c++) {
+    const x = -W + (c + 0.5) * B, [at, nf, ns] = straight(x, y0, 0.1);
+    cabinet(k, at, nf, ns, { w: 0.2, d: 0.2, h: H, rows: 10, n: 420, own: (part, f) => {
+      // servers fill cabinet by cabinet, each one from the floor up
+      const i = c * 10 + Math.min(9, Math.floor(clamp01((f - 0.05) / 0.9) * 10)), t = i < cut0 ? 0 : i < cut1 ? 1 : 2;
+      return tagged(t, ownPart(k, part, clamp01(f) * 0.9));
+    } });
+  }
+  for (let c = 0; c <= N; c++) shaft(k, -W + c * B, 0.2, 0.024, y0, y0 + H + 0.06, -1, 0.006);
+  const X = W + 0.07, yt = y0 + H + 0.08, bz = 0.26;
+  for (const [ex, ez, y] of [[X + 0.12, 0.42, 0.05], [X + 0.05, 0.36, 0.1]]) for (const yy of [y, y - 0.05]) { for (const q of [-ez, ez]) line([-ex, yy, q], [ex, yy, q], [0, 1, 0.3], -1, 0.002, 0.005); for (const q of [-ex, ex]) line([q, yy, -ez], [q, yy, ez], [0, 1, 0], -1, 0.002, 0.006); }
+  for (const y of [yt, yt + 0.045, yt + 0.12]) { for (const q of [-0.12, bz]) line([-X, y, q], [X, y, q], [0, 0.4, 1], -1, 0.002, 0.0045); for (const q of [-X, X]) line([q, y, -0.12], [q, y, bz], [Math.sign(q), 0.4, 0], -1, 0.002, 0.006); }
+  const ye = yt + 0.14, ap = ye + 0.4, e = X + 0.07;
+  for (const q of [-0.14, bz + 0.03]) for (const [r, m] of [[0, 0.0035], [0.045, 0.006]]) { line([-e + r * 5, ye + r * 0.4, q], [0, ap - r, q], [-0.2, 0.9, Math.sign(q)], -1, 0.002, m); line([e - r * 5, ye + r * 0.4, q], [0, ap - r, q], [0.2, 0.9, Math.sign(q)], -1, 0.002, m); line([-e + r * 5, ye + r * 0.4, q], [e - r * 5, ye + r * 0.4, q], [0, 0.4, Math.sign(q)], -1, 0.002, m); }
+  for (const s of [-1, 1]) k.plane([s * e, ye, -0.14], [-s * e, ap - ye, 0], [0, 0, bz + 0.17], [s * 0.3, 0.95, 0], -1, 0.3);
+  gpuBase(k, { cx: X + 0.42, cz: 0.78, h: 0.11, px: 21, pf: 21, pz: 9, u: 1.3, top: 0.08, end: 0.4, fanX: 0.4, fanZ: 0.86, foot: (side) => (side === 'Z' || side === 'z' ? 0.42 : X + 0.12) });
+  const out = K.done(1); out.at = (i, y = y0 + H) => out.place([-W + i * B, y, 0.26]); out.apex = out.place([0, ap, bz]); return out;
+}
+
+// Each figure is made once, when its section comes near the screen, and painted by a state
+// that can change: paint(st) repaints it, or waits until it is there.
+function paintedFigure(make) {
+  const f = { pts: null, st: null, holo: null };
+  f.generate = () => { f.pts = f.pts || make(); return { ...f.pts, group: f.st ? tint(f.pts, f.st) : f.pts.group }; };
+  f.paint = (st) => { f.st = st; if (f.pts && f.holo) f.holo.setGroups(tint(f.pts, st)); };
+  return f;
+}
 // ------------------------------------------------------------------ the map
-// Europe on a chip: the land is the pattern of its die, and every data centre a small chip
-// on it. Those under European control are lit, and joined by the die's own circuits.
+// Europe as dots on a dark floor, as on the home page; every data centre is a point of light
+// with a line to the place that controls it.
 const US_ANCHOR = [-38, 47];
 const WAVE_ORIGIN = [10, 50];
-const CHIP = { w: -2.1, e: 2.04, n: -2.24, s: 1.88, h: 0.13, across: 19, along: 17 };   // map units: 1 is 1000 km
-const SITE = { half: 0.024, gap: 0.06 };                                              // a data centre's chip
-const GROUND = ['#171A22', '#252933', '#484740', '#484740'];
-const GROUND_SIZE = [0.0118, 0.0128, 0.0146, 0.0146];
-// the way a circuit runs from a to b: straight, a 45 degree stretch, straight
-function circuit(a, b) {
-  const dx = b[0] - a[0], dz = b[1] - a[1], ax = Math.abs(dx), az = Math.abs(dz), k = Math.abs(ax - az) / 2;
-  return ax > az
-    ? [a, [a[0] + Math.sign(dx) * k, a[1]], [b[0] - Math.sign(dx) * k, b[1]], b]
-    : [a, [a[0], a[1] + Math.sign(dz) * k], [b[0], b[1] - Math.sign(dz) * k], b];
-}
-// how long that way is
-const reach = (a, b) => { const x = Math.abs(a[0] - b[0]), z = Math.abs(a[1] - b[1]); return Math.max(x, z) + 0.41 * Math.min(x, z); };
-
-// The temple in the hero, and the price columns it turns into. The temple is drawn a
-// little smaller (HERO_ZOOM); the columns are scaled back so they keep their size.
+const LATIN = [
+  // text, lon, lat, size in hundredths of a map unit, opacity
+  ['E V R O P A', 31.5, 57.2, 14, 0.30],
+  ['MARE ATLANTICVM', -18.5, 46.5, 7, 0.24],
+  ['MARE MEDITERRANEVM', 18.5, 35.4, 6.5, 0.22],
+  ['MARE BALTICVM', 19.8, 57.9, 4.2, 0.2],
+  ['MARE GERMANICVM', 3.4, 56.4, 4.2, 0.2],
+];
+const GROUND = ['#121419', '#23262E', '#3B3A36', '#3B3A36'];
+const GROUND_SIZE = [0.012, 0.0132, 0.0148, 0.0148];
+const CAP = { [C.sov]: '#CFE1FA', [C.us]: '#F8CDB8' };
 
 function laea(lon, lat) {
   const R = 6371.0072, lat0 = (52 * Math.PI) / 180, lon0 = (10 * Math.PI) / 180;
@@ -1580,24 +1587,22 @@ function sprite(rgb) {
   return cnv;
 }
 
-// The home's map, in the one view this page needs: who controls each data centre. owner is
-// whose lines stand out, 'us' or 'eu'.
-class ChipMap {
+// The home page's map, in the one view this page needs. owner is whose lines stand out: 'us',
+// 'eu', 'open' (under review), or null for all of them.
+class ReachMap {
   constructor(calm, owner) {
     this.calm = calm;
     this.owner = owner;
-    this.lean = owner === 'us' ? 1 : 0;
-    this.view = { az: 0.2, pol: 0.93, dist: 7.4, tx: -0.8, tz: -0.2 };
-    this.mt = 1;
+    this.lean = { us: 1, eu: 1, open: 1 };
+    this.view = { az: 0.2, pol: 0.97, dist: 7.4, tx: -0.8, tz: -0.2 };
     this.items = [];
     this.glow = {};
     this.lastInteract = 0;
   }
 
   // how much a data centre and its line stand out
-  weight(it) { return it.p.st === 'non_sovereign' ? 0.07 + 0.93 * this.lean : 1 - 0.8 * this.lean; }
+  weight(it) { return this.lean[it.p.us ? 'us' : it.p.st === 'sovereign' ? 'eu' : 'open']; }
 
-  // ------------------------------------------------------------- map
   setMap = (el) => {
     if (el === this.cv) return;
     this.stopMap();
@@ -1658,31 +1663,19 @@ class ChipMap {
 
   buildMapItems() {
     this.us = ground(US_ANCHOR[0], US_ANCHOR[1]);
-    const origin = ground(WAVE_ORIGIN[0], WAVE_ORIGIN[1]), rank = { sovereign: 0, under_review: 1, non_sovereign: 2 };
-    // the data centres of one city stand together in a block
-    const blocks = {};
-    for (const s of D.sites) {
+    const origin = ground(WAVE_ORIGIN[0], WAVE_ORIGIN[1]);
+    const cities = {};
+    const items = D.sites.map((s) => {
       const key = Math.round(s.x / 30) + ':' + Math.round(s.y / 30);
-      (blocks[key] = blocks[key] || []).push({ s, p: PROV[s.p], key, x: s.x / 1000, z: -s.y / 1000, arc: null, reveal: 0 });
-    }
-    const cities = Object.values(blocks);
-    for (const b of cities) {
-      b.sort((p, q) => rank[p.p.st] - rank[q.p.st] || (p.p.id < q.p.id ? -1 : 1));
-      const cols = Math.ceil(Math.sqrt(b.length)), rows = Math.ceil(b.length / cols), x = b[0].x, z = b[0].z;
-      b.forEach((it, i) => { it.x = x + ((i % cols) - (cols - 1) / 2) * SITE.gap; it.z = z + (Math.floor(i / cols) - (rows - 1) / 2) * SITE.gap; });
-    }
-    const items = cities.flat();
-    // neighbouring cities make room for each other
-    for (let pass = 0, moved = true; pass < 80 && moved; pass++) {
-      moved = false;
-      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
-        const a = items[i], b = items[j], dx = b.x - a.x, dz = b.z - a.z, ox = SITE.gap * 0.98 - Math.abs(dx), oz = SITE.gap * 0.98 - Math.abs(dz);
-        if (ox <= 1e-4 || oz <= 1e-4) continue;
-        moved = true;
-        if (ox < oz) { const m = (ox / 2) * (dx < 0 ? -1 : 1); a.x -= m; b.x += m; } else { const m = (oz / 2) * (dz < 0 ? -1 : 1); a.z -= m; b.z += m; }
-      }
-    }
+      (cities[key] = cities[key] || []).push(s.p);
+      return { s, p: PROV[s.p], key, x: s.x / 1000, z: -s.y / 1000, h: 0, reveal: 0, arc: null };
+    });
     for (const it of items) {
+      const group = cities[it.key];
+      if (group.length > 1) {
+        const a = (group.indexOf(it.p.id) / group.length) * Math.PI * 2 + 0.6;
+        it.x += Math.cos(a) * 0.05; it.z += Math.sin(a) * 0.05;
+      }
       it.delay = 0.15 + Math.hypot(it.x - origin[0], it.z - origin[1]) * 0.22;
       const hq = it.p.us ? this.us : it.p.hq[0] == null ? null : [it.p.hq[0] / 1000, -it.p.hq[1] / 1000];
       if (!hq) continue;
@@ -1698,53 +1691,30 @@ class ChipMap {
       }
     }
     this.items = items;
-    this.cities = cities.map((b) => {
-      const xs = b.map((it) => it.x), zs = b.map((it) => it.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
-      return { items: b, at: [(x0 + x1) / 2, (z0 + z1) / 2], ex: (x1 - x0) / 2 + SITE.half, ez: (z1 - z0) / 2 + SITE.half, sov: b.some((it) => it.p.st === 'sovereign') };
-    });
-    this.buildCircuits();
-  }
-
-  // The pins round the chip, the circuits that join the sovereign cities (the shortest ones
-  // that reach them all), and the leads that bring the light in from some of the pins.
-  buildCircuits() {
-    const row = (n, a, b) => Array.from({ length: n }, (_, i) => a + 0.17 + ((b - a - 0.34) * i) / (n - 1));
-    const pins = [];
-    for (const x of row(CHIP.across, CHIP.w, CHIP.e)) pins.push({ at: [x, CHIP.n], out: [0, -1] }, { at: [x, CHIP.s], out: [0, 1] });
-    for (const z of row(CHIP.along, CHIP.n, CHIP.s)) pins.push({ at: [CHIP.w, z], out: [-1, 0] }, { at: [CHIP.e, z], out: [1, 0] });
-    this.pins = pins;
-    const nodes = this.cities.filter((c) => c.sov).map((c) => c.at), wires = [], seen = nodes.slice(0, 1), left = nodes.slice(1);
-    while (left.length) {
-      let best = null;
-      for (const a of seen) left.forEach((b, i) => { const d = reach(a, b); if (!best || d < best.d) best = { d, a, i }; });
-      const b = left.splice(best.i, 1)[0];
-      wires.push(circuit(best.a, b));
-      seen.push(b);
+    // Graticule every 5 degrees, as on an old atlas plate.
+    const lines = [];
+    for (let lat = 35; lat <= 70; lat += 5) {
+      const l = [];
+      for (let lon = -32; lon <= 46; lon += 1) l.push(ground(lon, lat));
+      lines.push(l);
     }
-    // a lead: straight in from its pin, then 45 degrees into the city
-    const used = new Set();
-    pins.forEach((p, i) => {
-      if (i % 5 !== 2) return;
-      let best = null;
-      for (const n of nodes) {
-        const u = p.out[0] ? Math.abs(n[0] - p.at[0]) : Math.abs(n[1] - p.at[1]), v = p.out[0] ? Math.abs(n[1] - p.at[1]) : Math.abs(n[0] - p.at[0]);
-        if (u > v + 0.1 && !used.has(n) && (!best || u + v < best.d)) best = { d: u + v, n, u, v };
-      }
-      if (!best || best.d > 1.7) return;
-      used.add(best.n);
-      const k = best.u - best.v, bend = [p.at[0] - p.out[0] * k, p.at[1] - p.out[1] * k];
-      wires.push([p.at, bend, best.n]);
-      p.lead = true;
-    });
-    this.wires = wires;
+    for (let lon = -30; lon <= 45; lon += 5) {
+      const l = [];
+      for (let lat = 33; lat <= 72; lat += 1) l.push(ground(lon, lat));
+      lines.push(l);
+    }
+    this.grat = lines;
+    this.latin = LATIN.map(([t, lon, lat, size, alpha]) => ({ t, g: ground(lon, lat), size, alpha }));
   }
 
-  // The data centre under the pointer.
   hitTest(list, m) {
     if (!m || !list) return null;
-    let best = 18, hit = null;
+    let best = 16, hit = null;
     for (const L of list) {
-      const d = Math.hypot(m[0] - L.b[0], m[1] - L.b[1]);
+      const a = L.b, e = L.top || L.b;
+      const vx = e[0] - a[0], vy = e[1] - a[1], len = vx * vx + vy * vy;
+      const u = len ? clamp(((m[0] - a[0]) * vx + (m[1] - a[1]) * vy) / len, 0, 1) : 0;
+      const d = Math.hypot(m[0] - (a[0] + u * vx), m[1] - (a[1] + u * vy));
       if (d < best) { best = d; hit = L; }
     }
     return hit;
@@ -1784,29 +1754,25 @@ class ChipMap {
     if (!this.mapVisible || document.hidden || !this.W) return;
     const calm = this.calm;
     const k = calm ? 1 : 1 - Math.exp(-dt * 3.2);
-    this.lean += ((this.owner === 'us' ? 1 : 0) - this.lean) * k;
+    for (const id in this.lean) this.lean[id] += ((!this.owner || this.owner === id ? 1 : 0.12) - this.lean[id]) * k;
     const v = this.view;
     const idle = now - this.lastInteract > 5000;
     if (!this.drag && idle) {
-      const sway = calm ? 0 : Math.sin(now / 9000) * 0.05;
-      const [az, pol] = this.rest();
-      v.az += (az + 0.32 * this.mt + sway - v.az) * k;
-      v.pol += (pol - v.pol) * k;
+      const sway = calm ? 0 : Math.sin(now / 9000) * 0.07;
+      v.az += (0.2 + sway - v.az) * k;
+      v.pol += (0.97 - v.pol) * k;
     }
     this.fitMap(calm ? 1 : 1 - Math.exp(-dt * 4));
     this.drawMap(now, dt, calm);
   };
 
-  // How the chip lies when nobody turns it: a phone looks at it more from above.
-  rest() { return [this.W < 640 ? -0.06 : -0.12, this.W < 640 ? 0.6 : this.W < 1000 ? 0.8 : 0.93]; }
-
-  // Keep the whole chip in the frame, and the US anchor too when the map shows who controls
-  // each site. On a phone the prices come closer: the cities count more than the chip's edge.
+  // Keep Europe's sites (and the US anchor in control mode) inside the canvas, clear
+  // of the ruler and of the legend at the bottom.
   fitMap(k) {
-    const v = this.view, small = this.W < 640, side = small ? [-1.78, 1.36] : [CHIP.w - 0.14, CHIP.e + 0.14];
-    const west = side[0] + (US_FIT - side[0]) * this.mt, east = side[1] + (CHIP.e + 0.1 - side[1]) * this.mt, z0 = CHIP.n - 0.06, z1 = CHIP.s + 0.16;
-    const roi = [[west, z0], [east, z0], [east, z1], [west, z1]];
-    const fx0 = 0.03 * this.W, fx1 = 0.97 * this.W, fy0 = 0.07 * this.H, fy1 = 0.95 * this.H;
+    const v = this.view, west = US_FIT;
+    const fr = this.W >= 1000 ? [0.05, 0.95, 0.08, 0.94] : [0.03, 0.97, 0.1, 0.94];
+    const roi = [[west, -1.75], [1.85, -1.75], [1.85, 1.75], [west, 1.75], [west, 0], [1.85, 0]];
+    const fx0 = fr[0] * this.W, fx1 = fr[1] * this.W, fy0 = fr[2] * this.H, fy1 = fr[3] * this.H;
     for (let pass = 0; pass < 2; pass++) {
       const c = this.cam();
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -1870,20 +1836,8 @@ class ChipMap {
     ctx.globalAlpha = 1;
   }
 
-  // a run of ground points, as a path on the canvas
-  runPath(ctx, c, pts, y = 0) {
-    ctx.beginPath();
-    let on = false;
-    for (const q of pts) {
-      const p = this.proj(c, q[0], y, q[1]);
-      if (!p) { on = false; continue; }
-      if (on) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
-      on = true;
-    }
-  }
-
-  // The chip only changes when the camera moves: its body, pins, grid, land and circuits are
-  // drawn into a cached layer and reused while the view is still.
+  // The floor (graticule, inscriptions, dots) only changes when the camera moves:
+  // it is drawn into a cached layer and reused while the view is still.
   drawGround(c) {
     const W = this.W, H = this.H, hw = W / 2, hh = H / 2, dpr = this.dpr || 1;
     if (!this.gcv) this.gcv = document.createElement('canvas');
@@ -1896,61 +1850,27 @@ class ChipMap {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = 1;
-    ctx.lineJoin = 'round';
-    const { w, e, n, s, h } = CHIP, line = (pts, y, color, alpha, lw = 1) => { this.runPath(ctx, c, pts, y); ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = lw; ctx.stroke(); };
-    const face = (pts, color, alpha) => {
+    ctx.strokeStyle = C.gold;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.09;
+    for (const l of this.grat || []) {
       ctx.beginPath();
-      pts.forEach((q, i) => { const p = this.proj(c, q[0], q[1], q[2]); if (p) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } });
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.fill();
-    };
-    // the board: from every pin a circuit runs away and fades
-    for (const p of this.pins || []) {
-      const [ox, oz] = p.out, mid = [(w + e) / 2, (n + s) / 2], off = ox ? p.at[1] - mid[1] : p.at[0] - mid[0], jog = off * 0.34;
-      const go = (d, t) => (ox ? [p.at[0] + ox * d, p.at[1] + t] : [p.at[0] + t, p.at[1] + oz * d]), far = Math.abs(jog) + 0.42;
-      const run = [go(0.12, 0), go(0.42, 0), go(far, jog), go(far + 2.6, jog)];
-      const a = this.proj(c, run[0][0], -h, run[0][1]), b = this.proj(c, run[3][0], -h, run[3][1]);
-      if (!a || !b) continue;
-      const grd = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
-      grd.addColorStop(0, 'rgba(57,135,229,0.42)');
-      grd.addColorStop(0.6, 'rgba(57,135,229,0.1)');
-      grd.addColorStop(1, 'rgba(57,135,229,0)');
-      line(run, -h, grd, 1);
+      let on = false;
+      for (const q of l) {
+        const p = this.proj(c, q[0], 0, q[1]);
+        if (!p) { on = false; continue; }
+        if (on) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+        on = true;
+      }
+      ctx.stroke();
     }
-    // the pins, out and down to the board: those on the far sides first, then the body over them
-    const pin = (p) => {
-      const [ox, oz] = p.out, half = 0.028, col = p.lead ? C.sovL : '#D8D0BF', al = p.lead ? 0.62 : 0.34;
-      const q = (d, t, y) => (ox ? [p.at[0] + ox * d, y, p.at[1] + t] : [p.at[0] + t, y, p.at[1] + oz * d]);
-      for (const [d0, y0, d1, y1, m] of [[0, -h * 0.45, 0.05, -h * 0.45, 1], [0.05, -h * 0.45, 0.062, -h, 0.6], [0.062, -h, 0.12, -h, 1]]) face([q(d0, -half, y0), q(d0, half, y0), q(d1, half, y1), q(d1, -half, y1)], col, al * m);
-    };
-    const near = (p) => p.out[1] > 0;
-    (this.pins || []).filter((p) => !near(p)).forEach(pin);
-    face([[w, -h, s], [e, -h, s], [e, 0, s], [w, 0, s]], '#0E1118', 1);
-    face([[w, -h, n], [w, -h, s], [w, 0, s], [w, 0, n]], '#0B0E14', 1);
-    face([[e, -h, n], [e, -h, s], [e, 0, s], [e, 0, n]], '#0B0E14', 1);
-    face([[w, 0, n], [e, 0, n], [e, 0, s], [w, 0, s]], '#0A0D14', 1);
-    (this.pins || []).filter(near).forEach(pin);
-    const rim = [[w, n], [e, n], [e, s], [w, s], [w, n]], inset = 0.055, rim2 = [[w + inset, n + inset], [e - inset, n + inset], [e - inset, s - inset], [w + inset, s - inset], [w + inset, n + inset]];
-    line(rim, 0, C.ink, 0.62, 1.3);
-    line([[w, s], [e, s]], -h, C.ink, 0.3);
-    line(rim2, 0, C.gold, 0.28);
-    // the mark of pin 1
-    const ring = Array.from({ length: 41 }, (_, i) => [w + 0.19 + Math.cos((i / 40) * Math.PI * 2) * 0.055, s - 0.19 + Math.sin((i / 40) * Math.PI * 2) * 0.055]);
-    line(ring, 0, C.ink, 0.6, 1.2);
-    // the die's grid, the name, the land
-    for (let x = w + inset + 0.2; x < e - inset; x += 0.2) line([[x, n + inset], [x, s - inset]], 0, C.sovL, 0.05);
-    for (let z = n + inset + 0.2; z < s - inset; z += 0.2) line([[w + inset, z], [e - inset, z]], 0, C.sovL, 0.05);
     ctx.globalAlpha = 1;
-    this.groundText(c, [-1.4, -0.66], 'E V R O P A', 13, 0.6);
+    for (const t of this.latin || []) this.groundText(c, t.g, t.t, t.size, t.alpha * 0.5);
     if (this.dots) {
-      const x0 = w + inset + 0.02, x1 = e - inset - 0.02, z0 = n + inset + 0.02, z1 = s - inset - 0.02;
       for (let g = 0; g < 4; g++) {
         const a = this.dots[g], s0 = GROUND_SIZE[g];
         ctx.fillStyle = GROUND[g];
         for (let i = 0; i < a.length; i += 2) {
-          if (a[i] < x0 || a[i] > x1 || a[i + 1] < z0 || a[i + 1] > z1) continue;
           const dx = a[i] - c.cx, dy = -c.cy, dz = a[i + 1] - c.cz;
           const zc = dx * c.fx + dy * c.fy + dz * c.fz;
           if (zc < 0.2) continue;
@@ -1958,14 +1878,11 @@ class ChipMap {
           const sx = hw + (dx * c.rx + dz * c.rz) * inv;
           const sy = hh - (dx * c.ux + dy * c.uy + dz * c.uz) * inv;
           if (sx < -4 || sx > W + 4 || sy < -4 || sy > H + 4) continue;
-          const q = s0 * inv;
-          ctx.fillRect(sx - q / 2, sy - q / 2, q, q);
+          const s = s0 * inv;
+          ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
         }
       }
     }
-    // the circuits that join the sovereign cities
-    for (const l of this.wires || []) line(l, 0, C.sov, 0.5 * (1 - 0.75 * this.mt), 1.1);
-    ctx.globalAlpha = 1;
     this.ctx = main;
   }
 
@@ -1975,34 +1892,23 @@ class ChipMap {
     ctx.globalAlpha = 1;
     ctx.setLineDash([]);
     const v = this.view;
-    const key = [v.az.toFixed(3), v.pol.toFixed(3), v.dist.toFixed(3), v.tx.toFixed(3), v.tz.toFixed(3), W, H, this.dots ? 1 : 0, (Math.round(this.mt * 20) / 20).toFixed(2)].join('|');
+    const key = [v.az.toFixed(3), v.pol.toFixed(3), v.dist.toFixed(3), v.tx.toFixed(3), v.tz.toFixed(3), W, H, this.dots ? 1 : 0].join('|');
     if (key !== this.groundKey) { this.drawGround(c); this.groundKey = key; }
     ctx.drawImage(this.gcv, 0, 0, W, H);
 
     const t = (now - this.mt0) / 1000;
-    // the light running along the circuits
-    if (!calm && this.mt < 0.98) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = C.sovL;
-      ctx.lineWidth = 1.8;
-      ctx.setLineDash([14, 210]);
-      (this.wires || []).forEach((l, i) => { ctx.globalAlpha = 0.85 * (1 - this.mt) * clamp(t - 0.6, 0, 1); ctx.lineDashOffset = -(t * 62 + i * 53); this.runPath(ctx, c, l); ctx.stroke(); });
-      ctx.restore();
-    }
     const list = [];
     for (const it of this.items) {
       const b = this.proj(c, it.x, 0, it.z);
-      if (b) list.push({ it, b, g0: calm ? 1 : 1 - Math.pow(1 - clamp((t - it.delay) / 0.7, 0, 1), 3) });
+      if (b) list.push({ it, b, g0: calm ? 1 : clamp((t - it.delay) / 0.9, 0, 1) });
     }
     list.sort((p, q) => q.b[2] - p.b[2]);
     this.lastList = list;
     const hover = this.drag ? null : this.hitTest(list, this.mouse);
-    if (this.cv) this.cv.style.cursor = this.drag ? 'grabbing' : hover ? 'pointer' : 'grab';
+    if (this.cv) this.cv.style.cursor = this.drag ? 'grabbing' : 'grab';
 
-    // Control: a line from every site to the place that controls it.
-    if (this.mt > 0.01) {
+    // a line from every site to the place that controls it
+    {
       ctx.save();
       ctx.lineCap = 'round';
       ctx.globalCompositeOperation = 'lighter';
@@ -2014,26 +1920,26 @@ class ChipMap {
         const pts = [];
         for (let i = 0; i < n && i < it.arc.length; i++) { const q = it.arc[i], p = this.proj(c, q[0], q[1], q[2]); if (p) pts.push(p); }
         if (pts.length < 2) continue;
-        const col = ST[it.p.st].color;
+        const col = ST[it.p.st].color, on = this.weight(it);
         ctx.strokeStyle = col;
         ctx.beginPath();
         ctx.moveTo(pts[0][0], pts[0][1]);
         for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
         ctx.setLineDash([]);
-        ctx.globalAlpha = 0.16 * this.weight(it);
+        ctx.globalAlpha = 0.16 * on;
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.setLineDash([6, 8]);
         ctx.lineDashOffset = calm ? 0 : -(now / 1000) * 24;
-        ctx.globalAlpha = (it.p.st === 'non_sovereign' ? 0.9 : 0.8) * this.weight(it);
+        ctx.globalAlpha = 0.9 * on;
         ctx.lineWidth = it.p.st === 'non_sovereign' ? 1.6 : 1.2;
         ctx.stroke();
       }
       ctx.restore();
       const u = this.proj(c, this.us[0], 0, this.us[1]);
-      if (u && this.mt > 0.3) {
+      if (u) {
         const pulse = calm ? 0.5 : (Math.sin(now / 420) + 1) / 2;
-        ctx.globalAlpha = 0.25 + 0.75 * this.lean;
+        ctx.globalAlpha = this.lean.us;
         ctx.strokeStyle = C.us;
         ctx.lineWidth = 1.5;
         ctx.setLineDash([]);
@@ -2042,47 +1948,42 @@ class ChipMap {
         ctx.stroke();
         const label = 'TO THE UNITED STATES · CLOUD ACT';
         ctx.font = '600 11.5px ' + SANS;
-        // the label stays inside the frame, however close to the edge the lines end
-        const lw = ctx.measureText(label).width + 20, lx = clamp(u[0], lw / 2 + 4, W - lw / 2 - 4);
+        const lw = ctx.measureText(label).width + 20;
         ctx.fillStyle = 'rgba(7,8,11,0.92)';
-        ctx.fillRect(lx - lw / 2, u[1] - 44, lw, 24);
+        const lx = clamp(u[0] - lw / 2, 6, Math.max(6, W - lw - 6)); // never off the screen
+        ctx.fillRect(lx, u[1] - 44, lw, 24);
         ctx.strokeStyle = C.us;
         ctx.lineWidth = 1;
-        ctx.strokeRect(lx - lw / 2 + 0.5, u[1] - 43.5, lw - 1, 23);
+        ctx.strokeRect(lx + 0.5, u[1] - 43.5, lw - 1, 23);
         ctx.fillStyle = C.usL;
         ctx.textAlign = 'center';
-        ctx.fillText(label, lx, u[1] - 28);
+        ctx.fillText(label, lx + lw / 2, u[1] - 28);
         ctx.globalAlpha = 1;
       }
-    } else {
-      for (const it of this.items) it.reveal = 0;
     }
 
-    // The data centres, far to near: a small chip each, its die lit if Europe controls it.
+    // the sites, far to near: a point of light in a ring
     for (const L of list) {
-      const it = L.it, S = ST[it.p.st], sov = it.p.st === 'sovereign', review = it.p.st === 'under_review', sc = c.F / L.b[2];
-      const on = hover === L, dim = 0.28 + 0.72 * this.weight(it);
-      const r = Math.max(SITE.half, 3 / sc) * (0.4 + 0.6 * L.g0) * (on ? 1.4 : 1);
-      const quad = (q) => { ctx.beginPath(); [[-q, -q], [q, -q], [q, q], [-q, q]].forEach(([dx, dz], i) => { const p = this.proj(c, it.x + dx, 0.01, it.z + dz); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath(); };
+      const it = L.it, col = ST[it.p.st].color, sc = c.F / L.b[2], on = this.weight(it) * Math.max(0.3, L.g0), big = hover === L ? 1.5 : 1;
       ctx.setLineDash([]);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = L.g0 * dim;
-      quad(r);
-      ctx.fillStyle = sov ? '#0D2442' : review ? '#0A1322' : '#1C100B';
-      ctx.fill();
-      ctx.strokeStyle = sov ? C.sovL : S.color;
-      ctx.lineWidth = on ? 1.8 : sov ? 1.2 : 1;
+      ctx.globalAlpha = on;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(L.b[0], L.b[1], 0.03 * sc * big, 0.03 * sc * big * c.squash, 0, 0, Math.PI * 2);
       ctx.stroke();
-      if (!review) { quad(r * 0.5); ctx.fillStyle = sov ? '#CFE1FA' : S.color; ctx.globalAlpha = L.g0 * dim * (sov ? 1 : 0.75); ctx.fill(); }
-      if (sov || on) {
-        const g = Math.max(10, 0.062 * sc) * (on ? 1.5 : 1);
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = L.g0 * dim * (on ? 0.7 : 0.42);
-        ctx.drawImage(this.glowFor(S.color), L.b[0] - g, L.b[1] - g, g * 2, g * 2);
-      }
+      ctx.fillStyle = CAP[col] || '#FFFFFF';
+      ctx.beginPath();
+      ctx.ellipse(L.b[0], L.b[1], 0.012 * sc * big, 0.012 * sc * big * c.squash, 0, 0, Math.PI * 2);
+      ctx.fill();
+      const r = Math.max(8, 0.06 * sc) * big;
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.drawImage(this.glowFor(col), L.b[0] - r, L.b[1] - r, r * 2, r * 2);
+      ctx.globalCompositeOperation = 'source-over';
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
+
     if (hover) this.drawTip(ctx, hover, W, H);
   }
 
@@ -2091,8 +1992,8 @@ class ChipMap {
     const lines = [
       [p.n, '600 14px ' + SANS, C.ink],
       [place(it.s.c, it.s.cc), '13px ' + SANS, C.text2],
-      ['Controlled by ' + (p.ctl[0] || p.n) + (p.ctl[1] ? ' · ' + (CC[p.ctl[1]] || p.ctl[1]) : ''), '500 13px ' + SANS, C.ink],
       [statusLine(p), '13px ' + SANS, ST[p.st].ink],
+      ['Controlled from ' + (p.ctl[1] ? CC[p.ctl[1]] || p.ctl[1] : 'a place not disclosed'), '13px ' + SANS, C.text2],
     ];
     let w = 0;
     for (const [text, font] of lines) { ctx.font = font; w = Math.max(w, ctx.measureText(text).width); }
@@ -2126,74 +2027,76 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this.state = { w: startWidth(), menu: false, chain: 'aws-esc', mile: 0, ask: 'scaleway', owner: 'us', depHover: null };
+    this.state = { w: startWidth(), menu: false, chain: 'aws-esc', mile: 0, ask: 'scaleway', owner: 'us', depHover: null, reachHover: null };
     this.setRoot = rootRef(this);
   }
 
+  componentDidMount() {
+    // the key changes hands until the reader picks an owner
+    this.cycle = setInterval(() => {
+      if (this.ownerPinned || this.calm() || document.hidden || !this.keyEl) return;
+      const r = this.keyEl.getBoundingClientRect();
+      if (r.bottom > 80 && r.top < window.innerHeight - 80) this.setState({ owner: this.state.owner === 'us' ? 'eu' : 'us' });
+    }, 5200);
+  }
+
   componentDidUpdate() {
-    this.syncDome();
-    if (this.reachMap) this.reachMap.owner = this.state.owner;
+    this.syncKey();
+    this.syncTen();
+    if (this.reachMap) this.reachMap.owner = this.state.reachHover;
   }
 
   componentWillUnmount() {
     if (this.rro) this.rro.disconnect();
-    for (const m of [this.statue, this.dome, this.scales]) if (m) m.stop();
+    clearInterval(this.cycle);
+    for (const f of [this.key, this.ten]) if (f) f.holo.stop();
     if (this.reachMap) this.reachMap.stopMap();
   }
 
-  // The hero: the scan loads first, then stands on its chip.
-  setAugustus = (el) => {
-    if (el === this.statueEl) return;
-    if (this.statue) this.statue.stop();
-    this.statueEl = el;
-    this.statue = null;
+  // The hero: a key in the lock of a chip. Its colour is its owner's.
+  setKey = (el) => {
+    if (el === this.keyEl) return;
+    if (this.key) this.key.holo.stop();
+    this.keyEl = el;
+    this.key = null;
+    this.keyOn = null;
     if (!el) return;
-    fetch(IMG.augustus).then((r) => r.json()).then((scan) => {
-      if (this.statueEl !== el) return;
-      const model = bustOnChip(scan);
-      this.statue = mountSculpture(el, { generate: () => model, rise: true, yaw: 0, pitch: 0.1, light: [-0.5, 0.48, 0.75], gain: 1.35, sway: 0.16, size: el.clientWidth < 480 ? 1.9 : 2.5, zoom: 1, calm: this.calm() });
-    }).catch(() => {});
+    const small = el.clientWidth < 480, f = (this.key = paintedFigure(keyPoints));
+    this.syncKey();
+    f.holo = mountSculpture(el, { generate: f.generate, rise: true, yaw: -0.35, pitch: 0.24, sway: 0.22, zoom: small ? 0.85 : 0.84, size: small ? 1.8 : 2.2, gain: 1.35, repel: 0.4, light: [0.6, 0.5, 0.62], calm: this.calm() });
   };
 
-  // II · Dependence: a coffered dome seen from below, read as a chart. A group is lit when its
-  // line in the list, or its part of the dome, is pointed at.
-  setDome = (el) => {
-    if (el === this.domeEl) return;
-    if (this.dome) this.dome.stop();
-    this.domeEl = el;
-    this.domeOn = undefined;
-    this.dome = el ? mountSculpture(el, {
-      generate: DOME, rise: true, yaw: -0.16, pitch: 0.1, sway: 0.07, parallax: 0.12, repel: 0.3, zoom: 1.05, size: el.clientWidth < 480 ? 1.5 : 2, alpha: el.clientWidth < 480 ? 0.62 : 0.8,
-      hiColor: '#3987E5', light: [0.2, 0.3, 0.9], calm: this.calm(),
-      onPoint: (x, y) => {
-        const r = x == null ? 9 : Math.hypot(x, y), part = ((Math.atan2(x || 0, y || 1) / (2 * Math.PI)) + 1) % 1;
-        const hit = r > 0.9 || r < 0.17 ? null : part < 0.7 ? 'us' : part < 0.85 ? 'eu' : 'other';
-        if (hit !== this.state.depHover) this.setState({ depHover: hit });
-      },
-    }) : null;
-    this.syncDome();
-  };
-
-  syncDome() {
-    const on = this.state.depHover;
-    if (!this.dome || this.domeOn === on) return;
-    this.domeOn = on;
-    this.dome.lightGroups([0, !on || on === 'eu' ? 1 : 0.22, 0], [!on || on === 'us' ? 1 : 0.22, 0, 0]);
+  syncKey() {
+    const on = this.state.owner;
+    if (!this.key || this.keyOn === on) return;
+    this.keyOn = on;
+    this.key.paint([{ t: on === 'us' ? 2 : 1, wire: true }]);
   }
 
-  // III · Reach: the map of who controls each data centre.
-  setReach = (el) => {
-    if (!this.reachMap) this.reachMap = new ChipMap(this.calm(), this.state.owner);
-    this.reachMap.setMap(el);
+  // I · The market: ten cabinets, each a tenth of it, painted by who holds them
+  setTen = (el) => {
+    if (el === this.tenEl) return;
+    if (this.ten) this.ten.holo.stop();
+    this.tenEl = el;
+    this.ten = null;
+    this.tenOn = undefined;
+    if (!el) return;
+    const small = el.clientWidth < 480, a = el.clientWidth / Math.max(1, el.clientHeight), f = (this.ten = paintedFigure(() => tenPoints(70, 85)));
+    this.syncTen();
+    f.holo = mountSculpture(el, { generate: f.generate, rise: true, yaw: -0.3, pitch: 0.18, sway: 0.12, zoom: Math.min(1.62, a * (small ? 1.1 : 1.07)), size: small ? 1.5 : 2, gain: 1.25, repel: 0.3, calm: this.calm() });
   };
 
-  // VIII · Our answer: the balance on its chip sways a little; its coins are lit gold.
-  setScales = (el) => {
-    if (el === this.scalesEl) return;
-    if (this.scales) this.scales.stop();
-    this.scalesEl = el;
-    this.scales = el ? mountSculpture(el, { generate: scalesPoints, rise: true, yaw: 0.2, pitch: 0.1, sway: 0.2, zoom: el.clientWidth < 480 ? 0.94 : 1.1, size: el.clientWidth < 480 ? 1.5 : 1.9, repel: 0.6, hiColor: '#D4A24C', light: [0.6, 0.5, 0.62], calm: this.calm() }) : null;
-    if (this.scales) this.scales.lightGroups([1]);
+  syncTen() {
+    const on = this.state.depHover;
+    if (!this.ten || this.tenOn === on) return;
+    this.tenOn = on;
+    this.ten.paint([['us', 2], ['eu', 1], ['other', 5]].map(([id, t]) => ({ t, wire: true, dim: !!on && on !== id, led: !on || on === id })));
+  }
+
+  // II · The reach: the map of who controls each data centre
+  setReach = (el) => {
+    if (!this.reachMap) this.reachMap = new ReachMap(this.calm(), this.state.reachHover);
+    this.reachMap.setMap(el);
   };
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -2204,50 +2107,65 @@ class Component extends DCLogic {
     const { phone, narrow } = base.L;
     const L = {
       ...base.L,
-      heroCols: narrow ? '1fr' : 'minmax(0, 7fr) minmax(0, 5fr)',
-      statueH: phone ? '420px' : narrow ? '520px' : '680px',
-      h1: phone ? '46px' : narrow ? '62px' : '80px',
-      depCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 6fr)',
-      domeH: phone ? '350px' : narrow ? '560px' : '620px',
-      reachH: phone ? '400px' : narrow ? '520px' : '660px',
-      ownFlex: phone ? '1 1 0' : 'none',
-      ownPad: phone ? '8px' : '22px',
-      scalesH: phone ? '300px' : narrow ? '440px' : '480px',
+      heroPad: phone ? '36px 20px 0' : narrow ? '56px 32px 0' : '40px 56px 24px',
+      heroCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 7fr) minmax(0, 6fr)',
+      h1: phone ? '50px' : narrow ? '72px' : '92px',
+      lede: phone ? '17.5px' : '19.5px',
+      keyH: phone ? '390px' : narrow ? '540px' : '600px',
+      keyBleed: phone ? '0 -10px' : '0',
+      h2s: phone ? '32px' : '42px',
+      statCols: phone ? 'minmax(0, 1fr)' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
+      stat: phone ? '50px' : '58px',
+      introCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 7fr) minmax(0, 5fr)',
+      depCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 5fr) minmax(0, 7fr)',
+      tenH: phone ? '290px' : narrow ? '460px' : '520px',
+      figBleed: phone ? '0 -14px' : '0',
+      reachH: phone ? '300px' : narrow ? '540px' : '700px',
+      reachCols: narrow ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
       chainDir: narrow ? 'column' : 'row',
-      milesCols: phone ? 'repeat(2, minmax(0, 1fr))' : narrow ? 'repeat(4, minmax(0, 1fr))' : 'repeat(8, minmax(0, 1fr))',
-      askCols: phone ? '1fr' : 'minmax(0, 1.1fr) minmax(0, 1.3fr) 90px',
-      askHead: phone ? 'none' : 'grid',
-      answerCols: narrow ? '1fr' : 'minmax(0, 6fr) minmax(0, 5fr)',
+      chainPad: narrow ? '8px' : '0 14px',
+      chainArrow: narrow ? 'owned by ↓' : 'owned by →',
+      milesCols: narrow ? 'minmax(0, 1fr)' : 'repeat(7, minmax(0, 1fr))',
+      milesGap: narrow ? '26px 0' : '0 24px',
+      milesLine: narrow ? '1px solid #3B4153' : '0',
+      milesRule: narrow ? 'none' : 'block',
+      milesPad: narrow ? '0 0 0 24px' : '0',
+      dotPos: narrow ? 'absolute' : 'relative', dotLeft: narrow ? '-7px' : '0', dotTop: narrow ? '7px' : '0',
+      dateTop: narrow ? '0' : '14px',
+      askCols: phone ? 'minmax(0, 1fr)' : 'minmax(0, 1.1fr) minmax(0, 1.3fr) 90px',
     };
     const pill = (on) => (on ? { bg: C.ink, fg: C.bg, bd: C.ink } : { bg: 'transparent', fg: C.text, bd: C.line3 });
 
-    // II · Dependence: the three parts of the dome (Synergy Research Group, July 2025).
-    const groups = [
-      { id: 'us', label: 'Amazon, Microsoft, Google', pct: '70%', color: C.us, ink: C.usL },
-      { id: 'eu', label: 'European providers', pct: '15%', color: C.sov, ink: C.sovL },
-      { id: 'other', label: 'Everyone else', pct: '15%', color: '#A39C8E', ink: C.text },
-    ];
-    const depLegend = groups.map((g) => ({
+    // The key and its owner
+    const us = s.owner === 'us', own = (id) => () => { this.ownerPinned = true; this.setState({ owner: id }); };
+    const key = {
+      us: us ? 'true' : 'false', eu: us ? 'false' : 'true', usBtn: pill(us), euBtn: pill(!us), pickUS: own('us'), pickEU: own('eu'),
+      text: us ? 'A US court can order the owner to hand over your files, even from a data centre in Europe.' : 'No parent company abroad for a foreign court to compel. Your files stay under European law.',
+      color: us ? C.usL : C.sovL,
+      aria: 'A key in the lock of a GPU chip, drawn as points of light. The key and the circuits of the chip have the colour of their owner: orange for the United States, blue for Europe.',
+    };
+
+    // I · The market
+    const depLegend = SHARES.map((g) => ({
       ...g, key: g.id,
       opacity: s.depHover && s.depHover !== g.id ? 0.35 : 1,
       enter: () => this.setState({ depHover: g.id }),
       leave: () => this.setState({ depHover: null }),
     }));
+    const ten = { aria: 'Ten server cabinets between the columns of one temple front, on a GPU chip. Together they are Europe’s cloud market: seven are orange, for Amazon, Microsoft and Google; one and a half blue, for European providers; one and a half grey, for everyone else.' };
 
-    // II · Reach
-    const us = s.owner === 'us';
-    const nUS = D.sites.filter((x) => PROV[x.p].us).length, nEU = D.sites.filter((x) => PROV[x.p].st === 'sovereign').length;
+    // II · The reach
+    const by = (f) => D.sites.filter((x) => f(PROV[x.p])).length;
+    const nUS = by((p) => p.us), nEU = by((p) => p.st === 'sovereign'), nOpen = D.sites.length - nUS - nEU;
+    const lean = (id) => ({ opacity: s.reachHover && s.reachHover !== id ? 0.35 : 1, enter: () => this.setState({ reachHover: id }), leave: () => this.setState({ reachHover: null }) });
     const reach = {
-      us: us ? 'true' : 'false', eu: us ? 'false' : 'true',
-      pickUS: () => this.setState({ owner: 'us' }),
-      pickEU: () => this.setState({ owner: 'eu' }),
-      usBtn: pill(us), euBtn: pill(!us),
-      count: us ? nUS : nEU,
-      of: 'of the ' + D.sites.length + ' data centres we watch in Europe answer to ' + (us ? 'a US company.' : 'owners in Europe.'),
-      verdict: us ? 'A US court can order their data out of Europe.' : 'Their data stays under European law.',
-      verdictColor: us ? C.usL : C.sovL,
-      verdictBd: us ? C.us : C.sov,
-      aria: 'Europe drawn as a chip, with the ' + D.sites.length + ' GPU data centres we watch. A line runs from each to whoever controls it: ' + nUS + ' lead out of Europe, to one point in the United States; ' + nEU + ' stay with owners in Europe; ' + (D.sites.length - nUS - nEU) + ' are under review.',
+      total: D.sites.length,
+      rows: [
+        { key: 'us', n: nUS, color: C.usL, what: 'answer to a US company.', then: 'A US court can order their data out of Europe.', ...lean('us') },
+        { key: 'eu', n: nEU, color: C.sovL, what: 'stay with owners in Europe.', then: 'European law decides who reads their data.', ...lean('eu') },
+        { key: 'open', n: nOpen, color: C.goldL, what: 'are under review.', then: 'A fact about their owner is still open.', ...lean('open') },
+      ].filter((r) => r.n > 0),
+      aria: 'A dotted map of Europe with the ' + D.sites.length + ' GPU data centres we watch. A line runs from each to whoever controls it: ' + nUS + ' lead out of Europe, to one point in the United States; ' + nEU + ' stay with owners in Europe; ' + nOpen + ' are under review.',
     };
 
     // III · Control
@@ -2262,28 +2180,23 @@ class Component extends DCLogic {
       links: def.links.map(([name, where], i) => ({
         key: s.chain + i, name, place: where, notFirst: i > 0, last: i === n - 1,
         bd: i === n - 1 ? topColor : C.line2,
+        bg: i === n - 1 ? topColor + '1A' : '#0A0C10',
         placeColor: i === n - 1 ? (def.top === 'US' ? C.usL : def.top === 'REVIEW' ? C.goldL : C.sovL) : C.text2,
         placeWeight: i === n - 1 ? '600' : '400',
-        level: ROMAN[i + 1],
+        level: i === 0 ? 'What you use' : i === n - 1 ? 'The owner' : 'In between',
       })),
       verdict: def.verdict, note: def.note,
       verdictColor: def.top === 'US' ? C.usL : def.top === 'REVIEW' ? C.goldL : C.sovL, verdictBd: topColor,
     };
 
-    // IV · Law: from Bodin to the first fixing
-    const miles = MILES.map((m, i) => ({
-      ...m, key: i, pressed: s.mile === i ? 'true' : 'false',
-      bg: s.mile === i ? '#0F1219' : 'transparent',
-      dot: s.mile === i ? C.goldL : C.bg, dotBd: s.mile === i ? C.goldL : C.line3,
-      titleColor: s.mile === i ? C.ink : C.text2,
-      pick: () => this.setState({ mile: i }),
-    }));
+    // IV · The law
+    const miles = MILES.map((m, i) => ({ ...m, key: i, dot: m.next ? C.goldL : C.bg, dotBd: m.next ? C.goldL : C.gold, dateColor: m.next ? C.goldL : C.gold }));
 
     // VI · The test
     const p = PROV[s.ask] || PROV[ASK[0]];
     const rows = QUESTIONS.map((q, i) => {
       const [a, verdict, color, bd] = answer(p, i);
-      return { key: i, n: ['i', 'ii', 'iii', 'iv', 'v'][i], q, a, verdict, color, bd };
+      return { key: i, n: ['1', '2', '3', '4', '5'][i], q, a, verdict, color, bd };
     });
     const results = {
       sovereign: ['Sovereign under the CompEU rule.', C.sovL, C.sov],
@@ -2295,10 +2208,10 @@ class Component extends DCLogic {
       rows, result: results[p.st][0], color: results[p.st][1], bd: results[p.st][2],
     };
 
-    const cov = String(D.cov || '0/0').split('/');
+    const stats = STATS.map((x, i) => ({ ...x, key: i, color: x.own ? C.sovL : C.ink }));
     return {
-      ...base, L, setAugustus: this.setAugustus, setDome: this.setDome, setReach: this.setReach, setScales: this.setScales,
-      depLegend, reach, chain, miles, mile: MILES[s.mile], ask, cov: cov[0] + ' of ' + cov[1],
+      ...base, L, setKey: this.setKey, setTen: this.setTen, setReach: this.setReach,
+      key, stats, ten, depLegend, reach, chain, miles, ask,
     };
   }
 }

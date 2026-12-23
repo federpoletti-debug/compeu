@@ -39,12 +39,12 @@ and push: the Site workflow publishes it.
 
 | Page | Address |
 |---|---|
-| Home: the offer, why now, where to rent, how it works, the record, request offers | `/` |
-| How it works: the market, the sovereignty dossier, the fee | `/how-it-works/` |
-| Why sovereignty: demand, dependence, reach, control | `/why/` |
-| Every fixing, its history and the raw prices | `/fixings/` |
-| Method and rules | `/methodology/` |
-| Partners | `/partners/` |
+| Home: what you gain, how it works, the contract, the map, the price, how to start | `/` |
+| How it works: the clouds, what you get, the fee, the contract, the audit file, the request | `/how-it-works/` |
+| Why sovereignty: who controls a cloud, and five questions to test one | `/why/` |
+| GPU prices: every fixing, its history, today's quotes and their sources | `/fixings/` |
+| Method and rules: who is European, how a price is made, how to check it | `/methodology/` |
+| Partners: integrators, clouds, law and audit firms | `/partners/` |
 | Free compute: public GPU programmes | `/free-compute/` |
 | Data files (JSON, CSV) | `/data/` |
 
@@ -144,9 +144,8 @@ Exchange rates: ECB euro foreign exchange reference rates.
 ## Licence
 
 Code: MIT. Data: CC BY 4.0. Preact (MIT) and the fonts Cormorant Garamond, Cinzel, Geist and
-Geist Mono (OFL) are vendored with their licences in `site/static/`. The engraving shown
-is Boullée's Royal Library, a public-domain work (BnF, via Wikimedia Commons). The statue
-of Augustus is a point cloud made from a public 3D scan by the Musée Saint-Raymond,
-Toulouse (CC0). The buildings and objects (temples, aqueduct, amphitheatre, Trajan's Market,
-Pantheon, arches, bridge, columns, shields, law tablets and the rest) are drawn in code. The map uses Natural Earth (public domain).
-`site/static/` also keeps older pictures and scans the pages no longer show.
+Geist Mono (OFL) are vendored with their licences in `site/static/`. The buildings and objects
+(the temple, server cabinets, price columns, the contract, the key, the gates, the bridge and
+the rest) are drawn in code. The map uses Natural Earth (public domain). `site/static/` also
+keeps older pictures and 3D scans the pages no longer show, all public domain or CC0 (BnF,
+SMK Copenhagen, Musée Saint-Raymond).
