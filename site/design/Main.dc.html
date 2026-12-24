@@ -250,7 +250,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">IV · Where your GPUs run</p>
 <h2 id="map-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Choose where <em style="font-style: italic; font-weight: 500; color: #8FBCF3">your data stays.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Each column is a data centre, as tall as its price. Blue: under European control. Orange: not. Click one to see who owns it.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Each column is a data centre, as tall as its price. Blue: under European control. Orange: not. {{hero.tap}} one to see who owns it.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: {{L.mapCtlAlign}}">
 <div role="group" aria-label="GPU" style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -873,7 +873,7 @@ void main(){
   vFail = dot(uGroupFail, sel) + dot(uGroupFail2, sel2);
   vHi *= 1. - vFail;
   // drawn 1.5 times wider than before: a bright core in a soft halo (see the FS)
-  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y + 0.9 * vFx.z);
+  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y * (1. - 0.8 * vFx.x) + 0.9 * vFx.z);
 }`;
 
 const SCULPT_FS = `
@@ -2996,7 +2996,7 @@ class Component extends DCLogic {
         { key: 'law', title: 'Your data answers to one law: Europe’s.', text: 'We offer only clouds with their seat and their owners in the EU or Switzerland.' },
         pair && cheaper
           ? { key: 'price', title: 'You pay less.', text: 'Today ' + aGpu(pair.g) + ' costs ' + eur(pair.eu) + ' an hour at European clouds and ' + eur(pair.us) + ' at US ones.' }
-          : { key: 'price', title: 'You know the price is fair.', text: 'We put every offer next to the public prices of ' + D.providers.length + ' clouds, read this morning.' },
+          : { key: 'price', title: 'You know the price is fair.', text: 'We put every offer next to the public prices we read this morning.' },
         { key: 'audit', title: 'Your auditor finds everything ready.', text: 'For a contract of a year or more we prepare the file: owners, sites, certificates, exit plan. It is included.' },
         { key: 'exit', title: 'You can leave.', text: 'Your contract says how your data comes back. From 12 January 2027, EU law bans fees for changing cloud.' },
       ],
@@ -3023,6 +3023,7 @@ class Component extends DCLogic {
       aria: 'A Greek temple drawn in points of light, standing on a GPU chip. Light runs in along the circuits of the chip and up the columns. Drag to turn it.',
     };
     const hero = {
+      tap: phone ? 'Tap' : 'Click',
       chips: GPU_TABS.map(([id, label]) => opt(g === id, label, () => this.setState({ gpu: id, rowTip: null }))),
       facts: [['2', 'working days to your offers'], ['5', 'promises in your contract'], ['€0', 'for you: the provider pays us']].map(([val, label], i) => ({
         key: val, val, label, pad: i === 0 ? '0 ' + L.trustPad + ' 0 0' : i === 1 ? '0 ' + L.trustPad : '0 0 0 ' + L.trustPad, line: i ? '1px solid ' + C.line2 : '0',
@@ -3051,7 +3052,7 @@ class Component extends DCLogic {
     const pct = row && row.mid != null && offer != null ? Math.round((offer / row.mid - 1) * 100) : null;
     const tipC = row && s.rowTip != null ? row.cols[s.rowTip] : null;
     const price = {
-      clouds: D.providers.length, name: aGpu(g),
+      clouds: D.providers.filter((p) => p.m && p.m !== 'none' && p.src && p.lr === 'ok').length, name: aGpu(g),
       gpus: GPU_TABS.map(([id, label]) => {
         const b = sovBoard(id), h = hypBoard(id), on = id === g, hasE = !!(b && b.v != null), hasU = !!(h && h.v != null);
         return {

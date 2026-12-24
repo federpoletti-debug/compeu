@@ -504,7 +504,7 @@ void main(){
   vFail = dot(uGroupFail, sel) + dot(uGroupFail2, sel2);
   vHi *= 1. - vFail;
   // drawn 1.5 times wider than before: a bright core in a soft halo (see the FS)
-  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y + 0.9 * vFx.z);
+  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y * (1. - 0.8 * vFx.x) + 0.9 * vFx.z);
 }`;
 
 const SCULPT_FS = `

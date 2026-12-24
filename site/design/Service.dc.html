@@ -79,7 +79,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">How it works</p>
 <h1 id="svc-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h1}}; line-height: 1.0; letter-spacing: -0.015em; color: #EEE8DC; text-wrap: balance">One request. <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">Three to five offers.</em></h1>
 </div>
-<p style="margin: 0; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a GPU and a region, and the clouds to ask light up. Click the ones you like, or leave the choice to us.</p>
+<p style="margin: 0; font-size: {{L.lede}}; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">Pick a GPU and a region, and the clouds to ask light up. {{mk.tap}} the ones you like, or leave the choice to us.</p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: flex-end; padding-top: 18px; border-top: 1px solid #2C3140">
@@ -124,11 +124,11 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.12; color: #EEE8DC">Your list</h3>
 <div role="list" aria-label="Your list" style="display: grid; grid-template-columns: {{L.slotCols}}; gap: 1px; border: 1px solid #20242F; border-top: 1px solid #C9A55C">
 <sc-for list="{{mk.slots}}" as="t" hint-placeholder-count="5">
-<div role="listitem" style="background: {{t.bg}}; box-shadow: 0 0 0 1px #20242F; padding: 15px 16px 13px; display: flex; flex-direction: column; gap: 4px; min-height: {{L.slotH}}; min-width: 0">
+<div role="listitem" style="background: {{t.bg}}; box-shadow: 0 0 0 1px #20242F; padding: {{L.slotPad}}; display: flex; flex-direction: {{L.slotDir}}; justify-content: space-between; gap: {{L.slotGap}}; min-height: {{L.slotH}}; min-width: 0">
 <sc-if value="{{t.full}}" hint-placeholder-val="{{true}}">
-<span style="font-size: 17px; font-weight: 600; color: #EEE8DC; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.name}}</span>
-<span style="font-size: 13px; color: #A39C8E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.place}}</span>
-<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 8px"><span style="font-size: 16px; font-variant-numeric: tabular-nums; color: {{t.priceColor}}">{{t.price}}</span><button type="button" onClick="{{t.remove}}" aria-label="{{t.removeLabel}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; color: #A39C8E; background: transparent; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px" style-hover="color: #EEE8DC">Remove</button></span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 17px; font-weight: 600; color: #EEE8DC; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.name}}</span>
+<span style="font-size: 13px; color: #A39C8E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.place}}</span></span>
+<span style="display: flex; flex: none; flex-direction: {{L.slotEndDir}}; justify-content: space-between; align-items: {{L.slotEndAlign}}; gap: {{L.slotEndGap}}"><span style="font-size: 16px; font-variant-numeric: tabular-nums; color: {{t.priceColor}}">{{t.price}}</span><button type="button" onClick="{{t.remove}}" aria-label="{{t.removeLabel}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; color: #A39C8E; background: transparent; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px" style-hover="color: #EEE8DC">Remove</button></span>
 </sc-if>
 <sc-if value="{{t.empty}}" hint-placeholder-val="{{false}}">
 <span style="margin: auto 0; font-size: 14px; line-height: 1.45; color: #8C8678">{{t.hint}}</span>
@@ -805,7 +805,7 @@ void main(){
   vFail = dot(uGroupFail, sel) + dot(uGroupFail2, sel2);
   vHi *= 1. - vFail;
   // drawn 1.5 times wider than before: a bright core in a soft halo (see the FS)
-  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y + 0.9 * vFx.z);
+  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y * (1. - 0.8 * vFx.x) + 0.9 * vFx.z);
 }`;
 
 const SCULPT_FS = `
@@ -2184,7 +2184,7 @@ class Component extends DCLogic {
       countAlign: narrow ? 'left' : 'right',
       mkH: phone ? '290px' : narrow ? '460px' : '560px',
       hallBleed: phone ? '0 -20px' : '0',
-      slotCols: phone ? '1fr' : narrow ? 'repeat(3, minmax(0, 1fr))' : 'repeat(5, minmax(0, 1fr))', slotH: phone ? '64px' : '98px',
+      slotCols: phone ? '1fr' : narrow ? 'repeat(3, minmax(0, 1fr))' : 'repeat(5, minmax(0, 1fr))', slotH: phone ? '64px' : '98px', slotPad: phone ? '12px 14px 10px' : '15px 16px 13px', slotDir: phone ? 'row' : 'column', slotGap: phone ? '14px' : '8px', slotEndDir: phone ? 'column' : 'row', slotEndAlign: phone ? 'flex-end' : 'baseline', slotEndGap: phone ? '0' : '8px',
       listCols: phone ? '1fr' : narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
       twoCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 6fr) minmax(0, 5fr)',
       feePad: phone ? '24px 20px' : '34px 36px', feeBig: phone ? '46px' : '60px',
@@ -2217,7 +2217,7 @@ class Component extends DCLogic {
         name: p ? p.n : '', place: p ? st.where : '',
         price: p ? priceOf(st) : '', priceColor: p && st.st === 'priced' ? C.ink : C.goldL,
         remove: () => p && this.toggle(id), removeLabel: p ? 'Remove ' + p.n + ' from your list' : '',
-        hint: s.gl ? 'Click a cabinet to add a cloud.' : 'Add a cloud from the list below.',
+        hint: s.gl ? (phone ? 'Tap' : 'Click') + ' a cabinet to add a cloud.' : 'Add a cloud from the list below.',
       };
     });
     const hv = s.hover != null ? HALL.at[s.hover] : null;
@@ -2245,6 +2245,7 @@ class Component extends DCLogic {
     });
     const clouds = (n) => n + (n === 1 ? ' cloud' : ' clouds');
     const mk = {
+      tap: phone ? 'Tap' : 'Click',
       gl: s.gl, slots, list, nShops: SHOPS.length, hasTip: !!hv, tip, hasFull: !!s.full, cursor: hv && v.state[hv.id] && v.state[hv.id].st !== 'away' ? 'pointer' : 'default',
       gpus: GPU_TABS.map(([g, label]) => opt(s.g === g, g, label, () => this.choose({ g }))),
       regions: MK_REGIONS.map(([r, label]) => opt(s.r === r, r, label, () => this.choose({ r }))),

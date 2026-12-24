@@ -415,3 +415,14 @@ Scelte fatte, con data e motivo. Le più recenti in fondo.
 | Method and rules: tre tavole come indice della pagina, tre porte da provare su cinque cloud, da tutti i prezzi del mattino a uno, una catena di giorni che si spezza se cambi un prezzo. | Le regole si provano, non si leggono soltanto. |
 | Partners: un ponte tra il cliente e i cloud (il progetto va, la commissione torna); un contratto da firmare una volta per i cloud. Free compute: un calcolatore pubblico sotto una cupola aperta e una clessidra di ore gratis. | Le due pagine dicono a chi parlano e che cosa ci guadagna. |
 | Le cifre dei titoli stanno sulla linea (`lining-nums`): «€0» sembrava «€o». Nel piè di pagina restano solo i crediti delle immagini ancora mostrate. | Leggibilità. |
+
+## 24 dicembre 2026: figure più fini, numeri più esatti
+
+| Scelta | Motivo |
+|---|---|
+| La luce che corre nei circuiti resta sottile, e i punti di tre figure sono più fini (Method and rules: da tutti i prezzi a uno, la catena dei giorni; GPU prices: cloud per cloud). | Ogni cinque secondi i piedini del chip diventavano strisce bianche e grosse: sembrava un difetto. |
+| Home: «the public prices of N clouds» conta i cloud letti davvero quella mattina, non tutti quelli del registro. | Il 23 dicembre erano 19 e la pagina diceva 40. |
+| Sul telefono si legge «Tap», non «Click»; la lista dei cloud scelti è in righe basse; i nomi lunghi delle fonti vanno a capo invece di essere tagliati. | Chiarezza, e meno da scorrere. |
+| Open Telekom Cloud si chiama T Cloud Public (da inizio 2026). L'id nel registro resta `open-telekom-cloud`. | È il nome che il cliente trova oggi; lo storico dei prezzi non cambia. |
+| Verda: il profilo dice che un fondo USA ha guidato il round di settembre 2026 (189 milioni di dollari). Lo stato resta sovrano e provvisorio. | La regola guarda il controllo e le quote non sono pubbliche: si dichiara, e si ricontrolla prima di ogni offerta. |
+| La pagina delle epoche (privata, fuori da questo repository) segue la regola del sito: sette idee europee, una figura e un comando per ciascuna, due righe «Then» e «Today». | Meno storia dell'arte, più calcolo: il cliente deve capire che cosa ottiene. |

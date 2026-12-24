@@ -106,10 +106,14 @@ providers:
     website: https://verda.com
     legal_entity: { name: Verda Cloud Oy (formerly DataCrunch Oy), country: FI, city: Helsinki }
     ultimate_controller:
-      name: Founders and European venture investors (privately held)
+      name: Founders and venture investors (privately held)
       country: FI
       extraterritorial_law: false
       confidence: provisional
+    disclosures:
+      - >-
+        A US fund, Emergence Capital, led its $189 million round in September 2026.
+        The stakes are not public.
     hq: { city: Helsinki, lat: 60.1699, lon: 24.9384 }
     sites:
       - { id: fin, city: Helsinki, country: FI, lat: 60.2055, lon: 24.6559 }
@@ -125,6 +129,7 @@ providers:
         "catalogue" (every published Verda location is in Finland or Iceland).
     evidence:
       - { claim: "Verda (formerly DataCrunch) is a Finnish GPU cloud", url: "https://verda.com" }
+      - { claim: "Series B of $189 million led by Emergence Capital, with MUFG Innovation Partners, Supermicro, Varma, Lifeline Ventures and Tesi, 22 Sep 2026", url: "https://tech.eu/2026/09/22/verda-raises-189m-to-advance-its-ai-cloud-and-expand-compute-capacity" }
 
   - id: exoscale
     name: Exoscale
@@ -483,8 +488,9 @@ providers:
       - { claim: "Region EU01 is in Heilbronn, Germany, with three availability zones", url: "https://docs.stackit.cloud/products/compute-engine/server/basics/regions-and-availability-zones/" }
 
   - id: open-telekom-cloud
-    name: Open Telekom Cloud
-    website: https://www.open-telekom-cloud.com
+    name: T Cloud Public
+    aka: Open Telekom Cloud
+    website: https://www.t-cloud-public.com
     legal_entity: { name: T-Systems International GmbH, country: DE, city: Frankfurt }
     ultimate_controller:
       name: Deutsche Telekom AG (largest shareholder the German state, directly and through KfW)
@@ -504,7 +510,7 @@ providers:
       collector: open-telekom-cloud
       source: https://calculator.otc-service.com/en/open-telekom-price-api/
       note: >-
-        Renamed T Cloud Public in 2025. Public price API, GPU service: on-demand price per
+        Named Open Telekom Cloud until early 2026. Public price API, GPU service: on-demand price per
         VM-hour in euro of each GPU flavour, with the GPUs in words ("4 x H100", "2 x H100
         NVL", "1 x A100 GPU"), regions eu-de and eu-nl. Only the "Open Linux" prices are
         read (other systems add a licence); fractions of a card (g7v, 1/6 of an A40) are
@@ -512,6 +518,7 @@ providers:
         the API by 16 Dec 2026.
     evidence:
       - { claim: "Open Telekom Cloud is run by T-Systems, part of Deutsche Telekom", url: "https://en.wikipedia.org/wiki/T-Systems" }
+      - { claim: "Open Telekom Cloud is now called T Cloud Public; platform and contracts stay the same", url: "https://www.t-cloud-public.com/en/blog/product-news/t-cloud-public-new-name-for-open-telekom-cloud" }
       - { claim: "GPU flavours with hourly prices in euro per region, e.g. p5s.5xlarge.12 with 1 x H100 at 5.22 EUR per hour in eu-de", url: "https://calculator.otc-service.com/en/open-telekom-price-api/?serviceName=gpu" }
       - { claim: "The Amsterdam region mirrors the twin-core data centres of Biere and Magdeburg", url: "https://www.telekom.com/en/newsroom/latest-updates/news/2021/6/open-telekom-cloud-grows-new-amsterdam-location" }
 

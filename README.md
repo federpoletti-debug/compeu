@@ -121,15 +121,18 @@ collectors already use the operating system's certificate store.
 | Verda (DataCrunch) | sovereign (provisional) | public instance-types API |
 | Seeweb | sovereign (provisional) | GPU page + its price list |
 | Lyceum | sovereign (provisional) | public pricing page |
+| UpCloud, Leafcloud, IONOS, CloudFerro | sovereign | public pricing page |
+| Koyeb, evroc, STACKIT | sovereign | public price API |
+| T Cloud Public (formerly Open Telekom Cloud) | sovereign | public price API |
 | Exoscale | control under review, counted by decision (index/2) | public pricing JSON + instance-type API |
 | Nebius | control under review, counted by decision (index/2) | public price page |
 | AWS | not sovereign | Price List bulk API |
 | Microsoft Azure | not sovereign | Retail Prices API |
+| Google Cloud | not sovereign | public price API, waiting for its key |
 | RunPod | not sovereign, global reference | public GraphQL API |
-| STACKIT, Open Telekom Cloud | sovereign | collector planned |
-| IONOS, Infomaniak, Safe Swiss Cloud, Hikube, Polarise, Swisscom, Phoenix (kvant), Sesterce | sovereign | no public price list yet |
-| Gcore | under review | collector planned |
-| Google Cloud, CoreWeave | not sovereign | planned / no public API |
+
+The other clouds of the registry publish no GPU price list that can be read: they are
+classified, but they have no price in the index.
 
 Exchange rates: ECB euro foreign exchange reference rates.
 
