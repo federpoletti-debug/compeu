@@ -3025,7 +3025,8 @@ class Component extends DCLogic {
     const hero = {
       tap: phone ? 'Tap' : 'Click',
       chips: GPU_TABS.map(([id, label]) => opt(g === id, label, () => this.setState({ gpu: id, rowTip: null }))),
-      facts: [['2', 'working days to your offers'], ['5', 'promises in your contract'], ['€0', 'for you: the provider pays us']].map(([val, label], i) => ({
+      // the gain first: what an H100 costs less today; without a price on both sides, the time
+      facts: [PAIRS[0] && PAIRS[0].eu < PAIRS[0].us ? [Math.round((1 - PAIRS[0].eu / PAIRS[0].us) * 100) + '%', 'less than US clouds for ' + aGpu(PAIRS[0].g) + ' today'] : ['2', 'working days to your offers'], ['5', 'promises in your contract'], ['€0', 'for you: the provider pays us']].map(([val, label], i) => ({
         key: val, val, label, pad: i === 0 ? '0 ' + L.trustPad + ' 0 0' : i === 1 ? '0 ' + L.trustPad : '0 0 0 ' + L.trustPad, line: i ? '1px solid ' + C.line2 : '0',
       })),
     };
