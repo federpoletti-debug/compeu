@@ -108,12 +108,13 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 
 <section id="atlas" aria-labelledby="map-title" style="position: relative; padding-top: {{L.sec}}">
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 {{L.gutter}}; display: flex; flex-direction: {{L.twoCol}}; justify-content: space-between; align-items: {{L.mapHeadAlign}}; gap: 18px 40px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px; min-width: 0">
 <p style="margin: 0; font-family: 'Cinzel', Georgia, serif; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; color: #C9A55C">I · The problem</p>
-<h2 id="map-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Europe has the GPUs. <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3">Buying them is the hard part.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty">In Germany, nine companies in ten would prefer a German cloud. Only half use one. <a href="https://www.bitkom.org/Presse/Presseinformation/Deutsche-Cloud-4-von-10-Unternehmen-wuerden-Abstriche-in-Kauf-nehmen" style="font-size: 13.5px; color: #A39C8E; text-decoration: none; border-bottom: 1px solid rgba(163,156,142,0.35); white-space: nowrap" style-hover="color: #EEE8DC">Bitkom, 2026</a> The clouds are there: each column is a data centre, as tall as its price. {{hero.tap}} one to see who owns it.</p>
+<h2 id="map-title" style="margin: 0; font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: {{L.h2}}; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance">Europe has the GPUs. <em style="display: block; font-style: italic; font-weight: 500; color: #8FBCF3; white-space: {{L.mapTitle}}">Buying them is the hard part.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C8C1B3; text-wrap: balance">Nine German companies in ten would prefer a German cloud. Only half use one. <a href="https://www.bitkom.org/Presse/Presseinformation/Deutsche-Cloud-4-von-10-Unternehmen-wuerden-Abstriche-in-Kauf-nehmen" style="font-size: 13.5px; color: #A39C8E; text-decoration: none; border-bottom: 1px solid rgba(163,156,142,0.35); white-space: nowrap" style-hover="color: #EEE8DC">Bitkom, 2026</a></p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #A39C8E; text-wrap: pretty">The clouds are there. Each column is a data centre, as tall as its price. {{hero.tap}} one to see who owns it.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; align-items: {{L.mapCtlAlign}}">
+<div style="display: flex; flex-direction: column; flex: none; gap: 10px; align-items: {{L.mapCtlAlign}}">
 <div role="group" aria-label="GPU" style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{hero.chips}}" as="c" hint-placeholder-count="5">
 <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="appearance: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; min-width: 56px; min-height: 38px; padding: 7px 12px; background: {{c.bg}}; color: {{c.fg}}; border: 1px solid {{c.bd}}" style-hover="border-color: #EEE8DC">{{c.label}}</button>
@@ -2870,7 +2871,7 @@ class Component extends DCLogic {
       deedH: phone ? '400px' : narrow ? '560px' : '620px',
       deedNum: phone ? '17px' : '23px',
       mapH: phone ? '520px' : narrow ? '620px' : '760px',
-      mapHeadAlign: narrow ? 'flex-start' : 'flex-end',
+      mapHeadAlign: narrow ? 'flex-start' : 'flex-end', mapTitle: narrow ? 'normal' : 'nowrap',
       mapCtlAlign: narrow ? 'flex-start' : 'flex-end',
       legendPos: narrow ? 'left: 16px; right: 16px' : 'right: 56px',
       proofCols: narrow ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))',
