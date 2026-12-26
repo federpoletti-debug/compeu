@@ -135,8 +135,22 @@ def test_every_artboard_is_a_published_page():
     assert design == {name for name, _, _ in site.PAGES}
     folders = [folder for _, folder, _ in site.PAGES]
     assert len(folders) == len(set(folders))
-    for name in ("Service.dc.html", "Partners.dc.html", "FreeCompute.dc.html"):
+    for name in ("Service.dc.html", "Partners.dc.html", "FreeCompute.dc.html", "About.dc.html"):
         assert name in design
+
+
+def test_links_between_pages_land_on_a_section_that_exists():
+    """A section can move from one page to another: the links to it must follow."""
+    pages = {
+        p.name: p.read_text(encoding="utf-8") for p in (REPO / "site" / "design").glob("*.dc.html")
+    }
+    ids = {name: set(re.findall(r'\bid="([\w-]+)"', html)) for name, html in pages.items()}
+    for name, html in pages.items():
+        for page, anchor in re.findall(r"([A-Z]\w+\.dc\.html)#([\w-]+)", html):
+            assert page in pages, f"{name} links to {page}"
+            assert anchor in ids[page], f"{name} links to {page}#{anchor}"
+        for anchor in re.findall(r'href="#([\w-]+)"', html):
+            assert anchor in ids[name], f"{name} links to #{anchor}"
 
 
 def test_provider_labels_are_published_only_with_their_proof():

@@ -19,6 +19,7 @@ body{margin:0;background:#07080B;font-variant-numeric:lining-nums}
 a{color:#8FBCF3}a:hover{color:#CFE1FA}
 ::selection{background:#3987E5;color:#07080B}
 :focus-visible{outline:2px solid #E2C27D;outline-offset:2px}
+.sum:focus-within{outline:2px solid #E2C27D;outline-offset:2px}.sum input{outline:none}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes rise{from{transform:scaleY(0.02);opacity:.2}to{transform:scaleY(1);opacity:1}}
@@ -245,7 +246,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </section>
 
-<section id="made" aria-labelledby="made-title" style="scroll-margin-top: 20px; padding: {{L.sec}} {{L.gutter}} 0">
+<section id="today" aria-labelledby="made-title" style="scroll-margin-top: 20px; padding: {{L.sec}} {{L.gutter}} 0">
 <div style="max-width: 1320px; margin: 0 auto">
 <div style="display: grid; grid-template-columns: {{L.introCols}}; gap: 22px 56px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
@@ -261,11 +262,21 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </div>
 </div>
 </div>
+<div style="margin-top: 34px; display: grid; grid-template-columns: {{L.offCols}}; gap: 16px 36px; align-items: center; padding: {{L.offPad}}; border: 1px solid #2C3140; background: linear-gradient(90deg, rgba(57,135,229,0.05), rgba(201,165,92,0.05))">
+<label style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; min-width: 0">
+<span style="font-size: 16.5px; line-height: 1.4; color: #C8C1B3"><strong style="font-weight: 600; color: #EEE8DC">Do you have an offer?</strong> Type its price for {{offer.name}}, an hour.</span>
+<span class="sum" style="display: flex; align-items: center; width: 150px; box-sizing: border-box; border: 1px solid #C9A55C; background: #0C0E13"><span aria-hidden="true" style="padding: 0 4px 0 14px; font-size: 21px; color: #E2C27D">€</span><input type="text" inputmode="decimal" value="{{offer.text}}" placeholder="{{offer.hint}}" onInput="{{offer.type}}" autocomplete="off" style="box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px 8px 2px; font: inherit; font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; color: #EEE8DC; background: transparent; border: 0; border-radius: 0; -webkit-appearance: none; appearance: none"></span>
+</label>
+<p role="status" style="margin: 0; min-width: 0; padding-left: {{L.offInset}}; border-left: {{L.offLine}}; display: flex; flex-direction: column; gap: 3px"><strong style="font-family: 'Cormorant Garamond', Garamond, Georgia, serif; font-weight: 600; font-size: 27px; line-height: 1.15; font-variant-numeric: lining-nums; color: {{offer.color}}">{{offer.verdict}}</strong><span style="font-size: 15px; line-height: 1.5; color: #C8C1B3">{{offer.detail}}</span></p>
+</div>
 <figure style="margin: 14px 0 0; display: flex; flex-direction: column; gap: {{L.rowGap}}">
 <sc-for list="{{row.frames}}" as="fr" hint-placeholder-count="1">
 <div style="position: relative; height: {{L.rowH}}; margin: {{L.figBleed}}">
 <canvas ref="{{setRow}}" role="img" aria-label="{{row.aria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: default; touch-action: pan-y"></canvas>
 <div ref="{{setRowPins}}" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease">
+<sc-for list="{{offer.lines}}" as="q" hint-placeholder-count="0">
+<span data-pin="{{q.key}}" style="position: absolute; left: 0; top: 50%; height: 0; border-top: 2px solid #EEE8DC; box-shadow: 0 0 12px rgba(238,232,220,0.7)"><span style="position: absolute; right: 0; bottom: 5px; white-space: nowrap; font-size: {{L.offFs}}; font-weight: 600; color: #EEE8DC; text-shadow: 0 0 10px #07080B, 0 0 4px #07080B">Your offer</span></span>
+</sc-for>
 <sc-for list="{{row.tops}}" as="q" hint-placeholder-count="13">
 <span data-pin="{{q.key}}" style="position: absolute; left: 50%; top: 50%; white-space: nowrap; text-shadow: 0 0 10px #07080B, 0 0 4px #07080B; transform: translate({{L.rowSide}}, calc(-100% - 7px)); font-size: {{q.size}}; font-weight: 600; font-variant-numeric: tabular-nums; color: {{q.color}}">{{q.val}}</span>
 </sc-for>
@@ -334,7 +345,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <p style="margin: 0; font-size: 17.5px; line-height: 1.6; color: #C8C1B3; text-wrap: pretty; max-width: 38em">Three to five offers from clouds that Europe controls, within two working days. Free for you.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
 <a href="Service.dc.html#request" style="font-size: 15px; font-weight: 500; color: #07080B; background: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #EEE8DC" style-hover="background: #FFFFFF">Request offers</a>
-<a href="Main.dc.html#price" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Check an offer you have</a>
+<a href="#today" style="font-size: 15px; font-weight: 500; color: #EEE8DC; text-decoration: none; padding: 13px 20px; border: 1px solid #3B4153" style-hover="border-color: #C9A55C">Check an offer you have</a>
 </div>
 </div>
 </section>
@@ -362,6 +373,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 <a href="Service.dc.html#sla" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Sovereignty SLA</a>
 <a href="Service.dc.html#request" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Request offers</a>
 <a href="Service.dc.html#faq" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Questions</a>
+<a href="About.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">About CompEU</a>
 <a href="Partners.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Partners</a>
 <a href="FreeCompute.dc.html" style="color: #C8C1B3; text-decoration: none" style-hover="color: #EEE8DC">Free compute</a>
 </nav>
@@ -388,7 +400,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}details[ope
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5359}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4561}}'>
 const IMG = {"dots":"/_blob/062d75ea86a55d625e48e76e255d0526"};
 
 // Real data from the CompEU ledger and registry. Rebuilt from the repository by
@@ -431,7 +443,7 @@ const GPU_TABS = [['h100', 'H100'], ['h200', 'H200'], ['b200', 'B200'], ['a100',
 const PROV = Object.fromEntries(D.providers.map((p) => [p.id, p]));
 const BOARD = Object.fromEntries(D.boards.map((b) => [b.id, b]));
 const FIX_DAY = (D.boards.find((b) => b.d) || {}).d || D.asOf;
-const PAGES = [['How it works', 'Service.dc.html'], ['Sovereignty SLA', 'Service.dc.html#sla'], ['GPU prices', 'Index.dc.html'], ['Why sovereignty', 'Why.dc.html']];
+const PAGES = [['How it works', 'Service.dc.html'], ['Sovereignty SLA', 'Service.dc.html#sla'], ['GPU prices', 'Index.dc.html'], ['Why sovereignty', 'Why.dc.html'], ['About', 'About.dc.html']];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 const eur = (v, d = 2) => (v == null ? '—' : '€' + Number(v).toFixed(d));
@@ -615,7 +627,7 @@ const SCULPT_VS = `
 attribute vec3 aPos; attribute vec3 aNor; attribute float aSeed;
 attribute vec3 aTarget; attribute float aTone; attribute float aGroup;
 attribute vec3 aPrev; attribute float aPrevTone;
-uniform float uYaw, uPitch, uAspect, uTime, uAssemble, uSize, uDpr, uZoom, uMouseOn, uScan, uMorph, uHi, uSwap, uBaseY, uRise, uPulse, uLive;
+uniform float uYaw, uPitch, uAspect, uTime, uAssemble, uSize, uDpr, uZoom, uMouseOn, uScan, uMorph, uHi, uSwap, uBaseY, uRise, uPulse, uLive, uKeep;
 uniform vec2 uMouse, uPulseAt; uniform vec3 uLight; uniform vec3 uTones[6]; uniform vec4 uGroupLit, uGroupFail, uGroupLit2, uGroupFail2;
 varying float vI; varying float vScan; varying float vSeed; varying float vM; varying float vHi; varying float vGlass; varying float vFail; varying vec3 vTone; varying float vDepth; varying float vPulse; varying float vPaint; varying vec4 vFx;
 mat3 rotY(float a){ float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
@@ -627,15 +639,22 @@ void main(){
   vec3 start = mix(scatter * 1.7, vec3(scatter.x * 0.5, uBaseY, scatter.z * 0.5), uRise);
   float hgt = clamp((aPos.y - uBaseY) * 0.5, 0., 1.);
   float k = smoothstep(0., 1., clamp(uAssemble * 1.5 - mix(aSeed * 0.5, hgt * 0.42 + aSeed * 0.08, uRise), 0., 1.));
-  float m = smoothstep(0., 1., clamp(uMorph * 1.7 - aSeed * 0.7, 0., 1.));
+  // with a second pose aTone is the order of the point's part, 0 to 1; 2 more: a point of the
+  // first pose only; 4 more: of the second only
+  float only = floor(aTone * 0.5 + 0.01) * uKeep;
+  float mk = smoothstep(0., 1., clamp(uMorph * 1.7 - mix(aSeed, aTone - 2. * only, uKeep) * 0.7, 0., 1.));
+  float show = only < 0.5 ? 1. : only < 1.5 ? 1. - mk : mk;
+  // uKeep: the target is a second pose of the same solid, reached part by part; not a data form
+  float m = mk * (1. - uKeep);
   // a new data form: the points flow from the old columns to the new ones
   float sw = smoothstep(0., 1., clamp(uSwap * 1.6 - aSeed * 0.6, 0., 1.));
-  vec3 p = R * mix(mix(start, aPos, k), mix(aPrev, aTarget, sw), m);
+  vec3 second = mix(aPrev, aTarget, sw);
+  vec3 p = R * mix(mix(start, mix(aPos, second, mk * uKeep), k), second, m);
   vec3 n = normalize(R * aNor);
   float camZ = 3.4 / uZoom;
   float z = camZ - p.z;
-  if (z < 0.12) {
-    // behind or too close to the eye (inside a building): not drawn
+  if (z < 0.12 || show < 0.02) {
+    // behind or too close to the eye (inside a building), or not in this pose: not drawn
     gl_Position = vec4(3., 3., 0., 1.);
     gl_PointSize = 0.;
     return;
@@ -663,7 +682,7 @@ void main(){
   vSeed = aSeed;
   vM = m;
   vPulse = pw;
-  vTone = mix(uTones[int(aPrevTone + 0.5)], uTones[int(aTone + 0.5)], sw);
+  vTone = uKeep > 0.5 ? uTones[0] : mix(uTones[int(aPrevTone + 0.5)], uTones[int(aTone + 0.5)], sw);
   // groups 0..9 are parts of a building, 10..19 the glass of its openings
   vGlass = aGroup > 9.5 && aGroup < 19.5 ? 1. : 0.;
   // groups 20..21: a circuit, 30..31: a status light, 40..41: marble the light runs
@@ -692,7 +711,7 @@ void main(){
   vFail = dot(uGroupFail, sel) + dot(uGroupFail2, sel2);
   vHi *= 1. - vFail;
   // drawn 1.5 times wider than before: a bright core in a soft halo (see the FS)
-  gl_PointSize = 1.5 * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y * (1. - 0.8 * vFx.x) + 0.9 * vFx.z);
+  gl_PointSize = 1.5 * show * uSize * uDpr * (2.75 / z) * (0.75 + 0.5 * fract(aSeed * 91.3)) * (1. + 0.35 * vHi + 0.4 * vFail + 1.2 * pw + 0.7 * vFx.y * (1. - 0.8 * vFx.x) + 0.9 * vFx.z);
 }`;
 
 const SCULPT_FS = `
@@ -875,6 +894,8 @@ function sculptColumns(spec, n) {
 
 // Mount on a <canvas>; returns { stop(), setColumns(spec), setMorph(on), turnTo(yaw), highlight(group),
 // lightGroups(lit, fail), setGroups(group), project(x, y, z), hold(on) }.
+// A generated form can bring a second pose, `alt`, with `late` (0..1) for the order of its parts:
+// setMorph(true) goes there and setMorph(false) comes back; opts.second starts from it.
 // opts: url (scan JSON) or generate() -> {pos, nor, group}, yaw, pitch, zoom, size, alpha, gain,
 // light, spin (radians per second), sway (radians each way around yaw, instead of spin),
 // calm (no motion), fixed (a drag does not turn it), scrollTurn (radians per screen of
@@ -911,7 +932,7 @@ function mountSculpture(canvas, opts) {
   }
   const par = { x: 0, y: 0, tx: 0, ty: 0 };
   const parAmt = opts.parallax == null ? 0.2 : opts.parallax;
-  const st = { n: 0, yaw: opts.yaw || 0, pitch: opts.pitch || 0, mouse: [9, 9], mouseOn: 0, mouseTarget: 0, t0: 0, raf: 0, drag: null, idle: 0, alive: true, morph: 0, morphTarget: 0, turn: null, hi: -1, glit: [0, 0, 0, 0, 0, 0, 0, 0], gfail: [0, 0, 0, 0, 0, 0, 0, 0], spec: null, loaded: false, swap: 1, target: null, tone: null };
+  const st = { n: 0, yaw: opts.yaw || 0, pitch: opts.pitch || 0, mouse: [9, 9], mouseOn: 0, mouseTarget: 0, t0: 0, raf: 0, drag: null, idle: 0, alive: true, morph: opts.second && !calm ? 1 : 0, morphTarget: opts.second && !calm ? 1 : 0, alt: null, turn: null, hi: -1, glit: [0, 0, 0, 0, 0, 0, 0, 0], gfail: [0, 0, 0, 0, 0, 0, 0, 0], spec: null, loaded: false, swap: 1, target: null, tone: null };
   const buffers = {};
   const bound = {};
 
@@ -950,7 +971,8 @@ function mountSculpture(canvas, opts) {
   // The data form; the one it replaces stays as the start of the flow.
   const applySpec = () => {
     if (!st.n) return;
-    const t = st.spec ? sculptColumns(st.spec, st.n) : { target: st.pos, tone: new Float32Array(st.n) };
+    const t = st.alt ? { target: st.alt, tone: st.late || new Float32Array(st.n) }
+      : st.spec ? sculptColumns(st.spec, st.n) : { target: st.pos, tone: new Float32Array(st.n) };
     const first = !st.target;
     attr('aPrev', first ? t.target : st.target, 3);
     attr('aPrevTone', first ? t.tone : st.tone, 1);
@@ -962,12 +984,14 @@ function mountSculpture(canvas, opts) {
     st.swap = first || calm ? 1 : 0;
   };
 
-  const ready = (pos, nor, group) => {
+  const ready = (pos, nor, group, alt, late) => {
     if (!st.alive) return;
     const n = pos.length / 3, seed = new Float32Array(n);
     for (let i = 0; i < n; i++) seed[i] = ((i * 2654435761) % 1000003) / 1000003;
     st.n = n;
     st.pos = pos;
+    st.alt = alt || null;
+    st.late = late || null;
     // the form's foot and height, for the projector and for printing it from below
     let y0 = Infinity, y1 = -Infinity, r = 0;
     for (let i = 1; i < pos.length; i += 3) { y0 = Math.min(y0, pos[i]); y1 = Math.max(y1, pos[i]); }
@@ -990,7 +1014,7 @@ function mountSculpture(canvas, opts) {
     st.loaded = true;
     if (opts.generate) {
       const g = opts.generate();
-      ready(g.pos, g.nor, g.group);
+      ready(g.pos, g.nor, g.group, g.alt, g.late);
       return;
     }
     fetch(opts.url).then((r) => r.json()).then((d) => {
@@ -1059,7 +1083,7 @@ function mountSculpture(canvas, opts) {
     const d = st.drag;
     if (!d) return;
     d.moved = Math.max(d.moved, Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y));
-    if (st.morphTarget > 0.5 || opts.fixed) return; // the data form faces the reader; a labelled form keeps its pose
+    if ((st.morphTarget > 0.5 && !st.alt) || opts.fixed) return; // the data form faces the reader; a labelled form keeps its pose
     st.turn = null;
     st.yaw = d.yaw + (e.clientX - d.x) * 0.008;
     st.pitch = Math.max(-0.5, Math.min(0.6, d.pitch + (e.clientY - d.y) * 0.004));
@@ -1088,9 +1112,12 @@ function mountSculpture(canvas, opts) {
     last = now;
     if (!st.visible || document.hidden || !st.n) return;
     const k = calm ? 1 : Math.min(1, dt * 2.6);
-    st.morph += (st.morphTarget - st.morph) * (calm ? 1 : Math.min(1, dt * 1.3));
+    // a second pose is reached at a steady pace, a data form with a soft landing
+    const step = dt / (opts.pace || 3), left = st.morphTarget - st.morph;
+    st.morph += calm ? left : st.alt ? Math.max(-step, Math.min(step, left)) : left * Math.min(1, dt * 1.3);
+    const flat = st.alt ? 0 : st.morph;
     st.swap = Math.min(1, st.swap + dt / 0.9);
-    if (st.morphTarget > 0.5) {
+    if (st.morphTarget > 0.5 && !st.alt) {
       st.yaw += wrap(0 - st.yaw) * k;
       st.pitch += (0 - st.pitch) * k;
       st.flat = true;
@@ -1108,16 +1135,21 @@ function mountSculpture(canvas, opts) {
     }
     st.mouseOn += (st.mouseTarget - st.mouseOn) * Math.min(1, dt * 6);
     let scrollYaw = 0;
-    if (opts.scrollTurn && !calm && st.morphTarget < 0.5 && st.turn == null) {
+    if (opts.scrollTurn && !calm && (st.morphTarget < 0.5 || st.alt) && st.turn == null) {
       const r = canvas.getBoundingClientRect();
       scrollYaw = (((r.top + r.height / 2) - window.innerHeight / 2) / Math.max(1, window.innerHeight)) * opts.scrollTurn;
     }
     st.scrollYaw = scrollYaw;
     par.x += (par.tx - par.x) * Math.min(1, dt * 2.2);
     par.y += (par.ty - par.y) * Math.min(1, dt * 2.2);
-    st.pYaw = calm ? 0 : par.x * parAmt * (1 - st.morph);
-    st.pPitch = calm ? 0 : par.y * parAmt * 0.3 * (1 - st.morph);
-    const yawNow = st.yaw + scrollYaw + st.pYaw, pitchNow = st.pitch + st.pPitch;
+    st.pYaw = calm ? 0 : par.x * parAmt * (1 - flat);
+    st.pPitch = calm ? 0 : par.y * parAmt * 0.3 * (1 - flat);
+    // the second pose may have a view of its own: the camera goes there with the points
+    const v2 = (st.alt && opts.view2) || {}, ve = st.morph * st.morph * (3 - 2 * st.morph), to = (key, d) => (v2[key] == null ? 0 : (v2[key] - (opts[key] || d)) * ve);
+    st.vYaw = to('yaw', 0);
+    st.vPitch = to('pitch', 0);
+    st.zoom = (opts.zoom || 1) + to('zoom', 1);
+    const yawNow = st.yaw + scrollYaw + st.pYaw + st.vYaw, pitchNow = st.pitch + st.pPitch + st.vPitch;
     const t = calm ? 999 : (now - st.t0) / 1000;
     const live = calm ? 0 : 1;
     gl.clearColor(0, 0, 0, 0);
@@ -1138,12 +1170,12 @@ function mountSculpture(canvas, opts) {
       gl.uniform1f(H.uAspect, st.aspect || 1);
       gl.uniform1f(H.uTime, calm ? 0 : (now - st.t0) / 1000);
       gl.uniform1f(H.uDpr, st.dpr || 1);
-      gl.uniform1f(H.uZoom, opts.zoom || 1);
+      gl.uniform1f(H.uZoom, st.zoom);
       gl.uniform1f(H.uBaseY, st.baseY);
       gl.uniform1f(H.uBaseR, st.baseR);
       gl.uniform1f(H.uTop, st.top);
       gl.uniform1f(H.uFade, 1.3 * (calm ? 1 : Math.min(1, t / 0.8)));
-      gl.uniform1f(H.uBeam, 1 - st.morph);
+      gl.uniform1f(H.uBeam, 1 - flat);
       gl.uniform1f(H.uSize, (opts.size || 3) * 0.85);
       gl.uniform1f(H.uLive, live);
       gl.uniform3fv(H.uLapis, sculptHex('#3987E5'));
@@ -1168,11 +1200,12 @@ function mountSculpture(canvas, opts) {
     gl.uniform1f(U('uAssemble'), calm ? 1 : Math.min(1, t / 2.6));
     gl.uniform1f(U('uSize'), opts.size || 3);
     gl.uniform1f(U('uDpr'), st.dpr || 1);
-    gl.uniform1f(U('uZoom'), opts.zoom || 1);
+    gl.uniform1f(U('uZoom'), st.zoom);
     gl.uniform1f(U('uAlpha'), opts.alpha || 0.8);
     gl.uniform1f(U('uGain'), opts.gain || 1.15);
     gl.uniform1f(U('uScan'), calm ? 0 : 1);
     gl.uniform1f(U('uMorph'), st.morph);
+    gl.uniform1f(U('uKeep'), st.alt ? 1 : 0);
     gl.uniform1f(U('uHi'), st.hi);
     gl.uniform4fv(U('uGroupLit'), st.glit.slice(0, 4));
     gl.uniform4fv(U('uGroupFail'), st.gfail.slice(0, 4));
@@ -1206,10 +1239,10 @@ function mountSculpture(canvas, opts) {
     highlight(group) { st.hi = group == null ? -1 : group; },
     // where a model point is on the canvas right now, in percent, with its depth
     project(x, y, z) {
-      const yaw = st.yaw + (st.scrollYaw || 0) + (st.pYaw || 0), c = Math.cos(yaw), s = Math.sin(yaw);
-      const pitch = st.pitch + (st.pPitch || 0);
+      const yaw = st.yaw + (st.scrollYaw || 0) + (st.pYaw || 0) + (st.vYaw || 0), c = Math.cos(yaw), s = Math.sin(yaw);
+      const pitch = st.pitch + (st.pPitch || 0) + (st.vPitch || 0);
       const px = c * x + s * z, pz = -s * x + c * z, cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const qy = cp * y - sp * pz, qz = sp * y + cp * pz, d = 3.4 / (opts.zoom || 1) - qz, f = 2.75 / d;
+      const qy = cp * y - sp * pz, qz = sp * y + cp * pz, d = 3.4 / (st.zoom || opts.zoom || 1) - qz, f = 2.75 / d;
       return [50 + (50 * px * f) / (st.aspect || 1), 50 - 50 * qy * f, d];
     },
     // stop turning on its own (while the reader points at something)
@@ -1761,7 +1794,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this.state = { w: startWidth(), menu: false, gpu: 'h100', quote: null, inst: 'CSX-H100', mkRange: 'all', compare: true, mkHx: null };
+    this.state = { w: startWidth(), menu: false, gpu: 'h100', quote: null, offers: {}, inst: 'CSX-H100', mkRange: 'all', compare: true, mkHx: null };
     this.setRoot = rootRef(this);
   }
 
@@ -1801,15 +1834,25 @@ class Component extends DCLogic {
     this.rowEl = el;
     this.row = null;
     this.rowLit = undefined;
-    const r = el && this.rowNow;
+    const r = el && this.rowNow, g = this.state.gpu;
     if (!r) return;
+    r.top = Math.max(...r.cols.map((c) => c.v));
     const f = (this.row = paintedFigure(() => rowPoints(r.cols, r.bars, r.H)));
     f.r = r;
+    this.level = null;
     this.syncRow();
     f.holo = mountStage(el, { generate: f.generate, rise: true, sway: 0.0001, parallax: 0, repel: 0.25, gain: 1.3, fixed: true, calm: this.calm() },
       (a, w) => (w < 480 ? { yaw: 0, pitch: 0.16, zoom: Math.min(0.47 * r.span, 1.06 * a), size: 1.6 } : { yaw: 0, pitch: 0.16, zoom: Math.min((w < 960 ? 0.47 : 0.65) * r.span, 1.15 * a), size: 1.65 }),
-      () => this.rowPins, (h, i) => {
+      () => this.rowPins, (h, i, el2) => {
         if (!f.pts) return null;
+        if (i === 400) {
+          // the offer: a line across the columns, that moves to its height
+          const q = this.offerOf(g), goal = clamp(q == null ? 0 : q, 0, r.top * 1.1), xs = r.cols.map((c) => c.x);
+          this.level = this.level == null || this.calm() ? goal : this.level + (goal - this.level) * 0.14;
+          const a = put(h, f.pts.at(Math.min(...xs) - 0.2, this.level, 0.1)), b = put(h, f.pts.at(Math.max(...xs) + 0.2, this.level, 0.1));
+          el2.style.width = (b[0] - a[0]).toFixed(2) + '%';
+          return a;
+        }
         const c = r.cols[i % 100];
         if (!c || i < 200) return c ? put(h, f.pts.at(c.x, c.v)) : null;
         // a name stands right under its column, below the pins of the chip
@@ -1826,12 +1869,19 @@ class Component extends DCLogic {
 
   setRowPins = (el) => { this.rowPins = el; };
 
+  // the price typed for a GPU, or nothing yet
+  offerOf(g) {
+    const v = parseFloat(String(this.state.offers[g] || '').replace(',', '.'));
+    return v > 0 && v < 1000 ? v : null;
+  }
+
+  // the column under the pointer, or the ones that ask less than the offer
   syncRow() {
-    const on = this.state.quote;
-    if (!this.row || this.rowLit === on) return;
-    this.rowLit = on;
+    const on = this.state.quote, q = this.offerOf(this.state.gpu), key = on + ':' + q;
+    if (!this.row || this.rowLit === key) return;
+    this.rowLit = key;
     const r = this.row.r;
-    this.row.paint(r.cols.map((c, i) => ({ t: c.q.mid && c.eu ? 3 : c.eu ? 1 : 2, dim: on != null && on !== i })).concat(r.bars.map(() => ({ t: 3, dim: true }))));
+    this.row.paint(r.cols.map((c, i) => ({ t: c.q.mid && c.eu ? 3 : c.eu ? 1 : 2, dim: on != null ? on !== i : q != null && c.v >= q })).concat(r.bars.map(() => ({ t: 3, dim: true }))));
   }
 
   calm() { return this.reduce || this.props.ambient === false; }
@@ -1854,6 +1904,7 @@ class Component extends DCLogic {
       // a quote row: on a phone the listed price goes under the name, so long names keep their room
       qCols: phone ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto', qListIn: phone ? 'block' : 'none', qListOut: phone ? 'none' : 'block',
       madeCols: narrow ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
+      offCols: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 7fr) minmax(0, 6fr)', offPad: phone ? '20px 18px' : '20px 28px', offInset: narrow ? '0' : '36px', offLine: narrow ? '0' : '1px solid ' + C.line2, offFs: phone ? '12px' : '15px',
       mkHeadAlign: narrow ? 'flex-start' : 'flex-end', twoCol: narrow ? 'column' : 'row',
       mkCols: narrow ? 'minmax(0, 1fr)' : '270px minmax(0, 1fr)',
       wlDir: narrow ? 'row' : 'column', wlBorder: narrow ? '0' : '1px solid #20242F', wlBorderB: narrow ? '1px solid #20242F' : '0', wlItemW: narrow ? '176px' : '0',
@@ -1883,11 +1934,22 @@ class Component extends DCLogic {
     const names = w >= 1180, r = (this.rowNow = rowOf(g, !narrow)), hot = r && s.quote != null ? r.cols[s.quote] : null, mids = r ? r.cols.filter((c) => c.q.mid && c.eu) : [];
     const row = {
       frames: r ? [{ key: g + (narrow ? ':n' : '') }] : [],
-      tops: !r ? [] : r.cols.map((c, i) => ({ c, i })).filter(({ c }) => !phone || c === mids[0]).map(({ c, i }) => ({ key: i, val: eur(c.v), color: c.q.mid && c.eu ? C.goldL : c.eu ? C.sovL : C.usL, size: c.q.mid && c.eu ? (narrow ? '17px' : '21px') : narrow ? '11.5px' : '15px' })),
+      tops: !r ? [] : r.cols.map((c, i) => ({ c, i })).filter(({ c }) => !phone || (c === mids[0] && !this.offerOf(g))).map(({ c, i }) => ({ key: i, val: eur(c.v), color: c.q.mid && c.eu ? C.goldL : c.eu ? C.sovL : C.usL, size: c.q.mid && c.eu ? (narrow ? '17px' : '21px') : narrow ? '11.5px' : '15px' })),
       names: !r || !names ? [] : r.cols.map((c, i) => ({ key: 200 + i, name: c.q.name, color: hot === c ? C.ink : c.q.mid && c.eu ? C.goldL : C.text2 })),
       tip: hot ? [{ key: 100 + s.quote, name: hot.q.name, val: eur(hot.v) + ' an hour · listed ' + hot.q.native, mid: hot.q.mid ? (hot.of.quotes.length % 2 ? 'The middle price' : 'One of the two in the middle') : '', edge: hot.q.mid && hot.eu ? C.gold : hot.eu ? C.sov : C.us, side: s.quote < r.cols.length * 0.2 ? '-20%' : s.quote > r.cols.length * 0.8 ? '-80%' : '-50%' }] : [],
       caption: mids.length > 1 ? 'Blue: European clouds. Orange: US clouds. Two stand in the middle, so the price is their average.' : 'Blue: European clouds. Orange: US clouds. Gold: the middle one.',
       aria: 'Today’s public prices of ' + aGpu(g) + ' for one hour, a column for each cloud: ' + quotesOf(g).map((t) => t.label + ', ' + t.quotes.map((q) => q.name + ' ' + eur(q.q)).join(', ') + (t.v != null ? '; the middle price is ' + eur(t.v) : '')).join('. ') + '.',
+    };
+    // the offer a reader already has, among today's prices
+    const asked = this.offerOf(g), midNow = (sovBoard(g) || {}).v, euCols = r ? r.cols.filter((c) => c.eu) : [], under = asked == null ? 0 : euCols.filter((c) => c.v < asked - 1e-9).length;
+    const pct = asked != null && midNow != null ? Math.round((asked / midNow - 1) * 100) : null;
+    const offer = {
+      name: aGpu(g), text: s.offers[g] || '', hint: midNow != null ? midNow.toFixed(2) : '0.00',
+      type: (e) => this.setState({ offers: { ...this.state.offers, [g]: e.target.value }, quote: null }),
+      lines: r && asked != null ? [{ key: 400 }] : [],
+      verdict: asked == null ? 'See if it is fair.' : pct == null ? under + ' of ' + euCols.length + ' ask less' : pct > 3 ? pct + '% above the middle price' : pct < -3 ? Math.abs(pct) + '% below the middle price' : 'In line with the middle price',
+      color: asked == null ? C.ink : pct != null && pct > 3 ? C.usL : C.sovL,
+      detail: asked == null ? 'We draw it among this morning’s prices. Nothing you type leaves this page.' : under === 0 ? 'No European cloud publishes a lower price today. Check who controls it before you sign.' : under + ' of ' + euCols.length + ' European clouds' + (under === 1 ? ' publishes' : ' publish') + ' a lower price. They stay lit.',
     };
     const made = [basketOf(sovBoard(g), 'European clouds'), basketOf(hypBoard(g), 'US clouds')].filter(Boolean);
     const noHyp = !hypBoard(g);
@@ -1912,7 +1974,7 @@ class Component extends DCLogic {
     };
 
     return {
-      ...base, L, chips, gpuLabel: name, facts, today, row, made, src, mk: marketVals(this),
+      ...base, L, chips, gpuLabel: name, facts, today, row, offer, made, src, mk: marketVals(this),
       setToday: this.setToday, setTodayPins: this.setTodayPins, setRow: this.setRow, setRowPins: this.setRowPins,
       hasHypNote: noHyp, hypNote: 'No US price for the ' + name + ' yet: the US clouds list too few of them in Europe.',
     };

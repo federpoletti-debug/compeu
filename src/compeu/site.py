@@ -587,6 +587,12 @@ PAGES = [
         "wherever its servers stand. Five questions to ask any provider.",
     ),
     (
+        "About.dc.html",
+        "about/",
+        "What CompEU is building: Europe's clouds under one roof. The problem on both sides, what "
+        "works today, what comes next, and why sovereign compute in Europe is worth building.",
+    ),
+    (
         "Index.dc.html",
         "fixings/",
         "What a GPU costs in Europe, every morning: the middle public price at European clouds "

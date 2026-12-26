@@ -39,10 +39,11 @@ and push: the Site workflow publishes it.
 
 | Page | Address |
 |---|---|
-| Home: what you gain, how it works, the contract, the map, the price, how to start | `/` |
+| Home: the problem on the map, how it works, what you gain, the contract, how to start | `/` |
 | How it works: the clouds, what you get, the fee, the contract, the audit file, the request | `/how-it-works/` |
 | Why sovereignty: who controls a cloud, and five questions to test one | `/why/` |
-| GPU prices: every fixing, its history, today's quotes and their sources | `/fixings/` |
+| About: the idea in one picture, what works today, what comes next, the potential | `/about/` |
+| GPU prices: every fixing, its history, today's quotes with a check of your own offer, the sources | `/fixings/` |
 | Method and rules: who is European, how a price is made, how to check it | `/methodology/` |
 | Partners: integrators, clouds, law and audit firms | `/partners/` |
 | Free compute: public GPU programmes | `/free-compute/` |
