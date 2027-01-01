@@ -1,0 +1,5 @@
+CompEU ledger anchor
+day 2027-01-01
+fixings.jsonl record 639 sha256:00e999b5989a143a0f0aeb7f99bb6ba155c6820929e0a06cc1d139309eadd1f0
+runs.jsonl record 73 sha256:28338ec90014303a5e4d25940aff646eab745332b22db71d02468e13ace63804
+Each hash is that record's 'hash' field in ledger/: it seals every earlier record.
